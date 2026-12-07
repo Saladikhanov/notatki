@@ -91,7 +91,7 @@ main:focus {
 /* Touch targets: at least 44px in the smaller dimension */
 a,
 button {
-  min-block-size: var(--target-min, 44px);
+  min-block-size: var(--target-min);
 }
 
 /* Inline links in running text keep their line height (WCAG 2.5.8 inline exception) */

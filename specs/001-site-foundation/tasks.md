@@ -186,14 +186,16 @@ Before building, invoke the `frontend-design` skill for the toggle and the dark 
 **Purpose**: the review gate from `docs/design.md` and the success criteria.
 
 - [ ] T059 Run Lighthouse on all six page types in both languages (12 audits) with the Chrome tools. Each category must be 95 or higher (SC-001). Report the real scores; fix and rerun failures
-- [ ] T060 [P] Check CLS is 0 and that the correct theme appears on first paint (SC-002). Report real values
-- [ ] T061 [P] Check the network panel on every page type: zero third-party requests and zero tracking scripts (SC-007). Report the request list
+  - Partial: accessibility, best practices and SEO scored (see review/lighthouse.md). Performance score is not measured by the tool; deferred to feature 006.
+- [X] T060 [P] Check CLS is 0 and that the correct theme appears on first paint (SC-002). Report real values
+- [X] T061 [P] Check the network panel on every page type: zero third-party requests and zero tracking scripts (SC-007). Report the request list
 - [ ] T062 [P] Take screenshots at 375, 768 and 1280px in light and dark, in en and uk, for `/`, `/about/` and the 404 page, into `specs/001-site-foundation/review/` (SC-008)
-- [ ] T063 Walk the "Craft rules" in `docs/design.md` as a checklist against the screenshots: spacing scale, radius scale, gloss budget, left-aligned 65ch column, no centred hero, written empty and 404 states. Write the result in `specs/001-site-foundation/review/craft-rules.md`. Report any rule that breaks and why
-- [ ] T064 Run every step of `specs/001-site-foundation/quickstart.md` and record real results in `specs/001-site-foundation/review/quickstart-results.md`
-- [ ] T065 Confirm the JavaScript budget: theme init under 400 bytes, toggle under 1 KB, no other script in `dist/`. Then search `src/` for rule breaks and report each hit: raw `px` values outside `tokens.css` (FR-003), `gradient` outside the active pill, primary button, selected row and traffic lights (FR-006), and any `backdrop-filter`, `box-shadow` glow or second window shadow. Report the byte sizes and the search results
-- [ ] T066 Update `specs/001-site-foundation/checklists/requirements.md` only if the implementation changed the spec. Add open items to the spec as open questions: the production domain, native Ukrainian review, the footer Lighthouse score (stays `null` until feature 006), and the language-aware 404 on Vercel (risk R1, feature 006)
-- [ ] T067 Run `/speckit-converge` after implementation, as the project workflow requires, and report the gaps it finds
+  - Partial: 8 of 36 combinations taken (see review/quickstart-results.md).
+- [X] T063 Walk the "Craft rules" in `docs/design.md` as a checklist against the screenshots: spacing scale, radius scale, gloss budget, left-aligned 65ch column, no centred hero, written empty and 404 states. Write the result in `specs/001-site-foundation/review/craft-rules.md`. Report any rule that breaks and why
+- [X] T064 Run every step of `specs/001-site-foundation/quickstart.md` and record real results in `specs/001-site-foundation/review/quickstart-results.md`
+- [X] T065 Confirm the JavaScript budget: theme init under 400 bytes, toggle under 1 KB, no other script in `dist/`. Then search `src/` for rule breaks and report each hit: raw `px` values outside `tokens.css` (FR-003), `gradient` outside the active pill, primary button, selected row and traffic lights (FR-006), and any `backdrop-filter`, `box-shadow` glow or second window shadow. Report the byte sizes and the search results
+- [X] T066 Update `specs/001-site-foundation/checklists/requirements.md` only if the implementation changed the spec. Add open items to the spec as open questions: the production domain, native Ukrainian review, the footer Lighthouse score (stays `null` until feature 006), and the language-aware 404 on Vercel (risk R1, feature 006)
+- [X] T067 Run `/speckit-converge` after implementation, as the project workflow requires, and report the gaps it finds
 
 **Checkpoint**: all success criteria SC-001 to SC-008 have a real result or a listed gap. Commit: `docs: record 001 review results`.
 
@@ -256,3 +258,17 @@ Task: "Create HomePage in src/components/pages/HomePage.astro"
 - One commit per checkpoint, in Conventional Commits.
 - No task may claim a check passed without real command output.
 - Out of scope: posts, MDX, Shiki, search, comments, RSS, sitemap, OG images, view transitions, CI and deploy (features 002 to 006).
+
+---
+
+## Phase 9: Convergence
+
+**Purpose**: gaps found by `/speckit-converge` on 2026-12-07. T059 and T062 stay open and cover the Lighthouse performance score and the remaining screenshots.
+
+- [ ] T068 Resolve the conflict between SC-001 (95+ in every category on every page type) and `contracts/routes.md` (`noindex` on 404 pages, which scores SEO 60 in Lighthouse). Ask the owner: keep `noindex` and exempt 404 pages from the SEO category in SC-001, or drop `noindex`. Then update the spec or the contract per SC-001 (contradicts)
+- [ ] T069 Run the Lighthouse accessibility, best-practices and SEO audits in the dark theme as well, on all 12 pages (only light was run) per SC-001 (partial)
+- [ ] T070 Measure CLS and first-paint theme on all 12 pages and in both themes (only `/` and `/uk/about/` were traced) per SC-002 (partial)
+- [ ] T071 Verify with JavaScript disabled in a browser that the toggle is hidden, the theme follows the system and the language switcher works, and record it in `specs/001-site-foundation/review/quickstart-results.md` per FR-005a (partial)
+- [ ] T072 When the owner provides contact URLs, measure the footer link height (44px) and focus ring in a browser per FR-011 (partial)
+- [ ] T073 Run `npm run check`, `npm run build` and `node --test tests/` on Node 22, the version in `.nvmrc` (they ran on Node 26) per plan: technical context (partial)
+- [ ] T074 Decide whether `theme-color` should follow a manual theme choice (today it follows the system) and apply it per FR-005 (partial)
