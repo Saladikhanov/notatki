@@ -46,7 +46,7 @@ All items are resolved. Astro facts come from the `astro-docs` MCP server, check
 
 ## R-07: Site URL and canonical
 
-- **Decision**: `src/config/site-url.ts` holds the default (`http://localhost:4321`) and the pure helper `resolveSiteUrl()`. Both `astro.config.mjs` and `src/config/site.ts` call it with `PUBLIC_SITE_URL`. The rule and default live in this one file.
+- **Decision**: `src/config/site-url.ts` holds the default (`http://localhost:4321`) and the pure helper `resolveSiteUrl()`. Only `astro.config.mjs` calls it, with `process.env.PUBLIC_SITE_URL`. Pages and components read the result from `Astro.site`. `src/config/site.ts` holds no URL, because reading `process.env` in TypeScript needs `@types/node`, which is not approved.
 - **Rationale**: the domain is not chosen. The spec requires one config value. Canonical and hreflang need an absolute URL.
 - **Open**: the production domain. Needed before the first deploy (feature 006). Not invented.
 

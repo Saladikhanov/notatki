@@ -38,7 +38,7 @@ Groups: navigation labels, skip link, language switcher (including the "no trans
 | Field | Type | Rule |
 |---|---|---|
 | `name` | string | "Notatki". |
-| `url` | string | From `PUBLIC_SITE_URL`. One place only. |
+| `url` | not stored | Pages read the site URL from `Astro.site`. `astro.config.mjs` sets it once from `PUBLIC_SITE_URL` through `resolveSiteUrl()` in `src/config/site-url.ts`. |
 | `bio[locale]` | string | en: "Frontend team lead, 8+ years, Lisbon (remote-friendly)". uk: natural Ukrainian, reviewed before publishing. |
 | `links.linkedin` | `string \| null` | `null` until you give the URL. |
 | `links.github` | `string \| null` | `null` until you give the URL. |
