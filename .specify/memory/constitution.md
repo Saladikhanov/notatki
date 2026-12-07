@@ -1,50 +1,99 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Notatki Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Fast, Accessible, Zero-JS by Default
+Every page MUST ship no client JavaScript unless an interactive need is stated in the spec.
+Interactivity uses a React island scoped to that need and is loaded lazily when not needed
+at first paint. Every page type MUST reach Lighthouse 95+, cause no layout shift, and meet
+WCAG AA: semantic HTML, visible focus, keyboard operation, a skip link, and
+`prefers-reduced-motion` support. Images MUST be AVIF or WebP with explicit width and height.
+Rationale: the site is part of the proof of craft; a slow or inaccessible site contradicts it.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Bilingual from Day One
+English and Ukrainian are first-class. A post MUST exist in both languages before it is
+published. Every page MUST carry localized metadata, a canonical URL and hreflang links.
+Ukrainian copy MUST be natural, not machine-pasted. Any font MUST cover і, ї, є, ґ, and that
+MUST be checked before adoption. The site URL lives in exactly one config value.
+Rationale: bilingual publishing was decided up front; retrofitting it costs more than building it in.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Honest Content and Facts
+Unknown facts (LinkedIn, GitHub, email, domain, metrics, personal details) MUST NOT be invented;
+they become open questions in the spec. Footer quality claims MUST match measured results.
+The site MUST keep "0 trackers" true: no analytics without an approved amendment. Availability
+copy MUST NOT say "Open to roles". Fonts are self-hosted. Original art only: no Apple logo,
+icons, wallpapers or Lucida Grande, and no borrowed covers.
+Rationale: a recruiter-facing site loses all value the first time a claim is false.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Crafted, Not Generated, Design
+The Aqua look and the three approved iPod classic 7G screens in `docs/design.md` are the
+design authority. A UI slice that breaks the "Craft rules" there is not done. Gloss is budgeted
+to the places `docs/design.md` names; everything else is flat. Styling is plain CSS with custom
+properties; no UI framework, and Tailwind only on request. Reading width is 65ch. Parallax,
+particles, heavy hero animation, cluttered sidebars and fake controls are forbidden. Light and
+dark themes follow `prefers-color-scheme` with a persistent manual toggle.
+Rationale: distinctive, deliberate design is the second half of the site's proof.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Boring, Minimal Dependencies
+The stack is Astro, TypeScript, Zod content collections, MDX, Shiki, Pagefind, Giscus and
+plain CSS. Adding any dependency beyond that list MUST be approved by the owner first.
+Prefer maintainable solutions over clever ones, and state trade-offs briefly. Astro code MUST be
+written against the current API from the `astro-docs` MCP server, not from memory, and only
+documentation queries may be sent to it.
+Rationale: a personal blog must stay cheap to maintain for years.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Engineering Standards
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- Every page has title, description, canonical, hreflang, Open Graph, Twitter cards and, for
+  posts, JSON-LD `BlogPosting`.
+- Post frontmatter is validated by Zod: title, summary, date, updated?, tags, type
+  (note|guide|story), draft, featured. Language is part of the entry or path.
+- Every post starts with a 2-line summary and shows date, tags and reading time.
+- Bio line, LinkedIn, GitHub and email MUST be reachable in one click from every page
+  once their URLs are provided.
+- Code blocks use Shiki with a palette-derived theme and a copy button.
+- CI (GitHub Actions) runs typecheck, build, Lighthouse CI and a link check.
+- Commits MUST follow Conventional Commits. Releases MUST be automated with release-please
+  (GitHub Action): it opens a release PR with the version and `CHANGELOG.md`, and tags on merge.
+  The site is not versioned by hand. Site version numbers are markers only: they carry no
+  compatibility meaning, and semver rules are binding only for this constitution.
+  Releases do not gate deploys. Set-up happens in feature 006.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Writing Standard
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Guides, specs, plans, tasks and project documentation MUST follow STE-style rules. This is a
+guideline inspired by ASD-STE100, not a certified or measured conformance claim.
+
+- Write one instruction per sentence. Keep sentences short (about 20 words or fewer).
+- Use the active voice and the imperative for instructions.
+- Use one word for one meaning, and keep each term the same across a document.
+- Do not use idioms, jargon without definition, or figurative language.
+- Put warnings and conditions before the step they apply to.
+
+Notes (short posts) SHOULD follow these rules. Stories (postmortems) and personal essays are
+exempt, to keep the author's voice. Ukrainian text follows the same intent (short, direct,
+active) but MUST read as natural Ukrainian, not as a word-for-word rule transfer.
+Rationale: clear, direct writing helps the many readers who are not native speakers of English.
+
+## Workflow and Quality Gates
+
+- Work is spec-driven: constitution, specify, clarify, plan, tasks, analyze, implement, converge.
+  Review gates MUST NOT be skipped. No feature code exists without an approved spec and plan.
+- Feature artifacts live in `specs/<NNN-feature>/`.
+- Work proceeds one small slice at a time. After each slice: list changed files; run lint,
+  typecheck, tests and build; report actual output; list gaps against the spec; stop at the next
+  gate. A check that was not run MUST NOT be reported as passed.
+- UI is planned with `frontend-design` before building and audited with `web-design-guidelines`
+  afterward. Copy stays sentence case despite that skill's Title Case rule.
+- Deploying, connecting Vercel, or attaching a domain requires explicit owner approval.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes other practices in the repository. Where `CLAUDE.md` or a spec
+conflicts with it, the constitution wins until amended. Amendments MUST be made through
+`/speckit-constitution`, state the reason, and bump the version: MAJOR for removed or redefined
+principles, MINOR for added principles or materially expanded guidance, PATCH for wording fixes.
+Every plan MUST include a constitution check, and `/speckit-analyze` treats a violation as
+critical. Violations MUST be fixed or justified in the plan's complexity section.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.2.1 | **Ratified**: 2026-12-07 | **Last Amended**: 2026-12-07

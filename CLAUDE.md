@@ -57,6 +57,7 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 - Per-page SEO: title, description, canonical, hreflang, Open Graph, Twitter cards, JSON-LD `BlogPosting`.
 - Command palette (Cmd+K), loaded lazily.
 - CI (GitHub Actions): typecheck, build, Lighthouse CI, link check.
+- Releases: **release-please** (GitHub Action, approved 2026-12-07) reads Conventional Commits, opens a release PR with the version bump and `CHANGELOG.md`, and tags on merge. It is set up in feature 006. A commit message check (commitlint) in CI needs a separate approval. Releases are markers only; Vercel still deploys on every push to `main`.
 
 ## Content
 - Plain, direct English; real Ukrainian, not machine-pasted.
@@ -88,6 +89,7 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 - Do not deploy or connect Vercel or a domain without my approval.
 
 ## Open questions
+- Publishing posts without a code deploy: the site is static, so a new post needs a rebuild. Decide the editing flow (edit in the browser through Git, or another method) before feature 002 is planned.
 - LinkedIn URL, GitHub URL and contact email.
 - Domain.
 - Whether to add a CV later.
