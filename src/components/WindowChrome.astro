@@ -12,4 +12,5 @@ const { locale } = Astro.props;
 <div class="titlebar">
   <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
   <a class="titlebar__name" href={localizedPath('home', locale)} translate="no">{t(locale, 'site.name')}</a>
+  <div class="titlebar__tools"><slot /></div>
 </div>

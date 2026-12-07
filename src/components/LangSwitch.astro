@@ -1,0 +1,32 @@
+---
+/*
+  UI brief (US2): the language switcher sits at the right of the title bar, so it shows on every page and costs no extra row on phones.
+  It is a flat pill link that names the other language in that language
+  ("Українська", "English"). No flag, no globe, no icon. States: link, hover (flat tint),
+  focus (3px ring, US4), and "no translation" (plain text, never a dead link).
+  The label never wraps inside the pill; the bar wraps around it.
+*/
+import type { Locale } from '../i18n/locales.ts';
+import type { PageKey } from '../i18n/routes.ts';
+import { switcherState, t } from '../i18n/utils.ts';
+
+interface Props {
+  locale: Locale;
+  pageKey: PageKey;
+}
+
+const { locale, pageKey } = Astro.props;
+const state = switcherState(pageKey, locale);
+---
+
+<nav class="lang" aria-label={t(locale, 'lang.label')}>
+  {
+    state.kind === 'link' ? (
+      <a class="pill" href={state.href} lang={state.lang} hreflang={state.lang}>
+        {state.label}
+      </a>
+    ) : (
+      <span class="lang__missing">{state.message}</span>
+    )
+  }
+</nav>

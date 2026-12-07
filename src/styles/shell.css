@@ -39,10 +39,13 @@ body {
   box-shadow: var(--shadow-window);
 }
 
-/* Title bar: flat, with decorative traffic lights */
+/* Title bar: flat, with decorative traffic lights.
+   Flex with wrap: lights and tools share the free space equally, so the name stays
+   centred. At very large text sizes the tools drop to a second row instead of
+   squeezing the name. */
 .titlebar {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   min-height: var(--target-min);
   padding: 0 var(--space-3);
@@ -51,7 +54,7 @@ body {
 }
 
 .titlebar__name {
-  grid-column: 2;
+  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
   min-height: var(--target-min);
@@ -59,10 +62,17 @@ body {
   color: var(--c-text);
   font-weight: var(--weight-semibold);
   text-decoration: none;
+  white-space: nowrap;
+}
+
+.titlebar__tools {
+  flex: 1 1 0;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .lights {
-  grid-column: 1;
+  flex: 1 1 0;
   display: flex;
   gap: var(--space-2);
 }
@@ -136,6 +146,17 @@ body {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
+}
+
+.lang__missing {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  padding: 0 var(--space-3);
+}
+
+.pill {
+  white-space: nowrap;
 }
 
 /* Content */

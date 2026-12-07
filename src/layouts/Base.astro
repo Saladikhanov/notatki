@@ -6,6 +6,7 @@ import PageHead from '../components/PageHead.astro';
 import WindowChrome from '../components/WindowChrome.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import LangSwitch from '../components/LangSwitch.astro';
 import '../styles/shell.css';
 
 interface Props {
@@ -26,7 +27,9 @@ const { title, description, pageKey, locale } = Astro.props;
   <body>
     <div class="window">
       <header>
-        <WindowChrome locale={locale} />
+        <WindowChrome locale={locale}>
+          <LangSwitch locale={locale} pageKey={pageKey} />
+        </WindowChrome>
         <div class="bar">
           <SiteNav locale={locale} pageKey={pageKey} />
           <div class="tools"><slot name="tools" /></div>

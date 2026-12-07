@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import AboutPage from '../../components/pages/AboutPage.astro';
+import { pageMeta } from '../../i18n/utils.ts';
+
+const meta = pageMeta('about', 'uk');
+---
+
+<Base title={meta.title} description={meta.description} pageKey="about" locale="uk">
+  <AboutPage locale="uk" />
+</Base>
