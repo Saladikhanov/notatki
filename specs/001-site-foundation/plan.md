@@ -41,7 +41,7 @@ two tiny scripts: one sets the theme before first paint, one runs the theme togg
 | II. Bilingual from day one | Pass | All 6 pages exist in en and uk; one route table drives switcher, hreflang and canonical; Cyrillic check is a task. |
 | III. Honest content | Pass | Contact links are `null` until given; footer shows only true statements; site URL read from one config value, no invented domain. |
 | IV. Crafted design | Pass | Tokens come from `docs/design.md`; gloss budget enforced by a review check; review gate runs at the end. |
-| V. Minimal dependencies | Needs approval | Three packages listed below. Anything else is blocked until you approve it. |
+| V. Minimal dependencies | Pass | Three packages listed below, approved 2026-12-07. Anything else needs a new approval. |
 | Writing standard | Pass | Plan and docs use short, active sentences. |
 | Conventional Commits | Pass | One commit per slice. |
 
@@ -136,7 +136,7 @@ Each slice reports real output for these checks. A check that did not run is rep
 
 ## Dependencies needing approval
 
-Per the constitution, I will not install these until you approve them.
+Approved by the owner on 2026-12-07: `astro`, `typescript` and `@astrojs/check`. Nothing else may be installed without a new approval.
 
 | Package | Why | Dev only |
 |---|---|---|
