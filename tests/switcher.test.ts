@@ -1,0 +1,27 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { routes } from '../src/i18n/routes.ts';
+import type { RouteTable } from '../src/i18n/routes.ts';
+import { switcherState, localeFromPath } from '../src/i18n/utils.ts';
+
+test('a page with a translation gives a link to the other language', () => {
+  const state = switcherState('about', 'en');
+  assert.deepEqual(state, { kind: 'link', href: '/uk/about/', lang: 'uk', label: 'Українська' });
+  const back = switcherState('about', 'uk');
+  assert.deepEqual(back, { kind: 'link', href: '/about/', lang: 'en', label: 'English' });
+});
+
+test('a page with no translation gives a message, not a link', () => {
+  const table: RouteTable = { ...routes, posts: { en: '/posts/' } };
+  const state = switcherState('posts', 'en', table);
+  assert.equal(state.kind, 'none');
+  if (state.kind === 'none') assert.equal(state.message, 'This page is not translated yet.');
+});
+
+test('localeFromPath reads the /uk prefix', () => {
+  assert.equal(localeFromPath('/'), 'en');
+  assert.equal(localeFromPath('/about/'), 'en');
+  assert.equal(localeFromPath('/uk/'), 'uk');
+  assert.equal(localeFromPath('/uk/about/'), 'uk');
+  assert.equal(localeFromPath('/ukulele/'), 'en');
+});

@@ -1,0 +1,29 @@
+---
+import type { Locale } from '../i18n/locales.ts';
+import { localeInfo } from '../i18n/locales.ts';
+import type { PageKey } from '../i18n/routes.ts';
+import PageHead from '../components/PageHead.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  pageKey: PageKey;
+  locale: Locale;
+}
+
+const { title, description, pageKey, locale } = Astro.props;
+---
+
+<!doctype html>
+<html lang={localeInfo[locale].tag}>
+  <head>
+    <PageHead title={title} description={description} pageKey={pageKey} locale={locale} />
+  </head>
+  <body>
+    <slot name="header" />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>

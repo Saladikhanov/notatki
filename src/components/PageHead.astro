@@ -1,0 +1,40 @@
+---
+import { Font } from 'astro:assets';
+import type { Locale } from '../i18n/locales.ts';
+import { localeInfo, locales } from '../i18n/locales.ts';
+import type { PageKey } from '../i18n/routes.ts';
+import { pathFor, routes } from '../i18n/routes.ts';
+import '../styles/tokens.css';
+import '../styles/base.css';
+
+interface Props {
+  title: string;
+  description: string;
+  pageKey: PageKey;
+  locale: Locale;
+}
+
+const { title, description, pageKey, locale } = Astro.props;
+const isNotFound = pageKey === 'notFound';
+const siteUrl = Astro.site!;
+const absolute = (path: string) => new URL(path, siteUrl).href;
+const ownPath = pathFor(pageKey, locale, routes);
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+{isNotFound && <meta name="robots" content="noindex" />}
+{!isNotFound && ownPath && <link rel="canonical" href={absolute(ownPath)} />}
+{
+  !isNotFound &&
+    locales.map((code) => {
+      const path = pathFor(pageKey, code, routes);
+      return path ? <link rel="alternate" hreflang={localeInfo[code].tag} href={absolute(path)} /> : null;
+    })
+}
+{!isNotFound && <link rel="alternate" hreflang="x-default" href={absolute(routes[pageKey].en ?? '/')} />}
+<Font cssVariable="--font-shell" />
+<Font cssVariable="--font-ipod" />
+<Font cssVariable="--font-mono" />

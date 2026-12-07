@@ -1,0 +1,33 @@
+import type { Locale } from './locales.ts';
+import { localeInfo, otherLocale } from './locales.ts';
+import type { PageKey, RouteTable } from './routes.ts';
+import { alternateFor, pathFor, routes } from './routes.ts';
+import type { UiKey } from './ui.ts';
+import { ui } from './ui.ts';
+
+export function t(locale: Locale, key: UiKey): string {
+  return ui[locale][key];
+}
+
+// Finds the locale from a URL path. Ukrainian paths start with /uk/.
+export function localeFromPath(pathname: string): Locale {
+  return pathname === '/uk' || pathname.startsWith('/uk/') ? 'uk' : 'en';
+}
+
+export function localizedPath(key: PageKey, locale: Locale, table: RouteTable = routes): string {
+  const path = pathFor(key, locale, table);
+  if (!path) throw new Error(`No ${locale} path for page "${key}"`);
+  return path;
+}
+
+export type SwitcherState =
+  | { kind: 'link'; href: string; lang: string; label: string }
+  | { kind: 'none'; message: string };
+
+// Either a link to the same page in the other language, or a plain message.
+export function switcherState(key: PageKey, locale: Locale, table: RouteTable = routes): SwitcherState {
+  const href = alternateFor(key, locale, table);
+  if (!href) return { kind: 'none', message: t(locale, 'lang.missing') };
+  const target = otherLocale(locale);
+  return { kind: 'link', href, lang: localeInfo[target].tag, label: localeInfo[target].label };
+}

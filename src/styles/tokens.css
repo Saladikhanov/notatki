@@ -1,0 +1,70 @@
+/*
+  Design tokens. Starting values come from docs/design.md.
+  Dark colours are added in the theme slice (US3).
+  Gloss (gradients) is allowed only on: the active pill, the primary button,
+  the selected row and the traffic lights.
+  Narrow breakpoint: 600px. CSS cannot read custom properties inside @media,
+  so the value is written once here and repeated only in shell.css media queries.
+*/
+:root {
+  /* Space: 4px base */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Radius */
+  --radius-window: 8px;
+  --radius-pill: 9999px;
+  --radius-row: 0;
+
+  /* Lines */
+  --hairline-width: 1px;
+  --pinstripe-step: 3px;
+
+  /* Type */
+  --font-shell-stack: var(--font-shell), sans-serif;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --leading-body: 1.6;
+  --leading-heading: 1.2;
+
+  /* Motion */
+  --motion-fast: 150ms;
+
+  /* Focus */
+  --focus-ring: 3px;
+  --focus-offset: 2px;
+
+  /* Touch target */
+  --target-min: 44px;
+
+  /* Measure */
+  --measure: 65ch;
+
+  /* Colour: light (Aqua) */
+  --c-pinstripe-a: #ececec;
+  --c-pinstripe-b: #dedede;
+  --c-window: #ececec;
+  --c-surface: #ffffff;
+  --c-text: #1d1d1f;
+  --c-muted: #6b6b70;
+  --c-link: #1a56b8;
+  --c-hairline: #e6e8ea;
+  --c-jelly-top: #8fc3ff;
+  --c-jelly-bottom: #1e72e0;
+  /* Focus colour. Measured contrast: 6.44 on surface #ffffff, 5.45 on window #ececec,
+     4.79 on pinstripe #dedede. All pass the 3:1 minimum for UI parts. */
+  --c-focus: #0a58ca;
+}
