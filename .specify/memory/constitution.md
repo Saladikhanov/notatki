@@ -8,6 +8,10 @@ Interactivity uses a React island scoped to that need and is loaded lazily when 
 at first paint. Every page type MUST reach Lighthouse 95+, cause no layout shift, and meet
 WCAG AA: semantic HTML, visible focus, keyboard operation, a skip link, and
 `prefers-reduced-motion` support. Images MUST be AVIF or WebP with explicit width and height.
+Documented exception (owner decision, 2026-12-07): white text on the approved jelly gradient (the active
+pill and the primary button) is exempt from the AA contrast rule. It measures 2.43:1 to 5.38:1. Every other
+text and background pair MUST still pass AA. The exception covers only those two elements, and the labels
+MUST stay semibold at 16px or larger with the dark text shadow.
 Rationale: the site is part of the proof of craft; a slow or inaccessible site contradicts it.
 
 ### II. Bilingual from Day One
@@ -96,4 +100,4 @@ principles, MINOR for added principles or materially expanded guidance, PATCH fo
 Every plan MUST include a constitution check, and `/speckit-analyze` treats a violation as
 critical. Violations MUST be fixed or justified in the plan's complexity section.
 
-**Version**: 1.2.1 | **Ratified**: 2026-12-07 | **Last Amended**: 2026-12-07
+**Version**: 1.3.0 | **Ratified**: 2026-12-07 | **Last Amended**: 2026-12-07

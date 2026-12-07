@@ -127,7 +127,7 @@ body {
 .pill[aria-current='page'] {
   color: #fff;
   border: var(--hairline-width) solid var(--jelly-edge);
-  background: linear-gradient(var(--jelly-a), var(--jelly-c) 50%, var(--jelly-b) 52%, var(--jelly-c));
+  background: var(--gradient-jelly);
   text-shadow: 0 -1px var(--jelly-text-shadow);
 }
 
@@ -165,7 +165,7 @@ main {
   color: #fff;
   font-weight: var(--weight-semibold);
   text-decoration: none;
-  background: linear-gradient(var(--jelly-a), var(--jelly-c) 50%, var(--jelly-b) 52%, var(--jelly-c));
+  background: var(--gradient-jelly);
   text-shadow: 0 -1px var(--jelly-text-shadow);
 }
 
@@ -178,7 +178,7 @@ main {
 .footer {
   padding: var(--space-4) var(--space-6);
   border-top: var(--hairline-width) solid var(--c-chrome-border);
-  color: var(--c-muted);
+  color: var(--c-text);
   font-size: var(--text-sm);
 }
 

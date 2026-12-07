@@ -1,6 +1,7 @@
 # US1 review: Aqua shell (English)
 
-Screenshots (light theme, English): `home-1280`, `home-375`, `posts-1280`, `about-768`, `404-375`.
+Screenshots (light theme, English, approved jelly palette): `home-1280`, `home-375`, `404-1280`.
+`pill-options.png` records the three blue options compared on 2026-12-07. The owner chose A (the approved gradient with white text).
 
 ## Checks run (2026-12-07)
 
@@ -26,3 +27,8 @@ Not applied on purpose:
 - "Avoid first person": the About and Home text is a personal blog in the author's voice.
 - Non-breaking space in the bio line: FR-015 fixes the exact string.
 - `env(safe-area-inset-*)`: needs `viewport-fit=cover`, which the shell does not use.
+
+## Decision: jelly palette (2026-12-07)
+
+The owner kept the approved gradient with white text. It measures 2.43:1 (top) to 5.38:1 (darkest band) and does not pass AA. It is a documented exception in constitution v1.3.0, FR-004, SC-005 and `docs/design.md`. It covers only the active pill and the primary button.
+Risk: Lighthouse may flag colour contrast on the active pill and the 404 button, which can lower the accessibility score. Check this in the Polish phase.

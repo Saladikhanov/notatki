@@ -39,7 +39,7 @@ Gloss means any gradient or highlight. It is allowed only on: the active tab or 
 | window | #ececec | chrome |
 | surface | #ffffff | lists, article |
 | text | #1d1d1f | body |
-| muted | #5f5f64 | metadata (was #6b6b70: 4.49:1 on the window colour failed AA) |
+| muted | #6b6b70 | metadata. Use on white only: 4.49:1 on the window colour is just under AA |
 | link | #1a56b8 | links on white |
 | jelly | #8fc3ff to #1e72e0 | active pill, primary button, selected row |
 | hairline | #e6e8ea | row dividers |
@@ -61,7 +61,7 @@ Graphite Aqua. Reference: `docs/design-reference/mood-dark.html`.
 
 Light reference: `docs/design-reference/mood-light.html`.
 
-Text on the jelly gradient must pass WCAG AA at both the light and dark end; if white text fails on the light end, use dark text or a darker gradient. Accent colour (blue as above, or another) is an open question.
+Text on the jelly gradient: white text on the approved gradient (#58acf5, #1f74e0, #1566d6, #2b84ec) measures 2.43:1 to 5.38:1 and does not pass AA. The owner chose to keep the approved look on 2026-12-07. This is the only exception, and it covers only the active pill and the primary button. Labels stay semibold, 16px or larger, with the #0a3d85 text shadow. Accent colour (blue as above, or another) is an open question.
 
 ## Type
 - **Open Sans** for the Aqua shell and article text (headings and body): the closest open face to Lucida Grande.

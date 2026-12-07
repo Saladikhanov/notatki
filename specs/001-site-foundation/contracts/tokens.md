@@ -34,7 +34,7 @@ Values are the starting values from `docs/design.md`. Contrast is verified by `s
 - text on surface, text on window, text on pinstripe (both stripes)
 - muted on surface and on window
 - link on surface and on window
-- text on the jelly gradient at both ends (the active pill). If white fails at the light end, use a darker gradient or dark text, as `docs/design.md` says.
+- white text on the jelly gradient (the active pill and the primary button) is the documented exception (owner decision, 2026-12-07; 2.43:1 to 5.38:1). Report the ratios. Do not fail on them.
 - focus ring on surface, window and pinstripe
 
 Thresholds: 4.5:1 for normal text, 3:1 for large text and UI parts.

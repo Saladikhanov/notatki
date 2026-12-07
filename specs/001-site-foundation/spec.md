@@ -122,7 +122,7 @@ A recruiter sees the bio line and the footer on every page. The LinkedIn, GitHub
 - **FR-001a**: This slice MUST ship, in both languages, these pages: home, posts list, guides list, about, tags index, and 404. Each section page holds a short, honest "coming soon" note that says what the page will contain. The navigation links to all of them.
 - **FR-002**: The shell MUST be responsive from 320px to wide desktop; below 600px the window goes full-bleed.
 - **FR-003**: Design tokens (colour, spacing on a 4px base, radius, type, motion) MUST be defined once and used everywhere; no one-off pixel values.
-- **FR-004**: Both the light Aqua theme and the dark graphite theme from `docs/design.md` MUST be provided, with every text and background pair meeting WCAG AA.
+- **FR-004**: Both the light Aqua theme and the dark graphite theme from `docs/design.md` MUST be provided, with every text and background pair meeting WCAG AA, with one documented exception: white text on the approved jelly gradient (the active pill and the primary button). The owner accepted this exception on 2026-12-07.
 - **FR-005**: The theme MUST default to the system setting, offer a persistent manual toggle, and never flash the wrong theme on load.
 - **FR-005a**: Without JavaScript, the theme toggle MUST be hidden and the theme MUST follow the system setting. The language switcher MUST still work, because it is a plain link.
 - **FR-006**: Gloss (gradients and highlights) MUST appear only on the active pill, the primary button, the selected row and the traffic lights; no glow, blur or backdrop effects.
@@ -156,7 +156,7 @@ A recruiter sees the bio line and the footer on every page. The LinkedIn, GitHub
 - **SC-002**: Cumulative layout shift is 0 on every page; the first paint already shows the correct theme.
 - **SC-003**: A keyboard-only user reaches the main content in one key press from page load and can operate every control without a pointer.
 - **SC-004**: A visitor can switch language and land on the equivalent page in one click from any page.
-- **SC-005**: 100% of text and background pairs in both themes meet WCAG AA contrast (4.5:1 normal text, 3:1 large text and UI parts).
+- **SC-005**: 100% of text and background pairs in both themes, except the documented jelly-gradient exception in FR-004, meet WCAG AA contrast (4.5:1 normal text, 3:1 large text and UI parts).
 - **SC-006**: Every page renders without clipping or horizontal scroll at 320px, 375px, 768px and 1280px, at 200% zoom, with the longest Ukrainian strings.
 - **SC-007**: Zero third-party requests and zero tracking scripts load on any page.
 - **SC-008**: The slice passes the review gate in `docs/design.md`: screenshots at 375, 768 and 1280px, light and dark, en and uk, plus the craft-rules walkthrough.

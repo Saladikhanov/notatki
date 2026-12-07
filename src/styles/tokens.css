@@ -59,18 +59,21 @@
   --c-window: #ececec;
   --c-surface: #ffffff;
   --c-text: #1d1d1f;
-  --c-muted: #5f5f64;
+  --c-muted: #6b6b70; /* approved. 5.3:1 on white; 4.49:1 on the window colour, so use it on white only */
   --c-link: #1a56b8;
   --c-hairline: #e6e8ea;
   --c-jelly-top: #8fc3ff;
   --c-jelly-bottom: #1e72e0;
-  /* Jelly for elements that carry white text (active pill, primary button).
-     Every stop keeps white text at 4.5:1 or better (4.58 to 8.23). */
-  --jelly-a: #2a74d8;
-  --jelly-b: #1456b8;
-  --jelly-c: #1a62c8;
-  --jelly-edge: #0f4aa6;
+  /* Jelly: the approved gradient (docs/design.md, mood-light.html), used as is.
+     White text on it measures 2.43:1 at the top and 5.38:1 at the darkest band.
+     This is the one documented AA exception (owner decision, 2026-12-07). */
+  --jelly-1: #58acf5;
+  --jelly-2: #1f74e0;
+  --jelly-3: #1566d6;
+  --jelly-4: #2b84ec;
+  --jelly-edge: #1c5fb8;
   --jelly-text-shadow: #0a3d85;
+  --gradient-jelly: linear-gradient(var(--jelly-1), var(--jelly-2) 50%, var(--jelly-3) 52%, var(--jelly-4));
   --c-chrome: #d9d9dc;
   --c-chrome-border: #b4b4b9;
   --c-hover: #dcdcdf;
