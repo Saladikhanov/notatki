@@ -266,6 +266,7 @@ Task: "Create HomePage in src/components/pages/HomePage.astro"
 **Purpose**: gaps found by `/speckit-converge` on 2026-12-07. T059 and T062 stay open and cover the Lighthouse performance score and the remaining screenshots.
 
 - [X] T068 Resolve the conflict between SC-001 (95+ in every category on every page type) and `contracts/routes.md` (`noindex` on 404 pages, which scores SEO 60 in Lighthouse). Ask the owner: keep `noindex` and exempt 404 pages from the SEO category in SC-001, or drop `noindex`. Then update the spec or the contract per SC-001 (contradicts)
+  - Done 2026-12-07: owner chose to keep `noindex`. SC-001 and quickstart now exempt 404 pages from the SEO category.
 - [ ] T069 Run the Lighthouse accessibility, best-practices and SEO audits in the dark theme as well, on all 12 pages (only light was run) per SC-001 (partial)
 - [ ] T070 Measure CLS and first-paint theme on all 12 pages and in both themes (only `/` and `/uk/about/` were traced) per SC-002 (partial)
 - [ ] T071 Verify with JavaScript disabled in a browser that the toggle is hidden, the theme follows the system and the language switcher works, and record it in `specs/001-site-foundation/review/quickstart-results.md` per FR-005a (partial)
