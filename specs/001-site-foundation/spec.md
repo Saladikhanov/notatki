@@ -10,6 +10,14 @@
 
 Scope: the shared base every later feature builds on: design tokens, self-hosted fonts, the Aqua page shell, the English and Ukrainian page structure, theme handling, and the baseline accessibility and performance behaviour. No posts, home content, search, comments or deploy (features 002 to 006).
 
+## Clarifications
+
+### Session 2026-12-07
+
+- Q: Which pages should exist at the end of this slice, in both languages? → A: Home, placeholder pages for every planned section (`/posts`, `/guides`, `/about`, `/tags`), and the 404 page.
+- Q: Should the site root redirect visitors to Ukrainian based on their browser language? → A: No. The root always shows English and `/uk` always shows Ukrainian; only the language switcher changes language.
+- Q: With JavaScript turned off, what should the theme toggle do? → A: It is hidden, and the theme follows the system setting.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Open a page in the Aqua shell (Priority: P1)
@@ -18,7 +26,7 @@ A visitor opens any page and sees the Notatki shell: pinstripe ground, window ch
 
 **Why this priority**: Every later page is built inside this shell; without it nothing can be reviewed.
 
-**Independent Test**: Open the placeholder home page and one placeholder inner page at 375, 768 and 1280px; both show the same shell, readable text, and a working footer and navigation.
+**Independent Test**: Open the placeholder home page and one section page at 375, 768 and 1280px; both show the same shell, readable text, and a working footer and navigation.
 
 **Acceptance Scenarios**:
 
@@ -100,7 +108,7 @@ A recruiter sees the bio line and the footer on every page. The LinkedIn, GitHub
 ### Edge Cases
 
 - A visitor opens an address that does not exist: a written, themed 404 page appears in the language implied by the address, with a way home.
-- A visitor has JavaScript disabled: pages stay fully readable and navigable; the theme follows the system setting and the toggle is hidden or falls back to a plain link.
+- A visitor has JavaScript disabled: pages stay fully readable and navigable; the theme follows the system setting and the toggle is hidden.
 - A visitor's saved theme or language preference is invalid or missing: the system setting and the page's own language are used.
 - Very long words or titles, in either language: text wraps and never overflows its container.
 - Print: not designed in this slice; text prints legibly and chrome is not required.
@@ -111,13 +119,16 @@ A recruiter sees the bio line and the footer on every page. The LinkedIn, GitHub
 ### Functional Requirements
 
 - **FR-001**: The site MUST provide a shared shell on every page: pinstripe ground, window chrome with decorative traffic lights hidden from assistive tech, navigation, content area, bio line and footer.
+- **FR-001a**: This slice MUST ship, in both languages, these pages: home, posts list, guides list, about, tags index, and 404. Each section page holds a short, honest "coming soon" note that says what the page will contain. The navigation links to all of them.
 - **FR-002**: The shell MUST be responsive from 320px to wide desktop; below about 600px the window goes full-bleed.
 - **FR-003**: Design tokens (colour, spacing on a 4px base, radius, type, motion) MUST be defined once and used everywhere; no one-off pixel values.
 - **FR-004**: Both the light Aqua theme and the dark graphite theme from `docs/design.md` MUST be provided, with every text and background pair meeting WCAG AA.
 - **FR-005**: The theme MUST default to the system setting, offer a persistent manual toggle, and never flash the wrong theme on load.
+- **FR-005a**: Without JavaScript, the theme toggle MUST be hidden and the theme MUST follow the system setting. The language switcher MUST still work, because it is a plain link.
 - **FR-006**: Gloss (gradients and highlights) MUST appear only on the active pill, the primary button, the selected row and the traffic lights; no glow, blur or backdrop effects.
 - **FR-007**: Open Sans, Source Sans 3 and JetBrains Mono MUST be self-hosted, in weights 400, 600 and 700 only, with a Cyrillic subset verified for і, ї, є and ґ; no third-party font requests at runtime.
 - **FR-008**: Every page MUST exist in English and Ukrainian with localized navigation, footer and metadata; the site MUST declare the page language.
+- **FR-008a**: The site MUST NOT redirect or change language automatically based on browser language or location; a page's language is set only by its address.
 - **FR-009**: Every page MUST declare a canonical URL and links to its alternate language version; the site base URL MUST be defined in a single place.
 - **FR-010**: A language switcher MUST be on every page, go to the equivalent page in the other language, and say so clearly when no translation exists.
 - **FR-011**: The shell MUST include a skip link, a visible focus ring of at least 3px in both themes, keyboard operation for all controls, targets of at least 44px, and no dependence on hover.
@@ -155,7 +166,7 @@ A recruiter sees the bio line and the footer on every page. The LinkedIn, GitHub
 - English is the default language and lives at the site root; Ukrainian lives under a `/uk` prefix. Final routing is confirmed in the plan.
 - The accent colour is blue, as in `docs/design.md`; changing it later is a token change only.
 - The three iPod screens are not built in this slice; which page uses which is decided per page in later features. Only the shell and tokens they will need are prepared.
-- Posts, home content, tags, about, search, command palette, comments, RSS, OG images, CI and deploy belong to features 002 to 006.
+- Real content for home, posts, guides, about and tags, plus search, command palette, comments, RSS, OG images, CI and deploy belong to features 002 to 006.
 - The footer quality line shows only metrics that have been measured; until measured, only true statements (no trackers, self-hosted fonts) appear.
 - LinkedIn, GitHub and email URLs and the domain are not yet known; the shell is built so they can be added in one place.
 - Ukrainian copy for the placeholders is written for this slice and gets native review before publishing.
