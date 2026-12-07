@@ -62,6 +62,14 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 - Every post starts with a 2-line summary and shows date, tags, reading time.
 - Frontmatter: title, summary, date, updated?, tags, type (note|guide|story), draft, featured. The language is part of the entry or path.
 
+## Spec-driven development (Spec Kit 1.2.5)
+- Principles live in `.specify/memory/constitution.md`; read it and the active spec before planning or coding.
+- Order: `/speckit-constitution`, `/speckit-specify`, `/speckit-clarify`, `/speckit-plan`, `/speckit-tasks`, `/speckit-analyze`, `/speckit-implement`, `/speckit-converge`. Do not skip review gates.
+- Feature artifacts live in `specs/<NNN-feature>/`. No feature code without an approved spec and plan.
+- One small slice at a time. After each slice: list changed files, run lint, typecheck, tests and build, report actual results, list gaps against the spec, then stop at the next review gate.
+- Unknowns go into the spec as open questions; never invent URLs, metrics or personal facts.
+- Planned features, in order: 001 site foundation (tokens, fonts, layout, en/uk routing), 002 post pipeline (MDX, Shiki, sample posts), 003 home, about and tags, 004 search and command palette, 005 comments, RSS, OG and SEO, 006 CI and Vercel deploy.
+
 ## How to work
 - Scaffold a minimal working version, then iterate; do not build everything at once.
 - Order: (1) scaffold + tokens + layout + i18n routing, (2) post pipeline with Shiki and 3 sample posts, (3) home, about, tags, (4) search and palette, (5) comments, RSS, OG, SEO, (6) CI and deploy.
