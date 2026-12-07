@@ -8,7 +8,8 @@ Mac OS X Aqua era (about 2002 to 2005): pinstripe ground, window chrome, glossy 
 ## Fixed and open decisions
 - Fixed: the Aqua shell (pinstripe page, window chrome, decorative traffic lights with `aria-hidden`, never fake controls) is on every page. Article pages are a plain 65ch reading layout inside it, with no gloss in the text.
 - Approved: three iPod classic 7G screens, below.
-- Open: which pages use which iPod screen. Decided when each page is designed, with a short brief per the review gate. Dark theme look is also open (the iPod video-era dark list is the candidate).
+- Approved: light and dark themes (below). Default follows `prefers-color-scheme`; a manual toggle (a pair of pills in the nav, active one in jelly blue) overrides it and persists, with no flash on load.
+- Open: which pages use which iPod screen. Decided when each page is designed, with a short brief per the review gate.
 - Not approved, so not to be built: the other gallery looks (LCD, backlit LCD, Mini, Photo, Nano, video-era, settings switches) and the classic 7G Cover Flow screen.
 - On phones (below about 600px) the Aqua window and the device frame go full-bleed.
 
@@ -20,7 +21,7 @@ Reference mock: `docs/design-reference/ipod-classic-7g.html` (screen shown at 4:
 
 Shared details:
 - Header bar 27px with a three-stop metal gradient (#e4e6e8, #c6c9cc at 48%, #a9adb1 at 52%, #c3c6ca), bold 15px centred title with a white 1px text shadow. Left slot: a play glyph or a back affordance. Right slot: a meaningful state (language, page count), never a fake battery.
-- Rows 30px tall, Onest 17px, hairline white dividers. Chevron or type label in JetBrains Mono 13px, muted.
+- Rows 30px tall, Source Sans 3 at about 17px to 18px, hairline white dividers. Chevron or type label in JetBrains Mono 13px, muted.
 - Selected row: jelly gradient (#58acf5 to #1f74e0, with #2b84ec at the bottom), white text with a 1px #0a3d85 text shadow. The selection follows keyboard focus and the current item, not hover only.
 - Preview panel: #2a2c30 to #000 gradient, covers about 64px with a 1px translucent border; covers are original (typographic or drawn), never borrowed artwork.
 - Now Playing progress: 11px track with a jelly fill; it can show reading progress through an article. Times in JetBrains Mono.
@@ -44,15 +45,32 @@ Gloss means any gradient or highlight. It is allowed only on: the active tab or 
 | hairline | #e6e8ea | row dividers |
 | lcd | #c5d0a8 / #1d2415 | 404 screen |
 
-## Tokens (dark theme, provisional)
-bg #000, list #000, surface #111, text #eeeeee, muted #8a8a8a, metal bar #444 to #1a1a1a, selection #3fa0ff to #0a5fd1.
+## Tokens (dark theme, approved 2026-12-07; verify contrast before use)
+Graphite Aqua. Reference: `docs/design-reference/mood-dark.html`.
+| Token | Value |
+|---|---|
+| pinstripe | #2b2b2d / #232325, 1px in 3px |
+| window | #3a3a3c, title bar #5b5b5f to #3b3b3e |
+| surface | #1c1c1e |
+| text | #ececec |
+| muted | #9a9aa0 |
+| link | #6cb2ff |
+| hairline | #333 |
+| jelly | same blue as light |
+| iPod list | #000, header #5d5f63 to #35373a, body #4a4b4f to #2a2b2e |
+
+Light reference: `docs/design-reference/mood-light.html`.
 
 Text on the jelly gradient must pass WCAG AA at both the light and dark end; if white text fails on the light end, use dark text or a darker gradient. Accent colour (blue as above, or another) is an open question.
 
 ## Type
-- Onest for headings and body (covers Ukrainian). Aqua-era headings are plain semibold, not wide display type.
-- JetBrains Mono for dates, tags, type labels and code.
-- All fonts self-hosted; Cyrillic subset required.
+- **Open Sans** for the Aqua shell and article text (headings and body): the closest open face to Lucida Grande.
+- **Source Sans 3** for the iPod screens: the closest open face to Myriad, the iPod menu font. It is narrower, so row sizes may need adjusting.
+- **JetBrains Mono** for dates, tags, type labels and code.
+- Weights 400, 600 and 700 only, as variable fonts where possible, to keep the font budget small.
+- All fonts self-hosted; Cyrillic subset required; check і ї є ґ on each before shipping. Lucida Grande, SF and Myriad are not licensed for the web and are not used.
+- Aqua-era headings are plain semibold or bold, not wide display type.
+- Reference: `docs/design-reference/fonts-mac-era.html`.
 
 ## Craft rules: not generic, not vibe-coded
 These are review criteria: a slice that breaks one is not done.

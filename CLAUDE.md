@@ -30,9 +30,9 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 
 ## Visual direction
 - Aqua-era shell (pinstripes, window chrome, glossy pills) plus the three approved iPod classic 7G screens; which page uses which is decided per page (`docs/design.md`). Homage only: no Apple logo, icons, wallpapers or Lucida Grande.
-- Light theme is Aqua; the dark theme look is still open. Default follows `prefers-color-scheme`, with a manual toggle.
+- Light theme is Aqua; dark theme is graphite Aqua with dark iPod screens (both approved, tokens in `docs/design.md`). Default follows `prefers-color-scheme`, with a persistent manual toggle.
 - Gloss is budgeted (active pill, primary button, selected row, traffic lights); everything else is flat.
-- Fonts: Onest and JetBrains Mono. Cyrillic must be verified.
+- Fonts: Open Sans (shell and articles), Source Sans 3 (iPod screens), JetBrains Mono (code and metadata). Weights 400, 600, 700; self-hosted; Cyrillic verified. Not Lucida Grande, SF or Myriad.
 - Original art only. Covers in the iPod screens are typographic or drawn, never borrowed.
 - The site must not look generated. Follow "Craft rules" in `docs/design.md`. A UI slice that breaks them is not done.
 - Home reads like a README: name as H1, short bio, "Start here" list.

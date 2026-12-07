@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Mac-era font options</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Noto+Sans:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&family=PT+Sans:wght@400;700&family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#e6e6e6 repeating-linear-gradient(#ececec 0 1px,#dedede 1px 3px);font:15px/1.4 sans-serif;color:#1d1d1f}
+h1{font:700 18px sans-serif;margin:0 0 14px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+.c{background:#fff;border-radius:8px;box-shadow:0 0 0 1px #0002;overflow:hidden}
+.lbl{font:600 12px 'JetBrains Mono',monospace;padding:8px 12px;background:#1d1d1f;color:#fff}
+.lbl.ref{background:#6b6b70}
+.tb{background:linear-gradient(#e9e9e9,#bcbcbc);border-bottom:1px solid #7a7a7a;padding:6px 10px;text-align:center;font-weight:600;font-size:13px}
+.in{padding:14px 14px 4px}
+h2{margin:0 0 4px;font-size:24px;line-height:1.15;font-weight:700}
+p{margin:0 0 10px;font-size:15px}
+.pill{display:inline-block;padding:3px 14px;border-radius:12px;font-weight:600;font-size:13px;color:#fff;border:1px solid #1c5fb8;background:linear-gradient(#58acf5,#1f74e0 50%,#1566d6 52%,#2b84ec);text-shadow:0 -1px #0a3d85}
+.r{display:flex;justify-content:space-between;padding:7px 14px;font-size:17px;border-top:1px solid #eef0f2}
+.r.sel{background:linear-gradient(#58acf5,#1f74e0 50%,#1566d6 52%,#2b84ec);color:#fff;text-shadow:0 -1px #0a3d85}
+.r small{font:12px 'JetBrains Mono',monospace;align-self:center;opacity:.75}
+</style></head><body><h1>Mac-era fonts: same content, different typeface (Ukrainian line included)</h1><div class="g" id="g"></div>
+<script>
+const F=[
+["Lucida Grande (reference: Mac only, cannot be used on the web)","'Lucida Grande'",1],
+["System UI / SF (reference: Apple devices only, not embeddable)","system-ui,-apple-system",1],
+["Onest (current choice)","'Onest'"],
+["Open Sans (closest feel to Lucida Grande)","'Open Sans'"],
+["Noto Sans (wide humanist, huge coverage)","'Noto Sans'"],
+["Source Sans 3 (Myriad-like, the iPod menu face)","'Source Sans 3'"],
+["PT Sans (Cyrillic-native, humanist)","'PT Sans'"],
+["Inter (modern, SF-like)","'Inter'"]
+];
+g.innerHTML=F.map(([n,f,r])=>`<div class="c" style="font-family:${f}"><div class="lbl ${r?'ref':''}">${n}</div><div class="tb">Notatki</div>
+<div class="in"><h2>Why we deleted our design-system wrapper</h2><p>Чому ми прибрали обгортку: їжак, єнот, ґанок, Київ, Їжакевич.</p><p><span class="pill">Read latest</span></p></div>
+<div class="r sel"><span>Hiring for judgment, not trivia</span><small>guide ›</small></div><div class="r"><span>Cutting LCP from 3.1s to 1.4s</span><small>note ›</small></div></div>`).join("");
+</script></body></html>

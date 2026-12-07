@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Notatki mood overview</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e6e6e6 repeating-linear-gradient(#ececec 0 1px,#dedede 1px 3px);font:15px/1.5 'Onest',sans-serif;color:#1d1d1f;padding:32px 20px 64px}
+.w{max-width:1100px;margin:0 auto}
+h1{font:800 40px/1.1 'Onest';margin:0 0 6px;letter-spacing:-.02em}
+h2{font:600 12px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#6b6b70;margin:44px 0 12px;text-transform:uppercase}
+.sub{color:#55555a;max-width:62ch;margin:0}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{padding:4px 16px;border-radius:14px;font:600 13px 'Onest';border:1px solid #6e7f93;background:linear-gradient(#fff,#e2e6ea 50%,#cfd5db 51%,#e9edf0);box-shadow:0 1px 1px #0003;display:inline-block;color:#1d1d1f}
+.pill.on{color:#fff;border-color:#1c5fb8;background:linear-gradient(#58acf5,#1f74e0 50%,#1566d6 52%,#2b84ec);text-shadow:0 -1px #0a3d85}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.sw div{border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px #0002;background:#fff;font:11px 'JetBrains Mono',monospace}
+.sw i{display:block;height:54px}.sw span{display:block;padding:5px 7px;color:#444}
+.aq{border-radius:8px;overflow:hidden;box-shadow:0 10px 30px #0005,0 0 0 1px #777;background:#ececec}
+.tb{background:linear-gradient(#e9e9e9,#bcbcbc);border-bottom:1px solid #7a7a7a;padding:8px 12px;display:flex;align-items:center;gap:8px;font:600 13px 'Onest'}
+.tb i{width:13px;height:13px;border-radius:50%;box-shadow:inset 0 -2px 3px #0004,inset 0 2px 2px #fff8,0 0 0 1px #0003}
+.tb i:nth-child(1){background:#ff5f57}.tb i:nth-child(2){background:#febc2e}.tb i:nth-child(3){background:#28c840}
+.tb span{flex:1;text-align:center;margin-right:42px}
+.nav{background:repeating-linear-gradient(#c9ccd1 0 1px,#bfc3c8 1px 2px);padding:8px 12px;display:flex;gap:6px;border-bottom:1px solid #777;align-items:center}
+.nav .sp{flex:1}
+.pg{background:#fff;padding:36px 28px 40px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px}
+.art h3{font:700 30px/1.15 'Onest';margin:6px 0 10px;letter-spacing:-.01em}
+.art .m{font:12px 'JetBrains Mono';color:#6b6b70}
+.art p{max-width:65ch;margin:0 0 14px}
+.art a{color:#1a56b8}
+.tag{font:12px 'JetBrains Mono';background:#eef2f7;border:1px solid #d3dbe5;padding:1px 8px;border-radius:3px;color:#33415c;margin-right:4px}
+pre{background:#f5f6f8;border:1px solid #e1e4e8;border-radius:6px;padding:12px;font:13px/1.6 'JetBrains Mono',monospace;overflow:auto;max-width:65ch}
+pre b{color:#1a56b8;font-weight:400}pre i{color:#6b6b70}
+.prog{height:11px;border:1px solid #8a9097;border-radius:6px;background:linear-gradient(#cfd3d8,#fff);overflow:hidden;margin:10px 0 4px}
+.prog i{display:block;height:100%;width:42%;background:linear-gradient(#8fc3ff,#1e72e0 55%,#2f84ee)}
+.toc{font-size:14px;border-left:1px solid #dfe3e6;padding-left:14px}
+.toc div{padding:3px 0;color:#55555a}.toc .on{color:#1a56b8;font-weight:600}
+.type{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:#fff;border-radius:8px;box-shadow:0 0 0 1px #0002;padding:18px}
+.big{font:800 34px/1.1 'Onest';letter-spacing:-.02em}
+.mono{font:14px 'JetBrains Mono',monospace;color:#555}
+.note{font-size:13px;color:#555;max-width:70ch;margin-top:10px}
+@media(max-width:760px){.pg{grid-template-columns:1fr}.type{grid-template-columns:1fr}}
+
+*{box-sizing:border-box}
+
+.ip{display:flex;flex-wrap:wrap;gap:28px}
+.lbl{font:600 12px 'JetBrains Mono',monospace;color:#555;margin:0 0 8px}
+.body{padding:18px;border-radius:22px;background:linear-gradient(145deg,#d9dbde,#a9acb1 55%,#c9ccd0);box-shadow:0 10px 28px #0007,inset 0 1px 0 #fff9}
+.scr{width:384px;height:288px;background:#000;border:5px solid #0b0b0c;border-radius:6px;overflow:hidden;position:relative;color:#111;box-shadow:inset 0 0 0 1px #333}
+.hd{height:27px;background:linear-gradient(#e4e6e8 0,#c6c9cc 48%,#a9adb1 52%,#c3c6ca);border-bottom:1px solid #6b6e72;display:flex;align-items:center;justify-content:space-between;padding:0 8px;font-weight:700;font-size:15px;color:#1b1c1e;text-shadow:0 1px #fff8}
+.hd .ic{width:30px;font-size:11px}.hd .bat{width:30px;display:flex;justify-content:flex-end}
+.bat i{width:20px;height:9px;border:1px solid #333;border-radius:2px;background:linear-gradient(90deg,#3bb04a 80%,#0000 80%)}
+.menu{display:grid;grid-template-columns:56% 44%;height:calc(100% - 27px)}
+.list{background:#fff}
+.r{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 10px;font-size:17px;border-bottom:1px solid #fff}
+.r small{font:13px 'JetBrains Mono',monospace;color:#8a8e93}
+.r.sel{background:linear-gradient(#58acf5,#1f74e0 50%,#1566d6 52%,#2b84ec);color:#fff;text-shadow:0 -1px #0a3d85}
+.r.sel small{color:#dcecff}
+.prev{background:linear-gradient(#2a2c30,#000 70%);position:relative;overflow:hidden}
+.prev .c{position:absolute;width:64px;height:64px;border:1px solid #fff3;display:flex;align-items:flex-end;padding:4px;font:700 9px 'Onest';color:#fff}
+.prev .refl{position:absolute;width:64px;height:30px;opacity:.28;transform:scaleY(-1);mask:linear-gradient(#000,#0000)}
+.full{background:#fff;height:calc(100% - 27px);position:relative}
+.sb{position:absolute;right:2px;top:3px;width:8px;height:78%;background:#e4e6e8;border-radius:4px;border:1px solid #c9ccd0}
+.sb i{display:block;width:100%;height:30%;background:linear-gradient(90deg,#9aa0a6,#6d737a);border-radius:4px}
+.cf{background:linear-gradient(#303236,#000 62%);height:calc(100% - 27px);position:relative;color:#fff;overflow:hidden}
+.cf .c{position:absolute;bottom:92px;width:92px;height:92px;border:1px solid #fff4;display:flex;align-items:flex-end;padding:6px;font:700 11px 'Onest'}
+.cf .refl{position:absolute;top:calc(100% - 92px);width:92px;height:46px;opacity:.25;transform:scaleY(-1);mask:linear-gradient(#000,#0000)}
+.cf .cap{position:absolute;left:0;right:0;bottom:8px;text-align:center}
+.cf .cap b{display:block;font-size:15px}.cf .cap small{color:#9aa;font:12px 'JetBrains Mono'}
+.np{background:linear-gradient(#fff,#e8ecf0);height:calc(100% - 27px);padding:12px 12px 0;display:grid;grid-template-columns:104px 1fr;gap:12px}
+.np .art{width:104px;height:104px;background:#e0457b;border:1px solid #0003;box-shadow:0 3px 8px #0004;display:flex;align-items:flex-end;padding:7px;font:700 12px 'Onest';color:#fff}
+.np h3{margin:0;font-size:16px;line-height:1.15}.np p{margin:3px 0 0;color:#555;font-size:13px}
+.np .n{font:12px 'JetBrains Mono';color:#7a7f85;margin-top:6px}
+.pb{position:absolute;left:12px;right:12px;bottom:34px}
+.pb .tr{height:11px;border:1px solid #8a9097;border-radius:6px;background:linear-gradient(#cfd3d8,#fff);overflow:hidden}
+.pb .tr i{display:block;height:100%;width:42%;background:linear-gradient(#8fc3ff,#1e72e0 55%,#2f84ee)}
+.pb .tm{display:flex;justify-content:space-between;font:12px 'JetBrains Mono';color:#555;margin-top:3px}
+
+</style></head><body><div class="w">
+<h1>Notatki: mood overview</h1>
+<p class="sub">Mac OS X Aqua for the shell, the iPod classic 7th generation for its screens. Calm and precise, with a tactile glossy touch in a few places only. Homage in spirit, no Apple assets.</p>
+<div class="words"><span class="pill on">Glassy</span><span class="pill">Tactile</span><span class="pill">Calm</span><span class="pill">Nostalgic</span><span class="pill">Precise</span><span class="pill">Readable first</span></div>
+
+<h2>Palette (light, with the iPod bar and selection)</h2>
+<div class="sw">
+<div><i style="background:repeating-linear-gradient(#ececec 0 1px,#dedede 1px 3px)"></i><span>pinstripe</span></div>
+<div><i style="background:#ececec"></i><span>window #ececec</span></div>
+<div><i style="background:#fff"></i><span>surface #ffffff</span></div>
+<div><i style="background:#1d1d1f"></i><span>text #1d1d1f</span></div>
+<div><i style="background:#6b6b70"></i><span>muted #6b6b70</span></div>
+<div><i style="background:#1a56b8"></i><span>link #1a56b8</span></div>
+<div><i style="background:linear-gradient(#58acf5,#1f74e0 50%,#2b84ec)"></i><span>jelly blue</span></div>
+<div><i style="background:linear-gradient(#e4e6e8,#c6c9cc 48%,#a9adb1 52%,#c3c6ca)"></i><span>metal bar</span></div>
+<div><i style="background:linear-gradient(#2a2c30,#000)"></i><span>preview panel</span></div>
+<div><i style="background:#e6e8ea"></i><span>hairline #e6e8ea</span></div>
+</div>
+
+<h2>Type</h2>
+<div class="type"><div class="card"><div class="big">Notes from the lead chair</div><p class="mono">Onest 800 · headings and body</p><p>Чому ми прибрали обгортку: їжак, єнот, ґанок, Київ.</p></div>
+<div class="card"><div class="mono" style="font-size:18px;color:#1d1d1f">2026-11-20 · 6 min · story</div><p class="mono">JetBrains Mono · dates, tags, type labels, code</p><p><span class="tag">performance</span><span class="tag">доступність</span><span class="tag">hiring</span></p></div></div>
+
+<h2>Controls (gloss only here)</h2>
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="pill on">Read latest</span><span class="pill">Guides</span><span class="pill">Tags</span><span class="pill">English</span><span class="pill">Українська</span><span class="tag">story</span><a href="#" style="color:#1a56b8">A plain link</a></div>
+<p class="note">Gloss is limited to the active pill, the primary button, the selected row and the traffic lights. Everything else stays flat.</p>
+
+<h2>Shell: Aqua window around a reading page</h2>
+<div class="aq"><div class="tb"><i></i><i></i><i></i><span>Notatki · Why we deleted our design-system wrapper</span></div>
+<div class="nav"><span class="pill on">Posts</span><span class="pill">Guides</span><span class="pill">Tags</span><span class="pill">About</span><span class="sp"></span><span class="pill">EN</span><span class="pill">UK</span></div>
+<div class="pg"><div class="art"><div class="m">story · 2026-11-20 · 6 min read</div><h3>Why we deleted our design-system wrapper</h3>
+<p style="color:#55555a">A postmortem on a hard call. We measured first, argued second, and cut LCP from 3.1s to 1.4s without a rewrite.</p>
+<p><span class="tag">performance</span><span class="tag">decisions</span></p>
+<p>The wrapper looked helpful: one import, one API. Then the <a href="#">numbers from production</a> showed every page paying for components it never used.</p>
+<pre><b>const</b> lcp = measure(<b>"hero"</b>);
+<i>// 3.1s to 1.4s</i></pre></div>
+<div><div class="m" style="font:12px 'JetBrains Mono';color:#6b6b70">READING PROGRESS</div><div class="prog"><i></i></div><div class="m" style="font:12px 'JetBrains Mono';color:#6b6b70;display:flex;justify-content:space-between"><span>2:31</span><span>-3:29</span></div>
+<div class="toc" style="margin-top:22px"><div>The problem</div><div class="on">What we measured</div><div>The decision</div><div>What changed</div></div></div></div></div>
+
+<h2>iPod classic 7G: the three approved screens</h2>
+<div class="ip"><div><p class="lbl">Main menu: list left, cover preview right</p><div class="body"><div class="scr"><div class="hd"><span class="ic">▶</span>Notatki<span class="bat"><i></i></span></div>
+<div class="menu"><div class="list"><div class="r sel"><span>Posts</span><small>›</small></div><div class="r"><span>Guides</span><small>›</small></div><div class="r"><span>Tags</span><small>›</small></div><div class="r"><span>Search</span><small>›</small></div><div class="r"><span>About</span><small>›</small></div><div class="r"><span>Settings</span><small>›</small></div><div class="r"><span>Start here</span><small>›</small></div></div>
+<div class="prev"><div class="c" style="left:14px;top:22px;background:#7b3fa0;transform:rotate(-8deg)">A11y</div><div class="c" style="left:60px;top:48px;background:#e0457b;width:74px;height:74px;z-index:2">Wrapper</div><div class="c" style="left:8px;top:110px;background:#2b6cb0;transform:rotate(6deg)">Hiring</div><div class="c" style="left:78px;top:150px;background:#c98a1b;transform:rotate(-5deg)">LCP</div></div></div></div></div></div>
+
+<div><p class="lbl">List screen: full-width rows with scroll indicator</p><div class="body"><div class="scr"><div class="hd"><span class="ic">▶</span>Posts<span class="bat"><i></i></span></div>
+<div class="full"><div class="r"><span>Why we deleted our design-system wrapper</span></div><div class="r sel"><span>Hiring for judgment, not trivia</span><small>guide</small></div><div class="r"><span>Cutting LCP from 3.1s to 1.4s</span><small>note</small></div><div class="r"><span>The keyboard audit nobody asked for</span></div><div class="r"><span>Leading without a title</span><small>note</small></div><div class="r"><span>Postmortem: the flaky release</span></div><div class="r"><span>What I look for in a take-home</span></div><div class="sb"><i></i></div></div></div></div></div>
+
+<div><p class="lbl">Now Playing: cover, title, progress, times</p><div class="body"><div class="scr"><div class="hd"><span class="ic">▶</span>Reading<span class="bat"><i></i></span></div>
+<div class="np"><div class="art">Wrapper</div><div><h3>Why we deleted our design-system wrapper</h3><p>story · 2026-11-20</p><div class="n">3 of 12 sections</div></div>
+<div class="pb" style="grid-column:1/3"><div class="tr"><i></i></div><div class="tm"><span>2:31</span><span>-3:29</span></div></div></div></div></div></div>
+
+</div>
+<p class="note">Screens are shown with dummy content. Which pages use which screen is still open and decided per page.</p>
+</div></body></html>
