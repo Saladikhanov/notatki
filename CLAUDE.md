@@ -33,6 +33,7 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 - Pixel fonts only for short headings; body stays Onest. Monospace for nav, tags, dates, metadata.
 - Neon is an accent: never neon text on the light theme.
 - Original art only. Do not use the Hotline Miami artwork.
+- The site must not look generated. Follow "Craft rules" in `docs/design.md` (neon budget, one pixel grid, no glow or gradients, rows not card grids, real content). A UI slice that breaks them is not done.
 - Home reads like a README: name as H1, short bio, "Start here" list.
 - 65ch reading width, generous whitespace, high contrast.
 - Avoid: fake terminal green text, parallax, particles, heavy hero animation, cluttered sidebars.
