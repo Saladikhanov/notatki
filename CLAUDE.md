@@ -1,0 +1,75 @@
+# Notatki
+
+Personal dev blog of a frontend team lead (8+ years). A writing hub, not a template portfolio. Repo: `notatki`, public.
+
+## Intention
+1. Publish notes, guides and stories from real work (decisions, leadership, performance, accessibility, hiring).
+2. Show recruiters how I think in a 60-second skim.
+3. Be useful to other developers.
+
+The site is part of the proof: fast, accessible, carefully crafted, not a generic template.
+
+## Decisions (interview, 2026-12-07)
+- Site name: **Notatki**. No domain yet; keep the site URL in one config value.
+- **Bilingual from day one: English and Ukrainian.** Every post must exist in both languages before it is published. Localized metadata, canonical and hreflang are required. This replaces the earlier "i18n-ready only" idea.
+- Hosting: **Vercel**, deploy on git push.
+- Bio line: "Frontend team lead, 8+ years, Lisbon (remote-friendly)". Availability: **not looking for a job**; the blog exists to share. Do not write "Open to roles".
+- Public links: LinkedIn, GitHub, contact email. **URLs are not provided yet**: ask, never invent them. No CV for now.
+- First post topics: leadership and hiring, performance, accessibility, postmortems and decisions.
+- Design: Hotline Miami pixel look, palette B, Press Start 2P + Onest + JetBrains Mono. Details in `docs/design.md`.
+
+## Tech stack
+- **Astro** (latest stable), TypeScript, content collections with typed frontmatter (Zod).
+- **MDX** for posts. **React islands** only where interactivity is needed. Zero JS by default.
+- **Shiki** with transformers (line highlights, diffs, filename tabs); copy button on every code block. Theme built from the palette.
+- Styling: plain CSS with custom properties. No UI framework. Tailwind only if asked.
+- Search: Pagefind. Comments: Giscus behind a "Show comments" button.
+- Extras: RSS, sitemap, view transitions, per-post OG images.
+- Analytics: none for now. Keep "0 trackers" honest. Fonts are self-hosted.
+- Ask before adding dependencies beyond this list.
+
+## Visual direction
+- Dark by default, light variant via `prefers-color-scheme` plus a manual toggle. Tokens in `docs/design.md`.
+- Pixel fonts only for short headings; body stays Onest. Monospace for nav, tags, dates, metadata.
+- Neon is an accent: never neon text on the light theme.
+- Original art only. Do not use the Hotline Miami artwork.
+- Home reads like a README: name as H1, short bio, "Start here" list.
+- 65ch reading width, generous whitespace, high contrast.
+- Avoid: fake terminal green text, parallax, particles, heavy hero animation, cluttered sidebars.
+
+## Pages (each in en and uk)
+- `/` Home: intro, availability line, "Start here" (5 best posts), latest posts.
+- `/posts`, `/guides`: lists with tag filtering (no heavy JS).
+- `/posts/[slug]`: sticky TOC on desktop, reading time, previous/next, comments.
+- `/tags/[tag]`, `/about`, optional `/now` and `/uses`.
+- Ukrainian under `/uk/...` (final routing decided in the plan).
+
+## Recruiter signals
+- Bio line, LinkedIn, GitHub and email reachable in one click from every page.
+- "Start here" with 5 best posts and a one-line takeaway each.
+- Footer line with real quality metrics (Lighthouse score, no trackers, built with Astro).
+
+## Engineering requirements
+- Lighthouse 95+ on every page type; no layout shift; AVIF/WebP images with width and height.
+- WCAG AA: semantic HTML, visible focus, keyboard navigation, `prefers-reduced-motion`, skip link.
+- Per-page SEO: title, description, canonical, hreflang, Open Graph, Twitter cards, JSON-LD `BlogPosting`.
+- Command palette (Cmd+K), loaded lazily.
+- CI (GitHub Actions): typecheck, build, Lighthouse CI, link check.
+
+## Content
+- Plain, direct English; real Ukrainian, not machine-pasted.
+- Types: Notes (short), Guides (evergreen), Stories (postmortems).
+- Every post starts with a 2-line summary and shows date, tags, reading time.
+- Frontmatter: title, summary, date, updated?, tags, type (note|guide|story), draft, featured. The language is part of the entry or path.
+
+## How to work
+- Scaffold a minimal working version, then iterate; do not build everything at once.
+- Order: (1) scaffold + tokens + layout + i18n routing, (2) post pipeline with Shiki and 3 sample posts, (3) home, about, tags, (4) search and palette, (5) comments, RSS, OG, SEO, (6) CI and deploy.
+- Commits follow Conventional Commits. Report real command output; never claim a check passed if it was not run.
+- Prefer boring, maintainable solutions; explain trade-offs briefly.
+- Do not deploy or connect Vercel or a domain without my approval.
+
+## Open questions
+- LinkedIn URL, GitHub URL and contact email.
+- Domain.
+- Whether to add a CV later.
