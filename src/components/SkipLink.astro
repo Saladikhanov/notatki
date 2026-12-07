@@ -1,0 +1,19 @@
+---
+/*
+  UI brief (US4): the skip link is the first focusable element on every page.
+  Hidden off-screen until it has focus. Then it shows as a primary-style pill at the top left,
+  above the window, and moves focus to #main. Text comes from ui.ts (en and uk).
+  States: hidden (default), focus (visible, 3px ring), activated (focus moves to main).
+  Hierarchy: it outranks everything else while it is visible. It never shows to mouse users.
+*/
+import type { Locale } from '../i18n/locales.ts';
+import { t } from '../i18n/utils.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<a class="skip" href="#main">{t(locale, 'skip.link')}</a>

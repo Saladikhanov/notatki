@@ -8,6 +8,7 @@ import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import LangSwitch from '../components/LangSwitch.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
+import SkipLink from '../components/SkipLink.astro';
 import '../styles/shell.css';
 
 interface Props {
@@ -26,6 +27,7 @@ const { title, description, pageKey, locale } = Astro.props;
     <PageHead title={title} description={description} pageKey={pageKey} locale={locale} />
   </head>
   <body>
+    <SkipLink locale={locale} />
     <div class="window">
       <header>
         <WindowChrome locale={locale}>

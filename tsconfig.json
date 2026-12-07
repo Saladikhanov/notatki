@@ -5,9 +5,7 @@
     "**/*"
   ],
   "exclude": [
-    "dist",
-    "scripts",
-    "tests"
+    "dist"
   ],
   "compilerOptions": {
     "allowImportingTsExtensions": true

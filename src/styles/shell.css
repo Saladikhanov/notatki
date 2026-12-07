@@ -251,3 +251,25 @@ main {
     padding: var(--space-4);
   }
 }
+
+/* Skip link: off-screen until focused, then a pill above the window */
+.skip {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill, 999px);
+  background: var(--c-surface);
+  color: var(--c-text);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  border: 1px solid var(--c-chrome-border);
+  transform: translateY(-300%);
+}
+
+.skip:focus {
+  transform: none;
+}

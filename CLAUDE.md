@@ -26,7 +26,7 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 - Search: Pagefind. Comments: Giscus behind a "Show comments" button.
 - Extras: RSS, sitemap, view transitions, per-post OG images.
 - Analytics: none for now. Keep "0 trackers" honest. Fonts are self-hosted.
-- Ask before adding dependencies beyond this list.
+- Ask before adding dependencies beyond this list. Approved dev-only: `@types/node` (2026-12-07, types for scripts and tests).
 
 ## Visual direction
 - Aqua-era shell (pinstripes, window chrome, glossy pills) plus the three approved iPod classic 7G screens; which page uses which is decided per page (`docs/design.md`). Homage only: no Apple logo, icons, wallpapers or Lucida Grande.

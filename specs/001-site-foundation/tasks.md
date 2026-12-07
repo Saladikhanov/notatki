@@ -157,11 +157,11 @@ Before building, invoke the `frontend-design` skill for the toggle and the dark 
 
 **Independent Test**: from page load, one Tab shows the skip link; Enter moves focus to `main`. Every control shows a 3px focus ring in both themes. With "reduce motion" on, nothing animates.
 
-- [ ] T051 [P] [US4] Create `src/components/SkipLink.astro`: first focusable element, hidden until focused, targets `#main`, text from `ui.ts` in `src/components/SkipLink.astro`
-- [ ] T052 [US4] Add `SkipLink` as the first child of `<body>` in `src/layouts/Base.astro`
-- [ ] T053 [US4] In `src/styles/base.css` add `:focus-visible` with `outline: var(--focus-ring) solid var(--c-focus)` and `outline-offset: var(--focus-offset)`; a rule that interactive targets are at least 44px in their smaller dimension; no style that depends on `:hover` alone; transitions limited to `var(--motion-fast)`; and `@media (prefers-reduced-motion: reduce)` setting transition and animation duration to 0
-- [ ] T054 [US4] Walk the page by keyboard on all six page types in both languages and both themes. Confirm landmark order from `contracts/shell-and-a11y.md`, focus order, ring visibility, and that the traffic lights never take focus. Report each failure with the file to fix
-- [ ] T055 [US4] Run `web-design-guidelines` against `src/layouts/Base.astro`, `src/components/` and `src/styles/`. Ignore its Title Case rule (our copy is sentence case). Fix real findings. Report the list
+- [X] T051 [P] [US4] Create `src/components/SkipLink.astro`: first focusable element, hidden until focused, targets `#main`, text from `ui.ts` in `src/components/SkipLink.astro`
+- [X] T052 [US4] Add `SkipLink` as the first child of `<body>` in `src/layouts/Base.astro`
+- [X] T053 [US4] In `src/styles/base.css` add `:focus-visible` with `outline: var(--focus-ring) solid var(--c-focus)` and `outline-offset: var(--focus-offset)`; a rule that interactive targets are at least 44px in their smaller dimension; no style that depends on `:hover` alone; transitions limited to `var(--motion-fast)`; and `@media (prefers-reduced-motion: reduce)` setting transition and animation duration to 0
+- [X] T054 [US4] Walk the page by keyboard on all six page types in both languages and both themes. Confirm landmark order from `contracts/shell-and-a11y.md`, focus order, ring visibility, and that the traffic lights never take focus. Report each failure with the file to fix
+- [X] T055 [US4] Run `web-design-guidelines` against `src/layouts/Base.astro`, `src/components/` and `src/styles/`. Ignore its Title Case rule (our copy is sentence case). Fix real findings. Report the list
 
 **Checkpoint**: US4 passes. Commit: `feat: add skip link, focus ring and reduced motion`.
 

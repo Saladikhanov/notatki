@@ -76,3 +76,44 @@ svg {
   max-width: 100%;
   height: auto;
 }
+
+/* Focus: one visible ring on every interactive element, in both themes (3px, 2px offset) */
+:focus-visible {
+  outline: var(--focus-ring) solid var(--c-focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* The skip link moves focus to main. Main is not a control, so it shows no ring. */
+main:focus {
+  outline: none;
+}
+
+/* Touch targets: at least 44px in the smaller dimension */
+a,
+button {
+  min-block-size: var(--target-min, 44px);
+}
+
+/* Inline links in running text keep their line height (WCAG 2.5.8 inline exception) */
+p a,
+li a {
+  min-block-size: 0;
+}
+
+/* Motion: state changes only, and none when the visitor asks for less */
+a,
+button {
+  transition-duration: var(--motion-fast);
+  transition-property: background-color, color, filter, box-shadow;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
