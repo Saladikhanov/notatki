@@ -10,7 +10,7 @@ The audit tool covers accessibility, best practices and SEO. It excludes perform
 | `/404.html` | 100 | 100 | 60 |
 | `/uk/404/` | 100 | 100 | 60 |
 
-The 404 pages lose 40 points on one audit, `is-crawlable`, because they carry `noindex` on purpose (contracts/routes.md). This conflicts with SC-001 (95+ on every category); see T068.
+The 404 pages lose 40 points on one audit, `is-crawlable`, because they carry `noindex` on purpose (contracts/routes.md). SC-001 exempts 404 pages from the SEO category (owner decision, T068).
 
 ## Performance (traces, cold cache, no throttling)
 - `/`: LCP 173 ms, CLS 0.00

@@ -152,7 +152,7 @@ A recruiter sees the bio line and the footer on every page. The LinkedIn, GitHub
 
 ### Measurable Outcomes
 
-- **SC-001**: Each placeholder page type scores 95 or higher on the Lighthouse performance, accessibility, best-practices and SEO categories, in both languages and both themes.
+- **SC-001**: Each placeholder page type scores 95 or higher on the Lighthouse performance, accessibility, best-practices and SEO categories, in both languages and both themes. The 404 pages are exempt from the SEO category: they carry `noindex` on purpose, so Lighthouse scores them 60 on SEO. They must still score 95 or higher on the other three categories.
 - **SC-002**: Cumulative layout shift is 0 on every page; the first paint already shows the correct theme.
 - **SC-003**: A keyboard-only user reaches the main content in one key press from page load and can operate every control without a pointer.
 - **SC-004**: A visitor can switch language and land on the equivalent page in one click from any page.

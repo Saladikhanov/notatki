@@ -47,7 +47,7 @@ npm run dev       # http://localhost:4321
 
 ## 5. Quality gates
 
-- Lighthouse on all six page types, both languages: 95+ in each category (SC-001).
+- Lighthouse on all six page types, both languages: 95+ in each category (SC-001). The 404 pages are exempt from the SEO category (`noindex`).
 - CLS is 0 (SC-002).
 - Network panel: zero third-party requests (SC-007).
 - 320px width and 200% zoom with the longest Ukrainian strings: no clipping (SC-006).
