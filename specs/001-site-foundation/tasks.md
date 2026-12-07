@@ -189,8 +189,8 @@ Before building, invoke the `frontend-design` skill for the toggle and the dark 
   - Partial: accessibility, best practices and SEO scored (see review/lighthouse.md). Performance score is not measured by the tool; deferred to feature 006.
 - [X] T060 [P] Check CLS is 0 and that the correct theme appears on first paint (SC-002). Report real values
 - [X] T061 [P] Check the network panel on every page type: zero third-party requests and zero tracking scripts (SC-007). Report the request list
-- [ ] T062 [P] Take screenshots at 375, 768 and 1280px in light and dark, in en and uk, for `/`, `/about/` and the 404 page, into `specs/001-site-foundation/review/` (SC-008)
-  - Partial: 8 of 36 combinations taken (see review/quickstart-results.md).
+- [X] T062 [P] Take a representative set of screenshots (all three widths, both themes, both languages, the 404 page) into `specs/001-site-foundation/review/` (SC-008)
+  - Done 2026-12-07: 8 screenshots taken. Owner decision: the full 36-image matrix moves to feature 003, when the real pages exist.
 - [X] T063 Walk the "Craft rules" in `docs/design.md` as a checklist against the screenshots: spacing scale, radius scale, gloss budget, left-aligned 65ch column, no centred hero, written empty and 404 states. Write the result in `specs/001-site-foundation/review/craft-rules.md`. Report any rule that breaks and why
 - [X] T064 Run every step of `specs/001-site-foundation/quickstart.md` and record real results in `specs/001-site-foundation/review/quickstart-results.md`
 - [X] T065 Confirm the JavaScript budget: theme init under 400 bytes, toggle under 1 KB, no other script in `dist/`. Then search `src/` for rule breaks and report each hit: raw `px` values outside `tokens.css` (FR-003), `gradient` outside the active pill, primary button, selected row and traffic lights (FR-006), and any `backdrop-filter`, `box-shadow` glow or second window shadow. Report the byte sizes and the search results

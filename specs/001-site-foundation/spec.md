@@ -159,7 +159,7 @@ A recruiter sees the bio line and the footer on every page. The LinkedIn, GitHub
 - **SC-005**: 100% of text and background pairs in both themes, except the documented jelly-gradient exception in FR-004, meet WCAG AA contrast (4.5:1 normal text, 3:1 large text and UI parts).
 - **SC-006**: Every page renders without clipping or horizontal scroll at 320px, 375px, 768px and 1280px, at 200% zoom, with the longest Ukrainian strings.
 - **SC-007**: Zero third-party requests and zero tracking scripts load on any page.
-- **SC-008**: The slice passes the review gate in `docs/design.md`: screenshots at 375, 768 and 1280px, light and dark, en and uk, plus the craft-rules walkthrough.
+- **SC-008**: The slice passes the review gate in `docs/design.md`: a representative set of screenshots (all three widths, both themes, both languages and the 404 page) plus the craft-rules walkthrough. The full matrix of widths, themes, languages and pages moves to feature 003, when the real pages exist.
 
 ## Assumptions
 

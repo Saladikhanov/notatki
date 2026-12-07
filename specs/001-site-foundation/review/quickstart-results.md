@@ -20,4 +20,4 @@ Run on 2026-12-07 on Node v26.13.0 and again on Node v22.23.4 (the project minim
 | 5 CLS | 0 shifts in 72 loads (12 pages, both themes, 3 rounds), correct theme every time. See `lighthouse.md` |
 | 5 Network | 12 pages: 4 requests each (HTML, CSS, 2 fonts), 0 external, 0 script files |
 | 5 320px and 200% | Done in US2 review |
-| 5 Screenshots | 8 of the 36 combinations taken. See `lighthouse.md` and the list in the README |
+| 5 Screenshots | 8 screenshots, a representative set by owner decision (full matrix moves to feature 003) |

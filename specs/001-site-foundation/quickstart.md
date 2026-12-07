@@ -51,5 +51,5 @@ npm run dev       # http://localhost:4321
 - CLS is 0 (SC-002).
 - Network panel: zero third-party requests (SC-007).
 - 320px width and 200% zoom with the longest Ukrainian strings: no clipping (SC-006).
-- Screenshots at 375, 768 and 1280px, light and dark, en and uk, attached to the review (SC-008).
+- A representative set of screenshots (all three widths, both themes, both languages, the 404 page) attached to the review (SC-008). The full matrix comes in feature 003.
 - Walk the "Craft rules" in `docs/design.md`. Report any rule that breaks.
