@@ -29,6 +29,14 @@ const { locale } = Astro.props;
   const group = document.querySelector<HTMLElement>('[data-theme-toggle]');
   const dark = matchMedia('(prefers-color-scheme: dark)');
 
+  // Browser chrome colour: a saved choice wins over the system, like the page does.
+  const metas = [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')];
+  const tone: Record<string, string> = {};
+  metas.forEach((m) => (tone[m.media.includes('dark') ? 'dark' : 'light'] = m.content));
+  const paint = (choice: string | undefined) => {
+    if (choice) metas.forEach((m) => (m.content = tone[choice]));
+  };
+
   const effective = () => root.dataset.theme || (dark.matches ? 'dark' : 'light');
   const sync = () => {
     group?.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeChoice === effective())));
@@ -36,11 +44,13 @@ const { locale } = Astro.props;
 
   if (group) {
     group.hidden = false;
+    paint(root.dataset.theme);
     sync();
     group.addEventListener('click', (e) => {
       const choice = (e.target as HTMLElement).closest('button')?.dataset.themeChoice;
       if (choice !== 'light' && choice !== 'dark') return;
       root.dataset.theme = choice;
+      paint(choice);
       try {
         localStorage.setItem('theme', choice);
       } catch {}

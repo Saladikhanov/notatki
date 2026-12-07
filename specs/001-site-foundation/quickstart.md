@@ -18,7 +18,7 @@ npm run build     # astro build — expect 12 pages, including one 404 per langu
 ## 2. Unit tests and scripts
 
 ```sh
-node --test tests/
+npm test
 npx tsx scripts/check-contrast.ts   # or node scripts/check-contrast.ts
 node scripts/check-fonts.ts
 ```

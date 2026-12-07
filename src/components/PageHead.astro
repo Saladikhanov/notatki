@@ -1,5 +1,5 @@
 ---
-import { Font } from 'astro:assets';
+import { Font, fontData } from 'astro:assets';
 import type { Locale } from '../i18n/locales.ts';
 import { localeInfo, locales } from '../i18n/locales.ts';
 import type { PageKey } from '../i18n/routes.ts';
@@ -20,6 +20,12 @@ const isNotFound = pageKey === 'notFound';
 const siteUrl = Astro.site!;
 const absolute = (path: string) => new URL(path, siteUrl).href;
 const ownPath = pathFor(pageKey, locale, routes);
+// Preload the two Open Sans faces (latin, cyrillic) on every page. Every page shows Cyrillic text:
+// the language switcher names Ukrainian on English pages and Latin on Ukrainian pages.
+// Without the preload, the switcher changes width when its font arrives (layout shift).
+const shellFaces = fontData['--font-shell']
+  .map((face) => face.src[0]?.url)
+  .filter((url): url is string => Boolean(url));
 ---
 
 <meta charset="utf-8" />
@@ -41,6 +47,7 @@ const ownPath = pathFor(pageKey, locale, routes);
     })
 }
 {!isNotFound && <link rel="alternate" hreflang="x-default" href={absolute(routes[pageKey].en ?? '/')} />}
+{shellFaces.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
 <Font cssVariable="--font-shell" />
 <Font cssVariable="--font-ipod" />
 <Font cssVariable="--font-mono" />

@@ -267,9 +267,14 @@ Task: "Create HomePage in src/components/pages/HomePage.astro"
 
 - [X] T068 Resolve the conflict between SC-001 (95+ in every category on every page type) and `contracts/routes.md` (`noindex` on 404 pages, which scores SEO 60 in Lighthouse). Ask the owner: keep `noindex` and exempt 404 pages from the SEO category in SC-001, or drop `noindex`. Then update the spec or the contract per SC-001 (contradicts)
   - Done 2026-12-07: owner chose to keep `noindex`. SC-001 and quickstart now exempt 404 pages from the SEO category.
-- [ ] T069 Run the Lighthouse accessibility, best-practices and SEO audits in the dark theme as well, on all 12 pages (only light was run) per SC-001 (partial)
-- [ ] T070 Measure CLS and first-paint theme on all 12 pages and in both themes (only `/` and `/uk/about/` were traced) per SC-002 (partial)
-- [ ] T071 Verify with JavaScript disabled in a browser that the toggle is hidden, the theme follows the system and the language switcher works, and record it in `specs/001-site-foundation/review/quickstart-results.md` per FR-005a (partial)
+- [X] T069 Run the Lighthouse accessibility, best-practices and SEO audits in the dark theme as well, on all 12 pages (only light was run) per SC-001 (partial)
+  - Done 2026-12-07: all 12 pages scored the same in dark (100 / 100 / 100; 404 pages 60 on SEO, exempt).
+- [X] T070 Measure CLS and first-paint theme on all 12 pages and in both themes (only `/` and `/uk/about/` were traced) per SC-002 (partial)
+  - Done 2026-12-07: 0 shifts in 72 loads. Fixed a shift by preloading both Open Sans faces in `PageHead.astro`.
+- [X] T071 Verify with JavaScript disabled in a browser that the toggle is hidden, the theme follows the system and the language switcher works, and record it in `specs/001-site-foundation/review/quickstart-results.md` per FR-005a (partial)
+  - Done 2026-12-07: checked on all 12 pages in a script-blocked frame.
 - [ ] T072 When the owner provides contact URLs, measure the footer link height (44px) and focus ring in a browser per FR-011 (partial)
-- [ ] T073 Run `npm run check`, `npm run build` and `node --test tests/` on Node 22, the version in `.nvmrc` (they ran on Node 26) per plan: technical context (partial)
-- [ ] T074 Decide whether `theme-color` should follow a manual theme choice (today it follows the system) and apply it per FR-005 (partial)
+- [X] T073 Run `npm run check`, `npm run build` and `node --test tests/` on Node 22, the version in `.nvmrc` (they ran on Node 26) per plan: technical context (partial)
+  - Done 2026-12-07: all checks pass on Node 22.23.4. Found and fixed `npm test` failing on Node 22 (now uses a glob).
+- [X] T074 Decide whether `theme-color` should follow a manual theme choice (today it follows the system) and apply it per FR-005 (partial)
+  - Done 2026-12-07: `theme-color` follows a manual or saved choice (`ThemeToggle.astro`; toggle script is 724 bytes).

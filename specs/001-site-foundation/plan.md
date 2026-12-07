@@ -128,7 +128,7 @@ tests/
 Each slice reports real output for these checks. A check that did not run is reported as not run.
 
 1. `astro check` (types) and `astro build`.
-2. `node --test tests/` for route, switcher and string-key tests.
+2. `npm test` for route, switcher and string-key tests.
 3. `scripts/check-contrast.ts`: every pair in both themes meets AA (SC-005).
 4. `scripts/check-fonts.ts`: і ї є ґ are inside the declared Cyrillic range of every shipped font. A browser check in the US2 slice confirms the real glyphs (spec User Story 2).
 5. Browser checks with the Chrome tools: Lighthouse on all 6 page types in both languages (SC-001), CLS (SC-002), keyboard walk (SC-003), screenshots at 375, 768 and 1280px in light and dark, en and uk (SC-008), 320px and 200% zoom (SC-006).
