@@ -1,0 +1,28 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { contactLinks, site } from '../src/config/site.ts';
+
+test('with all links null, the contact list is empty', () => {
+  assert.deepEqual(contactLinks({ linkedin: null, github: null, email: null }), []);
+});
+
+test('the shipped config has no invented links', () => {
+  assert.deepEqual(contactLinks(site.links), []);
+  assert.equal(site.quality.lighthouse, null);
+});
+
+test('a given value renders as a link, and email uses mailto', () => {
+  const links = contactLinks({ linkedin: 'https://example.test/in/x', github: null, email: 'a@example.test' });
+  assert.deepEqual(links, [
+    { kind: 'linkedin', href: 'https://example.test/in/x' },
+    { kind: 'email', href: 'mailto:a@example.test' },
+  ]);
+});
+
+test('the bio line is set in both languages and does not claim openness to roles', () => {
+  for (const locale of ['en', 'uk'] as const) {
+    assert.ok(site.bio[locale].length > 0);
+    assert.doesNotMatch(site.bio[locale], /open to roles/i);
+  }
+  assert.equal(site.bio.en, 'Frontend team lead, 8+ years, Lisbon (remote-friendly)');
+});

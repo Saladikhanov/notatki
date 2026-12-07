@@ -273,3 +273,20 @@ main {
 .skip:focus {
   transform: none;
 }
+
+/* Footer contact links: a row of 44px targets */
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  margin: 0 0 var(--space-1);
+  padding: 0;
+  list-style: none;
+}
+
+.footer__link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+  color: var(--c-link);
+}

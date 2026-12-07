@@ -173,9 +173,9 @@ Before building, invoke the `frontend-design` skill for the toggle and the dark 
 
 **Independent Test**: any page shows the bio line and the footer. No link points to an invented address. With a test value in `site.ts`, the link appears.
 
-- [ ] T056 [US5] Extend `src/components/SiteFooter.astro` to render LinkedIn, GitHub and email links only for non-`null` values in `src/config/site.ts`, with localized link text from `ui.ts`. Email uses `mailto:`. Show the Lighthouse number only when `quality.lighthouse` is not `null`
-- [ ] T057 [P] [US5] Create `tests/site.test.ts` using `node:test`: with all links `null`, the footer contact list is empty; with a fake value passed to the helper, the link is present. Add a pure helper `contactLinks(config)` to `src/config/site.ts` for this test in `tests/site.test.ts`
-- [ ] T058 [US5] Confirm the bio line is visible on every page (header or footer) and that the footer contains no "Open to roles" text. Search the source and report the result
+- [X] T056 [US5] Extend `src/components/SiteFooter.astro` to render LinkedIn, GitHub and email links only for non-`null` values in `src/config/site.ts`, with localized link text from `ui.ts`. Email uses `mailto:`. Show the Lighthouse number only when `quality.lighthouse` is not `null`
+- [X] T057 [P] [US5] Create `tests/site.test.ts` using `node:test`: with all links `null`, the footer contact list is empty; with a fake value passed to the helper, the link is present. Add a pure helper `contactLinks(config)` to `src/config/site.ts` for this test in `tests/site.test.ts`
+- [X] T058 [US5] Confirm the bio line is visible on every page (header or footer) and that the footer contains no "Open to roles" text. Search the source and report the result
 
 **Checkpoint**: US5 passes. Commit: `feat: add bio line and contact links`.
 

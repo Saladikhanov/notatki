@@ -1,6 +1,14 @@
 ---
+/*
+  UI brief (US5): the footer is flat. It carries the bio line (not on home, where the page shows it),
+  the contact links that exist, and only true statements: no trackers, self-hosted fonts, Astro.
+  The Lighthouse score appears only when a real measurement is set in site.ts.
+  Contact links: LinkedIn, GitHub, email, each only when the owner has given a value. With none,
+  the contact list does not render at all (no empty heading, no dead link).
+  States: link (underlined), hover (flat), focus (3px ring), 44px targets.
+*/
 import type { Locale } from '../i18n/locales.ts';
-import { site } from '../config/site.ts';
+import { contactLinks, site } from '../config/site.ts';
 import { t } from '../i18n/utils.ts';
 
 interface Props {
@@ -9,9 +17,30 @@ interface Props {
 }
 
 const { locale, showBio = true } = Astro.props;
+const links = contactLinks();
+const labels = { linkedin: 'footer.linkedin', github: 'footer.github', email: 'footer.email' } as const;
+const score = site.quality.lighthouse;
 ---
 
 <footer class="footer">
   {showBio && <p>{site.bio[locale]}</p>}
-  <p>{t(locale, 'footer.noTrackers')} {t(locale, 'footer.fontsSelfHosted')} {t(locale, 'footer.builtWith')}</p>
+  {
+    links.length > 0 && (
+      <nav aria-label={t(locale, 'footer.contact')}>
+        <ul class="footer__links">
+          {links.map((link) => (
+            <li>
+              <a class="footer__link" href={link.href} rel={link.kind === 'email' ? undefined : 'me noopener'}>
+                {t(locale, labels[link.kind])}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
+  <p>
+    {t(locale, 'footer.noTrackers')} {t(locale, 'footer.fontsSelfHosted')} {t(locale, 'footer.builtWith')}
+    {score !== null && ` ${t(locale, 'footer.lighthouse').replace('{score}', String(score))}`}
+  </p>
 </footer>
