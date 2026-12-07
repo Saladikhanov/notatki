@@ -168,7 +168,7 @@ A recruiter sees the bio line and the footer on every page. The LinkedIn, GitHub
 - The three iPod screens are not built in this slice; which page uses which is decided per page in later features. Only the shell and tokens they will need are prepared.
 - Real content for home, posts, guides, about and tags, plus search, command palette, comments, RSS, OG images, CI and deploy belong to features 002 to 006.
 - The footer quality line shows only metrics that have been measured; until measured, only true statements (no trackers, self-hosted fonts) appear.
-- LinkedIn, GitHub and email URLs and the domain are not yet known; the shell is built so they can be added in one place.
+- The domain is not yet known. LinkedIn, GitHub and email were provided on 2026-12-07 and live in one config file.
 - Ukrainian copy for the placeholders is written for this slice and gets native review before publishing.
 - Dependencies stay within the list in `CLAUDE.md` and the constitution. `@types/node` (dev only) was approved on 2026-12-07 for scripts and tests.
 
@@ -178,5 +178,4 @@ A recruiter sees the bio line and the footer on every page. The LinkedIn, GitHub
 - Native Ukrainian review: all Ukrainian UI strings and placeholder copy need it before publishing.
 - Footer Lighthouse score: stays `null` until feature 006 measures it in CI.
 - Language-aware 404 on Vercel: the preview server returns the English 404 for `/uk/nope/` (risk R1). Decide in feature 006.
-- Contact URLs: LinkedIn, GitHub and email are not provided.
 - `theme-color` meta follows the system, not a manual theme choice. Decide in a later slice.

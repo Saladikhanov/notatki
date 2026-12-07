@@ -273,7 +273,8 @@ Task: "Create HomePage in src/components/pages/HomePage.astro"
   - Done 2026-12-07: 0 shifts in 72 loads. Fixed a shift by preloading both Open Sans faces in `PageHead.astro`.
 - [X] T071 Verify with JavaScript disabled in a browser that the toggle is hidden, the theme follows the system and the language switcher works, and record it in `specs/001-site-foundation/review/quickstart-results.md` per FR-005a (partial)
   - Done 2026-12-07: checked on all 12 pages in a script-blocked frame.
-- [ ] T072 When the owner provides contact URLs, measure the footer link height (44px) and focus ring in a browser per FR-011 (partial)
+- [X] T072 When the owner provides contact URLs, measure the footer link height (44px) and focus ring in a browser per FR-011 (partial)
+  - Done 2026-12-07: URLs provided and set. Footer links are 44px tall with a 3px ring at 375px, no overflow (`review/about-uk-light-375-contacts.png`).
 - [X] T073 Run `npm run check`, `npm run build` and `node --test tests/` on Node 22, the version in `.nvmrc` (they ran on Node 26) per plan: technical context (partial)
   - Done 2026-12-07: all checks pass on Node 22.23.4. Found and fixed `npm test` failing on Node 22 (now uses a glob).
 - [X] T074 Decide whether `theme-color` should follow a manual theme choice (today it follows the system) and apply it per FR-005 (partial)

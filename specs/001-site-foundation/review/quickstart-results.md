@@ -14,7 +14,7 @@ Run on 2026-12-07 on Node v26.13.0 and again on Node v22.23.4 (the project minim
 | 4 Theme | Dark from system, toggle persists across pages and languages (US3 review) |
 | 4 No JS | All 12 pages loaded in a sandboxed frame with scripts blocked: toggle hidden, theme follows the system (dark), language switcher present |
 | 4 Keyboard and motion | Skip link first on 12 pages; ring and 44px pass; transitions 0s under reduced motion (US4 review) |
-| 4 Contacts | No footer contacts while URLs are `null`; bio line on all 12 pages (US5 review) |
+| 4 Contacts | Three footer links (LinkedIn, GitHub, email) on every page after the owner gave the URLs; 44px tall, 3px ring at 375px; bio line on all 12 pages |
 | 4 Edge | `/nope/` and `/uk/nope/` both return 404 with the English page in preview. The language-aware 404 is feature 006 (R1) |
 | 5 Lighthouse | See `lighthouse.md` |
 | 5 CLS | 0 shifts in 72 loads (12 pages, both themes, 3 rounds), correct theme every time. See `lighthouse.md` |

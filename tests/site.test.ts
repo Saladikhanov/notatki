@@ -6,8 +6,15 @@ test('with all links null, the contact list is empty', () => {
   assert.deepEqual(contactLinks({ linkedin: null, github: null, email: null }), []);
 });
 
-test('the shipped config has no invented links', () => {
-  assert.deepEqual(contactLinks(site.links), []);
+test('the shipped links are the ones the owner gave', () => {
+  assert.deepEqual(contactLinks(site.links), [
+    { kind: 'linkedin', href: 'https://www.linkedin.com/in/saladikhanov' },
+    { kind: 'github', href: 'https://github.com/Saladikhanov' },
+    { kind: 'email', href: 'mailto:saladikhanov@gmail.com' },
+  ]);
+});
+
+test('the Lighthouse score stays null until it is measured', () => {
   assert.equal(site.quality.lighthouse, null);
 });
 

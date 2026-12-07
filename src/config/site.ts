@@ -8,11 +8,11 @@ export const site = {
     // uk: needs native review
     uk: 'Тімлід фронтенду, понад 8 років досвіду, Лісабон (можлива віддалена робота)',
   } satisfies Record<Locale, string>,
-  // Contact links stay null until the owner gives the real URLs. Never invent them.
+  // Contact links come from the owner (2026-12-07). A null link renders nothing. Never invent one.
   links: {
-    linkedin: null as string | null,
-    github: null as string | null,
-    email: null as string | null,
+    linkedin: 'https://www.linkedin.com/in/saladikhanov' as string | null,
+    github: 'https://github.com/Saladikhanov' as string | null,
+    email: 'saladikhanov@gmail.com' as string | null,
   },
   // Stays null until a real measurement exists (CI, feature 006).
   quality: {

@@ -10,5 +10,5 @@ Checked on 2026-12-07 against the built site.
 - Tests: 13 of 13 pass (4 new in `tests/site.test.ts`).
 
 ## Gaps
-- The 44px footer link size is set in CSS but not measured in a browser: no real links exist yet. Measure when the URLs are provided.
-- Still waiting for the LinkedIn URL, GitHub URL and email. They are not invented.
+- Footer link size was measured later, after the URLs were provided: 44px tall, 3px ring (see quickstart-results.md).
+- The owner gave the three URLs on 2026-12-07; they are now in `src/config/site.ts`.
