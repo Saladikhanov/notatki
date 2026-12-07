@@ -18,7 +18,7 @@ There is no database. These are the typed structures in code. Names match the sp
 | Field | Type | Rule |
 |---|---|---|
 | `key` | `PageKey` | Unique. |
-| `paths` | `Record<Locale, string>` | Every key has a path for every locale. All paths start and end with `/` (trailing slash always). |
+| `paths` | `Record<Locale, string>` | Every key has a path for every locale. All paths start and end with `/` (trailing slash always), except `notFound`, which is `/404` and `/uk/404` because it builds to a file. |
 
 Rules:
 - `alternateFor(key, locale)` returns the path in the other language. It returns `undefined` when none exists.
