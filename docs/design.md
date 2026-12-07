@@ -3,19 +3,30 @@
 Decided in the project interview on 2026-12-07. The first direction (Hotline Miami pixel) was dropped the same day for Aqua with iPod-era screens.
 
 ## Direction
-Mac OS X Aqua era (about 2002 to 2005): pinstripe ground, window chrome, glossy "jelly" pills. Selected screens borrow the iPod's interface: list rows, an LCD screen and Cover Flow. It is a homage in spirit: no Apple logo, icons, wallpapers, click wheel image or Lucida Grande.
+Mac OS X Aqua era (about 2002 to 2005): pinstripe ground, window chrome, glossy "jelly" pills. Selected screens borrow the interface of the iPod classic 7th generation (see below). It is a homage in spirit: no Apple logo, icons, wallpapers, click wheel image or Lucida Grande.
 
-## Where each look is used
-| Screen | Look |
-|---|---|
-| Shell on every page (header, nav, footer) | Aqua window on a pinstripe page. Traffic lights are decorative (`aria-hidden`), never fake controls. |
-| Article pages | Aqua window frame around a plain reading layout: 65ch, Onest, no gloss inside the text. |
-| Posts, guides and tag lists | iPod Mini rows: white list, hairline dividers, chevron and type label on the right. |
-| Home, "Start here" (5 posts) | Cover Flow row. Static by default, links focusable, tilt only for users without reduced motion, never hover-only. |
-| Dark theme | iPod video-era: black list, metal title bar, blue selection. |
-| 404, and optionally `/now` or `/uses` | Classic LCD screen (green-grey, inverted selection). |
+## Fixed and open decisions
+- Fixed: the Aqua shell (pinstripe page, window chrome, decorative traffic lights with `aria-hidden`, never fake controls) is on every page. Article pages are a plain 65ch reading layout inside it, with no gloss in the text.
+- Approved: three iPod classic 7G screens, below.
+- Open: which pages use which iPod screen. Decided when each page is designed, with a short brief per the review gate. Dark theme look is also open (the iPod video-era dark list is the candidate).
+- Not approved, so not to be built: the other gallery looks (LCD, backlit LCD, Mini, Photo, Nano, video-era, settings switches) and the classic 7G Cover Flow screen.
+- On phones (below about 600px) the Aqua window and the device frame go full-bleed.
 
-On phones (below about 600px) the Aqua window and the device frames go full-bleed; the pinstripe stays only as a faint background.
+## iPod classic 7th generation: approved screens
+Reference mock: `docs/design-reference/ipod-classic-7g.html` (screen shown at 4:3, 384x288, dummy content, fonts loaded from Google Fonts for the mock only). Approved on 2026-12-07:
+1. **Main menu.** Split screen: a white list on the left (about 56%), a dark preview panel on the right (about 44%) with a montage of original covers and the selected row in blue.
+2. **List screen.** Full-width white rows with a thin scroll indicator on the right. Long titles stay on one line or wrap; the type label sits at the right in mono.
+3. **Now Playing.** Cover at the left, title and meta at the right, a progress bar with elapsed and remaining time at the bottom.
+
+Shared details:
+- Header bar 27px with a three-stop metal gradient (#e4e6e8, #c6c9cc at 48%, #a9adb1 at 52%, #c3c6ca), bold 15px centred title with a white 1px text shadow. Left slot: a play glyph or a back affordance. Right slot: a meaningful state (language, page count), never a fake battery.
+- Rows 30px tall, Onest 17px, hairline white dividers. Chevron or type label in JetBrains Mono 13px, muted.
+- Selected row: jelly gradient (#58acf5 to #1f74e0, with #2b84ec at the bottom), white text with a 1px #0a3d85 text shadow. The selection follows keyboard focus and the current item, not hover only.
+- Preview panel: #2a2c30 to #000 gradient, covers about 64px with a 1px translucent border; covers are original (typographic or drawn), never borrowed artwork.
+- Now Playing progress: 11px track with a jelly fill; it can show reading progress through an article. Times in JetBrains Mono.
+- Behaviour: arrow keys move the selection, Enter opens, Escape goes back. Reduced motion removes any slide or tilt.
+- Excluded: the click wheel, Apple icons, the Apple logo, a battery indicator.
+- The selected-row gradient is gloss and uses the gloss budget. White text must pass WCAG AA at the lighter end; darken the gradient if it does not.
 
 ## Gloss budget
 Gloss means any gradient or highlight. It is allowed only on: the active tab or pill, the primary button, the selected row, and the traffic lights. Everything else is flat. One soft window shadow is allowed per view. No glow, blur or `backdrop-filter`.
@@ -33,7 +44,7 @@ Gloss means any gradient or highlight. It is allowed only on: the active tab or 
 | hairline | #e6e8ea | row dividers |
 | lcd | #c5d0a8 / #1d2415 | 404 screen |
 
-## Tokens (dark, iPod video-era)
+## Tokens (dark theme, provisional)
 bg #000, list #000, surface #111, text #eeeeee, muted #8a8a8a, metal bar #444 to #1a1a1a, selection #3fa0ff to #0a5fd1.
 
 Text on the jelly gradient must pass WCAG AA at both the light and dark end; if white text fails on the light end, use dark text or a darker gradient. Accent colour (blue as above, or another) is an open question.
@@ -41,7 +52,6 @@ Text on the jelly gradient must pass WCAG AA at both the light and dark end; if 
 ## Type
 - Onest for headings and body (covers Ukrainian). Aqua-era headings are plain semibold, not wide display type.
 - JetBrains Mono for dates, tags, type labels and code.
-- VT323 for the LCD screen only; it must be checked for і ї є ґ, with JetBrains Mono as the fallback.
 - All fonts self-hosted; Cyrillic subset required.
 
 ## Craft rules: not generic, not vibe-coded
@@ -50,16 +60,16 @@ These are review criteria: a slice that breaks one is not done.
 ### Consistency
 - One spacing scale on a 4px base; no one-off pixel values. One radius scale (window 8px, pill full, row 0).
 - One icon system: a small flat set (about ten icons) or plain text labels. No emoji, no mixed icon libraries.
-- Each look stays in its screen from the table above; do not mix LCD, Cover Flow and Aqua chrome in one view.
+- Do not mix Aqua chrome and an iPod screen styles beyond what a single page's brief approves.
 
 ### Layout
 - Content first. Left-aligned, 65ch reading column. No centred hero over three feature cards.
-- Post lists are rows, never a grid of identical cards. Cover Flow is for the five "Start here" posts only.
+- Post lists are rows, never a grid of identical cards.
 - Home reads like a README: name, one honest bio line, five best posts with a one-line takeaway each.
 
 ### Honest content
 - No lorem ipsum, fake stats, fake testimonials or stock photos. Sample posts are real writing.
-- Cover art for Cover Flow is original (generated from typography or drawn), never borrowed artwork.
+- Cover art in the iPod screens is original (generated from typography or drawn), never borrowed artwork.
 - Every empty, error and 404 state is written and styled in the theme.
 - Ukrainian is written, not translated word for word; native review before publishing.
 

@@ -16,7 +16,7 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 - Bio line: "Frontend team lead, 8+ years, Lisbon (remote-friendly)". Availability: **not looking for a job**; the blog exists to share. Do not write "Open to roles".
 - Public links: LinkedIn, GitHub, contact email. **URLs are not provided yet**: ask, never invent them. No CV for now.
 - First post topics: leadership and hiring, performance, accessibility, postmortems and decisions.
-- Design: Mac OS X Aqua as the main look, with iPod-era screens (list rows, LCD, Cover Flow) for specific pages. Mapping, tokens and craft rules in `docs/design.md`. Replaced the earlier Hotline Miami pixel direction.
+- Design: Mac OS X Aqua as the main look, with three approved iPod classic 7G screens (main menu, list, Now Playing) for pages to be designed. Approved screens, tokens and craft rules in `docs/design.md`; mock in `docs/design-reference/`. Replaced the earlier Hotline Miami pixel direction.
 
 ## Tech stack
 - **Astro** (latest stable), TypeScript, content collections with typed frontmatter (Zod).
@@ -29,11 +29,11 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 - Ask before adding dependencies beyond this list.
 
 ## Visual direction
-- Aqua-era shell (pinstripes, window chrome, glossy pills) plus iPod-era screens, as mapped in `docs/design.md`. Homage only: no Apple logo, icons, wallpapers or Lucida Grande.
-- Light theme is Aqua; dark theme is the iPod video-era look. Default follows `prefers-color-scheme`, with a manual toggle.
+- Aqua-era shell (pinstripes, window chrome, glossy pills) plus the three approved iPod classic 7G screens; which page uses which is decided per page (`docs/design.md`). Homage only: no Apple logo, icons, wallpapers or Lucida Grande.
+- Light theme is Aqua; the dark theme look is still open. Default follows `prefers-color-scheme`, with a manual toggle.
 - Gloss is budgeted (active pill, primary button, selected row, traffic lights); everything else is flat.
-- Fonts: Onest, JetBrains Mono, VT323 for the LCD screen only. Cyrillic must be verified.
-- Original art only. Cover Flow covers are typographic or drawn, never borrowed.
+- Fonts: Onest and JetBrains Mono. Cyrillic must be verified.
+- Original art only. Covers in the iPod screens are typographic or drawn, never borrowed.
 - The site must not look generated. Follow "Craft rules" in `docs/design.md`. A UI slice that breaks them is not done.
 - Home reads like a README: name as H1, short bio, "Start here" list.
 - 65ch reading width, generous whitespace, high contrast.
