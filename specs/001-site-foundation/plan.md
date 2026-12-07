@@ -27,7 +27,7 @@ two tiny scripts: one sets the theme before first paint, one runs the theme togg
 
 **Performance Goals**: Lighthouse 95+ in all four categories on every page; CLS 0; no render-blocking third-party requests.
 
-**Constraints**: Zero third-party requests; client JS only for theme (see FR-013); weights 400, 600, 700 only; gloss only where `docs/design.md` allows it.
+**Constraints**: Zero third-party requests; narrow breakpoint is 600px; client JS only for theme (see FR-013); weights 400, 600, 700 only; gloss only where `docs/design.md` allows it.
 
 **Scale/Scope**: 6 page types, 2 languages, 12 pages, 2 themes. About 10 components.
 
@@ -87,6 +87,7 @@ package.json              # private, version 0.0.0
 .nvmrc                    # 22
 src/
 ├── config/site.ts        # name, bio, site URL, contact links (null until given)
+│   └── site-url.ts       # DEFAULT_SITE_URL and the pure resolveSiteUrl() helper
 ├── i18n/
 │   ├── locales.ts        # en, uk, default, labels, BCP-47 tags
 │   ├── routes.ts         # page key → path per locale
@@ -113,7 +114,7 @@ src/
 └── assets/fonts/         # woff2: Open Sans, Source Sans 3, JetBrains Mono (latin + cyrillic)
 scripts/
 ├── check-contrast.ts     # reads tokens.css, checks every text/background pair
-└── check-fonts.ts        # checks і ї є ґ in each shipped font file
+└── check-fonts.ts        # checks і ї є ґ against each font's declared Cyrillic range
 tests/
 ├── routes.test.ts        # every key has both languages; alternates are symmetric
 ├── switcher.test.ts      # missing translation returns the "no translation" state
@@ -129,7 +130,7 @@ Each slice reports real output for these checks. A check that did not run is rep
 1. `astro check` (types) and `astro build`.
 2. `node --test tests/` for route, switcher and string-key tests.
 3. `scripts/check-contrast.ts`: every pair in both themes meets AA (SC-005).
-4. `scripts/check-fonts.ts`: all four Ukrainian letters exist in every shipped font (spec User Story 2).
+4. `scripts/check-fonts.ts`: і ї є ґ are inside the declared Cyrillic range of every shipped font. A browser check in the US2 slice confirms the real glyphs (spec User Story 2).
 5. Browser checks with the Chrome tools: Lighthouse on all 6 page types in both languages (SC-001), CLS (SC-002), keyboard walk (SC-003), screenshots at 375, 768 and 1280px in light and dark, en and uk (SC-008), 320px and 200% zoom (SC-006).
 6. Network check: zero third-party requests (SC-007).
 7. Run `web-design-guidelines` on the finished UI, and walk the craft rules in `docs/design.md`.
@@ -154,7 +155,7 @@ Decisions for you, none needed to start:
 - **R1: language-aware 404 on Vercel.** Static hosting serves one `404.html`. A `/uk/404` page needs a Vercel rule. I will confirm this in feature 006. Fallback: the English 404 links to Ukrainian.
 - **R2: Astro 7 and TypeScript 7 are new.** Pin exact versions. Run `astro check` early.
 - **R3: Rust compiler is strict about HTML.** Write valid, closed markup. `astro build` will catch errors.
-- **R4: font files.** Variable woff2 files from Fontsource must include Cyrillic and cover weights 400 to 700. `check-fonts.ts` verifies this before the files are committed.
+- **R4: font files.** Variable woff2 files from Fontsource must include Cyrillic and cover weights 400 to 700. `check-fonts.ts` and the browser check in the US2 slice verify this.
 - **R5: gloss budget creep.** Gradients allowed on four things only. The review gate checks this.
 
 ## Complexity Tracking

@@ -22,7 +22,7 @@ All items are resolved. Astro facts come from the `astro-docs` MCP server, check
 - **Rationale**: Astro hashes the files, adds preload hints, and generates metric-based fallbacks. The docs warn against `public/` because it duplicates files. The weight range keeps the file count small (constitution: weights 400, 600, 700).
 - **Source of files**: copy the woff2 files once from the `@fontsource-variable/open-sans`, `source-sans-3` and `jetbrains-mono` packages (all OFL-1.1). Use `npm pack` in a scratch directory. These packages are not project dependencies. Keep each license file in `src/assets/fonts/licenses/`.
 - **Alternatives**: `fontProviders.fontsource()` or Google at build time. Rejected: the build then needs the network and the files come from a third party at build time. The `npm` provider. Rejected: it would add the Fontsource packages as dependencies.
-- **Check**: `scripts/check-fonts.ts` confirms і, ї, є and ґ in every file before commit.
+- **Check**: `scripts/check-fonts.ts` confirms і, ї, є and ґ lie inside each family's declared Cyrillic `unicode-range` (saved in `unicode-ranges.json`). It does not parse woff2 files, because that needs a font-parsing package. A browser check in the US2 slice confirms the real glyphs by comparing rendered widths with the fallback font.
 
 ## R-04: Theme without a flash
 
@@ -46,7 +46,7 @@ All items are resolved. Astro facts come from the `astro-docs` MCP server, check
 
 ## R-07: Site URL and canonical
 
-- **Decision**: `src/config/site.ts` reads `PUBLIC_SITE_URL` (default `http://localhost:4321`). `astro.config.mjs` reads the same variable for `site`.
+- **Decision**: `src/config/site-url.ts` holds the default (`http://localhost:4321`) and the pure helper `resolveSiteUrl()`. Both `astro.config.mjs` and `src/config/site.ts` call it with `PUBLIC_SITE_URL`. The rule and default live in this one file.
 - **Rationale**: the domain is not chosen. The spec requires one config value. Canonical and hreflang need an absolute URL.
 - **Open**: the production domain. Needed before the first deploy (feature 006). Not invented.
 

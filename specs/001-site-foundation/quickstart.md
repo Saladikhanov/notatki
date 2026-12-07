@@ -12,7 +12,7 @@ Run these checks after the implementation slices. The expected result is listed 
 
 ```sh
 npm run check     # astro check — expect 0 errors
-npm run build     # astro build — expect 12 pages and a 404 for each language
+npm run build     # astro build — expect 12 pages, including one 404 per language
 ```
 
 ## 2. Unit tests and scripts
@@ -23,7 +23,7 @@ npx tsx scripts/check-contrast.ts   # or node scripts/check-contrast.ts
 node scripts/check-fonts.ts
 ```
 
-Expect: all tests pass; every contrast pair meets AA in both themes; і ї є ґ present in every font file.
+Expect: all tests pass; every contrast pair meets AA in both themes; і ї є ґ lie inside each font's Cyrillic range. The browser check in the US2 slice confirms the real glyphs.
 
 ## 3. Run the site
 

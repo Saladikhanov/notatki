@@ -31,7 +31,7 @@ A visitor opens any page and sees the Notatki shell: pinstripe ground, window ch
 **Acceptance Scenarios**:
 
 1. **Given** a visitor on any page, **When** the page loads, **Then** the shell (chrome, navigation, content area, footer) appears with no layout shift.
-2. **Given** a viewport narrower than about 600px, **When** a page loads, **Then** the Aqua window goes full-bleed with no horizontal scrolling.
+2. **Given** a viewport narrower than 600px, **When** a page loads, **Then** the Aqua window goes full-bleed with no horizontal scrolling.
 3. **Given** a page with prose, **When** it renders, **Then** the reading column is no wider than 65ch and text meets high contrast.
 4. **Given** decorative chrome such as traffic lights, **When** a screen reader or keyboard user navigates, **Then** the chrome is skipped and never receives focus.
 
@@ -109,7 +109,7 @@ A recruiter sees the bio line and the footer on every page. The LinkedIn, GitHub
 
 - A visitor opens an address that does not exist: a written, themed 404 page appears in the language implied by the address, with a way home.
 - A visitor has JavaScript disabled: pages stay fully readable and navigable; the theme follows the system setting and the toggle is hidden.
-- A visitor's saved theme or language preference is invalid or missing: the system setting and the page's own language are used.
+- A visitor's saved theme is invalid or missing: the system setting is used. The site stores no language preference; the address sets the language.
 - Very long words or titles, in either language: text wraps and never overflows its container.
 - Print: not designed in this slice; text prints legibly and chrome is not required.
 - A font fails to load: the fallback font keeps layout stable and text readable.
@@ -120,7 +120,7 @@ A recruiter sees the bio line and the footer on every page. The LinkedIn, GitHub
 
 - **FR-001**: The site MUST provide a shared shell on every page: pinstripe ground, window chrome with decorative traffic lights hidden from assistive tech, navigation, content area, bio line and footer.
 - **FR-001a**: This slice MUST ship, in both languages, these pages: home, posts list, guides list, about, tags index, and 404. Each section page holds a short, honest "coming soon" note that says what the page will contain. The navigation links to all of them.
-- **FR-002**: The shell MUST be responsive from 320px to wide desktop; below about 600px the window goes full-bleed.
+- **FR-002**: The shell MUST be responsive from 320px to wide desktop; below 600px the window goes full-bleed.
 - **FR-003**: Design tokens (colour, spacing on a 4px base, radius, type, motion) MUST be defined once and used everywhere; no one-off pixel values.
 - **FR-004**: Both the light Aqua theme and the dark graphite theme from `docs/design.md` MUST be provided, with every text and background pair meeting WCAG AA.
 - **FR-005**: The theme MUST default to the system setting, offer a persistent manual toggle, and never flash the wrong theme on load.
@@ -133,7 +133,7 @@ A recruiter sees the bio line and the footer on every page. The LinkedIn, GitHub
 - **FR-010**: A language switcher MUST be on every page, go to the equivalent page in the other language, and say so clearly when no translation exists.
 - **FR-011**: The shell MUST include a skip link, a visible focus ring of at least 3px in both themes, keyboard operation for all controls, targets of at least 44px, and no dependence on hover.
 - **FR-012**: Motion MUST be limited to state changes of at most 150ms and MUST be removed under a reduced-motion preference.
-- **FR-013**: Pages MUST send no client JavaScript beyond what the theme toggle and language switcher need, and MUST include no analytics or trackers.
+- **FR-013**: Pages MUST send no client JavaScript beyond what theme handling needs, and MUST include no analytics or trackers.
 - **FR-014**: The site MUST include written, themed 404 pages in both languages.
 - **FR-015**: The bio line MUST read "Frontend team lead, 8+ years, Lisbon (remote-friendly)" in English, with a natural Ukrainian version; availability copy MUST NOT claim openness to roles.
 - **FR-016**: LinkedIn, GitHub and email links MUST NOT be invented; they are included only when the owner provides them.
