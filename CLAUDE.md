@@ -71,10 +71,9 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 - Planned features, in order: 001 site foundation (tokens, fonts, layout, en/uk routing), 002 post pipeline (MDX, Shiki, sample posts), 003 home, about and tags, 004 search and command palette, 005 comments, RSS, OG and SEO, 006 CI and Vercel deploy.
 
 ## Skills and docs
-- Project skills in `.claude/skills/`: the `speckit-*` set, `frontend-design`, `web-design-guidelines`, `vercel-react-best-practices`.
+- Project skills in `.claude/skills/`: the `speckit-*` set, `frontend-design`, `web-design-guidelines`.
 - Before writing Astro code, look up the current API with the `astro-docs` MCP server (`.mcp.json`) instead of relying on memory.
 - Plan UI before building it and use `frontend-design`. After building or changing UI, audit it with `web-design-guidelines` (a11y and UX).
-- `vercel-react-best-practices` applies only to the React islands (command palette, live demos); Astro pages ship no React.
 - Copy conflict: `web-design-guidelines` asks for Title Case headings and buttons. Our copy is sentence case and bilingual (en/uk); ignore that rule.
 - Cyrillic: any font must cover і, ї, є, ґ; check before adopting it.
 - Send only documentation queries to `astro-docs`; never personal data.
