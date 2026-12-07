@@ -16,7 +16,7 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 - Bio line: "Frontend team lead, 8+ years, Lisbon (remote-friendly)". Availability: **not looking for a job**; the blog exists to share. Do not write "Open to roles".
 - Public links: LinkedIn, GitHub, contact email. **URLs are not provided yet**: ask, never invent them. No CV for now.
 - First post topics: leadership and hiring, performance, accessibility, postmortems and decisions.
-- Design: Hotline Miami pixel look, palette B, Press Start 2P + Onest + JetBrains Mono. Details in `docs/design.md`.
+- Design: Mac OS X Aqua as the main look, with iPod-era screens (list rows, LCD, Cover Flow) for specific pages. Mapping, tokens and craft rules in `docs/design.md`. Replaced the earlier Hotline Miami pixel direction.
 
 ## Tech stack
 - **Astro** (latest stable), TypeScript, content collections with typed frontmatter (Zod).
@@ -29,14 +29,15 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 - Ask before adding dependencies beyond this list.
 
 ## Visual direction
-- Dark by default, light variant via `prefers-color-scheme` plus a manual toggle. Tokens in `docs/design.md`.
-- Pixel fonts only for short headings; body stays Onest. Monospace for nav, tags, dates, metadata.
-- Neon is an accent: never neon text on the light theme.
-- Original art only. Do not use the Hotline Miami artwork.
-- The site must not look generated. Follow "Craft rules" in `docs/design.md` (neon budget, one pixel grid, no glow or gradients, rows not card grids, real content). A UI slice that breaks them is not done.
+- Aqua-era shell (pinstripes, window chrome, glossy pills) plus iPod-era screens, as mapped in `docs/design.md`. Homage only: no Apple logo, icons, wallpapers or Lucida Grande.
+- Light theme is Aqua; dark theme is the iPod video-era look. Default follows `prefers-color-scheme`, with a manual toggle.
+- Gloss is budgeted (active pill, primary button, selected row, traffic lights); everything else is flat.
+- Fonts: Onest, JetBrains Mono, VT323 for the LCD screen only. Cyrillic must be verified.
+- Original art only. Cover Flow covers are typographic or drawn, never borrowed.
+- The site must not look generated. Follow "Craft rules" in `docs/design.md`. A UI slice that breaks them is not done.
 - Home reads like a README: name as H1, short bio, "Start here" list.
 - 65ch reading width, generous whitespace, high contrast.
-- Avoid: fake terminal green text, parallax, particles, heavy hero animation, cluttered sidebars.
+- Avoid: parallax, particles, heavy hero animation, cluttered sidebars, fake controls.
 
 ## Pages (each in en and uk)
 - `/` Home: intro, availability line, "Start here" (5 best posts), latest posts.
@@ -90,3 +91,4 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 - LinkedIn URL, GitHub URL and contact email.
 - Domain.
 - Whether to add a CV later.
+- Accent colour (blue by default) and the final screen-to-look mapping.
