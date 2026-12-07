@@ -25,6 +25,8 @@ const ownPath = pathFor(pageKey, locale, routes);
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title>
 <meta name="description" content={description} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="theme-color" content="#ececec" />
 {isNotFound && <meta name="robots" content="noindex" />}
 {!isNotFound && ownPath && <link rel="canonical" href={absolute(ownPath)} />}
 {

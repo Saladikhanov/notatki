@@ -39,12 +39,20 @@ h3 {
   font-size: var(--text-xl);
 }
 
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
 p {
   margin: 0 0 var(--space-4);
 }
 
 a {
   color: var(--c-link);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 /* Reading column */

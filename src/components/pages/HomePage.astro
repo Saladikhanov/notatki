@@ -1,0 +1,17 @@
+---
+import type { Locale } from '../../i18n/locales.ts';
+import { site } from '../../config/site.ts';
+import { t } from '../../i18n/utils.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<h1 translate="no">{site.name}</h1>
+<p class="lead">{site.bio[locale]}</p>
+<p>{t(locale, 'home.intro1')}</p>
+<p>{t(locale, 'home.intro2')}</p>
+<p class="note">{t(locale, 'home.soon')}</p>

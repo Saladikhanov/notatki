@@ -39,7 +39,7 @@ Gloss means any gradient or highlight. It is allowed only on: the active tab or 
 | window | #ececec | chrome |
 | surface | #ffffff | lists, article |
 | text | #1d1d1f | body |
-| muted | #6b6b70 | metadata |
+| muted | #5f5f64 | metadata (was #6b6b70: 4.49:1 on the window colour failed AA) |
 | link | #1a56b8 | links on white |
 | jelly | #8fc3ff to #1e72e0 | active pill, primary button, selected row |
 | hairline | #e6e8ea | row dividers |

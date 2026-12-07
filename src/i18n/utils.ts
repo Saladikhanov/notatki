@@ -31,3 +31,12 @@ export function switcherState(key: PageKey, locale: Locale, table: RouteTable = 
   const target = otherLocale(locale);
   return { kind: 'link', href, lang: localeInfo[target].tag, label: localeInfo[target].label };
 }
+
+// Page title and description from the UI strings. Section pages share one pattern.
+export function pageMeta(key: PageKey, locale: Locale): { title: string; description: string } {
+  const name = t(locale, 'site.name');
+  if (key === 'home') return { title: t(locale, 'home.title'), description: t(locale, 'home.description') };
+  const title = t(locale, `${key}.title` as UiKey);
+  const description = t(locale, `${key}.description` as UiKey);
+  return { title: `${title} | ${name}`, description };
+}

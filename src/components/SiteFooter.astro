@@ -1,0 +1,17 @@
+---
+import type { Locale } from '../i18n/locales.ts';
+import { site } from '../config/site.ts';
+import { t } from '../i18n/utils.ts';
+
+interface Props {
+  locale: Locale;
+  showBio?: boolean;
+}
+
+const { locale, showBio = true } = Astro.props;
+---
+
+<footer class="footer">
+  {showBio && <p>{site.bio[locale]}</p>}
+  <p>{t(locale, 'footer.noTrackers')} {t(locale, 'footer.fontsSelfHosted')} {t(locale, 'footer.builtWith')}</p>
+</footer>

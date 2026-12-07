@@ -1,0 +1,15 @@
+---
+import type { Locale } from '../../i18n/locales.ts';
+import { t } from '../../i18n/utils.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<h1>{t(locale, 'about.title')}</h1>
+<p>{t(locale, 'about.p1')}</p>
+<p>{t(locale, 'about.p2')}</p>
+<p>{t(locale, 'about.p3')}</p>

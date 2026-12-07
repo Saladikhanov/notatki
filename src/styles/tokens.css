@@ -59,11 +59,22 @@
   --c-window: #ececec;
   --c-surface: #ffffff;
   --c-text: #1d1d1f;
-  --c-muted: #6b6b70;
+  --c-muted: #5f5f64;
   --c-link: #1a56b8;
   --c-hairline: #e6e8ea;
   --c-jelly-top: #8fc3ff;
   --c-jelly-bottom: #1e72e0;
+  /* Jelly for elements that carry white text (active pill, primary button).
+     Every stop keeps white text at 4.5:1 or better (4.58 to 8.23). */
+  --jelly-a: #2a74d8;
+  --jelly-b: #1456b8;
+  --jelly-c: #1a62c8;
+  --jelly-edge: #0f4aa6;
+  --jelly-text-shadow: #0a3d85;
+  --c-chrome: #d9d9dc;
+  --c-chrome-border: #b4b4b9;
+  --c-hover: #dcdcdf;
+  --shadow-window: 0 10px 30px rgb(0 0 0 / 0.3), 0 0 0 1px #77777c;
   /* Focus colour. Measured contrast: 6.44 on surface #ffffff, 5.45 on window #ececec,
      4.79 on pinstripe #dedede. All pass the 3:1 minimum for UI parts. */
   --c-focus: #0a58ca;

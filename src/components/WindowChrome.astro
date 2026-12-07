@@ -1,0 +1,15 @@
+---
+import type { Locale } from '../i18n/locales.ts';
+import { localizedPath, t } from '../i18n/utils.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<div class="titlebar">
+  <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+  <a class="titlebar__name" href={localizedPath('home', locale)} translate="no">{t(locale, 'site.name')}</a>
+</div>
