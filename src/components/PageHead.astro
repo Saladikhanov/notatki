@@ -4,6 +4,7 @@ import type { Locale } from '../i18n/locales.ts';
 import { localeInfo, locales } from '../i18n/locales.ts';
 import type { PageKey } from '../i18n/routes.ts';
 import { pathFor, routes } from '../i18n/routes.ts';
+import themeInit from '../scripts/theme-init.js?raw';
 import '../styles/tokens.css';
 import '../styles/base.css';
 
@@ -22,11 +23,14 @@ const ownPath = pathFor(pageKey, locale, routes);
 ---
 
 <meta charset="utf-8" />
+<script is:inline set:html={themeInit} />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<meta name="theme-color" content="#ececec" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#ececec" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#3a3a3c" media="(prefers-color-scheme: dark)" />
 {isNotFound && <meta name="robots" content="noindex" />}
 {!isNotFound && ownPath && <link rel="canonical" href={absolute(ownPath)} />}
 {

@@ -1,0 +1,51 @@
+---
+/*
+  UI brief (US3): the theme toggle is two pills, Light and Dark, in the nav bar.
+  The active one is jelly (aria-pressed), the other is flat. It has no icons and no third
+  "system" option: the page follows the system until the visitor chooses.
+  States:
+  - Hidden without JavaScript (the hidden attribute stays; the theme follows the system).
+  - Pressed (jelly), not pressed (flat), hover (flat tint), focus (3px ring, US4).
+  - A saved choice wins over the system setting; an invalid saved value counts as none.
+  Hierarchy: quieter than the nav. It sits at the right of the bar and wraps below on phones.
+*/
+import type { Locale } from '../i18n/locales.ts';
+import { t } from '../i18n/utils.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<div class="theme" role="group" aria-label={t(locale, 'theme.label')} data-theme-toggle hidden>
+  <button type="button" class="pill" data-theme-choice="light" aria-pressed="false">{t(locale, 'theme.light')}</button>
+  <button type="button" class="pill" data-theme-choice="dark" aria-pressed="false">{t(locale, 'theme.dark')}</button>
+</div>
+
+<script>
+  const root = document.documentElement;
+  const group = document.querySelector<HTMLElement>('[data-theme-toggle]');
+  const dark = matchMedia('(prefers-color-scheme: dark)');
+
+  const effective = () => root.dataset.theme || (dark.matches ? 'dark' : 'light');
+  const sync = () => {
+    group?.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeChoice === effective())));
+  };
+
+  if (group) {
+    group.hidden = false;
+    sync();
+    group.addEventListener('click', (e) => {
+      const choice = (e.target as HTMLElement).closest('button')?.dataset.themeChoice;
+      if (choice !== 'light' && choice !== 'dark') return;
+      root.dataset.theme = choice;
+      try {
+        localStorage.setItem('theme', choice);
+      } catch {}
+      sync();
+    });
+    dark.addEventListener('change', sync);
+  }
+</script>

@@ -123,22 +123,41 @@ body {
   align-items: center;
   min-height: var(--target-min);
   padding: 0 var(--space-4);
+  border: var(--hairline-width) solid transparent;
   border-radius: var(--radius-pill);
   color: var(--c-text);
   font-weight: var(--weight-semibold);
   text-decoration: none;
 }
 
+button.pill {
+  background: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
 .pill:hover {
   background: var(--c-hover);
 }
 
-/* The one glossy pill: the current page */
-.pill[aria-current='page'] {
+/* The glossy pill: the current page, or the pressed theme button */
+.pill[aria-current='page'],
+.pill[aria-pressed='true'] {
   color: #fff;
-  border: var(--hairline-width) solid var(--jelly-edge);
+  border-color: var(--jelly-edge);
   background: var(--gradient-jelly);
   text-shadow: 0 -1px var(--jelly-text-shadow);
+}
+
+.theme {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.theme[hidden] {
+  display: none;
 }
 
 .tools {

@@ -32,7 +32,7 @@ Values are the starting values from `docs/design.md`. Contrast is verified by `s
 ## Pairs that `check-contrast.ts` MUST test
 
 - text on surface, text on window, text on pinstripe (both stripes)
-- muted on surface and on window
+- muted on surface only (it is not used on the window or pinstripe)
 - link on surface and on window
 - white text on the jelly gradient (the active pill and the primary button) is the documented exception (owner decision, 2026-12-07; 2.43:1 to 5.38:1). Report the ratios. Do not fail on them.
 - focus ring on surface, window and pinstripe

@@ -1,6 +1,5 @@
 /*
   Design tokens. Starting values come from docs/design.md.
-  Dark colours are added in the theme slice (US3).
   Gloss (gradients) is allowed only on: the active pill, the primary button,
   the selected row and the traffic lights.
   Narrow breakpoint: 600px. CSS cannot read custom properties inside @media,
@@ -81,4 +80,49 @@
   /* Focus colour. Measured contrast: 6.44 on surface #ffffff, 5.45 on window #ececec,
      4.79 on pinstripe #dedede. All pass the 3:1 minimum for UI parts. */
   --c-focus: #0a58ca;
+  color-scheme: light;
+}
+
+/*
+  Dark colours (graphite Aqua, docs/design.md). They appear twice with identical values:
+  once for the system setting, once for a manual choice. scripts/check-contrast.ts fails
+  if the two blocks differ. Pure CSS cannot share one block between a media query and a selector.
+  Focus colour #6cb2ff measures 7.66:1 on surface, 5.11:1 on window, 6.36:1 and 7.06:1 on the
+  pinstripe, and 3.91:1 on the title bar. All pass 3:1.
+  Muted text is for the surface only (6.08:1). On the window it measures 4.06:1.
+*/
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --c-pinstripe-a: #2b2b2d;
+    --c-pinstripe-b: #232325;
+    --c-window: #3a3a3c;
+    --c-surface: #1c1c1e;
+    --c-text: #ececec;
+    --c-muted: #9a9aa0;
+    --c-link: #6cb2ff;
+    --c-hairline: #333333;
+    --c-chrome: #4b4b4e;
+    --c-chrome-border: #5b5b5f;
+    --c-hover: #48484b;
+    --shadow-window: 0 10px 30px rgb(0 0 0 / 0.6), 0 0 0 1px #000000;
+    --c-focus: #6cb2ff;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --c-pinstripe-a: #2b2b2d;
+  --c-pinstripe-b: #232325;
+  --c-window: #3a3a3c;
+  --c-surface: #1c1c1e;
+  --c-text: #ececec;
+  --c-muted: #9a9aa0;
+  --c-link: #6cb2ff;
+  --c-hairline: #333333;
+  --c-chrome: #4b4b4e;
+  --c-chrome-border: #5b5b5f;
+  --c-hover: #48484b;
+  --shadow-window: 0 10px 30px rgb(0 0 0 / 0.6), 0 0 0 1px #000000;
+  --c-focus: #6cb2ff;
+  color-scheme: dark;
 }

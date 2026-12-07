@@ -1,0 +1,100 @@
+// Checks WCAG contrast of every text and background pair in both themes.
+// Run: node scripts/check-contrast.ts
+// - Normal text needs 4.5:1. UI parts (focus ring) need 3:1.
+// - White text on the jelly gradient is the documented exception (constitution v1.3.0, FR-004):
+//   it is reported, and it does not fail the run.
+// - The two dark blocks in tokens.css must have identical values.
+import { readFileSync } from 'node:fs';
+
+const css = readFileSync(new URL('../src/styles/tokens.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+
+// Return the text between the braces that follow `header`, matching nested braces.
+function block(source: string, header: string): string {
+  const start = source.indexOf(header);
+  if (start === -1) throw new Error(`Block not found: ${header}`);
+  const open = source.indexOf('{', start);
+  let depth = 0;
+  for (let i = open; i < source.length; i++) {
+    if (source[i] === '{') depth++;
+    if (source[i] === '}') depth--;
+    if (depth === 0) return source.slice(open + 1, i);
+  }
+  throw new Error(`Unclosed block: ${header}`);
+}
+
+function tokens(body: string): Record<string, string> {
+  const result: Record<string, string> = {};
+  for (const match of body.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) result[match[1]] = match[2].trim();
+  return result;
+}
+
+const light = tokens(block(css, ':root {'));
+const darkMedia = tokens(block(block(css, '@media (prefers-color-scheme: dark)'), ':root:not('));
+const darkManual = tokens(block(css, ":root[data-theme='dark']"));
+const dark = { ...light, ...darkManual };
+
+const failures: string[] = [];
+
+// The two dark blocks must match.
+for (const key of new Set([...Object.keys(darkMedia), ...Object.keys(darkManual)])) {
+  if (darkMedia[key] !== darkManual[key]) {
+    failures.push(`Dark blocks differ for ${key}: media="${darkMedia[key]}" manual="${darkManual[key]}"`);
+  }
+}
+
+function channel(v: number): number {
+  const c = v / 255;
+  return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+}
+function luminance(hex: string): number {
+  const h = hex.replace('#', '');
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+}
+function ratio(a: string, b: string): number {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+type Pair = { fg: string; bg: string; min: number; label: string };
+const text = 4.5;
+const ui = 3;
+const pairs: Pair[] = [
+  { fg: '--c-text', bg: '--c-surface', min: text, label: 'text on surface' },
+  { fg: '--c-text', bg: '--c-window', min: text, label: 'text on window' },
+  { fg: '--c-text', bg: '--c-pinstripe-a', min: text, label: 'text on pinstripe a' },
+  { fg: '--c-text', bg: '--c-pinstripe-b', min: text, label: 'text on pinstripe b' },
+  { fg: '--c-text', bg: '--c-chrome', min: text, label: 'text on title bar' },
+  { fg: '--c-text', bg: '--c-hover', min: text, label: 'text on hovered pill' },
+  { fg: '--c-muted', bg: '--c-surface', min: text, label: 'muted on surface (use on surface only)' },
+  { fg: '--c-link', bg: '--c-surface', min: text, label: 'link on surface' },
+  { fg: '--c-link', bg: '--c-window', min: text, label: 'link on window' },
+  { fg: '--c-focus', bg: '--c-surface', min: ui, label: 'focus ring on surface' },
+  { fg: '--c-focus', bg: '--c-window', min: ui, label: 'focus ring on window' },
+  { fg: '--c-focus', bg: '--c-pinstripe-a', min: ui, label: 'focus ring on pinstripe a' },
+  { fg: '--c-focus', bg: '--c-pinstripe-b', min: ui, label: 'focus ring on pinstripe b' },
+  { fg: '--c-focus', bg: '--c-chrome', min: ui, label: 'focus ring on title bar' },
+];
+
+for (const [name, theme] of [['light', light], ['dark', dark]] as const) {
+  console.log(`\n${name} theme`);
+  for (const p of pairs) {
+    const r = ratio(theme[p.fg], theme[p.bg]);
+    const ok = r >= p.min;
+    console.log(`  ${ok ? 'pass' : 'FAIL'}  ${r.toFixed(2).padStart(5)}:1  (needs ${p.min})  ${p.label}  ${theme[p.fg]} on ${theme[p.bg]}`);
+    if (!ok) failures.push(`${name}: ${p.label} is ${r.toFixed(2)}:1, needs ${p.min}`);
+  }
+}
+
+// Documented exception: white text on each jelly stop. Reported, never failing.
+console.log('\nDocumented exception: white text on the jelly gradient (same in both themes)');
+for (const stop of ['--jelly-1', '--jelly-2', '--jelly-3', '--jelly-4']) {
+  const r = ratio('#ffffff', light[stop]);
+  console.log(`  info  ${r.toFixed(2).padStart(5)}:1  white on ${stop} ${light[stop]}${r >= text ? '' : '  (below AA, accepted)'}`);
+}
+
+if (failures.length > 0) {
+  console.error('\nFAILED:\n' + failures.join('\n'));
+  process.exit(1);
+}
+console.log('\nOK: all pairs pass except the documented jelly exception. Dark blocks match.');
