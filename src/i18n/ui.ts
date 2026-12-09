@@ -116,7 +116,8 @@ const uk: Record<UiKey, string> = {
   'about.sec.contact': 'Контакти',
   'ipod.label': 'iPod: про автора',
   'ipod.wheel': 'Клікове колесо',
-  'ipod.menu': 'Меню',
+  // The word printed on the hardware. It stays English in both languages (owner decision, 2026-12-09).
+  'ipod.menu': 'Menu',
   'ipod.select': 'Вибрати',
   'ipod.tour': 'Автоматичний показ',
   'ipod.prev': 'Назад по списку',
