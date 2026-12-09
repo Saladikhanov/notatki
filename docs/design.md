@@ -30,7 +30,7 @@ Shared details:
 - The selected-row gradient is gloss and uses the gloss budget. Owner decision 2026-12-09: the approved gradient stays, and white text on it joins the contrast exception below, with the same label rules (semibold, 16px or larger, dark text shadow).
 
 ## Gloss budget
-Gloss means any gradient or highlight. It is allowed only on: the active tab or pill, the primary button, the selected row, the traffic lights and, from 2026-12-09, the iPod hardware on the About page (body, screen bezel, wheel and centre button: gradients, inset highlights and shading) and, from 2026-12-09, the LCD pixel grid over every menu cover (see the exception below). Everything else is flat. One soft window shadow is allowed per view, plus one soft drop shadow under the iPod on the About page. No glow, blur or `backdrop-filter`.
+Gloss means any gradient or highlight. It is allowed only on: the active tab or pill, the primary button, the selected row, the traffic lights and, from 2026-12-09, the iPod hardware on the About and 404 pages (body, screen bezel, wheel and centre button: gradients, inset highlights and shading) and, from 2026-12-09, the LCD pixel grid over every menu cover (see the exception below). Everything else is flat. One soft window shadow is allowed per view, plus one soft drop shadow under the iPod on the About page. No glow, blur or `backdrop-filter`.
 
 ## Tokens (light, starting values; verify contrast before use)
 | Token | Value | Use |

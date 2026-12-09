@@ -32,9 +32,24 @@ Run on 2026-12-09 against `astro preview` (the built `dist/`), with Chrome throu
 
 ## Not run
 
-- Real iPhone and real touch drag (the owner reported liking the result on a real iPhone; no details recorded).
+- Real iPhone and real touch drag: the owner confirmed on 2026-12-09 that the drag on the click wheel works on a real phone. Still unrecorded: that a drag outside the ring scrolls the page, and the rest of the phone checks.
 - A real missing audio file; JavaScript switched off in a browser.
-- Lighthouse for the other four combinations (en light desktop and mobile, uk dark mobile, uk light desktop).
-- Screenshots of Now Playing, the reading screen and the links screen; the craft-rules walkthrough and the `web-design-guidelines` audit (T041).
 - Reduced motion, a real screen reader, landscape phone.
 - Facts confirmed by the author (T042); native Ukrainian review (T066).
+
+## Lighthouse, all combinations (2026-12-09)
+
+Accessibility, best practices, SEO and agentic browsing: 100 on `/about/` and `/uk/about/`, light and dark, desktop and mobile (8 of 8; performance is not covered by this tool). `check-contrast.ts` and `check-fonts.ts` pass.
+
+## Music, screenshots and audit (2026-12-09, T055 and T041)
+
+- **Script size:** the About script is 5,380 bytes gzip (limit 8 KB). The page makes 0 requests to other origins; the external URLs in the HTML are links only.
+- **No sound before a press:** 0 audio requests on load and while stepping through the menu; one request (`dawn-faded.m4a`) after the second Select.
+- **CLS with Now Playing open:** 0.0002 in one measured run, from the screen title changing width (`.ipod__title`, 204 to 254 px, same height) when the screen changes. The clicks were scripted, so Chrome did not mark them as user input. The value is far below the 0.1 limit, but it is not exactly 0 as T055 asks. Not fixed.
+- **Screenshots:** `us7-playing-{en,uk}-{light,dark}-1280.png` (Now Playing, four combinations), `us3-reading-uk-light-1280.png`, `us3-links-uk-light-1280.png`. Earlier: `final-about-*` at 375, 768 and 1280, both themes and languages. The Now Playing header stays "Now Playing" in Ukrainian (`ipod.now` in `src/i18n/ui.ts`).
+- **Audit against `web-design-guidelines` (iPod CSS, element, components), by grep and reading:** no `transition: all`; the two transitions are listed properties and are covered by one `prefers-reduced-motion` block; `outline: none` appears once, on the wheel wedges, with an inset ring replacement under `:focus-visible`; `touch-action: manipulation` and `user-select: none` set on the controls; the status line is `role="status"`; images have width and height and `alt=""` (decorative); no straight quotes or three-dot ellipses in the iPod strings. Title Case rule ignored on purpose. No `tabular-nums`, but time and counters use the monospace face.
+- **Craft rules walkthrough:** one icon system (the wheel glyphs), no emoji, original covers (the one borrowed album cover is the documented exception, T062), skip link and 3 px focus ring present, theme follows the system, no sideways scroll at 320 px. Gloss rule in `CLAUDE.md` and `docs/design.md` now names the About and 404 pages.
+
+## Still not run (T040 stays open)
+
+Real screen reader, reduced motion in a browser, landscape phone, a real missing audio file, JavaScript switched off in a browser, facts confirmed by the author (T042), native Ukrainian review (T066, accepted by the owner as deferred).
