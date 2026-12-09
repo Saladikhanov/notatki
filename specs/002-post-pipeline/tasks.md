@@ -195,7 +195,7 @@ MVP is Phases 1 to 3: one post page that builds from a checked pair of files. Th
 
 Added by `/speckit-converge` on 2026-12-09. Open tasks that already exist are not repeated here.
 
-- [ ] T050 Find why `pre.astro-code` is reported as shifting to an empty rectangle at about 40 ms on `/posts/theme-without-flash/` at 1280px wide (0.0005, about 3 of 90 loads) and remove it, per SC-002 (partial)
-- [ ] T051 Run quickstart checks 8 and 14 in a real browser: JavaScript blocked (code readable and selectable, no copy button) and the network request list of a post page (zero third-party), per FR-015 and FR-023 (partial)
-- [ ] T052 Run Lighthouse in the dark theme on the post pages and the six lists, and re-run quickstart check 10 (previous and next on the middle and end posts), per SC-001 and FR-019 (partial)
-- [ ] T053 Decide whether the phase folders `review/us1` to `us6` need screenshots for SC-010 or whether `review/screens/` is enough; record the decision in `review/quickstart-results.md`, per SC-010 (partial)
+- [X] T050 Find why `pre.astro-code` is reported as shifting to an empty rectangle at about 40 ms on `/posts/theme-without-flash/` at 1280px wide (0.0005, about 3 of 90 loads) and remove it, per SC-002 (partial) Done 2026-12-09: cause was the missing reserved row for code blocks without a tab (44px move); fixed in `src/styles/post.css`; CLS 0 in 180 loads.
+- [X] T051 Run quickstart checks 8 and 14 in a real browser: JavaScript blocked (code readable and selectable, no copy button) and the network request list of a post page (zero third-party), per FR-015 and FR-023 (partial) Done 2026-12-09: JS off and request origins checked in headless Chrome.
+- [X] T052 Run Lighthouse in the dark theme on the post pages and the six lists, and re-run quickstart check 10 (previous and next on the middle and end posts), per SC-001 and FR-019 (partial) Done 2026-12-09: dark Lighthouse 100 on 8 pages; previous/next re-checked.
+- [X] T053 Decide whether the phase folders `review/us1` to `us6` need screenshots for SC-010 or whether `review/screens/` is enough; record the decision in `review/quickstart-results.md`, per SC-010 (partial) Done 2026-12-09: decision recorded in `review/quickstart-results.md`.

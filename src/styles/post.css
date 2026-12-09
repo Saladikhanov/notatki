@@ -221,6 +221,14 @@ html.js .code__title {
   grid-column: 1;
 }
 
+/* A block without a file-name tab has nothing in the first row, so reserve the button's height there
+   too; otherwise the block moves down by one target when the script adds the button. */
+html.js .post__body figure.code:not(:has(> .code__title))::before {
+  content: '';
+  grid-column: 1;
+  block-size: var(--target-min);
+}
+
 .code__copy {
   grid-column: 2;
   align-self: center;
