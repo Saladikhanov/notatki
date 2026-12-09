@@ -135,7 +135,7 @@ description: "Task list for 005 SEO and sharing"
 - [x] T043 Run the full `quickstart.md` and write `review/quickstart-results.md` with real output. List every gap.
 - [x] T044 Review gate screenshots at 375, 768 and 1280 px, both themes and languages, for every page that changed (here: the pages are unchanged visually; take the About and one post page), plus the six cards, in `review/screens/`.
 - [x] T045 Update `CLAUDE.md` (feature 005 status and the SEO facts; the open question about comments stays) and the memory item `seo-todo-feature-005`. Ask the owner before saving changes to `CLAUDE.md`. Mark `spec.md` status.
-- [ ] T047 Delete the three sample posts under `src/content/posts/` (six files; owner decision 2026-12-09, they are drafts for now) and rebuild. Keep the pipeline tests. Do this only after all current tasks are done and the owner confirms.
+- [x] T047 Delete the three sample posts under `src/content/posts/` (six files; owner decision 2026-12-09, they are drafts for now) and rebuild. Keep the pipeline tests. Do this only after all current tasks are done and the owner confirms.
 - [x] T046 Run `/speckit-converge` and handle what it appends.
 
 **Checkpoint**: all checks pass with real output. Commit: `feat: add SEO and share cards`.
