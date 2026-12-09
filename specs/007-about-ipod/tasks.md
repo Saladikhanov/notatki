@@ -108,7 +108,7 @@ description: "Task list for 007 about as iPod"
 - [ ] T024 [US3] `touch-action: none` on the wheel ring only. Confirm in the element that a touch drag on the ring does not scroll the page and a drag outside does. Landscape phone: iPod fits.
 - [X] T025 [US3] "Read as plain text" and "Back to the iPod" links (CSS-only, `:target`). Style at 44px targets.
 - [X] T026 [US3] Verify US3 (quickstart 5): emulate 375×667 touch; check computed font size ≥16px on the reading screen, no sideways scroll, drag behaviour, plain-text switch both ways. Check 320 and 768. Screenshot.
-- [ ] T027 [US3] Measure CLS in 72 loads at 375px and 1280px (same method as 001). Expected 0. If not 0, fix before the checkpoint.
+- [X] T027 [US3] Measure CLS in 72 loads at 375px and 1280px (same method as 001). Expected 0. If not 0, fix before the checkpoint. Measured 2026-12-09: 72 cold loads (18 each at 375 and 1280 px, en and uk), max CLS 0.
 
 **Checkpoint**: US3 works. Commit: `feat: make about ipod work on phones`.
 

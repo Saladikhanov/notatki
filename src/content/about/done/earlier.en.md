@@ -1,7 +1,7 @@
 ---
 title: "Earlier roles"
 meta: "2018 to 2024"
-order: 8
+order: 10
 ---
 
 - TLF: a React and Next.js back office for marketing, serving 500k+ users.
