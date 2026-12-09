@@ -176,6 +176,11 @@ export class IpodPlayer extends HTMLElement {
 
   // Tap or click a row: select it and open it, as the wheel and the centre button would.
   private onRowTap(e: MouseEvent): void {
+    // The arrow at the left of the header goes back one screen, like the Menu button.
+    if ((e.target as Element).closest('.ipod__back') && this.state.screen !== 'menu') {
+      this.apply(M.back(this.state));
+      return;
+    }
     const row = (e.target as Element).closest('.ipod__row');
     const rows = row?.parentElement;
     const screen = rows?.closest<HTMLElement>('[data-layer]')?.dataset.layer;
