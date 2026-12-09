@@ -157,7 +157,7 @@ A reader adds the blog to a feed reader and receives new posts in their language
 
 ## Assumptions
 
-- Feature 002 (post pipeline) is a draft spec only: it has no plan, no tasks and no code, and the site has no post pages yet. The post-dependent parts of this feature (User Stories 2 and 4, and `BlogPosting`, FR-005 to FR-014, FR-018 and FR-019) cannot be built or fully tested until 002 exists. User Story 1 and the site-wide parts of User Story 3 (sitemap, robots, About and home structured data) can be built now. The plan MUST order the work in that way.
+- Feature 002 (post pipeline) is built (2026-12-09): posts, lists, the three samples and `/posts/<slug>/` pages exist. All four user stories can be built now. The plan still orders the work as US1, US3, US2, US4 because the head tags and the sitemap need no card.
 - Feature 003 adds the home and tag pages. Tag pages appear in the sitemap and the feeds link, when they exist.
 - Comments (Giscus behind a "Show comments" button) were listed under feature 005 in `CLAUDE.md`. They are not part of this feature. The owner did not ask for them. They need their own spec, and `CLAUDE.md` is to be updated when the owner confirms.
 - The card is generated in the build of the same commit as the page. No separate image hosting is used.
