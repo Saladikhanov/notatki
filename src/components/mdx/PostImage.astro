@@ -1,0 +1,17 @@
+---
+// MDX maps every Markdown image to this component. The image must be a file next to the post
+// (for example ./diagram.png), so Astro knows its size and the page does not shift while it loads.
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata | string;
+  alt?: string;
+}
+
+const { src, alt = '' } = Astro.props;
+if (typeof src === 'string') {
+  throw new Error(`Posts: image "${src}" must be a file next to the post, such as ./image.png, so its size is known.`);
+}
+---
+
+<Image src={src} alt={alt} format="webp" widths={[640, 960, 1280]} sizes="(min-width: 700px) 65ch, 100vw" loading="lazy" />

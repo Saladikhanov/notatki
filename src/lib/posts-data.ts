@@ -1,4 +1,5 @@
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry, render } from 'astro:content';
+import type { Locale } from '../i18n/locales.ts';
 import type { Post, PostEntryLike } from './posts.ts';
 import { publishedPosts, validatePosts } from './posts.ts';
 
@@ -16,4 +17,26 @@ async function load(): Promise<Post[]> {
   const entries = (await getCollection('posts')) as unknown as PostEntryLike[];
   validatePosts(entries);
   return publishedPosts(entries, { includeDrafts: import.meta.env.DEV });
+}
+
+export type PostPaths = Partial<Record<Locale, string>>;
+
+// getStaticPaths for /posts/<slug>/ and /uk/posts/<slug>/. Each page also gets the paths of the pair,
+// so the language switcher and hreflang point at the same slug (a missing language is left out).
+export async function postStaticPaths(locale: Locale) {
+  const all = await getPosts();
+  return all
+    .filter((p) => p.locale === locale)
+    .map((post) => {
+      const paths: PostPaths = {};
+      for (const other of all.filter((p) => p.slug === post.slug)) paths[other.locale] = other.href;
+      return { params: { slug: post.slug }, props: { post, paths } };
+    });
+}
+
+// The rendered body of one post.
+export async function renderPost(post: Post) {
+  const entry = await getEntry('posts', post.id);
+  if (!entry) throw new Error(`Posts: entry not found for ${post.id}`);
+  return render(entry);
 }
