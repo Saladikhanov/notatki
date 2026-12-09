@@ -457,8 +457,8 @@ html.js .ipod {
   object-fit: cover;
 }
 
-/* Photo cover: an LCD pixel grid over the photo (trial; delete this block to remove it) */
-.ipod__cover--photo::after {
+/* LCD pixel grid over every menu cover (trial; delete this block to remove it) */
+.ipod__cover::after {
   content: '';
   position: absolute;
   inset: 0;

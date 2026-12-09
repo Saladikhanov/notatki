@@ -30,7 +30,7 @@ Shared details:
 - The selected-row gradient is gloss and uses the gloss budget. Owner decision 2026-12-09: the approved gradient stays, and white text on it joins the contrast exception below, with the same label rules (semibold, 16px or larger, dark text shadow).
 
 ## Gloss budget
-Gloss means any gradient or highlight. It is allowed only on: the active tab or pill, the primary button, the selected row, the traffic lights and, from 2026-12-09, the iPod hardware on the About page (body, screen bezel, wheel and centre button: gradients, inset highlights and shading). Everything else is flat. One soft window shadow is allowed per view, plus one soft drop shadow under the iPod on the About page. No glow, blur or `backdrop-filter`.
+Gloss means any gradient or highlight. It is allowed only on: the active tab or pill, the primary button, the selected row, the traffic lights and, from 2026-12-09, the iPod hardware on the About page (body, screen bezel, wheel and centre button: gradients, inset highlights and shading) and, from 2026-12-09, the LCD pixel grid over every menu cover (see the exception below). Everything else is flat. One soft window shadow is allowed per view, plus one soft drop shadow under the iPod on the About page. No glow, blur or `backdrop-filter`.
 
 ## Tokens (light, starting values; verify contrast before use)
 | Token | Value | Use |
@@ -108,3 +108,7 @@ These are review criteria: a slice that breaks one is not done.
 ## Exception: album cover from the music source
 
 Owner decision 2026-12-09. The Music section shows the album cover that came with the four CC BY 4.0 tracks by Ketsa (Free Music Archive), in the menu preview and on Now Playing. It lives in `public/audio/cover.jpg`. The track licence covers the music; the source page does not state a licence for the cover art, so the owner confirms it before release. When the file is missing the screens fall back to the typographic cover. This is the only place where the page shows art that is not original.
+
+## Exception: author photo cover, and an LCD grid on every menu cover
+
+Owner decision 2026-12-09. The About me cover on the iPod menu shows a photo of the author instead of a drawn cover. It is the owner's own photo, cropped and resized (`src/assets/about-me.jpg`), shown with no colour filter. A fine LCD pixel grid sits over every menu cover (the photo, the drawn glyph covers and the album cover): two `repeating-linear-gradient` layers, black at 22% (horizontal lines) and 14% (vertical lines), in `.ipod__cover::after`. It is the only use of the gradient budget outside the list above. Deleting that rule removes it.

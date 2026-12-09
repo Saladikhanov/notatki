@@ -57,7 +57,7 @@ const rows = sections.map((section, index) => {
         <div class="ipod__preview" aria-hidden="true">
           {
             rows.map((row) => (
-              <span class={`ipod__cover${row.id === 'about-me' && photoUrl ? ' ipod__cover--photo' : ''}`} data-cover style={`--cover: var(--ipod-cover-${row.cover})`}>
+              <span class="ipod__cover" data-cover style={`--cover: var(--ipod-cover-${row.cover})`}>
                 {row.id === 'music' && coverUrl ? (
                   <img class="ipod__cover-img" src={coverUrl} alt="" width="700" height="700" loading="lazy" decoding="async" />
                 ) : row.id === 'about-me' && photoUrl ? (
