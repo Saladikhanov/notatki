@@ -71,7 +71,7 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 - Feature artifacts live in `specs/<NNN-feature>/`. No feature code without an approved spec and plan.
 - One small slice at a time. After each slice: list changed files, run lint, typecheck, tests and build, report actual results, list gaps against the spec, then stop at the next review gate.
 - Unknowns go into the spec as open questions; never invent URLs, metrics or personal facts.
-- Planned features, in order: 001 site foundation (tokens, fonts, layout, en/uk routing), 002 post pipeline (MDX, Shiki, sample posts), 003 home, about and tags, 004 search and command palette, 005 comments, RSS, OG and SEO, 006 CI and Vercel deploy.
+- Planned features, in order: 001 site foundation (tokens, fonts, layout, en/uk routing), 002 post pipeline (MDX, Shiki, sample posts), 003 home, about and tags, 004 search and command palette, 005 comments, RSS, OG and SEO, 006 CI and Vercel deploy, 007 about as iPod (About page with a working click wheel; owner request 2026-12-09). Feature 003 then covers home and tags; the About page moves to 007.
 
 ## Skills and docs
 - Project skills in `.claude/skills/`: the `speckit-*` set, `frontend-design`, `web-design-guidelines`.

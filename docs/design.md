@@ -3,13 +3,13 @@
 Decided in the project interview on 2026-12-07. The first direction (Hotline Miami pixel) was dropped the same day for Aqua with iPod-era screens.
 
 ## Direction
-Mac OS X Aqua era (about 2002 to 2005): pinstripe ground, window chrome, glossy "jelly" pills. Selected screens borrow the interface of the iPod classic 7th generation (see below). It is a homage in spirit: no Apple logo, icons, wallpapers, click wheel image or Lucida Grande.
+Mac OS X Aqua era (about 2002 to 2005): pinstripe ground, window chrome, glossy "jelly" pills. Selected screens borrow the interface of the iPod classic 7th generation (see below). It is a homage in spirit: no Apple logo, icons, wallpapers, copied click wheel artwork or Lucida Grande.
 
 ## Fixed and open decisions
 - Fixed: the Aqua shell (pinstripe page, window chrome, decorative traffic lights with `aria-hidden`, never fake controls) is on every page. Article pages are a plain 65ch reading layout inside it, with no gloss in the text.
 - Approved: three iPod classic 7G screens, below.
 - Approved: light and dark themes (below). Default follows `prefers-color-scheme`; a manual toggle (a pair of pills in the nav, active one in jelly blue) overrides it and persists, with no flash on load.
-- Open: which pages use which iPod screen. Decided when each page is designed, with a short brief per the review gate.
+- Decided 2026-12-09: the About page uses all three iPod screens, with a working click wheel (feature 007). Open: which other pages use which iPod screen. Decided when each page is designed, with a short brief per the review gate.
 - Not approved, so not to be built: the other gallery looks (LCD, backlit LCD, Mini, Photo, Nano, video-era, settings switches) and the classic 7G Cover Flow screen.
 - On phones (below about 600px) the Aqua window and the device frame go full-bleed.
 
@@ -26,7 +26,7 @@ Shared details:
 - Preview panel: #2a2c30 to #000 gradient, covers about 64px with a 1px translucent border; covers are original (typographic or drawn), never borrowed artwork.
 - Now Playing progress: 11px track with a jelly fill; it can show reading progress through an article. Times in JetBrains Mono.
 - Behaviour: arrow keys move the selection, Enter opens, Escape goes back. Reduced motion removes any slide or tilt.
-- Excluded: the click wheel, Apple icons, the Apple logo, a battery indicator.
+- Excluded: Apple icons, the Apple logo, a battery indicator, and fake controls. The click wheel is allowed on the About page only (owner decision, 2026-12-09). It is original flat art, every visible control works, and it has no gloss and no sound.
 - The selected-row gradient is gloss and uses the gloss budget. White text must pass WCAG AA at the lighter end; darken the gradient if it does not.
 
 ## Gloss budget

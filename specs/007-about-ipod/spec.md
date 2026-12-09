@@ -1,0 +1,224 @@
+# Feature Specification: About as iPod
+
+**Feature Branch**: `007-about-ipod`
+
+**Created**: 2026-12-09
+
+**Status**: Draft
+
+**Input**: User description: "007 about as iPod: an About page designed as an iPod classic with a working click wheel. The screen shows career information as menu, list and Now Playing screens. On desktop the full page text shows beside the iPod, larger and readable, and the section selected on the iPod is highlighted. On mobile only the iPod shows, with the information inside the screen. The page must work as plain HTML without JavaScript."
+
+Scope: the About page (`/about/` and `/uk/about/`). It shows the author's profile as an iPod classic with a working click wheel. A visitor turns the wheel to move through sections on the iPod screen. On wide screens the full text of the page shows beside the iPod, and the section chosen on the iPod is highlighted there. On phones only the iPod shows. The page is plain, readable HTML without JavaScript. This feature does not build the home page, tag pages, the post pipeline, search, comments or deployment.
+
+## Clarifications
+
+### Session 2026-12-09
+
+- Q: Should this be part of feature 003 or its own feature? → A: Its own feature, numbered 007. The planned features 003 to 006 keep their numbers.
+- Q: Should the text beside the iPod show only the chosen section, or the whole page? → A: The whole page. The section chosen on the iPod is highlighted.
+- Q: `docs/design.md` excludes the click wheel. Is it allowed here? → A: Yes. The owner asked for a working click wheel on this page (sketch, 2026-12-09). It is allowed on the About page only, as original flat art with no Apple logo, icon or copied artwork. `docs/design.md` is amended to say so.
+- Q: Which content should the About page carry? → A: Three sections: what the author uses, what the author has done, and the public talks the author gave at meetups. The author supplies the facts. No fact is invented. A section with no supplied content does not appear in the menu or on the page.
+
+## User Scenarios & Testing *(mandatory)*
+
+### User Story 1 - Read the About page as plain text (Priority: P1)
+
+A visitor opens the About page with JavaScript off, with a screen reader, or on a slow connection. They see a normal article: one H1, then one heading and text for each section. Nothing depends on the iPod.
+
+**Why this priority**: This is the base layer. Every visitor, and every search engine, can read the page. The iPod only improves it.
+
+**Independent Test**: Turn JavaScript off and open `/about/` and `/uk/about/`. All section text shows in reading order, and every control on the page works.
+
+**Acceptance Scenarios**:
+
+1. **Given** JavaScript is off, **When** a visitor opens the About page, **Then** all sections show as a plain article in a 65ch column, and no iPod control shows.
+2. **Given** a screen reader, **When** it reads the page, **Then** it reads each section once, in order, with correct headings, and does not read the same text twice.
+3. **Given** a section with no supplied content, **When** the page renders, **Then** that section does not appear in the article or on the iPod.
+4. **Given** the page has loaded and JavaScript runs, **When** the iPod appears, **Then** nothing on the page moves (no layout shift).
+
+---
+
+### User Story 2 - Browse with the click wheel on a wide screen (Priority: P1)
+
+A visitor on a laptop sees the iPod on the left and the full page text on the right, in larger readable type. They turn the click wheel. The iPod screen moves its selection, and the matching section in the text is highlighted and shown. They press the centre button to open a section, and the Menu button to go back.
+
+**Why this priority**: This is the reason for the feature. It is the memorable part of the site.
+
+**Independent Test**: At 1280px, turn the wheel through every section. The highlight in the text always matches the selection on the screen.
+
+**Acceptance Scenarios**:
+
+1. **Given** the main menu, **When** the visitor turns the wheel clockwise, **Then** the selection moves down one row per step, and counter-clockwise moves it up.
+2. **Given** a section is selected, **When** the visitor presses the centre button, **Then** the screen opens that section. A section with several items opens a list. A section with one text opens the reading screen.
+3. **Given** a list, **When** the visitor selects an item and presses the centre button, **Then** the reading screen opens for that item.
+4. **Given** the reading screen, **When** the visitor turns the wheel, **Then** the text on the screen scrolls, and the progress bar shows how far they have read.
+5. **Given** any screen except the main menu, **When** the visitor presses the Menu button, **Then** the screen goes back one level.
+6. **Given** the selection changes, **When** the screen updates, **Then** the matching section in the text beside the iPod is highlighted and scrolled into view.
+7. **Given** reduced motion is on, **When** screens change, **Then** no slide, tilt or smooth scroll plays.
+
+---
+
+### User Story 3 - Use the iPod on a phone (Priority: P1)
+
+A visitor on a phone sees only the iPod, full width. They drag a finger around the wheel and tap the buttons. The sections show inside the screen in text that is large enough to read.
+
+**Why this priority**: Most visitors arrive on a phone. The page must work there as the author designed it.
+
+**Independent Test**: At 375px, open the About page and read one full section on the iPod screen without zooming.
+
+**Acceptance Scenarios**:
+
+1. **Given** a viewport narrower than 600px, **When** the page loads, **Then** only the iPod shows, full-bleed, and the text beside it does not show.
+2. **Given** a touch, **When** the visitor drags a finger around the wheel, **Then** the selection moves and the page does not scroll.
+3. **Given** a touch outside the wheel, **When** the visitor drags, **Then** the page scrolls as normal.
+4. **Given** the reading screen on a 375px phone, **When** a section opens, **Then** its body text is at least 16px and fits the screen width with no sideways scroll.
+5. **Given** a phone user who prefers plain text, **When** they follow the "Read as plain text" link under the iPod, **Then** the page shows the plain article from User Story 1.
+
+---
+
+### User Story 4 - Operate the iPod by keyboard and assistive technology (Priority: P2)
+
+A visitor who does not use a pointer moves through the iPod with the keyboard. The page tells assistive technology what is selected and which screen is open.
+
+**Why this priority**: A working control that only a pointer can use is a fake control. The craft rules forbid fake controls.
+
+**Independent Test**: Use only the keyboard to open every section, read it and return to the main menu.
+
+**Acceptance Scenarios**:
+
+1. **Given** the wheel has keyboard focus, **When** the visitor presses the arrow keys, **Then** the selection moves like a wheel turn.
+2. **Given** a selection, **When** the visitor presses Enter or activates the centre button, **Then** the item opens. **When** they press Escape or activate the Menu button, **Then** the screen goes back.
+3. **Given** any control, **When** it has focus, **Then** a visible focus ring shows in both themes.
+4. **Given** the selection or screen changes, **When** the change happens, **Then** assistive technology announces the screen title and the selected item.
+5. **Given** the keyboard focus order, **When** the visitor tabs through the page, **Then** focus never gets trapped, and the skip link still works.
+
+---
+
+### User Story 5 - Read it in Ukrainian and in both themes (Priority: P2)
+
+A visitor reads the About page in Ukrainian, in light or dark. All labels, sections and screens are in the page language. The iPod follows the active theme.
+
+**Why this priority**: The site is bilingual and themed. Every page must be both.
+
+**Independent Test**: Open `/uk/about/` in light and dark at 375px and 1280px. Text is Ukrainian, the Cyrillic letters і, ї, є and ґ render in the iPod font, and every colour pair passes contrast.
+
+**Acceptance Scenarios**:
+
+1. **Given** the Ukrainian page, **When** it renders, **Then** every label, section title and button name is Ukrainian, and the language switcher goes to the English About page.
+2. **Given** the dark theme, **When** the page renders, **Then** the iPod uses the approved dark iPod screens and no wrong-theme flash occurs.
+3. **Given** a long Ukrainian title, **When** it shows in a row or a header, **Then** it wraps or shortens without breaking the layout.
+
+---
+
+### User Story 6 - Share a section (Priority: P3)
+
+A visitor sends a link to one section. The person who opens it sees that section selected on the iPod and highlighted in the text. Without JavaScript the link jumps to that section in the plain article.
+
+**Why this priority**: A link to a talk list or a tool list is useful. It is not needed for the first release.
+
+**Independent Test**: Open `/about/#<section>` with and without JavaScript. The right section is shown each time.
+
+**Acceptance Scenarios**:
+
+1. **Given** a link to a section, **When** the page loads with JavaScript, **Then** the iPod opens on that section and the text highlights it.
+2. **Given** a link to a section, **When** the page loads without JavaScript, **Then** the page scrolls to that section in the plain article.
+3. **Given** the visitor opens a section on the iPod, **When** the section opens, **Then** the address updates to the section link without adding a history step.
+
+---
+
+### Edge Cases
+
+- Only one section has content. The menu shows one row and the page stays usable.
+- No section has content. The page shows a written message instead of an empty iPod.
+- A section has one item. It opens the reading screen directly, with no list.
+- A talk or item has a very long title. It wraps in the reading screen and stays on one line, shortened, in a list row.
+- A section links to a talk page, slides or a video on another site. The link is a plain link. The page never loads content from that site.
+- The script fails or loads late. The plain article stays readable, and the iPod stays hidden until it works.
+- A visitor turns the wheel faster than the screen can update. The selection still ends on the right item.
+- The viewport is a phone in landscape. The iPod fits without hiding the wheel or the screen.
+- Text is enlarged to 200%. The page reflows with no clipped text and no sideways scroll.
+- The pointer leaves the wheel during a drag. The drag ends cleanly.
+- The visitor uses the browser back button. It leaves the About page, because section changes do not add history steps.
+
+## Requirements *(mandatory)*
+
+### Functional Requirements
+
+- **FR-001**: The About pages `/about/` and `/uk/about/` MUST show the author's profile as an iPod classic with a working click wheel, built from the three approved iPod screens in `docs/design.md`: main menu, list, and Now Playing.
+- **FR-002**: The page MUST work as plain HTML without JavaScript. Without JavaScript, the page MUST show all sections as a readable article and MUST NOT show any iPod control.
+- **FR-003**: The article text MUST exist once in the page and MUST be the source for both the plain article and the iPod screen. A screen reader MUST NOT read the same text twice.
+- **FR-004**: The page MUST carry three sections, each shown only when the author has supplied content: what the author uses, what the author has done, and the public talks the author gave at meetups. The page MAY also carry sections built from facts already in the project record (the bio line, the purpose of the blog, and the contact links).
+- **FR-005**: A section with no supplied content MUST NOT appear in the menu, on the iPod, or in the article. No section MUST show an empty or placeholder message.
+- **FR-006**: The main menu MUST list the sections that have content, with the selected row in the approved selected-row style and a preview panel with an original cover. A section with several items MUST open the list screen. A section with one text MUST open the reading screen.
+- **FR-007**: The reading screen MUST show the title and the meta line of the item, the scrollable text, and a progress bar that shows how far the visitor has read.
+- **FR-008**: The click wheel MUST move the selection one step for each fixed amount of turn. Clockwise moves down or forward. Counter-clockwise moves up or back. Turning the wheel on the reading screen MUST scroll the text.
+- **FR-009**: The wheel MUST accept a pointer drag, a touch drag, and a scroll gesture made over the wheel. A touch drag on the wheel MUST NOT scroll the page. A touch outside the wheel MUST scroll the page as normal.
+- **FR-010**: The iPod MUST have a centre button that opens the selected item and a Menu button that goes back one screen. Every visible control MUST work. The iPod MUST NOT show play, pause, skip or battery controls that do nothing.
+- **FR-011**: Every control MUST work by keyboard: arrow keys turn the wheel, Enter acts as the centre button, and Escape acts as the Menu button. Every control MUST show a visible focus ring in both themes and have a target of at least 44px.
+- **FR-012**: When the screen or the selection changes, the page MUST announce the screen title and the selected item to assistive technology. The iPod MUST have an accessible name, and the wheel MUST have an accessible description of how to use it.
+- **FR-013**: On viewports of about 900px and wider, the page MUST show the iPod beside the full page text. The text MUST be larger and more readable than the text on the iPod screen. The plan sets the exact breakpoint.
+- **FR-014**: The section chosen on the iPod MUST be highlighted in the text beside it and MUST scroll into view. The highlight MUST NOT rely on colour alone.
+- **FR-015**: On viewports narrower than 600px, the page MUST show only the iPod, full-bleed, with the same text inside the screen. Between 600px and the wide breakpoint, the plan decides the layout, and the iPod MUST NOT be hidden.
+- **FR-016**: On the reading screen at a 375px viewport, body text MUST be at least 16px and MUST NOT scroll sideways.
+- **FR-017**: Under the iPod on phones, the page MUST show a "Read as plain text" link. It MUST switch the page to the plain article from FR-002. The plain article view MUST have a link back to the iPod view.
+- **FR-018**: A section link MUST open the page with that section selected and highlighted. Without JavaScript the link MUST jump to that section in the plain article. Opening a section on the iPod MUST update the address without adding a history step.
+- **FR-019**: The wheel, the iPod body and all covers MUST be original art: flat colour, no Apple logo, no Apple icon, no copied artwork, and no sound. Gloss MUST stay inside the budget in `docs/design.md`: only the selected row and the traffic lights may use a gradient. The wheel and the body MUST be flat.
+- **FR-020**: The selected row text MUST meet AA contrast (4.5:1) on every part of the selected-row gradient. If the approved gradient does not meet this, the gradient MUST be darkened until it does.
+- **FR-021**: Every other text and background pair on the page, in both themes, MUST meet AA contrast.
+- **FR-022**: Every label, section title, button name and announcement MUST exist in English and Ukrainian. The language switcher MUST go to the same page in the other language. The iPod font MUST show і, ї, є and ґ.
+- **FR-023**: The page MUST follow the active theme and the manual toggle, with the approved light and dark iPod screens, and MUST NOT flash the wrong theme.
+- **FR-024**: Screen changes MUST be state changes of at most 150ms. Under reduced motion, no slide, tilt, smooth scroll or animation MUST play.
+- **FR-025**: The page MUST send no analytics and MUST NOT load content from any third-party site. The script for the iPod MUST be loaded only on this page.
+- **FR-026**: The page MUST have a localized title, a description, a canonical URL and links to its language alternates, as every page does under feature 001.
+- **FR-027**: The page MUST NOT invent personal facts, dates, employers, talk titles, metrics or quotes. Every fact MUST come from the author or from the project record.
+- **FR-028**: All accessibility rules from feature 001 apply: skip link, visible focus, 44px targets, no hover-only meaning, and no layout overflow at 320px or at 200% text size.
+- **FR-029**: The page content MUST live in one content source that the author can edit without changing page code. Adding a section or an item MUST NOT need a change to the iPod code.
+- **FR-030**: `docs/design.md` MUST be updated so that it allows the click wheel on the About page only, as original flat art, and records the page as the user of all three iPod screens.
+
+### Key Entities
+
+- **About section**: one block of the profile, such as "What I use", "What I have done" or "Talks". It has an id, a title in each language, and either one text or a list of items. A section with no content does not exist on the page.
+- **Item**: one entry in a list section, such as one talk or one tool group. It has a title, a meta line, and text. A talk item can carry the event name, the date, and a plain link to slides or a recording.
+- **Screen**: one of the three iPod screens: main menu, list, Now Playing (reading). The screen stack records where Menu goes back to.
+- **Click wheel**: the control with a ring that turns the selection, a centre button and a Menu button.
+- **Selection**: the section or item that is chosen now. It drives the iPod screen, the highlight in the text, the announcement and the address.
+
+## Success Criteria *(mandatory)*
+
+### Measurable Outcomes
+
+- **SC-001**: The About page, in both languages and both themes, on desktop and mobile, scores 95 or higher on the Lighthouse accessibility, best-practices and SEO categories, and on performance once feature 006 measures it.
+- **SC-002**: Cumulative layout shift is 0 on the About page, including the moment the iPod appears.
+- **SC-003**: With JavaScript off, 100% of the section text is readable in the page, in order, with no iPod control shown.
+- **SC-004**: A visitor reaches any section from the main menu and opens any item using only the wheel and the centre button. The Menu button returns to the main menu in at most 2 presses from any screen.
+- **SC-005**: A keyboard-only visitor completes the same tasks as SC-004 with no pointer. 100% of controls show a visible focus ring.
+- **SC-006**: In 100% of tested selection changes, the section highlighted in the text matches the section selected on the iPod.
+- **SC-007**: The page renders without clipping or sideways scroll at 320, 375, 768 and 1280px, at 200% text size, with the longest Ukrainian title.
+- **SC-008**: On a 375px phone, a visitor reads one full section on the iPod screen with body text at 16px or larger and without zooming.
+- **SC-009**: The page sends less than 8 KB of script on top of the theme scripts from feature 001, and makes zero third-party requests.
+- **SC-010**: 100% of text and background pairs on the page, in both themes, meet AA contrast (4.5:1 for text). This includes the selected row.
+- **SC-011**: The page contains no fact that the author did not supply or that is not in the project record. The author confirms each fact before release.
+- **SC-012**: The slice passes the review gate in `docs/design.md`: a representative set of screenshots (three widths, both themes, both languages), plus the craft-rules walkthrough.
+
+## Assumptions
+
+- The About page stays at `/about/` and `/uk/about/`. It replaces the placeholder body from feature 001 and keeps one H1 named "About" or "Про мене".
+- The feature has its own number, 007, so that the planned features 003 to 006 keep their numbers. `CLAUDE.md` lists it.
+- The author supplies the content for "what I use", "what I have done" and "talks" in English and Ukrainian. Until then, the page ships with only the sections built from the project record: a short bio and the purpose of the blog, plus the contact links.
+- A section that holds several items (for example talks) uses the list screen. A section that holds one text opens the reading screen directly.
+- The right-hand text shows the whole page. When the selection changes, the matching section is highlighted and scrolled into view. A click on a section in the text selects it on the iPod. A link inside the text works as a normal link.
+- The wide breakpoint (about 900px) and the layout between 600px and that breakpoint are set in the plan.
+- The click wheel and the iPod body are original flat art in the site palette. The wheel has no sound and no haptics.
+- Section links use the page address with a hash. Section changes use "replace", so the browser back button leaves the page.
+- The "Read as plain text" link is an addition for readers who prefer or need plain text on a phone. It is not in the original sketch.
+- The interactive part is the only script on the page, and the constitution allows it because this spec states the need. It is a lazily loaded island. The script budget is in SC-009.
+- Dependencies stay within the list in `CLAUDE.md` and the constitution. Any other dependency needs the owner's approval first.
+- Ukrainian copy is written for this slice and gets native review before publishing.
+
+## Open Questions
+
+- Content from the author: the tools and practices to list under "what I use", the roles and work to list under "what I have done", and each public talk (title, event, date, and any link to slides or a recording). Without it, the page ships with the bio and blog purpose only.
+- The selected row: the approved gradient measures 2.43:1 to 5.38:1 with white text. The constitution exempts only the active pill and the primary button. This spec requires the selected row to pass, so the gradient gets darker. The owner can instead extend the exception by amending the constitution.
+- The order of the sections in the menu.
+- Native Ukrainian review of the labels and the profile text.
+- Whether the iPod should also appear on the home page later, as a small preview.
