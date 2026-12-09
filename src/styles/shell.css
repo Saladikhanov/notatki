@@ -22,7 +22,9 @@
 */
 
 body {
+  /* dvh follows the visible height on phones (browser bars); vh is the fallback */
   min-height: 100vh;
+  min-height: 100dvh;
   padding: var(--space-8) var(--space-4);
   background: repeating-linear-gradient(
     var(--c-pinstripe-a) 0 var(--hairline-width),
@@ -33,6 +35,12 @@ body {
 .window {
   max-width: 60rem;
   margin: 0 auto;
+  /* The window is at least as tall as the screen (minus the page padding), and main takes the spare
+     height, so the footer sits at the bottom on short pages. */
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 2 * var(--space-8));
+  min-height: calc(100dvh - 2 * var(--space-8));
   /* clip, not hidden: hidden makes the window a scroll container and breaks position: sticky inside it */
   overflow: clip;
   border-radius: var(--radius-window);
@@ -200,6 +208,7 @@ button.pill {
 
 /* Content */
 main {
+  flex: 1 0 auto;
   padding: var(--space-8) var(--space-6);
   background: var(--c-surface);
 }
@@ -255,6 +264,7 @@ main {
   .window {
     max-width: none;
     min-height: 100vh;
+    min-height: 100dvh;
     border-radius: 0;
     box-shadow: none;
   }
@@ -265,6 +275,29 @@ main {
 
   .pill {
     padding: 0 var(--space-3);
+  }
+
+  /* Phone navigation: one row. The pills share the full width in proportion to their text,
+     with the normal padding and text size. Four pills fit even in Ukrainian from 360px (336px needed of 344px). */
+  .bar {
+    padding-inline: var(--space-2);
+  }
+
+  .nav__list {
+    gap: 0;
+  }
+
+  .bar nav {
+    flex: 1 1 100%;
+  }
+
+  .nav__list li {
+    flex: 1 1 auto;
+  }
+
+  .nav__list .pill {
+    display: flex;
+    justify-content: center;
   }
 
   .footer {
@@ -292,6 +325,13 @@ main {
 
 .skip:focus {
   transform: none;
+}
+
+/* Footer link navs (Tags, contact) share one wrapping row */
+.footer__navs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
 }
 
 /* Footer contact links: a row of 44px targets */

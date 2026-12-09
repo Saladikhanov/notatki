@@ -11,11 +11,9 @@ interface Props {
 
 const { locale, pageKey } = Astro.props;
 const items: { key: PageKey; label: UiKey }[] = [
-  { key: 'home', label: 'nav.home' },
   { key: 'posts', label: 'nav.posts' },
   { key: 'guides', label: 'nav.guides' },
   { key: 'about', label: 'nav.about' },
-  { key: 'tags', label: 'nav.tags' },
 ];
 ---
 

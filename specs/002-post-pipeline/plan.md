@@ -57,7 +57,7 @@ Details and alternatives are in [research.md](research.md).
 5. **Copy control.** One page-scoped script finds `pre` blocks, adds a `<button>` and a shared `role="status"` region, copies `textContent` of the code, and announces "Copied". With no script, no button shows (FR-015).
 6. **Headings.** Astro's own heading ids (github-slugger) keep Cyrillic and add `-1` to duplicates, which matches FR-017. A mapped `h2` and `h3` component adds the anchor link. The table of contents is built from `render().headings` (depth 2 and 3), shown at two or more headings.
 7. **Layout.** The post page uses the `wide` option of `Base`. A 65ch article column and a 16rem aside for the table of contents on wide screens. On narrow screens the list comes first, as plain HTML.
-8. **Navigation.** A Life pill joins the nav. The pill row wraps so it never overflows at 320px or 200% text (FR-029).
+8. **Navigation.** A Life pill joins the nav after Guides, giving Posts, Guides, Life, About. Home and Tags are not in the nav (decided 2026-12-09). The row stays on one full-width line on phones in both languages and wraps at 320px or 200% text, never scrolling (FR-029).
 9. **Reading time.** Words counted as runs of letters and digits in the body, at 200 words per minute for both languages, rounded up, minimum 1. The rate lives in one constant.
 10. **Tags.** Normalised in one function: trim, lowercase, spaces to hyphens, no duplicates. `life` is reserved.
 11. **Drafts.** One flag decides: drafts show in `astro dev` only. The pure module takes the flag as an argument, so tests cover both.

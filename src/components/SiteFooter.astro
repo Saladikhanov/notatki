@@ -11,7 +11,7 @@
 import type { Locale } from '../i18n/locales.ts';
 import { contactLinks, site } from '../config/site.ts';
 import type { PageKey } from '../i18n/routes.ts';
-import { t } from '../i18n/utils.ts';
+import { localizedPath, t } from '../i18n/utils.ts';
 import LangSwitch from './LangSwitch.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
@@ -29,6 +29,16 @@ const score = site.quality.lighthouse;
 
 <footer class="footer">
   {showBio && <p>{site.bio[locale]}</p>}
+  <div class="footer__navs">
+  <nav aria-label={t(locale, 'footer.explore')}>
+    <ul class="footer__links">
+      <li>
+        <a class="footer__link" href={localizedPath('tags', locale)} aria-current={pageKey === 'tags' ? 'page' : undefined}>
+          {t(locale, 'nav.tags')}
+        </a>
+      </li>
+    </ul>
+  </nav>
   {
     links.length > 0 && (
       <nav aria-label={t(locale, 'footer.contact')}>
@@ -44,6 +54,7 @@ const score = site.quality.lighthouse;
       </nav>
     )
   }
+  </div>
   <div class="prefs">
     <LangSwitch locale={locale} pageKey={pageKey} />
     <ThemeToggle locale={locale} />

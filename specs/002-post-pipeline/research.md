@@ -63,7 +63,7 @@ Sources: the `astro-docs` MCP server (content collections, `glob()` loader, `ren
 
 ### R-10 Navigation width
 
-- **Decision**: the nav list already wraps. Adding "Life" makes six pills. The build checks at 320px and 200% text in the review task. If it overflows, the pills wrap to a second row, not scroll.
+- **Decision (updated 2026-12-09)**: the nav is Posts, Guides, About. Home left the nav (the site name in the title bar is the home link) and Tags moved to the footer. The Life task adds the Life pill after Guides. On phones the pills share one full-width row with the normal padding and text size. Measured in Ukrainian at 360px with four pills (Дописи, Гайди, Життя, Про мене): one row, 336px of 344px. At 320px or 200% text the row may wrap; it never scrolls. Re-measure when the Life pill lands.
 
 ## Risks
 

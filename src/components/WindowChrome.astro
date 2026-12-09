@@ -5,13 +5,15 @@ import { localizedPath, t } from '../i18n/utils.ts';
 
 interface Props {
   locale: Locale;
+  // True on the home page: the site name is the home link, so it carries aria-current there.
+  home?: boolean;
 }
 
-const { locale } = Astro.props;
+const { locale, home = false } = Astro.props;
 ---
 
 <div class="titlebar">
   <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-  <a class="titlebar__name" href={localizedPath('home', locale)} translate="no">{t(locale, 'site.name')}</a>
+  <a class="titlebar__name" href={localizedPath('home', locale)} translate="no" aria-current={home ? 'page' : undefined}>{t(locale, 'site.name')}</a>
   <span class="titlebar__tools" aria-hidden="true"></span>
 </div>

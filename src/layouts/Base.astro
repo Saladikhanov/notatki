@@ -30,7 +30,7 @@ const { title, description, pageKey, locale, wide = false } = Astro.props;
     <SkipLink locale={locale} />
     <div class="window">
       <header>
-        <WindowChrome locale={locale} />
+        <WindowChrome locale={locale} home={pageKey === 'home'} />
         <div class="bar">
           <SiteNav locale={locale} pageKey={pageKey} />
         </div>
