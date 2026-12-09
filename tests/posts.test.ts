@@ -8,6 +8,7 @@ import {
   publishedPosts,
   listFor,
   neighbours,
+  checkCover,
 } from '../src/lib/posts.ts';
 import type { PostEntryLike } from '../src/lib/posts.ts';
 
@@ -204,4 +205,20 @@ test('neighbours: previous is older, next is newer, within one section and langu
   assert.equal(neighbours(posts, a).previous, undefined);
   const l = posts.find((p) => p.slug === 'l' && p.locale === 'en')!;
   assert.deepEqual(neighbours(posts, l), { previous: undefined, next: undefined });
+});
+
+test('a cover must be at least 1200 by 630 with the ratio 1.91 to 1', () => {
+  const cover = (width: number, height: number) => ({ src: '/c.jpg', width, height });
+  assert.doesNotThrow(() => checkCover('p/index.en', cover(1200, 630)));
+  assert.doesNotThrow(() => checkCover('p/index.en', cover(2400, 1256)));
+  assert.throws(() => checkCover('p/index.en', cover(1000, 524)), /cover of p\/index\.en is 1000 by 524/);
+  assert.throws(() => checkCover('p/index.en', cover(1200, 800)), /ratio 1\.50/);
+  assert.throws(() => checkCover('p/index.en', cover(2400, 1200)), /ratio 2\.00/);
+});
+
+test('a bad cover fails validation and names the file', () => {
+  const bad = entry('p/index.en', { cover: { src: '/c.jpg', width: 800, height: 400 } });
+  assert.throws(() => validatePosts([bad, entry('p/index.uk')]), /Posts: cover of p\/index\.en/);
+  const good = entry('p/index.en', { cover: { src: '/c.jpg', width: 1200, height: 630 } });
+  assert.doesNotThrow(() => validatePosts([good, entry('p/index.uk')]));
 });

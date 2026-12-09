@@ -3,6 +3,7 @@ import type { Locale } from '../i18n/locales.ts';
 import { localeInfo } from '../i18n/locales.ts';
 import type { PageKey, PagePaths } from '../i18n/routes.ts';
 import PageHead from '../components/PageHead.astro';
+import type { JsonLd } from '../lib/seo/jsonld.ts';
 import WindowChrome from '../components/WindowChrome.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -18,15 +19,22 @@ interface Props {
   wide?: boolean;
   // Pages with no entry in the route table (posts) give their own path per language.
   paths?: PagePaths;
+  // Share data for the head (feature 005); see PageHead.astro.
+  image?: { url: string; width: number; height: number; alt: string };
+  ogType?: 'website' | 'article';
+  published?: Date;
+  modified?: Date;
+  jsonLd?: JsonLd[];
+  feed?: { href: string; title: string };
 }
 
-const { title, description, pageKey, locale, wide = false, paths } = Astro.props;
+const { title, description, pageKey, locale, wide = false, paths, image, ogType, published, modified, jsonLd, feed } = Astro.props;
 ---
 
 <!doctype html>
 <html lang={localeInfo[locale].tag}>
   <head>
-    <PageHead title={title} description={description} pageKey={pageKey} locale={locale} paths={paths} />
+    <PageHead title={title} description={description} pageKey={pageKey} locale={locale} paths={paths} image={image} ogType={ogType} published={published} modified={modified} jsonLd={jsonLd} feed={feed} />
   </head>
   <body>
     <SkipLink locale={locale} />

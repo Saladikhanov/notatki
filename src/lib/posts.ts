@@ -9,6 +9,31 @@ export type PostType = 'note' | 'guide' | 'story';
 export type PostSection = 'posts' | 'life';
 export type PostListKind = 'posts' | 'guides' | 'life';
 
+// The author's own share image (feature 005). Astro's image() gives its src and size.
+export interface CoverImage {
+  src: string;
+  width: number;
+  height: number;
+}
+
+export const COVER_WIDTH = 1200;
+export const COVER_HEIGHT = 630;
+const COVER_RATIO = 1.91;
+const COVER_RATIO_TOLERANCE = 0.01;
+
+// A cover must be at least 1200 by 630 with the ratio 1.91 to 1 (1 percent either way).
+export function checkCover(id: string, cover: CoverImage): void {
+  if (cover.width < COVER_WIDTH || cover.height < COVER_HEIGHT) {
+    throw new Error(
+      `Posts: cover of ${id} is ${cover.width} by ${cover.height}. It must be at least ${COVER_WIDTH} by ${COVER_HEIGHT}.`,
+    );
+  }
+  const ratio = cover.width / cover.height;
+  if (Math.abs(ratio - COVER_RATIO) / COVER_RATIO > COVER_RATIO_TOLERANCE) {
+    throw new Error(`Posts: cover of ${id} has the ratio ${ratio.toFixed(2)} to 1. It must be 1.91 to 1.`);
+  }
+}
+
 export interface PostEntryLike {
   id: string; // "my-post/index.en"
   data: {
@@ -20,6 +45,7 @@ export interface PostEntryLike {
     type: PostType;
     draft: boolean;
     featured: boolean;
+    cover?: CoverImage | undefined;
   };
   body?: string | undefined;
 }
@@ -36,6 +62,7 @@ export interface Post {
   type: PostType;
   draft: boolean;
   featured: boolean;
+  cover?: CoverImage | undefined;
   section: PostSection;
   readingMinutes: number;
   href: string;
@@ -96,6 +123,7 @@ export function validatePosts(entries: PostEntryLike[]): void {
     if (updated && updated.getTime() < date.getTime()) {
       throw new Error(`Posts: ${entry.id}: updated is before date.`);
     }
+    if (entry.data.cover) checkCover(entry.id, entry.data.cover);
     if (/!\[\s*\]\(/.test(entry.body ?? '')) {
       throw new Error(`Posts: image without alt text in ${entry.id}`);
     }
@@ -135,6 +163,7 @@ export function publishedPosts(entries: PostEntryLike[], options: { includeDraft
         type: e.data.type,
         draft: e.data.draft,
         featured: e.data.featured,
+        cover: e.data.cover,
         section: tags.includes(LIFE_TAG) ? 'life' : 'posts',
         readingMinutes: readingMinutes(e.body ?? ''),
         href: postPath(slug, locale),

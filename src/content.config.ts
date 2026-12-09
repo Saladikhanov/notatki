@@ -34,7 +34,7 @@ const posts = defineCollection({
     // Astro silently keeping one.
     generateId: ({ entry }) => entry,
   }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string().min(1).max(120),
     summary: z.string().min(1).max(200),
     date: z.coerce.date(),
@@ -43,6 +43,8 @@ const posts = defineCollection({
     type: z.enum(['note', 'guide', 'story']),
     draft: z.boolean().default(false),
     featured: z.boolean().default(false),
+    // Optional share image. Replaces the generated card. Size rules are in src/lib/posts.ts.
+    cover: image().optional(),
   }),
 });
 

@@ -8,6 +8,12 @@ export const site = {
     // uk: needs native review
     uk: 'Software engineer, Лісабон (можлива віддалена робота)',
   } satisfies Record<Locale, string>,
+  // The author, for structured data (feature 005). The name was given by the owner on 2026-12-09.
+  author: {
+    name: 'Arsen Saladikhanov',
+    jobTitle: 'Software engineer',
+    city: 'Lisbon',
+  },
   // Contact links come from the owner (2026-12-07). A null link renders nothing. Never invent one.
   links: {
     linkedin: 'https://www.linkedin.com/in/saladikhanov' as string | null,

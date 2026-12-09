@@ -5,6 +5,8 @@ import { localeInfo, locales, otherLocale } from '../i18n/locales.ts';
 import { site } from '../config/site.ts';
 import type { PageKey, PagePaths } from '../i18n/routes.ts';
 import { pathFor, routes, tableWith } from '../i18n/routes.ts';
+import { serializeJsonLd } from '../lib/seo/jsonld.ts';
+import type { JsonLd } from '../lib/seo/jsonld.ts';
 import themeInit from '../scripts/theme-init.js?raw';
 import '../styles/tokens.css';
 import '../styles/base.css';
@@ -15,9 +17,19 @@ interface Props {
   pageKey: PageKey;
   locale: Locale;
   paths?: PagePaths;
+  // Share image (a post). Absolute URL, size and a text alternative.
+  image?: { url: string; width: number; height: number; alt: string };
+  // 'article' for a post, 'website' for everything else.
+  ogType?: 'website' | 'article';
+  published?: Date;
+  modified?: Date;
+  // Structured data blocks, one script each.
+  jsonLd?: JsonLd[];
+  // The feed of this page's language.
+  feed?: { href: string; title: string };
 }
 
-const { title, description, pageKey, locale, paths } = Astro.props;
+const { title, description, pageKey, locale, paths, image, ogType = 'website', published, modified, jsonLd = [], feed } = Astro.props;
 // A page with its own paths (a post) replaces the route table entry for canonical and hreflang.
 const table = paths ? tableWith(pageKey, paths) : routes;
 const isNotFound = pageKey === 'notFound';
@@ -53,16 +65,28 @@ const ipodFaces =
 {
   !isNotFound && ownPath && (
     <>
-      <meta property="og:type" content="website" />
+      <meta property="og:type" content={ogType} />
       <meta property="og:site_name" content={siteName} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={absolute(ownPath)} />
       <meta property="og:locale" content={ogLocale[locale]} />
       <meta property="og:locale:alternate" content={ogLocale[otherLocale(locale)]} />
-      <meta name="twitter:card" content="summary" />
+      <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
+      {image && (
+        <>
+          <meta property="og:image" content={image.url} />
+          <meta property="og:image:width" content={String(image.width)} />
+          <meta property="og:image:height" content={String(image.height)} />
+          <meta property="og:image:alt" content={image.alt} />
+          <meta name="twitter:image" content={image.url} />
+          <meta name="twitter:image:alt" content={image.alt} />
+        </>
+      )}
+      {ogType === 'article' && published && <meta property="article:published_time" content={published.toISOString()} />}
+      {ogType === 'article' && modified && <meta property="article:modified_time" content={modified.toISOString()} />}
     </>
   )
 }
@@ -75,6 +99,8 @@ const ipodFaces =
     })
 }
 {!isNotFound && <link rel="alternate" hreflang="x-default" href={absolute(table[pageKey].en ?? paths?.en ?? '/')} />}
+{!isNotFound && feed && <link rel="alternate" type="application/rss+xml" title={feed.title} href={absolute(feed.href)} />}
+{!isNotFound && jsonLd.map((block) => <script type="application/ld+json" set:html={serializeJsonLd(block)} />)}
 {shellFaces.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
 {ipodFaces.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
 <Font cssVariable="--font-shell" />
