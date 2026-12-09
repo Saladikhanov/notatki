@@ -126,7 +126,7 @@ A reader adds the blog to a feed reader and receives new posts in their language
 - **FR-012**: The card MUST follow the site look (graphite Aqua with the iPod screen style) and MUST use no Apple logo, icon, photo or cover art.
 - **FR-013**: Each language MUST get its own card, built from that language's title, type label, date format and tags.
 - **FR-014**: Draft posts MUST produce no card, no sitemap entry, no feed entry and no structured data.
-- **FR-015**: The site MUST publish a sitemap listing every public page of both languages with an absolute URL and its alternate-language URL. It MUST NOT list drafts, the 404 page or redirect pages.
+- **FR-015**: The site MUST publish a sitemap listing every public page of both languages with an absolute URL and its alternate-language URL. A post entry MUST carry `lastmod` (the `updated` date, else the `date`). It MUST NOT list drafts, the 404 page or redirect pages.
 - **FR-016**: The site MUST publish `/robots.txt` that allows crawling and names the absolute sitemap URL.
 - **FR-017**: The About page MUST carry `Person` structured data: name, job title "Software engineer", the city from the bio line, and `sameAs` links to the LinkedIn profile, the GitHub profile and the Tláloc and CUTLER sites. The values MUST come from the site settings and the About content. The structured data MUST NOT contain the email address and MUST NOT contain any invented fact.
 - **FR-018**: The home page MUST carry `WebSite` structured data. Every post page MUST carry `BlogPosting` structured data with headline, description, published and modified dates, language, author, image and canonical URL, taken from the post.

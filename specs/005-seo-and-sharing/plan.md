@@ -32,7 +32,7 @@ Make every page share, index and follow well. The site gets complete head tags, 
 
 | Principle | Result |
 |---|---|
-| I. Zero-JS by default | Pass. Cards, sitemap, feeds and JSON-LD are build output. JSON-LD is data, not a script that runs. FR-022 and SC-007 check that the JavaScript size does not grow. |
+| I. Zero-JS by default | Pass. Share images are PNG or JPEG because social crawlers do not read WebP or AVIF; the AVIF/WebP rule covers page images, not share images. Cards, sitemap, feeds and JSON-LD are build output. JSON-LD is data, not a script that runs. FR-022 and SC-007 check that the JavaScript size does not grow. |
 | II. Bilingual | Pass. Each language gets its own head, card, feed and structured data. The card fonts cover і, ї, є, ґ (R-03). The Ukrainian About description is marked for native review. |
 | III. Honest content | Pass with one open point: the author display name for `Person` is not in the settings. The plan adds the field and asks the owner before shipping the JSON-LD. No metric or email is published. |
 | IV. Crafted design | Pass. The card follows graphite Aqua and the iPod screen style, uses original glyphs and the approved gloss budget (none on the card except the iPod panel look already approved). |
@@ -112,8 +112,9 @@ tests/
 
 ## Risks and open points
 
+- **No published post**: all samples are drafts, so a default build has no post to test. Task T048 defines a scratch-copy test method; nothing is published.
 - **Card weight**: if a PNG passes 300 KB, flatten the gradient (R-04). Measured in the first card.
-- **Author name**: needs the owner (Constitution III). Without it, ship `WebSite` and `BlogPosting` with `author` omitted and hold `Person` until confirmed.
+- **Author name**: needs the owner (Constitution III). The name blocks `Person` and `BlogPosting` (FR-017, FR-018): ship neither without it. `WebSite` does not need it.
 - **Topic tags and glyphs**: the owner sees samples before all seven are drawn (spec, open questions).
 - **Static fonts**: the instancing step needs a one-off Python environment. The generated files are committed, so the build never needs Python.
 - **Spec assumption**: it says feature 002 has no code. That is out of date; 002 is built. The first assumption is corrected in the spec.
