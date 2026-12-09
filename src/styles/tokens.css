@@ -80,6 +80,23 @@
   /* Focus colour. Measured contrast: 6.44 on surface #ffffff, 5.45 on window #ececec,
      4.79 on pinstripe #dedede. All pass the 3:1 minimum for UI parts. */
   --c-focus: #0a58ca;
+  /* iPod screen (docs/design.md, approved 2026-12-07). Body and wheel colours wait for the 007 UI plan.
+     *-hi and *-lo are the lightest and darkest stops, kept as plain hex for scripts/check-contrast.ts. */
+  --ipod-header-hi: #e4e6e8;
+  --ipod-header-lo: #a9adb1;
+  --ipod-header: linear-gradient(#e4e6e8, #c6c9cc 48%, #a9adb1 52%, #c3c6ca);
+  --ipod-header-text: #1b1c1e;
+  --ipod-header-shadow: #ffffff;
+  --ipod-list-top: #ffffff;
+  --ipod-list-bottom: #ffffff;
+  --ipod-row-text: #111111;
+  --ipod-row-meta: #6b6b70;
+  --ipod-row-line: #ffffff;
+  --ipod-preview-top: #2a2c30;
+  --ipod-preview-bottom: #000000;
+  --ipod-track: linear-gradient(#cfd3d8, #ffffff);
+  --ipod-track-line: #8a9097;
+  --ipod-fill: linear-gradient(#8fc3ff, #1e72e0 55%, #2f84ee);
   color-scheme: light;
 }
 
@@ -106,6 +123,16 @@
     --c-hover: #48484b;
     --shadow-window: 0 10px 30px rgb(0 0 0 / 0.6), 0 0 0 1px #000000;
     --c-focus: #6cb2ff;
+    --ipod-header-hi: #5d5f63;
+    --ipod-header-lo: #35373a;
+    --ipod-header: linear-gradient(#5d5f63, #35373a);
+    --ipod-header-text: #ececec;
+    --ipod-header-shadow: #000000;
+    --ipod-list-top: #4a4b4f;
+    --ipod-list-bottom: #2a2b2e;
+    --ipod-row-text: #ececec;
+    --ipod-row-meta: #c4c4ca;
+    --ipod-row-line: #000000;
     color-scheme: dark;
   }
 }
@@ -124,5 +151,15 @@
   --c-hover: #48484b;
   --shadow-window: 0 10px 30px rgb(0 0 0 / 0.6), 0 0 0 1px #000000;
   --c-focus: #6cb2ff;
+  --ipod-header-hi: #5d5f63;
+  --ipod-header-lo: #35373a;
+  --ipod-header: linear-gradient(#5d5f63, #35373a);
+  --ipod-header-text: #ececec;
+  --ipod-header-shadow: #000000;
+  --ipod-list-top: #4a4b4f;
+  --ipod-list-bottom: #2a2b2e;
+  --ipod-row-text: #ececec;
+  --ipod-row-meta: #c4c4ca;
+  --ipod-row-line: #000000;
   color-scheme: dark;
 }

@@ -1,0 +1,30 @@
+/*
+  About page (feature 007). This file holds the article styles now; the iPod styles are added
+  in the next slice. Colours and sizes come from tokens.css.
+*/
+.about__section {
+  margin-block: 0 var(--space-8);
+  /* Hash links land below the top edge */
+  scroll-margin-top: var(--space-6);
+}
+
+.about__item + .about__item {
+  margin-top: var(--space-6);
+}
+
+.about__meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--c-muted);
+}
+
+.about__links {
+  margin: 0 0 var(--space-4);
+  padding-left: var(--space-6);
+}
+
+.about__links a {
+  display: inline-block;
+  min-height: var(--target-min);
+  line-height: var(--target-min);
+}

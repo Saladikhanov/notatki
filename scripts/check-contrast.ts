@@ -1,7 +1,7 @@
 // Checks WCAG contrast of every text and background pair in both themes.
 // Run: node scripts/check-contrast.ts
 // - Normal text needs 4.5:1. UI parts (focus ring) need 3:1.
-// - White text on the jelly gradient is the documented exception (constitution v1.3.0, FR-004):
+// - White text on the jelly gradient is the documented exception (constitution v1.4.1: the active pill, the primary button and the iPod selected row):
 //   it is reported, and it does not fail the run.
 // - The two dark blocks in tokens.css must have identical values.
 import { readFileSync } from 'node:fs';
@@ -74,6 +74,13 @@ const pairs: Pair[] = [
   { fg: '--c-focus', bg: '--c-pinstripe-a', min: ui, label: 'focus ring on pinstripe a' },
   { fg: '--c-focus', bg: '--c-pinstripe-b', min: ui, label: 'focus ring on pinstripe b' },
   { fg: '--c-focus', bg: '--c-chrome', min: ui, label: 'focus ring on title bar' },
+  // iPod screens (feature 007). Gradients are checked at their lightest and darkest stops.
+  { fg: '--ipod-header-text', bg: '--ipod-header-hi', min: text, label: 'iPod header text on light stop' },
+  { fg: '--ipod-header-text', bg: '--ipod-header-lo', min: text, label: 'iPod header text on dark stop' },
+  { fg: '--ipod-row-text', bg: '--ipod-list-top', min: text, label: 'iPod row text on list top' },
+  { fg: '--ipod-row-text', bg: '--ipod-list-bottom', min: text, label: 'iPod row text on list bottom' },
+  { fg: '--ipod-row-meta', bg: '--ipod-list-top', min: text, label: 'iPod row meta on list top' },
+  { fg: '--ipod-row-meta', bg: '--ipod-list-bottom', min: text, label: 'iPod row meta on list bottom' },
 ];
 
 for (const [name, theme] of [['light', light], ['dark', dark]] as const) {

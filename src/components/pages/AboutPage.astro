@@ -1,15 +1,32 @@
 ---
+import { getCollection } from 'astro:content';
 import type { Locale } from '../../i18n/locales.ts';
 import { t } from '../../i18n/utils.ts';
+import { contactLinks } from '../../config/site.ts';
+import { loadAbout } from '../../lib/about.ts';
+import AboutArticle from '../ipod/AboutArticle.astro';
+import '../../styles/ipod.css';
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
+
+// loadAbout throws at build time when an item is missing in one language.
+const entries = await getCollection('about');
+const sections = loadAbout(entries, locale, contactLinks().length > 0);
 ---
 
 <h1>{t(locale, 'about.title')}</h1>
-<p>{t(locale, 'about.p1')}</p>
-<p>{t(locale, 'about.p2')}</p>
-<p>{t(locale, 'about.p3')}</p>
+<div class="about">
+  {
+    sections.length === 0 ? (
+      <p>{t(locale, 'section.soon')}</p>
+    ) : (
+      <div class="about__article" id="plain">
+        <AboutArticle locale={locale} sections={sections} entries={entries} />
+      </div>
+    )
+  }
+</div>

@@ -1,0 +1,75 @@
+---
+import { render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '../../i18n/locales.ts';
+import { t } from '../../i18n/utils.ts';
+import type { UiKey } from '../../i18n/ui.ts';
+import { contactLinks } from '../../config/site.ts';
+import type { AboutSection } from '../../lib/about.ts';
+
+// The one copy of the About text. The iPod reads from this markup; it never keeps its own.
+interface Props {
+  locale: Locale;
+  sections: AboutSection[];
+  entries: CollectionEntry<'about'>[];
+}
+
+const { locale, sections, entries } = Astro.props;
+const byId = new Map(entries.map((entry) => [entry.id, entry]));
+
+const prepared = await Promise.all(
+  sections.map(async (section) => ({
+    section,
+    title: t(locale, `about.sec.${section.id}` as UiKey),
+    items: await Promise.all(
+      section.items.map(async (item) => {
+        const entry = byId.get(item.entryId);
+        if (!entry) throw new Error(`About: entry "${item.entryId}" not found.`);
+        const { Content } = await render(entry);
+        return { item, Content };
+      }),
+    ),
+  })),
+);
+
+const contact = contactLinks();
+const linkLabel = { linkedin: 'footer.linkedin', github: 'footer.github', email: 'footer.email' } as const;
+---
+
+{
+  prepared.map(({ section, title, items }) => (
+    <section id={section.id} class="about__section" data-section={section.id} aria-labelledby={`h-${section.id}`}>
+      <h2 id={`h-${section.id}`}>{title}</h2>
+      {section.kind === 'contact' ? (
+        <ul class="about__links">
+          {contact.map((link) => (
+            <li>
+              <a href={link.href} rel={link.kind === 'email' ? undefined : 'me noopener'}>
+                {t(locale, linkLabel[link.kind])}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        items.map(({ item, Content }) => (
+          <article class="about__item" data-item={item.id}>
+            {item.title !== title && <h3>{item.title}</h3>}
+            {item.meta && <p class="about__meta">{item.meta}</p>}
+            <Content />
+            {item.links.length > 0 && (
+              <ul class="about__links">
+                {item.links.map((link) => (
+                  <li>
+                    <a href={link.href} rel="noopener">
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </article>
+        ))
+      )}
+    </section>
+  ))
+}
