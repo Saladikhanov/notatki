@@ -185,17 +185,17 @@ A visitor opens Music on the iPod, picks one of three songs and presses Select. 
 - **FR-006**: The main menu MUST list the sections that have content, in this order: About me, What I have done, Talks, What I use, This blog, Music, Contact, with the selected row in the approved selected-row style and a preview panel with an original cover. A section with several items MUST open the list screen. A section with one text MUST open the reading screen.
 - **FR-007**: The reading screen MUST show the title and the meta line of the item, the scrollable text, and a progress bar that shows how far the visitor has read.
 - **FR-008**: The click wheel MUST move the selection one step for each fixed amount of turn. Clockwise moves down or forward. Counter-clockwise moves up or back. Turning the wheel on the reading screen MUST scroll the text.
-- **FR-009**: The wheel MUST accept a pointer drag, a touch drag, and a scroll gesture made over the wheel. A touch drag on the wheel MUST NOT scroll the page. A touch outside the wheel MUST scroll the page as normal.
+- **FR-009**: The wheel MUST accept a pointer drag, a touch drag, and a scroll gesture made over the wheel. A drag starts after the pointer has turned 12 degrees, so a tap does not count as a turn. A mouse wheel turns the click wheel only while keyboard focus is inside it. A touch drag on the wheel MUST NOT scroll the page. A touch outside the wheel MUST scroll the page as normal.
 - **FR-010**: The iPod MUST have a centre button that opens the selected item, a Menu button that goes back one screen, and Previous and Next buttons. On the Now Playing screen of a track, Previous and Next skip tracks. On every other screen they step the selection like a wheel turn. A Play/Pause button MUST appear only when the Music section has tracks. Every visible control MUST work. The iPod MUST NOT show a battery or any control that does nothing.
 - **FR-011**: Every control MUST work by keyboard: arrow keys turn the wheel, Enter acts as the centre button, and Escape acts as the Menu button. Every control MUST show a visible focus ring in both themes and have a target of at least 44px.
 - **FR-012**: When the screen or the selection changes, the page MUST announce the screen title and the selected item to assistive technology. The iPod MUST have an accessible name, and the wheel MUST have an accessible description of how to use it.
 - **FR-013**: On viewports of about 900px and wider, the page MUST show the iPod beside the full page text. The text MUST be larger and more readable than the text on the iPod screen. The plan sets the exact breakpoint.
 - **FR-014**: The section chosen on the iPod MUST be highlighted in the text beside it and MUST scroll into view. The highlight MUST NOT rely on colour alone.
-- **FR-015**: On viewports narrower than the wide breakpoint, the page MUST show only the iPod, with the same text inside the screen. Below 600px the iPod is full-bleed. From 600px up to the wide breakpoint the iPod is centred at a comfortable size, with the page ground around it.
+- **FR-015**: On viewports narrower than the wide breakpoint, the page MUST show only the iPod, with the same text inside the screen. The iPod keeps a small gap to the screen edges. Up to the wide breakpoint the iPod is centred at a comfortable size, with the page ground around it.
 - **FR-016**: On the reading screen at a 375px viewport, body text MUST be at least 16px and MUST NOT scroll sideways.
 - **FR-017**: Under the iPod on phones, the page MUST show a "Read as plain text" link. It MUST switch the page to the plain article from FR-002. The plain article view MUST have a link back to the iPod view.
 - **FR-018**: A section link MUST open the page with that section selected and highlighted. Without JavaScript the link MUST jump to that section in the plain article. Opening a section on the iPod MUST update the address without adding a history step.
-- **FR-019**: The wheel, the iPod body and all covers MUST be original art drawn in CSS: realistic shading (gradients, highlights, one soft drop shadow) is allowed on the iPod hardware, no Apple logo, no Apple icon, no copied artwork. Sound plays only after the visitor presses Play or Select on a track. Shading MUST stay inside the budget in `docs/design.md`: the selected row, the traffic lights and the iPod hardware (body, bezel, wheel, centre button) may use gradients. Nothing else on the page may. No glow, blur or backdrop-filter.
+- **FR-019**: The wheel, the iPod body and all covers MUST be original art drawn in CSS (one temporary exception: the real album cover on the Now Playing screen, see FR-033): realistic shading (gradients, highlights, one soft drop shadow) is allowed on the iPod hardware, no Apple logo, no Apple icon, no copied artwork. Sound plays only after the visitor presses Play or Select on a track. Shading MUST stay inside the budget in `docs/design.md`: the selected row, the traffic lights and the iPod hardware (body, bezel, wheel, centre button) may use gradients. Nothing else on the page may. No glow, blur or backdrop-filter.
 - **FR-020**: The selected row MUST use the approved jelly gradient with white text. This is a documented exception to the AA contrast rule, the same as the active pill and the primary button. Its labels MUST stay semibold, 16px or larger, with the dark text shadow. The constitution (v1.4.0) covers the selected row. The exception covers no other element.
 - **FR-021**: Every other text and background pair on the page, in both themes, MUST meet AA contrast. Only the jelly-gradient pairs in FR-020 are exempt.
 - **FR-022**: Every label, section title, button name and announcement MUST exist in English and Ukrainian, except the words printed on the iPod hardware itself. "Menu" on the wheel stays English in both languages (owner decision, 2026-12-09: a real iPod never had it in Ukrainian). The language switcher MUST go to the same page in the other language. The iPod font MUST show і, ї, є and ґ.
@@ -207,14 +207,22 @@ A visitor opens Music on the iPod, picks one of three songs and presses Select. 
 - **FR-028**: All accessibility rules from feature 001 apply: skip link, visible focus, 44px targets, no hover-only meaning, and no layout overflow at 320px or at 200% text size.
 - **FR-029**: The page content MUST live in one content source that the author can edit without changing page code. Adding a section or an item MUST NOT need a change to the iPod code.
 - **FR-030**: `docs/design.md` MUST be updated so that it allows the click wheel on the About page only, as original art, and records the page as the user of all three iPod screens.
-- **FR-031**: The page MUST carry a Music section with up to 3 tracks, shown only when the owner supplies tracks. Each track MUST have a title, an artist, a licence name, a link to its source, and an audio file stored on this site. A track without licence and source MUST fail the build.
+- **FR-031**: The page MUST carry a Music section with up to 3 tracks, shown only when the owner supplies tracks. Each track MUST have a title, an artist, a licence name, a link to its source, and an audio file stored on this site. A track without licence and source MUST fail the build. Release blocker (owner decision 2026-12-09): the proof-of-concept clips and cover have no cleared licence and stay out of git. No push and no deploy happens until T056 replaces or clears them.
 - **FR-032**: No audio MAY load or play before the visitor presses Play or Select on a track. The audio file of a track MUST load only when that track is chosen. There MUST be no autoplay.
-- **FR-033**: The Now Playing screen of a track MUST show an original typographic cover, the title, the artist, "n of N", a progress bar with elapsed and remaining time in mono type, and the state (playing or paused) by the Play/Pause button.
+- **FR-033**: The Now Playing screen of a track MUST show an original typographic cover (temporary exception, owner decision 2026-12-09: the real album cover for the proof of concept, removed in T056), the title, the artist, "n of N", a progress bar with elapsed and remaining time in mono type, and the state (playing or paused) by the Play/Pause button.
 - **FR-034**: Play/Pause MUST toggle playback of the current track. With no current track it MUST start track 1. Next and Previous MUST follow User Story 7 scenario 4. A track that ends MUST move on to the next one, and playback MUST stop after the last.
 - **FR-035**: The page MUST NOT offer a volume control. The wheel and the arrow keys do nothing on the Now Playing screen. The device sets the volume (owner decision 2026-12-09).
 - **FR-036**: The credit (title, artist, licence, source link) of every track MUST show in the plain article, in both languages, so the licence terms are met without JavaScript.
 - **FR-037**: When JavaScript is off, each track in the plain article MUST have a native audio control that loads its file only when played. With JavaScript on, those controls MUST be hidden because the iPod replaces them.
 - **FR-038**: When a track fails to load or play, the screen MUST show a written message in the page language, playback MUST stop, and Play/Pause MUST reset.
+
+- **FR-039**: On a reading screen that has links, Select MUST open a links screen. The wheel moves between the links and Select follows the selected link. The reading screen MUST show the hint "Select: links (n)".
+- **FR-040**: A tap on a row of the menu or the list MUST select and open it. A tap on a row of the links screen MUST follow the link.
+- **FR-041**: The first visit MUST show a short tip about the wheel. The tip MUST go away at the first use.
+- **FR-042**: The reading screen MUST show a scroll indicator. Its header MUST show the section title. The body title MUST be left out when it equals the section title.
+- **FR-043**: A press on a wheel button MUST give visible feedback: a shade on the pressed wedge and a sunk centre button. On Android the device MUST vibrate for 8 ms. Reduced motion MUST be respected.
+- **FR-044**: Text on the iPod MUST NOT be selectable, and a double tap MUST NOT zoom the page.
+- **FR-045**: The four wheel buttons MUST be quarter wedges that fill the circle, so the whole wheel is a target.
 
 ### Key Entities
 
@@ -240,7 +248,7 @@ A visitor opens Music on the iPod, picks one of three songs and presses Select. 
 - **SC-010**: 100% of text and background pairs on the page, in both themes, meet AA contrast (4.5:1 for text), except the white text on the jelly gradient (the selected row, as documented in FR-020).
 - **SC-011**: The page contains no fact that the author did not supply or that is not in the project record. The author confirms each fact before release.
 - **SC-012**: The slice passes the review gate in `docs/design.md`: a representative set of screenshots (three widths, both themes, both languages), plus the craft-rules walkthrough.
-- **SC-013**: With the three tracks present, a visitor starts a track, pauses, resumes, skips forward and back, and lets a track end, using only the iPod controls and the keyboard. No audio request appears before the first press.
+- **SC-013**: With up to three tracks present, a visitor starts a track, pauses, resumes, skips forward and back, and lets a track end, using only the iPod controls and the keyboard. No audio request appears before the first press.
 - **SC-014**: The script stays under 8 KB gzip with the music code (SC-009 still holds), and no audio file is fetched on page load.
 
 ## Assumptions
@@ -265,5 +273,7 @@ A visitor opens Music on the iPod, picks one of three songs and presses Select. 
 - Music from the owner: three royalty-free tracks (files, title, artist, licence, source link). No music is invented or downloaded by the assistant. Until they arrive, the Music section and the Play button do not appear.
 - Where Music sits in the menu: between This blog and Contact (proposed; the owner may move it to the top, as on a real iPod).
 - Closed 2026-12-09: no volume control, because iOS ignores the page volume. The wheel may later scrub the track; not decided.
-- Native Ukrainian review of the labels and the profile text.
+- Native Ukrainian review of the labels, the profile text and the new content.
+- Closed 2026-12-09: the role is "tech lead" and the Mercedes-Benz.io talk date is 29 Oct 2025. The site bio line in `CLAUDE.md` still says "Frontend team lead": the owner decides whether to align it.
+- Closed 2026-12-09: the owner took part in DevFest (not a speaker). Whether it stays under Talks is open.
 - Whether the iPod should also appear on the home page later, as a small preview.

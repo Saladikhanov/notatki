@@ -52,7 +52,7 @@ description: "Task list for 007 about as iPod"
 
 **Purpose**: logic every story needs. Blocks all stories.
 
-- [X] T004 Create `src/lib/about.ts`: `aboutSections` (about-me, done, talks, uses, blog, contact in that order), `loadAbout(entries, locale)` that groups by section and item, derives section, item and locale from the path `<section>/<item>.<locale>.md`, drops empty sections, marks `kind` text (one item) or list (more), sorts by `order` then file name, and throws the exact errors in `contracts/content-contract.md` (missing language, unknown section folder, duplicate item). It takes plain objects so tests do not need `astro:content`.
+- [X] T004 Create `src/lib/about.ts`: `aboutSections` (about-me, done, talks, uses, blog, music, contact in that order), `loadAbout(entries, locale)` that groups by section and item, derives section, item and locale from the path `<section>/<item>.<locale>.md`, drops empty sections, marks `kind` text (one item) or list (more), sorts by `order` then file name, and throws the exact errors in `contracts/content-contract.md` (missing language, unknown section folder, duplicate item). It takes plain objects so tests do not need `astro:content`.
 - [X] T005 [P] Write `tests/about-content.test.ts`: missing language fails with `About: section "talks", item "x": missing language "uk".`; unknown folder fails; duplicate item fails; empty section dropped; one item gives `text`, two give `list`; order and sort rules.
 - [X] T006 [P] Create `src/scripts/ipod/wheel.ts` (pure): turns pointer positions around a centre into signed steps, one step per 30 degrees, wrap at ±180 degrees, plus a wheel-delta accumulator (one step per 100 units). Write `tests/ipod-wheel.test.ts` (clockwise, counter-clockwise, wrap, partial turns carry over, fast turns end on the right count).
 - [X] T007 [P] Create `src/scripts/ipod/machine.ts` (pure): state `{ stack, screen, sectionIndex, itemIndex, scroll }` and transitions from `data-model.md` (menu to list or reading, list to reading, Menu pops, Menu on menu is a no-op, steps clamp, no wrap). Write `tests/ipod-machine.test.ts` covering every transition and SC-004 (back to menu in at most 2 presses).
@@ -168,16 +168,16 @@ description: "Task list for 007 about as iPod"
 - [X] T044 [US7] Remove the automatic tour: `tourAction` in `src/scripts/ipod/machine.ts` and its test, and `startTour`, `stopTour`, `tick` and the `tour` action in `src/scripts/ipod/element.ts`. The Play/Pause button renders only when music tracks exist.
 - [X] T045 [US7] Add `music` to `aboutSectionIds` in `src/lib/about.ts` (between `blog` and `contact`). Extend the schema in `src/content.config.ts` with `audio` (path starting `/audio/`, ending `.mp3`, `.m4a` or `.ogg`). In `loadAbout` fail the build for the errors in `contracts/content-contract.md` (missing audio, audio outside music, missing credit or link, more than 3 tracks). Add cases to `tests/about-content.test.ts`.
 - [X] T046 [P] [US7] Add strings to `src/i18n/ui.ts` in en and uk: the Music section title, the audio error message, and the Play/Pause accessible name. Mark uk for native review. Do not translate "Menu".
-- [X] T047 [P] [US7] Create `src/scripts/ipod/player.ts` (pure): previous (restart after 3 seconds, else previous track), next (stop and reset on the last), end handling, volume in 16 steps (default 12), and time format (`m:ss` and `-m:ss`). Write `tests/ipod-player.test.ts` for every rule in `data-model.md`.
+- [X] T047 [P] [US7] Create `src/scripts/ipod/player.ts` (pure): previous (restart after 3 seconds, else previous track), next (stop and reset on the last), end handling, and time format (no volume, see FR-035) (`m:ss` and `-m:ss`). Write `tests/ipod-player.test.ts` for every rule in `data-model.md`.
 - [X] T048 [US7] In `src/components/ipod/AboutArticle.astro` render music items with `data-audio`, the credit, the source link and `<audio controls preload="none">`. In `src/styles/ipod.css` hide `.about__audio` under `html.js`.
-- [X] T049 [US7] Build the Now Playing screen for a track in `src/components/ipod/IpodPlayer.astro` and `src/styles/ipod.css`: typographic cover, title, artist, `n/N`, progress bar with elapsed and remaining time in mono, volume bar (hidden until used). Keep the screen size fixed (CLS 0).
+- [X] T049 [US7] Build the Now Playing screen for a track in `src/components/ipod/IpodPlayer.astro` and `src/styles/ipod.css`: typographic cover, title, artist, `n/N`, progress bar with elapsed and remaining time in mono (no volume bar, see FR-035). Keep the screen size fixed (CLS 0).
 - [X] T050 [US7] In `src/scripts/ipod/element.ts` create the `Audio` object on the first Play or Select, with no preload. Handle `timeupdate`, `ended` (next, stop after the last) and `error` (written message, stop, reset). Select on a track opens Now Playing and plays; Menu leaves and the track keeps playing; Play with no track starts track 1.
 - [X] T051 [US7] Controls on the track screen: Previous and Next skip tracks, the wheel does nothing on Now Playing (no volume: iOS ignores `audio.volume`; owner decision 2026-12-09). On all other screens Previous and Next keep stepping the selection.
 - [X] T052 [US7] Accessibility: `aria-pressed` on Play/Pause, live-region announcement `"<title>, <artist>, <n> of <N>"` on each track change, visible focus on every control, elapsed and remaining text `aria-hidden`.
 - [X] T053 [P] [US7] Update `docs/design.md`: sound plays only after a press, the Music section and Now Playing music screen, the Play/Pause button. Update `specs/007-about-ipod/review/ui-plan.md`.
 - [ ] T054 [US7] Verify US7 (quickstart 10) with temporary test tones: no audio request before a press, play, pause, resume, skip both ways, track end, last track end, volume, Menu keeps playing, broken path message, JavaScript off. Delete the test files. Report real output.
 - [ ] T055 [US7] Check script size under 8 KB gzip, 0 third-party requests, CLS 0 with the Now Playing screen open, Lighthouse accessibility, and screenshots of the Now Playing screen in both themes and both languages.
-- [ ] T056 [US7] **Owner task**: supply three royalty-free tracks (files up to about 3 MB each), their titles and artists, the licence and source link for each, in en and uk credit text. Add them as `public/audio/<track>.mp3` and `src/content/about/music/<track>.<locale>.md`. The assistant checks the licence text shows in the article.
+- [ ] T056 [US7] **Owner task and release blocker** (no push or deploy before it is done; also delete `public/audio/*`, the real cover and the exception in `docs/design.md`): supply three royalty-free tracks (files up to about 3 MB each), their titles and artists, the licence and source link for each, in en and uk credit text. Add them as `public/audio/<track>.mp3` and `src/content/about/music/<track>.<locale>.md`. The assistant checks the licence text shows in the article.
 
 **Checkpoint**: US7 works with the owner's tracks. Commit: `feat: add music player to about ipod`.
 
@@ -194,10 +194,19 @@ description: "Task list for 007 about as iPod"
 
 ---
 
+## Phase 11: Usability and content pass (done after T044–T053, added by the analysis of 2026-12-09)
+
+- [X] T057 [US2] Links screen, tap-to-open rows, first-use tip, scroll indicator and section title in the reading header (FR-039 to FR-042). Files: `src/scripts/ipod/machine.ts`, `element.ts`, `IpodPlayer.astro`, `ipod.css`, `ui.ts`.
+- [X] T058 [US3] Wedge hit areas, press feedback with vibration on Android, no text selection or double-tap zoom (FR-043 to FR-045). Files: `element.ts`, `ipod.css`, `tokens.css`.
+- [X] T059 [US2] Desktop sticky fix: `overflow: clip` on `.window` in `src/styles/shell.css`.
+- [X] T060 Content from the CV, talks and Transpose in en and uk under `src/content/about/`. Open: native Ukrainian review (T042).
+- [ ] T061 Verify T057 to T060 with the checks in T023 to T027 and T054, on a real phone.
+
 ## Dependencies
 
 - Phase 1 → Phase 2 → Phase 3 (US1) → Phase 4 (US2) → Phase 5 (US3). US3 depends on the US2 element and screens.
 - US4 builds on the US2 element. US5 and US6 build on US2. US4, US5 and US6 do not depend on one another after US3.
+- Task IDs T038 to T043 sit after Phase 9 on purpose; they keep their numbers.
 - Phase 9 (music) builds on the US2 element and US4 accessibility. T056 (the owner's tracks) can happen at any time; T054 and T055 can run with test tones.
 - Phase 10 runs last. Its tasks T038 to T043 keep their numbers.
 
