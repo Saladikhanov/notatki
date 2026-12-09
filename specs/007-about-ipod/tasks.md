@@ -157,7 +157,33 @@ description: "Task list for 007 about as iPod"
 
 ---
 
-## Phase 9: Polish and cross-cutting
+## Phase 9: User Story 7 — Play music on the iPod (P2)
+
+**Goal**: three royalty-free tracks play on the iPod with Play/Pause, Next and Previous on a Now Playing screen.
+
+**Independent test**: with three tracks, play, pause, skip both ways, let a track end; no audio request before the first press.
+
+**Blocked on the owner**: the three audio files, titles, artists, licences and source links (T056). Build with temporary test tones and delete them. Do not commit test audio and do not download music.
+
+- [ ] T044 [US7] Remove the automatic tour: `tourAction` in `src/scripts/ipod/machine.ts` and its test, and `startTour`, `stopTour`, `tick` and the `tour` action in `src/scripts/ipod/element.ts`. The Play/Pause button renders only when music tracks exist.
+- [ ] T045 [US7] Add `music` to `aboutSectionIds` in `src/lib/about.ts` (between `blog` and `contact`). Extend the schema in `src/content.config.ts` with `audio` (path starting `/audio/`, ending `.mp3`, `.m4a` or `.ogg`). In `loadAbout` fail the build for the errors in `contracts/content-contract.md` (missing audio, audio outside music, missing credit or link, more than 3 tracks). Add cases to `tests/about-content.test.ts`.
+- [ ] T046 [P] [US7] Add strings to `src/i18n/ui.ts` in en and uk: the Music section title, the audio error message, and the Play/Pause accessible name. Mark uk for native review. Do not translate "Menu".
+- [ ] T047 [P] [US7] Create `src/scripts/ipod/player.ts` (pure): previous (restart after 3 seconds, else previous track), next (stop and reset on the last), end handling, volume in 16 steps (default 12), and time format (`m:ss` and `-m:ss`). Write `tests/ipod-player.test.ts` for every rule in `data-model.md`.
+- [ ] T048 [US7] In `src/components/ipod/AboutArticle.astro` render music items with `data-audio`, the credit, the source link and `<audio controls preload="none">`. In `src/styles/ipod.css` hide `.about__audio` under `html.js`.
+- [ ] T049 [US7] Build the Now Playing screen for a track in `src/components/ipod/IpodPlayer.astro` and `src/styles/ipod.css`: typographic cover, title, artist, `n/N`, progress bar with elapsed and remaining time in mono, volume bar (hidden until used). Keep the screen size fixed (CLS 0).
+- [ ] T050 [US7] In `src/scripts/ipod/element.ts` create the `Audio` object on the first Play or Select, with no preload. Handle `timeupdate`, `ended` (next, stop after the last) and `error` (written message, stop, reset). Select on a track opens Now Playing and plays; Menu leaves and the track keeps playing; Play with no track starts track 1.
+- [ ] T051 [US7] Controls on the track screen: Previous and Next skip tracks, the wheel and the arrow keys set the volume (one of 16 steps per wheel step, bar shown for 2 seconds). On all other screens Previous and Next keep stepping the selection.
+- [ ] T052 [US7] Accessibility: `aria-pressed` on Play/Pause, live-region announcement `"<title>, <artist>, <n> of <N>"` on each track change, visible focus on every control, elapsed and remaining text `aria-hidden`.
+- [ ] T053 [P] [US7] Update `docs/design.md`: sound plays only after a press, the Music section and Now Playing music screen, the Play/Pause button. Update `specs/007-about-ipod/review/ui-plan.md`.
+- [ ] T054 [US7] Verify US7 (quickstart 10) with temporary test tones: no audio request before a press, play, pause, resume, skip both ways, track end, last track end, volume, Menu keeps playing, broken path message, JavaScript off. Delete the test files. Report real output.
+- [ ] T055 [US7] Check script size under 8 KB gzip, 0 third-party requests, CLS 0 with the Now Playing screen open, Lighthouse accessibility, and screenshots of the Now Playing screen in both themes and both languages.
+- [ ] T056 [US7] **Owner task**: supply three royalty-free tracks (files up to about 3 MB each), their titles and artists, the licence and source link for each, in en and uk credit text. Add them as `public/audio/<track>.mp3` and `src/content/about/music/<track>.<locale>.md`. The assistant checks the licence text shows in the article.
+
+**Checkpoint**: US7 works with the owner's tracks. Commit: `feat: add music player to about ipod`.
+
+---
+
+## Phase 10: Polish and cross-cutting
 
 - [ ] T038 [P] Check script size: under 8 KB gzip on top of the theme scripts (SC-009), and 0 third-party requests (`list_network_requests`).
 - [ ] T039 [P] Confirm `docs/design.md` allows the click wheel on the About page only and lists the page as the user of all three iPod screens (FR-030). Update it if iPod token values changed, and update `specs/001-site-foundation/review/craft-rules.md` references if any wording about the contrast exception still says "pill and button only".
@@ -172,7 +198,8 @@ description: "Task list for 007 about as iPod"
 
 - Phase 1 → Phase 2 → Phase 3 (US1) → Phase 4 (US2) → Phase 5 (US3). US3 depends on the US2 element and screens.
 - US4 builds on the US2 element. US5 and US6 build on US2. US4, US5 and US6 do not depend on one another after US3.
-- Phase 9 runs last.
+- Phase 9 (music) builds on the US2 element and US4 accessibility. T056 (the owner's tracks) can happen at any time; T054 and T055 can run with test tones.
+- Phase 10 runs last. Its tasks T038 to T043 keep their numbers.
 
 ## Parallel examples
 

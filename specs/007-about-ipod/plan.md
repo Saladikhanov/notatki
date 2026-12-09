@@ -31,7 +31,7 @@ article. No dependency is added.
 
 **Performance Goals**: Lighthouse 95+ (accessibility, best practices, SEO now; performance once 006 measures it). CLS 0, including the moment the iPod becomes active. Script under 8 KB gzip (SC-009).
 
-**Constraints**: Zero third-party requests. Script loads on this page only. Gloss only on the selected row, the existing pill, button and traffic lights, and the iPod hardware (shaded, by owner decision 2026-12-09). State changes at most 150ms. Weights 400, 600, 700. Cyrillic `і ї є ґ` in Source Sans 3 (verified in 001).
+**Constraints**: Zero third-party requests. Audio files are self-hosted and load only on a visitor's press. Script loads on this page only. Gloss only on the selected row, the existing pill, button and traffic lights, and the iPod hardware (shaded, by owner decision 2026-12-09). State changes at most 150ms. Weights 400, 600, 700. Cyrillic `і ї є ґ` in Source Sans 3 (verified in 001).
 
 **Scale/Scope**: 1 page type, 2 languages, 2 themes, 6 sections, about 6 to 15 items. About 6 new components and modules.
 
@@ -68,6 +68,10 @@ Details and alternatives are in [research.md](research.md).
 10. **Share links.** Hash = section id. On load the element reads the hash. Opening a section calls `history.replaceState`. Hash links in the article select the section on the iPod.
 11. **Theme.** The iPod reads the existing tokens. New tokens for iPod screens, body and wheel (light and dark) are added to `tokens.css` from `docs/design.md`; nothing is invented.
 12. **Fonts.** `--font-ipod` (Source Sans 3) is preloaded on this page only, as `fontData` already does for the shell faces.
+13. **Music, content.** `music` is a seventh section id (between blog and contact). Tracks are Markdown items in `src/content/about/music/<track>.<locale>.md` with an extra frontmatter field `audio` (a path under `/audio/`). `meta` holds the artist. The body holds the licence and credit text; `links` holds the source. A music item without `audio`, or any other item with it, fails the build. Files live in `public/audio/`. Details: [contracts/content-contract.md](contracts/content-contract.md).
+14. **Music, playback.** One `Audio` object, created on the first Play or Select, with `preload` unset. The element listens to `timeupdate`, `ended` and `error`. Skip, volume and time formatting are pure functions in `src/scripts/ipod/player.ts` with tests. Without JavaScript the article shows a native `<audio controls preload="none">` per track; with `html.js` it is hidden.
+15. **Music, controls.** Play/Pause renders only when tracks exist. On the Now Playing screen of a track, Previous and Next skip tracks (Previous restarts after 3 seconds) and the wheel sets the volume (16 steps, bar shown 2 seconds). Elsewhere Previous and Next step the selection. Menu leaves the screen and the track keeps playing. The automatic tour from the first slice is removed.
+16. **Music, honesty.** No track without licence and source (FR-031, FR-027). The credit shows in the article in both languages. The assistant does not download or invent music.
 
 ## Project Structure
 
@@ -95,6 +99,7 @@ src/
 │   ├── about-me/index.en.md, index.uk.md     # only with supplied facts
 │   ├── blog/index.en.md, index.uk.md
 │   ├── done/<item>.<locale>.md               # when the author supplies it
+│   ├── music/<track>.<locale>.md             # when the owner supplies tracks (max 3)
 │   ├── talks/<item>.<locale>.md              # when the author supplies it
 │   └── uses/<item>.<locale>.md               # when the author supplies it
 ├── lib/about.ts                      # load, group, parity check, section order
@@ -106,13 +111,16 @@ src/
 ├── scripts/ipod/
 │   ├── wheel.ts                      # angle to steps (pure)
 │   ├── machine.ts                    # screen stack and selection (pure)
+│   ├── player.ts                     # skip, volume, time format (pure)
 │   ├── element.ts                    # <ipod-player> custom element
 │   └── index.ts                      # defines the element
 ├── styles/ipod.css                   # frame, wheel, screens, layouts
 ├── styles/tokens.css                 # + iPod tokens (light and dark)
 ├── scripts/theme-init.js             # + add `js` class
 └── i18n/ui.ts                        # + labels, announcements, section titles
+public/audio/                         # the owner's 3 tracks (self-hosted, loaded only on a press)
 tests/
+├── ipod-player.test.ts
 ├── ipod-wheel.test.ts
 ├── ipod-machine.test.ts
 └── about-content.test.ts

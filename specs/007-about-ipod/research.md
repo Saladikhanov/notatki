@@ -76,3 +76,27 @@ Astro facts below come from the official docs (astro-docs MCP, 2026-12-09).
 - Content for "What I use", "What I have done", "Talks": from the author. Until then the page ships with About me, This blog and Contact only. About me needs facts from the project record: the bio line only, no more.
 - Native Ukrainian review.
 - Principle I wording: amended to v1.4.1 on 2026-12-09.
+
+## R14. Music: how does it play without a library?
+
+- **Decision**: The browser's `Audio` object (HTMLMediaElement). One object, created at the first press. `preload` stays unset so nothing loads before a press. Events `timeupdate`, `ended`, `error` drive the screen.
+- **Rationale**: No dependency, small code, and it meets "no audio before a press" (FR-032).
+- **Alternatives**: Web Audio API (more code, no need). A player library (dependency).
+
+## R15. Music: where do tracks live, and how do credits work?
+
+- **Decision**: Tracks are Markdown items like every other About item, in a `music` section, with an `audio` field. Files go in `public/audio/`. The credit (artist, licence, source link) is the item text, so it shows in the plain article in both languages.
+- **Rationale**: One content pipeline, the same build checks (both languages, no missing parts), and licence terms such as attribution are met in plain HTML.
+- **Alternatives**: A separate JSON file for tracks (a second pipeline, credits would need their own markup).
+
+## R16. Music: what do the controls do on a real iPod?
+
+- Select on a song starts it. Play/Pause toggles. Next and Previous skip (Previous restarts after a few seconds). The wheel sets the volume on the Now Playing screen. Menu leaves the screen and the music keeps playing. After the last song, playback stops.
+- The plan copies these rules. They stay inside what the owner asked (play, pause, next, previous, a Now Playing screen). The volume wheel is a proposal in the spec's open questions.
+
+## R17. Music: risks
+
+- **Autoplay rules**: browsers allow audio after a press. The plan never autoplays.
+- **Loading failure**: the screen shows a written message and resets (FR-038).
+- **Weight**: three MP3 files add size, but only the chosen one loads, and only after a press. The owner keeps each file small (for example 128 kbps, under 3 MB).
+- **Licence**: CC0 or a licence that allows use on a personal site. Attribution licences are met by the credit in the article.

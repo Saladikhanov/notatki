@@ -42,3 +42,33 @@ raw HTML and images (the build rejects them).
 - No fact is invented. Each file comes from the author (FR-027).
 - A section with no files does not appear anywhere.
 - A link `href` starts with `https://`. The page never loads content from the link target (FR-025).
+
+## Music items
+
+```text
+src/content/about/music/<track>.<locale>.md
+public/audio/<track>.mp3
+```
+
+```yaml
+---
+title: "Track title"
+meta: "Artist name"
+audio: "/audio/track-id.mp3"     # required in music/, forbidden elsewhere
+links:
+  - label: "Source"
+    href: "https://example.com/the-track-page"
+---
+Licence and credit text, for example: "CC0. Free to use." or the attribution the licence asks for.
+```
+
+Extra build errors:
+
+| Cause | Message (shape) |
+|---|---|
+| Music item without `audio` | `About: section "music", item "x": missing audio file path.` |
+| `audio` outside music | `About: section "talks", item "x": audio is only allowed in music.` |
+| Music item without source link or credit text | `About: section "music", item "x": missing licence credit or source link.` |
+| `audio` path file not in `public/audio/` | `About: section "music", item "x": audio file not found.` |
+
+Limits: at most 3 music items. The owner supplies the files and the licence for each; the assistant adds none.

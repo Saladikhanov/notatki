@@ -57,3 +57,14 @@ Expected: with JS the iPod selects Talks and the article highlights it; without 
 ## 9. Review gate
 
 Screenshots at three widths, both themes, both languages; walk "Craft rules" in `docs/design.md`; run the `web-design-guidelines` audit; the author confirms every fact (SC-011).
+
+## 10. Music (US7, when tracks exist)
+
+Use three test files you have the right to use (the owner's real tracks, or short temporary tones that you delete afterwards).
+
+- Load the page with the network panel open: no audio request.
+- Open Music, select a track: Now Playing opens, one audio request, sound plays. Pause, resume, Next, Previous (before and after 3 seconds), let a track end, let the last track end.
+- Turn the wheel on Now Playing: the volume bar shows and the volume moves. Press Menu: the track keeps playing.
+- Break a file path: the screen shows a written error and Play/Pause resets.
+- JavaScript off: each track has a native audio control and the credit text.
+- Script size under 8 KB gzip. 0 third-party requests. Lighthouse accessibility 100.

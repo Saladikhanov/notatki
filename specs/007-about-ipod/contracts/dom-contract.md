@@ -81,3 +81,22 @@ announce once.
 - Script under 8 KB gzip on top of the theme scripts (SC-009).
 - No third-party requests.
 - CLS 0 in 72 loads (same method as 001).
+
+## Music
+
+Article: each music item is `<article data-item="<id>" data-audio="/audio/x.mp3">` with title, artist (meta), credit text, source link, and `<audio class="about__audio" controls preload="none" src="/audio/x.mp3">`. Under `html.js` the `<audio>` is `display: none`.
+
+Play/Pause: `<button class="ipod__play" aria-pressed="false">`, rendered only when tracks exist.
+
+Now Playing (track): cover, title, artist, `n/N`, progress bar with `0:00` and `-3:12` in mono, volume bar (shown 2 seconds after a volume change). Elapsed and remaining text is `aria-hidden`; the live region announces `"<title>, <artist>, <n> of <N>"` on every track change, and "playing" or "paused" is the `aria-pressed` state.
+
+| Input (Now Playing of a track) | Result |
+|---|---|
+| Play/Pause | Toggle playback. No current track: start track 1. |
+| Next | Next track. On the last track: stop and reset. |
+| Previous | Restart if more than 3s played; else previous track. |
+| Wheel, arrows | Volume, one of 16 steps per step. |
+| Menu | Back; the track keeps playing. |
+| Select on a track row (list) | Open Now Playing and play; if it is the current track, only open the screen. |
+
+Errors: on `error`, show the written message (localized), stop, reset `aria-pressed`.
