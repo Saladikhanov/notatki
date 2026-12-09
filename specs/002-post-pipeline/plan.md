@@ -40,7 +40,7 @@ Turn a pair of MDX files (English and Ukrainian) into post pages, three list pag
 | II. Bilingual | Pass | The build fails when a published post lacks a language (FR-004). All new labels exist in both languages in `ui.ts`. Ukrainian copy is marked for native review. |
 | III. Honest content | Pass | Sample posts use only the project record. No tracker, no third-party player, no analytics. |
 | IV. Crafted design | Pass | UI brief below. Review gate is a task. Rows, not cards (FR-009). |
-| V. Minimal dependencies | **Needs approval** | `@astrojs/mdx` is the "MDX" on the approved stack. `@shikijs/transformers` is Shiki's official transformer package; `CLAUDE.md` says "Shiki with transformers (line highlights, diffs, filename tabs)". The owner confirms it before install (decision D-1). Without it, three small transformers would be written by hand and import a Shiki type from a transitive dependency. |
+| V. Minimal dependencies | Pass (approved 2026-12-09) | `@astrojs/mdx` is the "MDX" on the approved stack. `@shikijs/transformers` is Shiki's official transformer package; `CLAUDE.md` says "Shiki with transformers (line highlights, diffs, filename tabs)". The owner confirmed it and it was installed on 2026-12-09 (decision D-1, pinned to 4.6.1, the Shiki version Astro uses). Without it, three small transformers would be written by hand and import a Shiki type from a transitive dependency. |
 | Writing standard | Pass | Short, active sentences in all docs. |
 | Conventional Commits | Pass | One commit per slice. |
 

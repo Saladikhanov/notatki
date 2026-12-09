@@ -26,7 +26,7 @@ Sources: the `astro-docs` MCP server (content collections, `glob()` loader, `ren
 
 - **Decision**: add `@shikijs/transformers` for `transformerNotationHighlight`, `transformerNotationDiff` and `transformerMetaHighlight`. Write one own transformer for the file-name tab (`title="app.ts"` in the fence meta) and the accessible name of the block.
 - **Rationale**: the Astro docs import transformers from this package. Astro 5 and later run Shiki as a rehype plugin on hast, so transformers must not use the `postprocess` hook (docs, v5 upgrade note). These ones do not.
-- **Alternatives**: write all three by hand. Rejected: more code to keep, and the types come from a transitive dependency. Needs the owner's confirmation (D-1).
+- **Alternatives**: write all three by hand. Rejected: more code to keep, and the types come from a transitive dependency. The owner confirmed on 2026-12-09 and it is installed (D-1).
 
 ### R-4 Copy control
 

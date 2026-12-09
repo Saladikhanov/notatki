@@ -26,7 +26,7 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 - Search: Pagefind. Comments: Giscus behind a "Show comments" button.
 - Extras: RSS, sitemap, view transitions, per-post OG images.
 - Analytics: none for now. Keep "0 trackers" honest. Fonts are self-hosted.
-- Ask before adding dependencies beyond this list. Approved dev-only: `@types/node` (2026-12-07, types for scripts and tests).
+- Ask before adding dependencies beyond this list. Approved dev-only: `@types/node` (2026-12-07, types for scripts and tests). Approved 2026-12-09: `@shikijs/transformers` (code block line highlights, diffs, file-name tabs, feature 002; pinned to the Shiki version Astro uses), and for feature 005 `satori` and `@resvg/resvg-js` (build-time share cards).
 
 ## Visual direction
 - Aqua-era shell (pinstripes, window chrome, glossy pills) plus the three approved iPod classic 7G screens; which page uses which is decided per page (`docs/design.md`). Homage only: no Apple logo, icons, wallpapers or Lucida Grande.
