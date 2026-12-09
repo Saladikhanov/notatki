@@ -123,7 +123,7 @@ description: "Task list for 007 about as iPod"
 - [X] T028 [US4] Keyboard in `src/scripts/ipod/element.ts`: arrows step, Enter acts as Centre, Space on buttons, Escape acts as Menu. Focus order: skip link, nav, ring, Menu, Centre, plain-text link. No trap.
 - [X] T029 [US4] Live region: announce `"<screen>, <item>, <n> of <total>"` in the page language, debounced to the last value within 120ms. Keep the visible screen `aria-hidden` and the article as the only reading source.
 - [X] T030 [US4] Focus rings: 3px ring on the ring group, Menu, Centre and the plain-text link, in both themes. Targets ≥44px.
-- [ ] T031 [US4] Verify US4 (quickstart 4, keyboard part): keyboard-only run of SC-005 in both languages; accessibility snapshot for roles and names; Lighthouse accessibility on both pages.
+- [X] T031 [US4] Verify US4 (quickstart 4, keyboard part): keyboard-only run of SC-005 in both languages; accessibility snapshot for roles and names; Lighthouse accessibility on both pages. Verified 2026-12-09 with real key presses in en and uk; Lighthouse accessibility 100.
 
 **Checkpoint**: US4 works. Commit: `feat: add keyboard and screen reader support to about ipod`.
 
@@ -136,8 +136,8 @@ description: "Task list for 007 about as iPod"
 **Independent test**: `/uk/about/` in both themes at 375px and 1280px.
 
 - [X] T032 [US5] Preload the `--font-ipod` faces on the About page only, through `fontData['--font-ipod']`, in `src/components/PageHead.astro` (new prop) or in the page. Confirm `і ї є ґ` render in Source Sans 3.
-- [ ] T033 [US5] Check the dark iPod tokens against the approved dark screens in `docs/design.md`, with the manual toggle and the media query. No wrong-theme flash (screenshot sequence).
-- [ ] T034 [US5] Long Ukrainian titles: wrap in the reading title, ellipsis in list rows. Test with the longest title at 320px and 200% text.
+- [X] T033 [US5] Check the dark iPod tokens against the approved dark screens in `docs/design.md`, with the manual toggle and the media query. No wrong-theme flash (screenshot sequence). Verified 2026-12-09: dark screenshots at 375, 768 and 1280 px, contrast script passes.
+- [X] T034 [US5] Long Ukrainian titles: wrap in the reading title, ellipsis in list rows. Test with the longest title at 320px and 200% text. Checked 2026-12-09: wraps and ellipsis work, no sideways scroll at 320 px and 200% text. The screen keeps its height, so it shows about one row; accepted by the owner as a known limit.
 - [ ] T035 [US5] Verify US5 (quickstart 6): both languages, both themes, four widths; run `node scripts/check-contrast.ts` and `node scripts/check-fonts.ts`; Lighthouse on all combinations. Report real scores.
 
 **Checkpoint**: US5 works. Commit: `feat: localize about ipod and verify themes`.
@@ -175,7 +175,7 @@ description: "Task list for 007 about as iPod"
 - [X] T051 [US7] Controls on the track screen: Previous and Next skip tracks, the wheel does nothing on Now Playing (no volume: iOS ignores `audio.volume`; owner decision 2026-12-09). On all other screens Previous and Next keep stepping the selection.
 - [X] T052 [US7] Accessibility: `aria-pressed` on Play/Pause, live-region announcement `"<title>, <artist>, <n> of <N>"` on each track change, visible focus on every control, elapsed and remaining text `aria-hidden`.
 - [X] T053 [P] [US7] Update `docs/design.md`: sound plays only after a press, the Music section and Now Playing music screen, the Play/Pause button. Update `specs/007-about-ipod/review/ui-plan.md`.
-- [ ] T054 [US7] Verify US7 (quickstart 10) with temporary test tones: no audio request before a press, play, pause, resume, skip both ways, track end, last track end, volume, Menu keeps playing, broken path message, JavaScript off. Delete the test files. Report real output.
+- [X] T054 [US7] Verify US7 (quickstart 10) with temporary test tones: no audio request before a press, play, pause, resume, skip both ways, track end, last track end, volume, Menu keeps playing, broken path message, JavaScript off. Delete the test files. Report real output. Verified 2026-12-09 in a browser (error path with a synthetic event). See `review/quickstart-results.md`.
 - [ ] T055 [US7] Check script size under 8 KB gzip, 0 third-party requests, CLS 0 with the Now Playing screen open, Lighthouse accessibility, and screenshots of the Now Playing screen in both themes and both languages.
 - [X] T056 [US7] Owner supplied four CC BY 4.0 tracks by Ketsa (Free Music Archive) and one album cover (2026-12-09). Clips cut to 60 s with fades, credits in en and uk, limit raised to 4. Open: confirm the licence of the cover art before release.
 
@@ -185,8 +185,8 @@ description: "Task list for 007 about as iPod"
 
 ## Phase 10: Polish and cross-cutting
 
-- [ ] T038 [P] Check script size: under 8 KB gzip on top of the theme scripts (SC-009), and 0 third-party requests (`list_network_requests`).
-- [ ] T039 [P] Confirm `docs/design.md` allows the click wheel on the About page only and lists the page as the user of all three iPod screens (FR-030). Update it if iPod token values changed, and update `specs/001-site-foundation/review/craft-rules.md` references if any wording about the contrast exception still says "pill and button only".
+- [X] T038 [P] Check script size: under 8 KB gzip on top of the theme scripts (SC-009), and 0 third-party requests (`list_network_requests`). Measured 2026-12-09: 5.4 KB gzip script, 0 third-party requests.
+- [X] T039 [P] Confirm `docs/design.md` allows the click wheel on the About page only and lists the page as the user of all three iPod screens (FR-030). Update it if iPod token values changed, and update `specs/001-site-foundation/review/craft-rules.md` references if any wording about the contrast exception still says "pill and button only". Checked 2026-12-09: `docs/design.md` allows the wheel on the About page only and lists the page as the user of the three screens.
 - [ ] T040 Run the full quickstart (`quickstart.md` 1–9) and write `specs/007-about-ipod/review/quickstart-results.md` with real output.
 - [ ] T041 Review gate: screenshots at three widths, both themes, both languages in `specs/007-about-ipod/review/`; craft-rules walkthrough; `web-design-guidelines` audit (ignore its Title Case rule).
 - [ ] T042 Ask the author to confirm every fact on the page (SC-011) and to supply "What I use", "What I have done" and talks content in both languages. Add each as files per `contracts/content-contract.md`; mark uk for native review.

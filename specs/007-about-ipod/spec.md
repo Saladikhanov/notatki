@@ -166,7 +166,7 @@ A visitor opens Music on the iPod, picks one of three songs and presses Select. 
 - The script fails or loads late. The iPod controls stay disabled until the script works, and the "Read as plain text" link shows the plain article.
 - A visitor turns the wheel faster than the screen can update. The selection still ends on the right item.
 - The viewport is a phone in landscape. The iPod fits without hiding the wheel or the screen.
-- Text is enlarged to 200%. The page reflows with no clipped text and no sideways scroll.
+- Text is enlarged to 200%. The page reflows with no sideways scroll. On a small phone the iPod screen keeps its shape, so it shows about one row and long titles shorten; the "Read the full text" link gives the full article at the larger size (owner decision 2026-12-09: accepted limit).
 - The pointer leaves the wheel during a drag. The drag ends cleanly.
 - Two tracks never play at once. Pressing Select on another track stops the first.
 - The visitor presses Play with no track chosen. Track 1 starts.
