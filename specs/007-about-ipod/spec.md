@@ -225,5 +225,6 @@ A visitor sends a link to one section. The person who opens it sees that section
 ## Open Questions
 
 - Content from the author: the tools and practices to list under "what I use", the roles and work to list under "what I have done", and each public talk (title, event, date, and any link to slides or a recording). Without it, the page ships with the bio and blog purpose only.
+- Play/Pause with music (owner idea, 2026-12-09): Play would start a real track on the Now Playing screen, with the progress bar as track time. Open: (1) the source of the audio (a track the owner made or has the rights to, a CC0 track, or a short original loop synthesised in the browser); (2) whether it is one track or a short playlist; (3) the "no sound" rule in FR-019 and `docs/design.md` would change; (4) the audio file loads only when Play is pressed and is self-hosted (FR-025); (5) autoplay never; Pause always works. Until decided, Play/Pause runs the automatic tour built in the first slice.
 - Native Ukrainian review of the labels and the profile text.
 - Whether the iPod should also appear on the home page later, as a small preview.
