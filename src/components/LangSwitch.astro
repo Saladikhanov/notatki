@@ -9,16 +9,18 @@
 */
 import type { Locale } from '../i18n/locales.ts';
 import { localeInfo, locales } from '../i18n/locales.ts';
-import type { PageKey } from '../i18n/routes.ts';
+import type { PageKey, PagePaths } from '../i18n/routes.ts';
+import { routes, tableWith } from '../i18n/routes.ts';
 import { switcherState, t } from '../i18n/utils.ts';
 
 interface Props {
   locale: Locale;
   pageKey: PageKey;
+  paths?: PagePaths;
 }
 
-const { locale, pageKey } = Astro.props;
-const state = switcherState(pageKey, locale);
+const { locale, pageKey, paths } = Astro.props;
+const state = switcherState(pageKey, locale, paths ? tableWith(pageKey, paths) : routes);
 ---
 
 <div class="prefs__group">

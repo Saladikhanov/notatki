@@ -10,7 +10,7 @@
 */
 import type { Locale } from '../i18n/locales.ts';
 import { contactLinks, site } from '../config/site.ts';
-import type { PageKey } from '../i18n/routes.ts';
+import type { PageKey, PagePaths } from '../i18n/routes.ts';
 import { localizedPath, t } from '../i18n/utils.ts';
 import LangSwitch from './LangSwitch.astro';
 import ThemeToggle from './ThemeToggle.astro';
@@ -19,9 +19,10 @@ interface Props {
   locale: Locale;
   pageKey: PageKey;
   showBio?: boolean;
+  paths?: PagePaths;
 }
 
-const { locale, pageKey, showBio = true } = Astro.props;
+const { locale, pageKey, showBio = true, paths } = Astro.props;
 const links = contactLinks();
 const labels = { linkedin: 'footer.linkedin', github: 'footer.github', email: 'footer.email' } as const;
 const score = site.quality.lighthouse;
@@ -56,7 +57,7 @@ const score = site.quality.lighthouse;
   }
   </div>
   <div class="prefs">
-    <LangSwitch locale={locale} pageKey={pageKey} />
+    <LangSwitch locale={locale} pageKey={pageKey} paths={paths} />
     <ThemeToggle locale={locale} />
   </div>
   <p>

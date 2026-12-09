@@ -1,0 +1,198 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  parsePostId,
+  normaliseTag,
+  readingMinutes,
+  validatePosts,
+  publishedPosts,
+  listFor,
+  neighbours,
+} from '../src/lib/posts.ts';
+import type { PostEntryLike } from '../src/lib/posts.ts';
+
+function entry(id: string, data: Partial<PostEntryLike['data']> = {}, body = 'Some words here.'): PostEntryLike {
+  return {
+    id,
+    data: {
+      title: 'A title',
+      summary: 'A summary.',
+      date: new Date('2026-01-10'),
+      tags: [],
+      type: 'note',
+      draft: false,
+      featured: false,
+      ...data,
+    },
+    body,
+  };
+}
+
+const pair = (slug: string, data: Partial<PostEntryLike['data']> = {}) => [
+  entry(`${slug}/index.en`, data),
+  entry(`${slug}/index.uk`, data),
+];
+
+test('parsePostId reads slug and locale', () => {
+  assert.deepEqual(parsePostId('my-post/index.en'), { slug: 'my-post', locale: 'en' });
+  assert.deepEqual(parsePostId('a1/index.uk'), { slug: 'a1', locale: 'uk' });
+});
+
+test('parsePostId rejects bad file names', () => {
+  for (const id of ['my-post.en', 'my-post/index', 'my-post/other.en', 'my-post/index.fr', 'a/b/index.en']) {
+    assert.throws(() => parsePostId(id), /^Error: Posts: bad file name/, id);
+  }
+});
+
+test('parsePostId rejects invalid slugs (FR-003)', () => {
+  for (const slug of ['My-Post', 'my_post', 'my post', 'тест']) {
+    assert.throws(() => parsePostId(`${slug}/index.en`), /Posts: invalid slug/, slug);
+  }
+  assert.throws(() => parsePostId(`${'a'.repeat(81)}/index.en`), /Posts: invalid slug/);
+  assert.throws(() => parsePostId('My-Post/index.en'), /Posts: invalid slug "My-Post"/);
+  assert.equal(parsePostId(`${'a'.repeat(80)}/index.en`).slug.length, 80);
+});
+
+test('normaliseTag trims, lowercases and joins words with hyphens', () => {
+  assert.equal(normaliseTag('  System Design '), 'system-design');
+  assert.equal(normaliseTag('web_performance'), 'web-performance');
+  assert.equal(normaliseTag('a  --  b'), 'a-b');
+  assert.equal(normaliseTag('Життя'), 'життя');
+});
+
+test('readingMinutes: words / 200 rounded up, minimum 1, counts Cyrillic', () => {
+  assert.equal(readingMinutes(''), 1);
+  assert.equal(readingMinutes('one two three'), 1);
+  assert.equal(readingMinutes(Array(200).fill('word').join(' ')), 1);
+  assert.equal(readingMinutes(Array(201).fill('word').join(' ')), 2);
+  assert.equal(readingMinutes(Array(450).fill('слово').join(' ')), 3);
+  // Letters and digits runs count as words: "it's" is two.
+  assert.equal(readingMinutes("it's ".repeat(100)), 1);
+  assert.equal(readingMinutes("it's ".repeat(101)), 2);
+});
+
+test('validatePosts accepts a good pair and a one-language draft', () => {
+  const draftOnly = entry('wip/index.en', { draft: true });
+  assert.doesNotThrow(() => validatePosts([...pair('good'), draftOnly]));
+});
+
+test('a published post missing a language fails and names the language', () => {
+  assert.throws(
+    () => validatePosts([entry('solo/index.en')]),
+    /Posts: "solo" has no uk version/,
+  );
+  assert.throws(
+    () => validatePosts([entry('solo/index.uk')]),
+    /Posts: "solo" has no en version/,
+  );
+});
+
+test('the same slug twice in one language fails and names both files', () => {
+  assert.throws(
+    () => validatePosts([entry('dup/index.en'), entry('dup/index.en'), entry('dup/index.uk')]),
+    /Posts: duplicate slug "dup" \(en\): dup\/index\.en, dup\/index\.en/,
+  );
+});
+
+test('a pair that differs in draft, type or life fails and names both files', () => {
+  assert.throws(
+    () => validatePosts([entry('p/index.en', { draft: true }), entry('p/index.uk')]),
+    /Posts: "p" differs in draft: p\/index\.en, p\/index\.uk/,
+  );
+  assert.throws(
+    () => validatePosts([entry('p/index.en', { type: 'guide' }), entry('p/index.uk')]),
+    /Posts: "p" differs in type/,
+  );
+  assert.throws(
+    () => validatePosts([entry('p/index.en', { tags: ['Life'] }), entry('p/index.uk')]),
+    /Posts: "p" differs in life/,
+  );
+});
+
+test('a pair may differ in date, tags and featured', () => {
+  assert.doesNotThrow(() =>
+    validatePosts([
+      entry('p/index.en', { date: new Date('2026-01-01'), tags: ['a'], featured: true }),
+      entry('p/index.uk', { date: new Date('2026-02-01'), tags: ['b'], featured: false }),
+    ]),
+  );
+});
+
+test('updated before date fails', () => {
+  assert.throws(
+    () => validatePosts(pair('p', { updated: new Date('2025-01-01') })),
+    /Posts: p\/index\.(en|uk): updated is before date/,
+  );
+});
+
+test('an image without alt text fails and names the file', () => {
+  const bad = entry('p/index.en', {}, 'Text ![](/x.png) more');
+  assert.throws(
+    () => validatePosts([bad, entry('p/index.uk')]),
+    /Posts: image without alt text in p\/index\.en/,
+  );
+  assert.doesNotThrow(() => validatePosts([entry('p/index.en', {}, '![ok](/x.png)'), entry('p/index.uk')]));
+});
+
+test('publishedPosts adds section, reading time, normalised tags and href', () => {
+  const posts = publishedPosts(
+    [
+      entry('a/index.en', { tags: ['System Design', 'system_design'] }, 'x '.repeat(450)),
+      entry('a/index.uk', { tags: ['Life'] }),
+    ].map((e) => e),
+    { includeDrafts: false },
+  );
+  const en = posts.find((p) => p.locale === 'en')!;
+  assert.deepEqual(en.tags, ['system-design']);
+  assert.equal(en.section, 'posts');
+  assert.equal(en.readingMinutes, 3);
+  assert.equal(en.href, '/posts/a/');
+  const uk = posts.find((p) => p.locale === 'uk')!;
+  assert.equal(uk.section, 'life');
+  assert.equal(uk.href, '/uk/posts/a/');
+});
+
+test('drafts are dropped unless includeDrafts is set', () => {
+  const entries = [...pair('pub'), entry('wip/index.en', { draft: true })];
+  assert.equal(publishedPosts(entries, { includeDrafts: false }).length, 2);
+  assert.equal(publishedPosts(entries, { includeDrafts: true }).length, 3);
+});
+
+test('lists: posts, guides, life by language, sorted by date then slug', () => {
+  const entries = [
+    ...pair('old', { date: new Date('2026-01-01') }),
+    ...pair('new', { date: new Date('2026-03-01'), type: 'guide' }),
+    ...pair('same-b', { date: new Date('2026-02-01') }),
+    ...pair('same-a', { date: new Date('2026-02-01') }),
+    ...pair('mine', { date: new Date('2026-04-01'), tags: ['life'] }),
+  ];
+  const posts = publishedPosts(entries, { includeDrafts: false });
+  assert.deepEqual(listFor(posts, 'en', 'posts').map((p) => p.slug), ['new', 'same-a', 'same-b', 'old']);
+  assert.deepEqual(listFor(posts, 'uk', 'guides').map((p) => p.slug), ['new']);
+  assert.deepEqual(listFor(posts, 'en', 'life').map((p) => p.slug), ['mine']);
+  assert.ok(listFor(posts, 'en', 'posts').every((p) => p.locale === 'en'));
+});
+
+test('a life guide is not in the Guides list', () => {
+  const posts = publishedPosts(pair('g', { type: 'guide', tags: ['life'] }), { includeDrafts: false });
+  assert.equal(listFor(posts, 'en', 'guides').length, 0);
+  assert.equal(listFor(posts, 'en', 'life').length, 1);
+});
+
+test('neighbours: previous is older, next is newer, within one section and language', () => {
+  const entries = [
+    ...pair('a', { date: new Date('2026-01-01') }),
+    ...pair('b', { date: new Date('2026-02-01') }),
+    ...pair('c', { date: new Date('2026-03-01') }),
+    ...pair('l', { date: new Date('2026-02-15'), tags: ['life'] }),
+  ];
+  const posts = publishedPosts(entries, { includeDrafts: false });
+  const b = posts.find((p) => p.slug === 'b' && p.locale === 'en')!;
+  const n = neighbours(posts, b);
+  assert.equal(n.previous?.slug, 'a');
+  assert.equal(n.next?.slug, 'c');
+  const a = posts.find((p) => p.slug === 'a' && p.locale === 'en')!;
+  assert.equal(neighbours(posts, a).previous, undefined);
+  const l = posts.find((p) => p.slug === 'l' && p.locale === 'en')!;
+  assert.deepEqual(neighbours(posts, l), { previous: undefined, next: undefined });
+});

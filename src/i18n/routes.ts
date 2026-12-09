@@ -1,7 +1,7 @@
 import type { Locale } from './locales.ts';
 import { otherLocale } from './locales.ts';
 
-export const pageKeys = ['home', 'posts', 'guides', 'about', 'tags', 'notFound'] as const;
+export const pageKeys = ['home', 'posts', 'guides', 'life', 'about', 'tags', 'notFound'] as const;
 export type PageKey = (typeof pageKeys)[number];
 
 export type RouteTable = Record<PageKey, Partial<Record<Locale, string>>>;
@@ -11,10 +11,19 @@ export const routes: RouteTable = {
   home: { en: '/', uk: '/uk/' },
   posts: { en: '/posts/', uk: '/uk/posts/' },
   guides: { en: '/guides/', uk: '/uk/guides/' },
+  life: { en: '/life/', uk: '/uk/life/' },
   about: { en: '/about/', uk: '/uk/about/' },
   tags: { en: '/tags/', uk: '/uk/tags/' },
   notFound: { en: '/404', uk: '/uk/404' },
 };
+
+// A map from language to path for one page, for pages not in the table (posts).
+export type PagePaths = Partial<Record<Locale, string>>;
+
+// The route table with one page's paths replaced.
+export function tableWith(key: PageKey, paths: PagePaths, table: RouteTable = routes): RouteTable {
+  return { ...table, [key]: paths };
+}
 
 export function pathFor(key: PageKey, locale: Locale, table: RouteTable = routes): string | undefined {
   return table[key][locale];
@@ -23,4 +32,9 @@ export function pathFor(key: PageKey, locale: Locale, table: RouteTable = routes
 // The path of the same page in the other language, or undefined if none exists.
 export function alternateFor(key: PageKey, locale: Locale, table: RouteTable = routes): string | undefined {
   return pathFor(key, otherLocale(locale), table);
+}
+
+// Path of one post page: /posts/<slug>/ or /uk/posts/<slug>/.
+export function postPath(slug: string, locale: Locale): string {
+  return `${routes.posts[locale]}${slug}/`;
 }

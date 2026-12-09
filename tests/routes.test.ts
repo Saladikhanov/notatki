@@ -39,3 +39,11 @@ test('paths start with / and end with / except notFound', () => {
   assert.equal(routes.notFound.en, '/404');
   assert.equal(routes.notFound.uk, '/uk/404');
 });
+
+test('life has a path in both languages and postPath builds post URLs', async () => {
+  const { postPath } = await import('../src/i18n/routes.ts');
+  assert.equal(routes.life.en, '/life/');
+  assert.equal(routes.life.uk, '/uk/life/');
+  assert.equal(postPath('my-post', 'en'), '/posts/my-post/');
+  assert.equal(postPath('my-post', 'uk'), '/uk/posts/my-post/');
+});

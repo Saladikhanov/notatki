@@ -3,8 +3,8 @@ import { Font, fontData } from 'astro:assets';
 import type { Locale } from '../i18n/locales.ts';
 import { localeInfo, locales, otherLocale } from '../i18n/locales.ts';
 import { site } from '../config/site.ts';
-import type { PageKey } from '../i18n/routes.ts';
-import { pathFor, routes } from '../i18n/routes.ts';
+import type { PageKey, PagePaths } from '../i18n/routes.ts';
+import { pathFor, routes, tableWith } from '../i18n/routes.ts';
 import themeInit from '../scripts/theme-init.js?raw';
 import '../styles/tokens.css';
 import '../styles/base.css';
@@ -14,15 +14,18 @@ interface Props {
   description: string;
   pageKey: PageKey;
   locale: Locale;
+  paths?: PagePaths;
 }
 
-const { title, description, pageKey, locale } = Astro.props;
+const { title, description, pageKey, locale, paths } = Astro.props;
+// A page with its own paths (a post) replaces the route table entry for canonical and hreflang.
+const table = paths ? tableWith(pageKey, paths) : routes;
 const isNotFound = pageKey === 'notFound';
 const siteName = site.name;
 const ogLocale: Record<Locale, string> = { en: 'en_US', uk: 'uk_UA' };
 const siteUrl = Astro.site!;
 const absolute = (path: string) => new URL(path, siteUrl).href;
-const ownPath = pathFor(pageKey, locale, routes);
+const ownPath = pathFor(pageKey, locale, table);
 // Preload the two Open Sans faces (latin, cyrillic) on every page. Every page shows Cyrillic text:
 // the language switcher names Ukrainian on English pages and Latin on Ukrainian pages.
 // Without the preload, the switcher changes width when its font arrives (layout shift).
@@ -67,11 +70,11 @@ const ipodFaces =
 {
   !isNotFound &&
     locales.map((code) => {
-      const path = pathFor(pageKey, code, routes);
+      const path = pathFor(pageKey, code, table);
       return path ? <link rel="alternate" hreflang={localeInfo[code].tag} href={absolute(path)} /> : null;
     })
 }
-{!isNotFound && <link rel="alternate" hreflang="x-default" href={absolute(routes[pageKey].en ?? '/')} />}
+{!isNotFound && <link rel="alternate" hreflang="x-default" href={absolute(table[pageKey].en ?? paths?.en ?? '/')} />}
 {shellFaces.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
 {ipodFaces.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
 <Font cssVariable="--font-shell" />

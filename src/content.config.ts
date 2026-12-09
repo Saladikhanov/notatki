@@ -23,4 +23,25 @@ const about = defineCollection({
   }),
 });
 
-export const collections = { about };
+// Posts: src/content/posts/<slug>/index.<locale>.mdx (or .md). The language comes from the file name.
+// src/lib/posts.ts checks slugs, pairs and alt text at build time.
+const posts = defineCollection({
+  loader: glob({
+    pattern: '**/*.{md,mdx}',
+    base: './src/content/posts',
+    // Keep the path without the extension as the id, for example "my-post/index.uk".
+    generateId: ({ entry }) => entry.replace(/\.(md|mdx)$/, ''),
+  }),
+  schema: z.object({
+    title: z.string().min(1).max(120),
+    summary: z.string().min(1).max(200),
+    date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    tags: z.array(z.string()).default([]),
+    type: z.enum(['note', 'guide', 'story']),
+    draft: z.boolean().default(false),
+    featured: z.boolean().default(false),
+  }),
+});
+
+export const collections = { about, posts };

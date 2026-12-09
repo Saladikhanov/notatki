@@ -25,3 +25,17 @@ test('localeFromPath reads the /uk prefix', () => {
   assert.equal(localeFromPath('/uk/about/'), 'uk');
   assert.equal(localeFromPath('/ukulele/'), 'en');
 });
+
+test('a page with its own paths uses them for the switcher', async () => {
+  const { tableWith } = await import('../src/i18n/routes.ts');
+  const table = tableWith('posts', { en: '/posts/a/', uk: '/uk/posts/a/' });
+  assert.deepEqual(switcherState('posts', 'en', table), { kind: 'link', href: '/uk/posts/a/', lang: 'uk', label: 'Українська' });
+  assert.deepEqual(switcherState('posts', 'uk', table), { kind: 'link', href: '/posts/a/', lang: 'en', label: 'English' });
+});
+
+test('a locale missing from the paths gives the not translated state', async () => {
+  const { tableWith } = await import('../src/i18n/routes.ts');
+  const table = tableWith('posts', { en: '/posts/a/' });
+  assert.equal(switcherState('posts', 'en', table).kind, 'none');
+  assert.equal(switcherState('posts', 'uk', table).kind, 'link');
+});

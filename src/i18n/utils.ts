@@ -40,3 +40,14 @@ export function pageMeta(key: PageKey, locale: Locale): { title: string; descrip
   const description = t(locale, `${key}.description` as UiKey);
   return { title: `${title} | ${name}`, description };
 }
+
+// A date as text in the page language, for example "9 December 2026" or "9 грудня 2026 р.".
+// UTC, so the day does not move with the reader's time zone (post dates are plain days).
+export function formatDate(date: Date, locale: Locale): string {
+  return new Intl.DateTimeFormat(localeInfo[locale].tag, {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
+}
