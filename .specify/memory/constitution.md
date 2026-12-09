@@ -4,8 +4,10 @@
 
 ### I. Fast, Accessible, Zero-JS by Default
 Every page MUST ship no client JavaScript unless an interactive need is stated in the spec.
-Interactivity uses a React island scoped to that need and is loaded lazily when not needed
-at first paint. Every page type MUST reach Lighthouse 95+, cause no layout shift, and meet
+Interactivity uses a script scoped to that need (a custom element or a small module) that is
+loaded only on the pages that need it and stays inside the script budget the spec states. A React
+island is used only when that script would exceed the budget or needs framework state, and it is
+loaded lazily when not needed at first paint. Every page type MUST reach Lighthouse 95+, cause no layout shift, and meet
 WCAG AA: semantic HTML, visible focus, keyboard operation, a skip link, and
 `prefers-reduced-motion` support. Images MUST be AVIF or WebP with explicit width and height.
 Documented exception (owner decisions, 2026-12-07 and 2026-12-09): white text on the approved jelly
@@ -101,4 +103,4 @@ principles, MINOR for added principles or materially expanded guidance, PATCH fo
 Every plan MUST include a constitution check, and `/speckit-analyze` treats a violation as
 critical. Violations MUST be fixed or justified in the plan's complexity section.
 
-**Version**: 1.4.0 | **Ratified**: 2026-12-07 | **Last Amended**: 2026-12-09
+**Version**: 1.4.1 | **Ratified**: 2026-12-07 | **Last Amended**: 2026-12-09
