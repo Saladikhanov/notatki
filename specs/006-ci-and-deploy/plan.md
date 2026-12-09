@@ -16,7 +16,7 @@ Make every change checked and every green change live. A workflow runs the exist
 
 **Storage**: files in the repository; one repository secret (`RELEASE_PLEASE_TOKEN`)
 
-**Testing**: `node --test` for the pure link logic (`src/lib/links.ts`); the workflows are tested by real pull requests with deliberate failures (quickstart 3); the merge rule is tested with `evaluate` mode, then real attempts (quickstart 13)
+**Testing**: `node --test` for the pure link logic (`src/lib/links.ts`); the workflows are tested by real pull requests with deliberate failures (quickstart 3); the merge rule is tested with real attempts after it is switched on (quickstart 13)
 
 **Target Platform**: GitHub Actions (Ubuntu runner) and Vercel static hosting
 
@@ -91,7 +91,7 @@ tests/links.test.ts
 1. **US1, checks** (code only, no approval): `scripts/check-links.ts` with tests, `scripts/list-page-types.ts`, the `verify` script, the Lighthouse configs, `ci.yml`. Measure the real run time and tune (R-03). Pushed straight to `main` while the merge rule does not exist yet.
 2. **US3, releases**: the owner approves the tools and creates the token; then `release-please.yml` and its config. **Gate: token.**
 3. **US2, hosting**: `vercel.json`. The owner approves; Vercel and the domain are connected; the checks in `contracts/deploy.md` run. **Gate: Vercel and domain.** Note: with no posts the live site has an empty feed and no post pages. The owner decides at approval time whether to go live before the first real post (spec, edge cases).
-4. **Merge rule**: after `ci.yml` has run at least once, so the three check names exist. Ruleset in `evaluate`, read back, then `active`. **Gate: repository settings.** From then on Claude works on a branch and opens a pull request, never pushing to `main`; `CLAUDE.md` and the project memory are updated in the same change.
+4. **Merge rule**: after `ci.yml` has run at least once, so the three check names exist. Ruleset created `disabled` (GitHub's dry-run mode `evaluate` is Enterprise-only), read back, then set `active` with a second go-ahead; the one-line command to disable it again is in the docs. **Gate: repository settings.** From then on Claude works on a branch and opens a pull request, never pushing to `main`; `CLAUDE.md` and the project memory are updated in the same change.
 5. **US4, live checks**: after the first deploy; the post-specific parts wait for the first real post. Closes 005 T051.
 
 ## Approvals needed from the owner (each at its moment)
@@ -99,11 +99,11 @@ tests/links.test.ts
 | What | Why | When |
 |---|---|---|
 | `@lhci/cli` (via `npx`, CI only), pinned version | Lighthouse CI | before step 1 ends |
-| `googleapis/release-please-action`, pinned by SHA | release markers (approved 2026-12-07) | before step 2 |
+| `googleapis/release-please-action` v5.0.1, pinned by SHA | release markers (approved 2026-12-07) | before step 2 |
 | `actions/checkout`, `actions/setup-node`, `actions/upload-artifact` | GitHub's own actions | before step 1 |
 | The personal access token and storing it as a secret | release pull request checks (decision A) | step 2 |
 | Connect Vercel; add `notatki.dev` and `www`; DNS records on Cloudflare | hosting | step 3 |
-| Apply the ruleset (`evaluate`, then `active`) | merge rule | step 4 |
+| Apply the ruleset (created `disabled`, then `active`) | merge rule | step 4 |
 | A DNS TXT record or file to prove the domain to the search console | sitemap submission | step 5 |
 
 ## Risks
@@ -111,6 +111,6 @@ tests/links.test.ts
 - **Lighthouse run time**: the 10 minute limit may not hold with 3 runs per page. First task measures it; fallback is sharding by language (R-03).
 - **Lighthouse noise on shared runners**: mitigated by the median of 3 runs. If scores still flip, the first response is a repeat run, not a lower bar.
 - **Token expiry**: the release workflow stops working quietly if it is not watched. The expiry date is in the docs and the failed run is visible (spec edge case).
-- **Ruleset field names**: from memory in this plan; read the official reference when the file is written, and use `evaluate` first (R-06).
+- **Ruleset**: the field names are now read from GitHub's reference (R-06). There is no dry-run on a non-Enterprise repository, so a wrong check name could block merges once the rule is active; the owner (a repository admin) can set it back to `disabled` at once. The exact check-run name is read from a real run before the rule is written (T012).
 - **Preview and the empty site**: previews and the live site show an empty posts list until the first real post.
 - **Unverified items** (R-03, R-04, R-06) each have a task that checks the official source before the file is written.
