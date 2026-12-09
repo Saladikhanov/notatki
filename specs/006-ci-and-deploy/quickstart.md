@@ -17,6 +17,7 @@ Run in this order. Steps marked **approval** change something outside the code a
 | 11 | US2 | Open a pull request and look at its preview | Preview works; the response has `X-Robots-Tag: noindex` (SC-005) |
 | 12 | US2 | `grep -r localhost` on the served pages and the build | No match (SC-005) |
 | 13 | US1 | **approval**: apply the ruleset in `evaluate` mode, read it back, then set it `active` | A failing pull request cannot merge; a direct push to `main` is refused; a green pull request merges and is live within 5 minutes (SC-010) |
-| 14 | US4 | After the first real post, run the external checks from `research.md` R-08 on the live site | Results saved in `review/us4/`; each failure becomes a task (SC-007) |
+| 14 | all | Compare the JavaScript in `dist/_astro` (16,210 bytes in one file on 2026-12-09); `grep -r` `dist/` for `RELEASE_PLEASE_TOKEN` and tracker hosts | No growth; no match (SC-009) |
+| 15 | US4 | After the first real post, run the external checks from `research.md` R-08 on the live site | Results saved in `review/us4/`; each failure becomes a task (SC-007) |
 
 Commands before each review gate: `npm run verify`.

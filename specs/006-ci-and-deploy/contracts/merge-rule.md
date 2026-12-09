@@ -10,6 +10,7 @@ A repository ruleset, file `.github/rulesets/protect-main.json`. **Applied only 
 | force push, deletion | blocked |
 | bypass actors | none (it applies to the owner too) |
 
+- The check names above must match `ci-checks.md` exactly. If a job is renamed or split, change both files and the ruleset together, or the rule waits for a check that never reports.
 - Direct push to `main` is refused; a pull request with a failed or missing check cannot merge.
 - Vercel deploys each merge to `main`. The rule, not Vercel, decides what can reach `main`.
 - Emergency: relax the rule in the repository settings for one merge, then restore it and note it in the pull request. The steps are in `docs/ci.md`.
