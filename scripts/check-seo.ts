@@ -172,6 +172,12 @@ for (const file of pages) {
   checkJsonLd(name, head);
   checkImage(name, head, meta);
 
+  // Feed link (FR-019): the feed of the page's own language, and the file exists.
+  const feedHref = l.find((x) => x.rel === 'alternate' && x.type === 'application/rss+xml')?.href;
+  const ownFeed = name.startsWith('uk/') ? '/uk/rss.xml' : '/rss.xml';
+  if (!feedHref || !SITE.test(feedHref) || new URL(feedHref).pathname !== ownFeed) fail(name, `feed link missing or wrong: ${feedHref}`);
+  else if (!existsSync(join(dist, ownFeed))) fail(name, `feed file not in dist: ${ownFeed}`);
+
   // Home: the blog is software engineering, not frontend only (FR-003).
   if (name === 'index.html' || name === join('uk', 'index.html')) {
     const d = (description ?? '').toLowerCase();
@@ -188,6 +194,31 @@ for (const file of pages) {
   }
 }
 
+
+// Feeds (SC-005): well formed, one item per published post of the language (no draft, so no item without a post page), newest first.
+for (const [lang, path, prefix] of [['en', 'rss.xml', 'posts/'], ['uk', join('uk', 'rss.xml'), 'uk/posts/']] as const) {
+  const file = join(dist, path);
+  if (!existsSync(file)) {
+    fail(path, 'feed file missing');
+    continue;
+  }
+  const xml = readFileSync(file, 'utf8');
+  const open = (tag: string) => (xml.match(new RegExp(`<${tag}[ >]`, 'g')) ?? []).length;
+  const close = (tag: string) => (xml.match(new RegExp(`</${tag}>`, 'g')) ?? []).length;
+  if (!xml.startsWith('<?xml') || !/<rss version="2.0"/.test(xml)) fail(path, 'not an RSS 2.0 document');
+  for (const tag of ['channel', 'item', 'title', 'link', 'guid', 'pubDate', 'description']) {
+    if (open(tag) !== close(tag)) fail(path, `unbalanced <${tag}>`);
+  }
+  if (!new RegExp(`<language>${lang}</language>`).test(xml)) fail(path, `language must be ${lang}`);
+  if (!xml.includes(`<atom:link href="${new URL('/' + path.split(sep).join('/'), [...canonicals][0]).href}" rel="self"`)) fail(path, 'atom:link rel=self missing or wrong');
+  const links = [...xml.matchAll(/<item>[\s\S]*?<link>([^<]*)<\/link>/g)].map((m) => m[1] as string);
+  const posts = [...canonicals].filter((c) => new URL(c).pathname.startsWith(`/${prefix}`) && new URL(c).pathname !== `/${prefix}`);
+  const postLinks = posts.filter((c) => /\/posts\/[^/]+\/$/.test(new URL(c).pathname));
+  if ([...links].sort().join('|') !== [...postLinks].sort().join('|')) fail(path, `items (${links.length}) differ from the post pages (${postLinks.length})`);
+  const dates = [...xml.matchAll(/<item>[\s\S]*?<pubDate>([^<]*)<\/pubDate>/g)].map((m) => Date.parse(m[1] as string));
+  if (dates.some((d) => Number.isNaN(d))) fail(path, 'an item has a bad pubDate');
+  if (dates.some((d, i) => i > 0 && (dates[i - 1] as number) < d)) fail(path, 'items are not newest first');
+}
 
 // Sitemap: lists exactly the indexable pages (every canonical), so no draft and no 404 page is in it.
 const sitemapPath = join(dist, 'sitemap.xml');

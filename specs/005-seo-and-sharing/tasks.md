@@ -59,7 +59,7 @@ description: "Task list for 005 SEO and sharing"
 
 - [X] T008 [US1] Write the About description for both languages from the About content only (who the author is, what they work on, one or two sentences) and set it in `src/i18n/ui.ts` (`uk` marked `// uk: needs native review`). Show the text to the owner before saving. Per FR-004. Done 2026-12-09: owner approved the text (after adding NestJS and Java and dropping "hiring"); set in `src/i18n/ui.ts`.
 - [X] T009 [US1] Check the head of home, posts, guides, life, About and tags in both languages against `contracts/head-tags.md`. Fix any missing tag in `PageHead.astro`. Per FR-001 and FR-003. Done 2026-12-09: all 12 non-404 pages pass `scripts/check-seo.ts`; no head change was needed.
-- [ ] T010 [US1] Moved to T037. The feed link waits for the feed files, so no page links to a missing file if US1 ships alone.
+- [x] T010 [US1] Moved to T037. The feed link waits for the feed files, so no page links to a missing file if US1 ships alone.
 - [X] T011 [P] [US1] Check `dist/404.html` and `dist/uk/404.html`: `noindex`, no canonical, hreflang, Open Graph, Twitter or feed link. Per FR-002. Done 2026-12-09: both 404 pages pass (noindex, no canonical, hreflang, Open Graph, Twitter or feed link).
 - [X] T012 [US1] Add `scripts/check-seo.ts` (first version): reads `dist/`, checks the head rules for every HTML page except the 404 pages, and fails with the file name. Run `npm run build` then the script. Done 2026-12-09: `scripts/check-seo.ts` passes on the build and fails on a broken copy (exit 1).
 - [X] T013 [US1] Review gate: run quickstart 1 to 3, write `specs/005-seo-and-sharing/review/us1/README.md` with real output and gaps. Done 2026-12-09: `review/us1/README.md`.
@@ -117,11 +117,11 @@ description: "Task list for 005 SEO and sharing"
 
 **Independent test**: quickstart 12.
 
-- [ ] T035 [P] [US4] Write `src/lib/seo/feed.ts` (`buildFeed(channel, items)`: RSS 2.0 with `atom:link rel=self`, `language`, items with title, link, guid, `pubDate`, summary and categories, valid empty channel) and `tests/seo-feed.test.ts` (newest first, escaping, empty feed, no draft). Per `contracts/feeds.md`.
-- [ ] T036 [US4] Add `src/pages/rss.xml.ts` and `src/pages/uk/rss.xml.ts`. Channel titles and descriptions from the site strings. Per FR-019.
-- [ ] T037 [US4] Add the feed `<link rel="alternate" type="application/rss+xml">` for the page's own language in `PageHead.astro` (this was T010). Check that it points at a real file in both languages. Per FR-019.
-- [ ] T038 [US4] Extend `scripts/check-seo.ts`: feeds parse, list every published post of their language, no draft. Per SC-005.
-- [ ] T039 [US4] Verify US4 (quickstart 12) with a feed validator on both feeds. Write `review/us4/README.md` with real output.
+- [x] T035 [P] [US4] Write `src/lib/seo/feed.ts` (`buildFeed(channel, items)`: RSS 2.0 with `atom:link rel=self`, `language`, items with title, link, guid, `pubDate`, summary and categories, valid empty channel) and `tests/seo-feed.test.ts` (newest first, escaping, empty feed, no draft). Per `contracts/feeds.md`.
+- [x] T036 [US4] Add `src/pages/rss.xml.ts` and `src/pages/uk/rss.xml.ts`. Channel titles and descriptions from the site strings. Per FR-019.
+- [x] T037 [US4] Add the feed `<link rel="alternate" type="application/rss+xml">` for the page's own language in `PageHead.astro` (this was T010). Check that it points at a real file in both languages. Per FR-019.
+- [x] T038 [US4] Extend `scripts/check-seo.ts`: feeds parse, list every published post of their language, no draft. Per SC-005.
+- [x] T039 [US4] Verify US4 (quickstart 12) with a feed validator on both feeds. Write `review/us4/README.md` with real output.
 
 **Checkpoint**: US4 works on its own.
 

@@ -4,6 +4,8 @@ import { localeInfo } from '../i18n/locales.ts';
 import type { PageKey, PagePaths } from '../i18n/routes.ts';
 import PageHead from '../components/PageHead.astro';
 import type { JsonLd } from '../lib/seo/jsonld.ts';
+import { feedPath } from '../lib/seo/feed.ts';
+import { t } from '../i18n/utils.ts';
 import WindowChrome from '../components/WindowChrome.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -28,7 +30,9 @@ interface Props {
   feed?: { href: string; title: string };
 }
 
-const { title, description, pageKey, locale, wide = false, paths, image, ogType, published, modified, jsonLd, feed } = Astro.props;
+const { title, description, pageKey, locale, wide = false, paths, image, ogType, published, modified, jsonLd } = Astro.props;
+// Every page links the feed of its own language (the 404 page leaves it out in PageHead).
+const feed = Astro.props.feed ?? { href: feedPath(locale), title: t(locale, 'site.name') };
 ---
 
 <!doctype html>
