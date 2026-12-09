@@ -1,11 +1,11 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import SectionPage from '../../../components/pages/SectionPage.astro';
+import ListPage from '../../../components/pages/ListPage.astro';
 import { pageMeta } from '../../../i18n/utils.ts';
 
 const meta = pageMeta('posts', 'uk');
 ---
 
 <Base title={meta.title} description={meta.description} pageKey="posts" locale="uk">
-  <SectionPage locale="uk" section="posts" />
+  <ListPage locale="uk" kind="posts" />
 </Base>

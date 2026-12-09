@@ -1,7 +1,6 @@
 /* Post article (feature 002, US1). Imported by PostPage.astro only. Tokens come from tokens.css. */
 .post {
   max-width: var(--measure);
-  margin-inline: auto;
 }
 
 .post__head {
@@ -123,4 +122,49 @@
   font-family: var(--font-mono), monospace;
   font-size: var(--text-sm);
   line-height: 1.5;
+}
+
+/* Lists (US2): rows with a hairline between them. No cards. */
+.rows {
+  max-width: var(--measure);
+  margin: var(--space-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows li {
+  padding-block: var(--space-6);
+  border-block-start: var(--hairline-width) solid var(--c-hairline);
+}
+
+.rows li:last-child {
+  border-block-end: var(--hairline-width) solid var(--c-hairline);
+}
+
+.rows h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+}
+
+/* The whole title is the target; hover is a flat tint, never movement */
+.rows h2 a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+  margin-block: calc(-1 * var(--space-2));
+  text-decoration: none;
+}
+
+.rows h2 a:hover {
+  background: var(--c-hover);
+  text-decoration: underline;
+}
+
+.rows p {
+  margin-block-end: var(--space-2);
+}
+
+.rows .meta {
+  margin: 0;
 }

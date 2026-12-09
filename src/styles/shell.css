@@ -21,6 +21,12 @@
   Narrow breakpoint: 600px (see tokens.css).
 */
 
+/* Reserve the scrollbar space on every page, so the centred window does not move when a long page
+   (About) shows a scrollbar and a short one does not. */
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   /* dvh follows the visible height on phones (browser bars); vh is the fallback */
   min-height: 100vh;

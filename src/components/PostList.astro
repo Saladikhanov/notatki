@@ -1,0 +1,37 @@
+---
+/*
+  UI brief (US2): rows, not cards. Title as a link (semibold, 20px), summary below, one mono meta line,
+  a hairline between rows. No grid, thumbnail or hover movement. Hover is a flat tint, focus is the 3px ring.
+  Empty: one written sentence in the 65ch column.
+*/
+import type { Locale } from '../i18n/locales.ts';
+import type { UiKey } from '../i18n/ui.ts';
+import type { Post, PostListKind } from '../lib/posts.ts';
+import { t } from '../i18n/utils.ts';
+import PostRow from './PostRow.astro';
+import '../styles/post.css';
+
+interface Props {
+  posts: Post[];
+  locale: Locale;
+  kind: PostListKind;
+}
+
+const { posts, locale, kind } = Astro.props;
+---
+
+{
+  posts.length === 0 ? (
+    <p class="note">{t(locale, `${kind}.empty` as UiKey)}</p>
+  ) : (
+    <ul class="rows">
+      {
+        posts.map((post) => (
+          <li>
+            <PostRow post={post} locale={locale} />
+          </li>
+        ))
+      }
+    </ul>
+  )
+}

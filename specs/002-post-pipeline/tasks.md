@@ -83,10 +83,10 @@ description: "Task list for 002 post pipeline"
 
 **Independent Test**: `/posts/`, `/guides/` and the `/uk/` twins. Empty lists show a written message.
 
-- [ ] T017 [P] [US2] Create `src/components/PostRow.astro` (`h2 > a`, summary, meta line: date, type, reading time) and `src/components/PostList.astro` (a `ul.rows` of rows, or one `<p>` with the empty message). No grid, no card, no image (FR-009, FR-011).
-- [ ] T018 [US2] Replace the placeholder section pages `src/pages/posts/index.astro`, `src/pages/guides/index.astro` and their `/uk/` twins with `PostList` fed by `listFor` (posts: all published posts not tagged `life`; guides: only type guide, FR-010). Keep the page title, description and lead from `ui.ts`. Leave the Tags page as it is (feature 003).
-- [ ] T019 [US2] Add the list styles for rows (title weight, summary, mono meta line, hairline between rows, flat hover, focus ring, 44px targets) to `src/styles/post.css`, imported by `PostList.astro`.
-- [ ] T020 [US2] Review gate for the lists: screenshots of posts, guides, empty and filled states at three widths, both themes, both languages. Record in `specs/002-post-pipeline/review/us2/README.md`.
+- [x] T017 [P] [US2] Create `src/components/PostRow.astro` (`h2 > a`, summary, meta line: date, type, reading time) and `src/components/PostList.astro` (a `ul.rows` of rows, or one `<p>` with the empty message). No grid, no card, no image (FR-009, FR-011).
+- [x] T018 [US2] Replace the placeholder section pages `src/pages/posts/index.astro`, `src/pages/guides/index.astro` and their `/uk/` twins with `PostList` fed by `listFor` (posts: all published posts not tagged `life`; guides: only type guide, FR-010). Keep the page title, description and lead from `ui.ts`. Leave the Tags page as it is (feature 003).
+- [x] T019 [US2] Add the list styles for rows (title weight, summary, mono meta line, hairline between rows, flat hover, focus ring, 44px targets) to `src/styles/post.css`, imported by `PostList.astro`.
+- [x] T020 [US2] Review gate for the lists: screenshots of posts, guides, empty and filled states at three widths, both themes, both languages. Record in `specs/002-post-pipeline/review/us2/README.md`.
 
 **Checkpoint**: US2 passes. Commit: `feat: add the posts and guides lists`.
 

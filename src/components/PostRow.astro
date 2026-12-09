@@ -1,0 +1,22 @@
+---
+import type { Locale } from '../i18n/locales.ts';
+import type { Post } from '../lib/posts.ts';
+import { formatDate, t } from '../i18n/utils.ts';
+
+interface Props {
+  post: Post;
+  locale: Locale;
+}
+
+const { post, locale } = Astro.props;
+---
+
+<article>
+  <h2><a href={post.href}>{post.title}</a></h2>
+  <p>{post.summary}</p>
+  <p class="meta">
+    <time datetime={post.date.toISOString().slice(0, 10)}>{formatDate(post.date, locale)}</time>
+    <span>{t(locale, `post.type.${post.type}`)}</span>
+    <span>{t(locale, 'post.readingTime').replace('{n}', String(post.readingMinutes))}</span>
+  </p>
+</article>
