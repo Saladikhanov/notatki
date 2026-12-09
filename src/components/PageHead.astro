@@ -1,7 +1,8 @@
 ---
 import { Font, fontData } from 'astro:assets';
 import type { Locale } from '../i18n/locales.ts';
-import { localeInfo, locales } from '../i18n/locales.ts';
+import { localeInfo, locales, otherLocale } from '../i18n/locales.ts';
+import { site } from '../config/site.ts';
 import type { PageKey } from '../i18n/routes.ts';
 import { pathFor, routes } from '../i18n/routes.ts';
 import themeInit from '../scripts/theme-init.js?raw';
@@ -17,6 +18,8 @@ interface Props {
 
 const { title, description, pageKey, locale } = Astro.props;
 const isNotFound = pageKey === 'notFound';
+const siteName = site.name;
+const ogLocale: Record<Locale, string> = { en: 'en_US', uk: 'uk_UA' };
 const siteUrl = Astro.site!;
 const absolute = (path: string) => new URL(path, siteUrl).href;
 const ownPath = pathFor(pageKey, locale, routes);
@@ -44,6 +47,22 @@ const ipodFaces =
 <meta name="theme-color" content="#ececec" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#3a3a3c" media="(prefers-color-scheme: dark)" />
 {isNotFound && <meta name="robots" content="noindex" />}
+{
+  !isNotFound && ownPath && (
+    <>
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content={siteName} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:url" content={absolute(ownPath)} />
+      <meta property="og:locale" content={ogLocale[locale]} />
+      <meta property="og:locale:alternate" content={ogLocale[otherLocale(locale)]} />
+      <meta name="twitter:card" content="summary" />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+    </>
+  )
+}
 {!isNotFound && ownPath && <link rel="canonical" href={absolute(ownPath)} />}
 {
   !isNotFound &&
