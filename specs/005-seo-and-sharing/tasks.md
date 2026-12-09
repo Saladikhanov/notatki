@@ -1,0 +1,159 @@
+---
+
+description: "Task list for 005 SEO and sharing"
+---
+
+# Tasks: SEO and sharing
+
+**Input**: Design documents from `/specs/005-seo-and-sharing/`
+
+**Prerequisites**: plan.md, spec.md, research.md, data-model.md, contracts/, quickstart.md
+
+**Tests**: The plan asks for `node:test` tests of each pure module under `src/lib/seo/`, a post-build script `scripts/check-seo.ts`, and browser or validator checks for the rest. They are tasks below.
+
+**Organization**: Grouped by user story. US1 and US2 are P1, US3 is P2, US4 is P3. The work order follows the plan: US1, US3, US2, US4, because the head tags and the sitemap need no card.
+
+## Format: `[ID] [P?] [Story] Description`
+
+- **[P]**: can run in parallel (different files, no dependency on an unfinished task)
+- **[Story]**: the user story the task serves (US1 to US4)
+
+## Rules for every task
+
+- Allowed new packages: `satori` and `@resvg/resvg-js` (approved 2026-12-09, dev-only). Anything else needs new approval. Do not add `@astrojs/sitemap` or `@astrojs/rss`.
+- Look up Astro APIs with the `astro-docs` MCP server. Do not rely on memory.
+- Do not invent personal facts. The `Person` name needs the owner (T004).
+- Add no client JavaScript. JSON-LD is data in the head.
+- After each phase: list changed files, run `npm test`, `npx astro check` and `npm run build`, report real output, list gaps, stop at the review gate. Commit only when the owner asks.
+
+---
+
+## Phase 1: Setup
+
+- [ ] T001 Ask the owner to confirm the two dev dependencies and their versions, then run `npm install --save-dev --save-exact satori @resvg/resvg-js`. Check that the install adds nothing else of note and that `npm run build` still passes.
+- [ ] T002 [P] Make the static card fonts once with `fonttools` in a throw-away Python environment: Source Sans 3 weights 600 and 700, JetBrains Mono weight 400, each as a Latin file and a Cyrillic file, from the variable files in `src/assets/fonts/`. Save them in `src/assets/card-fonts/` with `README.md` (source files, weights, command, OFL-1.1 note, "build only, not served"). Add `scripts/make-card-fonts.md` with the same command. Per research R-03.
+- [ ] T003 [P] Check that і, ї, є and ґ exist in the Cyrillic card fonts (extend `scripts/check-fonts.ts` or add a short check) and report the result.
+
+**Checkpoint**: dependencies installed, fonts in place, build passes.
+
+---
+
+## Phase 2: Foundational
+
+- [ ] T004 Ask the owner for the exact author display name. Then add `site.author = { name, jobTitle: 'Software engineer', city: 'Lisbon' }` in `src/config/site.ts`. If the owner has not answered, leave `name` out and make `person()` (T017) return nothing until it exists. Per Constitution III.
+- [ ] T005 [P] Extend `PageHead.astro` with optional props `image` (`url`, `width`, `height`, `alt`), `ogType`, `published`, `modified`, `jsonLd` (array) and `feed`; no output change for pages that pass none. Keep the 404 page free of all of them. Per research R-08 and `contracts/head-tags.md`.
+- [ ] T006 [P] Add the optional `cover` field (`image()`) to the `posts` schema in `src/content.config.ts`, and the pure size rule in `src/lib/posts.ts` (width at least 1200, height at least 630, ratio 1.91 ± 1%, error names the file). Add cases to `tests/posts.test.ts`. Per FR-007.
+- [ ] T007 [P] Write `src/lib/seo/xml.ts`: `escapeXml`, `rfc822(date)`, `isoDate(date)`. Add `tests/seo-xml.test.ts` (escaping of `& < > " '`, UTC date output).
+
+**Checkpoint**: head accepts the new data, schema has `cover`, shared helpers tested.
+
+---
+
+## Phase 3: User Story 1 - Right preview on any page (P1)
+
+**Goal**: every indexable page has complete head tags and a real description.
+
+**Independent test**: read the head of home, posts, guides, About and 404 in both languages (quickstart 1 to 3).
+
+- [ ] T008 [US1] Write the About description for both languages from the About content only (who the author is, what they work on, one or two sentences) and set it in `src/i18n/ui.ts` (`uk` marked `// uk: needs native review`). Show the text to the owner before saving. Per FR-004.
+- [ ] T009 [US1] Check the head of home, posts, guides, life, About and tags in both languages against `contracts/head-tags.md`. Fix any missing tag in `PageHead.astro`. Per FR-001 and FR-003.
+- [ ] T010 [US1] Add the feed `<link rel="alternate" type="application/rss+xml">` for the page's own language in `PageHead.astro` (the target exists after T036). Per FR-019.
+- [ ] T011 [P] [US1] Check `dist/404.html` and `dist/uk/404.html`: `noindex`, no canonical, hreflang, Open Graph, Twitter or feed link. Per FR-002.
+- [ ] T012 [US1] Add `scripts/check-seo.ts` (first version): reads `dist/`, checks the head rules for every HTML page except the 404 pages, and fails with the file name. Run `npm run build` then the script.
+- [ ] T013 [US1] Review gate: run quickstart 1 to 3, write `specs/005-seo-and-sharing/review/us1/README.md` with real output and gaps.
+
+**Checkpoint**: US1 works on its own.
+
+---
+
+## Phase 4: User Story 3 - Found by search engines (P2)
+
+**Goal**: sitemap, robots and structured data.
+
+**Independent test**: quickstart 9 to 11.
+
+- [ ] T014 [P] [US3] Write `src/lib/seo/sitemap.ts` (`buildSitemap(entries)`: `urlset` with the `xhtml` namespace, one `url` per entry, alternates for `en`, `uk` and `x-default`, optional `lastmod`) and `tests/seo-sitemap.test.ts`. Per `contracts/sitemap-robots.md`.
+- [ ] T015 [US3] Add `src/pages/sitemap.xml.ts`: entries from the route table (home, posts, guides, life, about, tags, without `notFound`) in both languages plus every published post with `lastmod`. Per FR-015 and FR-014.
+- [ ] T016 [P] [US3] Add `src/pages/robots.txt.ts` with the allow rule and the absolute sitemap URL from `Astro.site`. Per FR-016.
+- [ ] T017 [P] [US3] Write `src/lib/seo/jsonld.ts`: `website(locale)`, `person(locale)`, `blogPosting(post, image)` and a `serialize()` that escapes `</script>`. Add `tests/seo-jsonld.test.ts` (required fields, no email, no `localhost`, escaping). Per `contracts/json-ld.md`.
+- [ ] T018 [US3] Wire `WebSite` into the home pages and `Person` into both About pages through the `jsonLd` prop. `Person.sameAs` comes from `site.links` and the `Website` links of the `tlaloc` and `cutler` About items (read through `src/lib/about.ts`). Per FR-017 and FR-018.
+- [ ] T019 [US3] Wire `BlogPosting` into `src/pages/posts/[slug].astro` and `src/pages/uk/posts/[slug].astro` (image URL comes from T029; until then pass none and mark the field pending in the review). Per FR-018.
+- [ ] T020 [US3] Extend `scripts/check-seo.ts`: sitemap lists every public page and no draft or 404; `robots.txt` names the sitemap; each JSON-LD block parses; no `localhost` in `dist/` (FR-021, SC-006).
+- [ ] T021 [US3] Review gate: run quickstart 9 to 11 including a structured-data validator, write `review/us3/README.md` with real output and gaps.
+
+**Checkpoint**: US3 works on its own.
+
+---
+
+## Phase 5: User Story 2 - A post shares with an image about its topic (P1)
+
+**Goal**: every post has a 1200 by 630 preview image, a generated card or its cover.
+
+**Independent test**: quickstart 4 to 8.
+
+- [ ] T022 [P] [US2] Write `src/lib/seo/topics.ts` (the seven topics, `neutral`, tag lists, labels, glyph ids, `topicFor(tags)`) and `tests/seo-topics.test.ts` (first matching tag wins, no match gives neutral, a tag belongs to one topic only, tags are normalised). Per FR-009 and FR-010.
+- [ ] T023 [US2] Draw three sample glyphs (performance, accessibility, postmortems) in `src/lib/seo/glyphs.ts`, original line drawings in the style of `src/components/ipod/CoverGlyph.astro`. Show them to the owner in a screenshot before drawing the other four. Per the spec open question.
+- [ ] T024 [US2] Draw the other four glyphs (architecture, system design, AI, leadership and hiring) and the neutral glyph after the owner approves the samples.
+- [ ] T025 [P] [US2] Write `src/lib/seo/card.ts`: `fitTitle(text, maxChars, maxLines)` (cut at a word boundary with an ellipsis; one very long word is cut with an ellipsis) and `cardTree(data)` for satori following `contracts/og-card.md`. Add `tests/seo-card.test.ts` for `fitTitle` (long title, one long word, Ukrainian, 200 characters) and for the safe-area margins in the tree.
+- [ ] T026 [US2] Add the card contrast pairs to `scripts/check-contrast.ts` (title, meta, site line on the card background, 4.5:1) and run it.
+- [ ] T027 [US2] Add `src/pages/og/[slug].png.ts` and `src/pages/uk/og/[slug].png.ts`: `getStaticPaths` for published posts without a `cover`, load the card fonts once, render with satori then resvg, return PNG bytes. Per FR-008, FR-013 and FR-022.
+- [ ] T028 [US2] Measure one card: size in KB and dimensions. If over 300 KB, flatten the gradient (research R-04) and measure again. Report real numbers.
+- [ ] T029 [US2] Add the preview data to each post in `src/lib/posts-data.ts` (`post.preview`: url, width, height, alt, source). A post with a `cover` uses `getImage` to output a 1200 by 630 JPEG. Pass it to `PageHead.astro` in both post pages with `ogType="article"` and the dates. Per FR-005 and FR-007.
+- [ ] T030 [US2] Set `twitter:card` to `summary_large_image` on posts and `summary` elsewhere; add `og:image:*`, `twitter:image*` and `article:*` tags (T005 holds the markup). Per FR-005.
+- [ ] T031 [US2] Wire the image URL into `BlogPosting` (T019) and update `tests/seo-jsonld.test.ts` if needed.
+- [ ] T032 [US2] Extend `scripts/check-seo.ts`: every post has an image file in `dist/`, size at most 300 KB, 1200 by 630 (read the PNG or JPEG header); a draft has none. Per FR-006, FR-014 and SC-001.
+- [ ] T033 [US2] Verify US2 (quickstart 4 to 8): look at the six sample cards (three posts, both languages), a very long title, one long word and a too-small `cover` (the build must fail and name the file). Save screenshots and the real output in `review/us2/`.
+- [ ] T034 [US2] Review gate: write `review/us2/README.md` with results and gaps.
+
+**Checkpoint**: US2 works on its own.
+
+---
+
+## Phase 6: User Story 4 - Follow with RSS (P3)
+
+**Goal**: one feed per language.
+
+**Independent test**: quickstart 12.
+
+- [ ] T035 [P] [US4] Write `src/lib/seo/feed.ts` (`buildFeed(channel, items)`: RSS 2.0 with `atom:link rel=self`, `language`, items with title, link, guid, `pubDate`, summary and categories, valid empty channel) and `tests/seo-feed.test.ts` (newest first, escaping, empty feed, no draft). Per `contracts/feeds.md`.
+- [ ] T036 [US4] Add `src/pages/rss.xml.ts` and `src/pages/uk/rss.xml.ts`. Channel titles and descriptions from the site strings. Per FR-019.
+- [ ] T037 [US4] Check the feed link of T010 now points at a real file in both languages.
+- [ ] T038 [US4] Extend `scripts/check-seo.ts`: feeds parse, list every published post of their language, no draft. Per SC-005.
+- [ ] T039 [US4] Verify US4 (quickstart 12) with a feed validator on both feeds. Write `review/us4/README.md` with real output.
+
+**Checkpoint**: US4 works on its own.
+
+---
+
+## Phase 7: Polish and cross-cutting
+
+- [ ] T040 Run Lighthouse on every page type (home, posts, guides, life, About, a post, tags, the `uk` twins): SEO 100, accessibility and best practices 95 or higher. Measure layout shift on a post page. Report real scores (SC-004).
+- [ ] T041 Check SC-007: build time with and without one extra post (under 5 seconds more), and the JavaScript size of a post page before and after the feature (no growth). Per FR-022.
+- [ ] T042 Run `grep -r localhost dist` after a default build (SC-006) and a build with `PUBLIC_SITE_URL` unset.
+- [ ] T043 Run the full `quickstart.md` and write `review/quickstart-results.md` with real output. List every gap.
+- [ ] T044 Review gate screenshots at 375, 768 and 1280 px, both themes and languages, for every page that changed (here: the pages are unchanged visually; take the About and one post page), plus the six cards, in `review/screens/`.
+- [ ] T045 Update `CLAUDE.md` (feature 005 status and the SEO facts; the open question about comments stays) and the memory item `seo-todo-feature-005`. Ask the owner before saving changes to `CLAUDE.md`. Mark `spec.md` status.
+- [ ] T047 Delete the three sample posts under `src/content/posts/` (six files; owner decision 2026-12-09, they are drafts for now) and rebuild. Keep the pipeline tests. Do this only after all current tasks are done and the owner confirms.
+- [ ] T046 Run `/speckit-converge` and handle what it appends.
+
+**Checkpoint**: all checks pass with real output. Commit: `feat: add SEO and share cards`.
+
+---
+
+## Dependencies
+
+- Phase 1 then Phase 2. Phase 2 blocks every story.
+- US1 needs T005. US3 needs T005, T007 and T004 (for `Person`). US2 needs T001, T002, T005, T006 and T022 to T027. US4 needs T007.
+- T019 and T031 wait for T029. T010 waits for T036 to show a working link.
+- Polish needs all stories.
+
+## Parallel examples
+
+- Phase 1: T002 and T003 run next to each other after T001.
+- Phase 2: T005, T006 and T007 touch different files.
+- US3: T014, T016 and T017 are separate modules.
+- US2: T022 and T025 run together; T023 waits for the owner.
+
+## Implementation strategy
+
+MVP is Phases 1 to 3: correct head tags on every page. Then US3 (sitemap and structured data), then US2 (cards), then US4 (RSS). Stop at each review gate.
