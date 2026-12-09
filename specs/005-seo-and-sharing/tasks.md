@@ -57,12 +57,12 @@ description: "Task list for 005 SEO and sharing"
 
 **Independent test**: read the head of home, posts, guides, About and 404 in both languages (quickstart 1 to 3).
 
-- [ ] T008 [US1] Write the About description for both languages from the About content only (who the author is, what they work on, one or two sentences) and set it in `src/i18n/ui.ts` (`uk` marked `// uk: needs native review`). Show the text to the owner before saving. Per FR-004.
-- [ ] T009 [US1] Check the head of home, posts, guides, life, About and tags in both languages against `contracts/head-tags.md`. Fix any missing tag in `PageHead.astro`. Per FR-001 and FR-003.
+- [X] T008 [US1] Write the About description for both languages from the About content only (who the author is, what they work on, one or two sentences) and set it in `src/i18n/ui.ts` (`uk` marked `// uk: needs native review`). Show the text to the owner before saving. Per FR-004. Done 2026-12-09: owner approved the text (after adding NestJS and Java and dropping "hiring"); set in `src/i18n/ui.ts`.
+- [X] T009 [US1] Check the head of home, posts, guides, life, About and tags in both languages against `contracts/head-tags.md`. Fix any missing tag in `PageHead.astro`. Per FR-001 and FR-003. Done 2026-12-09: all 12 non-404 pages pass `scripts/check-seo.ts`; no head change was needed.
 - [ ] T010 [US1] Moved to T037. The feed link waits for the feed files, so no page links to a missing file if US1 ships alone.
-- [ ] T011 [P] [US1] Check `dist/404.html` and `dist/uk/404.html`: `noindex`, no canonical, hreflang, Open Graph, Twitter or feed link. Per FR-002.
-- [ ] T012 [US1] Add `scripts/check-seo.ts` (first version): reads `dist/`, checks the head rules for every HTML page except the 404 pages, and fails with the file name. Run `npm run build` then the script.
-- [ ] T013 [US1] Review gate: run quickstart 1 to 3, write `specs/005-seo-and-sharing/review/us1/README.md` with real output and gaps.
+- [X] T011 [P] [US1] Check `dist/404.html` and `dist/uk/404.html`: `noindex`, no canonical, hreflang, Open Graph, Twitter or feed link. Per FR-002. Done 2026-12-09: both 404 pages pass (noindex, no canonical, hreflang, Open Graph, Twitter or feed link).
+- [X] T012 [US1] Add `scripts/check-seo.ts` (first version): reads `dist/`, checks the head rules for every HTML page except the 404 pages, and fails with the file name. Run `npm run build` then the script. Done 2026-12-09: `scripts/check-seo.ts` passes on the build and fails on a broken copy (exit 1).
+- [X] T013 [US1] Review gate: run quickstart 1 to 3, write `specs/005-seo-and-sharing/review/us1/README.md` with real output and gaps. Done 2026-12-09: `review/us1/README.md`.
 
 **Checkpoint**: US1 works on its own.
 
