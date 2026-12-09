@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import ListPage from '../../components/pages/ListPage.astro';
+import { pageMeta } from '../../i18n/utils.ts';
+
+const meta = pageMeta('life', 'en');
+---
+
+<Base title={meta.title} description={meta.description} pageKey="life" locale="en">
+  <ListPage locale="en" kind="life" />
+</Base>

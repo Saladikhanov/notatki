@@ -147,10 +147,10 @@ description: "Task list for 002 post pipeline"
 
 **Independent Test**: quickstart check 11.
 
-- [ ] T037 [US6] Create `src/pages/life/index.astro` and `src/pages/uk/life/index.astro` with `PostList` fed by the Life list. Title, description and lead from `ui.ts`. With no posts they show the written empty message (FR-027, FR-031). Ship no sample Life post.
-- [ ] T038 [US6] Add the Life pill to `src/components/SiteNav.astro` after Guides, so the nav reads Posts, Guides, Life, About. Re-measure the phone row in Ukrainian at 320, 360 and 375px: one full-width row with 12px padding and 16px text at 360px and wider (plan R-10). Per FR-029. Fix with spacing, not with smaller text, and record the numbers in `specs/002-post-pipeline/review/us6/README.md`.
-- [ ] T039 [US6] Run quickstart check 11 with a scratch copy of a sample tagged `life` in both languages: it shows in `/life/` and not in `/posts/` or `/guides/`, and it keeps its `/posts/<slug>/` page. Remove the scratch copy. Add a scratch photo to check alt text and size (FR-030) and remove it.
-- [ ] T040 [US6] Review gate for the Life list and the new nav row: screenshots at three widths, both themes, both languages. Record in the US6 review file.
+- [x] T037 [US6] Create `src/pages/life/index.astro` and `src/pages/uk/life/index.astro` with `PostList` fed by the Life list. Title, description and lead from `ui.ts`. With no posts they show the written empty message (FR-027, FR-031). Ship no sample Life post.
+- [x] T038 [US6] Add the Life pill to `src/components/SiteNav.astro` after Guides, so the nav reads Posts, Guides, Life, About. Re-measure the phone row in Ukrainian at 320, 360 and 375px: one full-width row with 12px padding and 16px text at 360px and wider (plan R-10). Per FR-029. Fix with spacing, not with smaller text, and record the numbers in `specs/002-post-pipeline/review/us6/README.md`.
+- [x] T039 [US6] Run quickstart check 11 with a scratch copy of a sample tagged `life` in both languages: it shows in `/life/` and not in `/posts/` or `/guides/`, and it keeps its `/posts/<slug>/` page. Remove the scratch copy. Add a scratch photo to check alt text and size (FR-030) and remove it.
+- [x] T040 [US6] Review gate for the Life list and the new nav row: screenshots at three widths, both themes, both languages. Record in the US6 review file.
 
 **Checkpoint**: US6 passes. Commit: `feat: add the Life section`.
 
