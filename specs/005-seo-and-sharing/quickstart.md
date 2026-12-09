@@ -8,7 +8,7 @@ Run after `npm run build`. A default build uses `https://notatki.dev`.
 | 2 | US1 | Read the About description in both languages | Says who the author is and what they work on; not "Who writes Notatki, and why." (FR-004) |
 | 3 | US1 | Read `dist/404.html` | `noindex`, no canonical, hreflang, Open Graph or Twitter tag (FR-002) |
 | 4 | US2 | Open a post head | `og:image`, width 1200, height 630, alt = title; `twitter:card` is `summary_large_image` (FR-005) |
-| 5 | US2 | Open the three sample cards in both languages | Different glyphs for performance, accessibility and the postmortem; Ukrainian text complete; nothing near the edges (FR-008 to FR-013) |
+| 5 | US2 | Open the three sample cards in both languages | Different glyphs for a performance post and an accessibility post (a post tagged `performance, postmortem` shows the performance glyph, because the first matching tag wins, FR-010); Ukrainian text complete; nothing near the edges (FR-008 to FR-013) |
 | 6 | US2 | `node scripts/check-seo.ts` | Every card is 1200 by 630 and at most 300 KB |
 | 7 | US2 | Add a post with a very long title and one with only one long word | Title cut with an ellipsis, all text inside the card (SC-003) |
 | 8 | US2 | Add a `cover` smaller than 1200 by 630 | The build fails and names the file (FR-007) |

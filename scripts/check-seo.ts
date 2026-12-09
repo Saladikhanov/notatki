@@ -91,6 +91,9 @@ function imageSize(bytes: Buffer): { width: number; height: number } | undefined
   return undefined;
 }
 
+// Paths of the images that post pages name in og:image. A card file that no post page names is an orphan (for example a card of a draft).
+const usedImages = new Set<string>();
+
 function checkImage(name: string, head: string, meta: (key: string) => string | undefined): void {
   const isPost = /^(uk\/)?posts\/[^/]+\/index\.html$/.test(name.split(sep).join('/'));
   const image = meta('og:image');
@@ -112,6 +115,7 @@ function checkImage(name: string, head: string, meta: (key: string) => string | 
   const ld = [...head.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)].map((m) => JSON.parse(m[1] as string));
   const posting = ld.find((b) => b['@type'] === 'BlogPosting');
   if (posting?.image !== image) fail(name, 'BlogPosting image differs from og:image');
+  usedImages.add(new URL(image).pathname);
   const file = join(dist, new URL(image).pathname);
   if (!existsSync(file)) {
     fail(name, `image file not in dist: ${new URL(image).pathname}`);
@@ -218,6 +222,12 @@ for (const [lang, path, prefix] of [['en', 'rss.xml', 'posts/'], ['uk', join('uk
   const dates = [...xml.matchAll(/<item>[\s\S]*?<pubDate>([^<]*)<\/pubDate>/g)].map((m) => Date.parse(m[1] as string));
   if (dates.some((d) => Number.isNaN(d))) fail(path, 'an item has a bad pubDate');
   if (dates.some((d, i) => i > 0 && (dates[i - 1] as number) < d)) fail(path, 'items are not newest first');
+}
+
+// Cards (FR-014): every file in og/ and uk/og/ is named by a post page, so a draft or a deleted post leaves no card behind.
+for (const file of files) {
+  const path = '/' + rel(file).split(sep).join('/');
+  if (/^\/(uk\/)?og\/[^/]+\.png$/.test(path) && !usedImages.has(path)) fail(rel(file), 'card belongs to no published post page');
 }
 
 // Sitemap: lists exactly the indexable pages (every canonical), so no draft and no 404 page is in it.

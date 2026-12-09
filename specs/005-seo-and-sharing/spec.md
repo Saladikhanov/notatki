@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-09
 
-**Status**: Draft
+**Status**: Implemented (2026-12-09); converge and sample cleanup pending
 
 **Input**: User description: "Feature 005: SEO and sharing. Topic-based Open Graph cards per post (generated at build time from title, type, date and a drawn glyph for the main tag; optional cover override; en and uk), Twitter cards, Person and BlogPosting JSON-LD, About page description, sitemap with hreflang, RSS per language, robots.txt, positioning copy (software engineering, architecture, system design, AI, frontend lens)."
 

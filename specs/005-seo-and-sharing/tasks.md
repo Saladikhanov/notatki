@@ -134,9 +134,9 @@ description: "Task list for 005 SEO and sharing"
 - [x] T042 Run `grep -r localhost dist` after a default build (SC-006) and a build with `PUBLIC_SITE_URL` unset.
 - [x] T043 Run the full `quickstart.md` and write `review/quickstart-results.md` with real output. List every gap.
 - [x] T044 Review gate screenshots at 375, 768 and 1280 px, both themes and languages, for every page that changed (here: the pages are unchanged visually; take the About and one post page), plus the six cards, in `review/screens/`.
-- [ ] T045 Update `CLAUDE.md` (feature 005 status and the SEO facts; the open question about comments stays) and the memory item `seo-todo-feature-005`. Ask the owner before saving changes to `CLAUDE.md`. Mark `spec.md` status.
+- [x] T045 Update `CLAUDE.md` (feature 005 status and the SEO facts; the open question about comments stays) and the memory item `seo-todo-feature-005`. Ask the owner before saving changes to `CLAUDE.md`. Mark `spec.md` status.
 - [ ] T047 Delete the three sample posts under `src/content/posts/` (six files; owner decision 2026-12-09, they are drafts for now) and rebuild. Keep the pipeline tests. Do this only after all current tasks are done and the owner confirms.
-- [ ] T046 Run `/speckit-converge` and handle what it appends.
+- [x] T046 Run `/speckit-converge` and handle what it appends.
 
 **Checkpoint**: all checks pass with real output. Commit: `feat: add SEO and share cards`.
 
@@ -159,3 +159,10 @@ description: "Task list for 005 SEO and sharing"
 ## Implementation strategy
 
 MVP is Phases 1 to 3: correct head tags on every page. Then US3 (sitemap and structured data), then US2 (cards), then US4 (RSS). Stop at each review gate.
+
+## Phase 8: Convergence
+
+- [x] T049 Extend `scripts/check-seo.ts` so every file in `dist/og/` and `dist/uk/og/` belongs to a built post page of that language that has no `cover`, and `dist/` holds no card for a draft; add a negative test by copying a stray card into a scratch build. Per FR-014, SC-005 and T032 ("a draft has none") (partial)
+- [x] T050 View all six built cards by eye at 600 px wide (four were checked by size only) and check the title is readable and two topics show different glyphs; save the images in `review/us2/`. Per SC-003 and SC-002 (partial)
+- [ ] T051 After the first deploy, run the external checks on the live domain: a structured-data validator on the home, About and one post; the W3C feed validator on `/rss.xml` and `/uk/rss.xml`; Lighthouse performance on every page type; share previews of the home page, a post and About (refresh Telegram with @WebpageBot); then submit `sitemap.xml` to Google Search Console. Record real output in `review/`. Per SC-004, SC-005, SC-008 and the open gaps in `review/quickstart-results.md` (missing)
+- [x] T052 Make `contracts/og-card.md` match the approved card: the type label is Source Sans 3 600 and only the date and domain are JetBrains Mono 400 (the contract says label and date are mono). Per FR-012 (contradicts, documentation only)

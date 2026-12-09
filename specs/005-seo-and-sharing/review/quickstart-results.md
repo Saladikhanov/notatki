@@ -8,7 +8,7 @@ Commands run on the final code: `npm test` 123 pass, 0 fail; `npx astro check` 0
 | 2 | Pass | About en: "Software engineer in Lisbon. React, Next.js, TypeScript, NestJS and Java. I lead teams and write about architecture and tooling." About uk: "Software engineer у Лісабоні. React, Next.js, TypeScript, NestJS і Java. Веду команди й пишу про архітектуру та інструменти." |
 | 3 | Pass | `404.html` head: `<meta name="robots" content="noindex">`, no canonical, hreflang, Open Graph or Twitter tag, no feed link. (The two `hreflang` matches in the file are attributes of body links, not head tags.) |
 | 4 | Pass | Scratch build: post head has `og:image` (absolute), width 1200, height 630, alt = title, `twitter:card` `summary_large_image`; checked by `check-seo`. |
-| 5 | Partly checked | Six cards built, 1200 x 630, 30,300 to 38,312 bytes. Viewed by eye: the built Ukrainian skip-link card and the English performance card (plus the long-title and long-word renders in `review/us2/`). The other four built cards were checked by size and dimensions only, not by eye. Glyphs per topic are in `review/glyph-samples.png`. |
+| 5 | Pass | Six cards built, 1200 x 630, 30,300 to 38,312 bytes. All six viewed by eye at 600 px wide (`review/us2/cards-sheet-600.png`, added by T050): titles readable, Ukrainian complete, nothing near the edges. The gauge glyph shows on the note and on the story (tags `performance, postmortem`: the first matching tag wins), the focus-ring glyph on the guide; the quickstart text expected a postmortem glyph and was corrected. Glyphs per topic are in `review/glyph-samples.png`. |
 | 6 | Pass | `check-seo`: every post image exists in `dist/`, at most 300 KB, 1200 x 630 from the header; a removed file is reported. |
 | 7 | Pass | `review/us2/card-long-uk.png`, `card-long-title-en.png`, `card-long-word.png`: ellipsis, all text inside the safe area. Two bugs found here were fixed (squeezed glyph tile, overflowing word). |
 | 8 | Pass | 800 x 419 cover: `Posts: cover of theme-without-flash/index.en.mdx is 800 by 419. It must be at least 1200 by 630.` A valid 2400 x 1260 cover became a 1200 x 630 JPEG (8.9 KB). |
@@ -29,7 +29,7 @@ Commands run on the final code: `npm test` 123 pass, 0 fail; `npx astro check` 0
 
 1. Lighthouse **Performance** was not measured: the Lighthouse tool here leaves it out. Layout shift is 0 as above. Run Lighthouse performance (or Lighthouse CI, feature 006) on the deployed site.
 2. Lighthouse covered 9 of 18 pages. Not run: the other Ukrainian pages (home, posts, guides, life, tags; same templates as the English ones, which scored 100) and the 404 page.
-3. Four of six built cards were not viewed by eye (step 5).
+3. (Closed by T050: all six cards viewed at 600 px.)
 4. No external validators (structured data, feed, Open Graph, X, LinkedIn): all need the live domain. Check after deploy.
 5. Telegram caches link previews; use @WebpageBot to refresh after deploy.
 6. The sitemap needs to be submitted to Google Search Console by the owner after the first real post.
