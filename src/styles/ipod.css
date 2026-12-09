@@ -2,7 +2,9 @@
   About page (feature 007): the article, and the iPod classic with its click wheel.
   Colours come from tokens.css. The iPod is a container: its parts size in cqw, so body,
   screen and wheel scale together. Text never falls below 16px (max(1rem, ...)).
-  Gloss: only the selected row. The body and the wheel are flat.
+  Shading: the selected row (jelly) and, by owner decision of 2026-12-09, the iPod hardware
+  (body, bezel, wheel, centre button) with gradients, highlights and one soft shadow.
+  No glow, blur or backdrop-filter.
   Wide breakpoint: 900px. Narrow breakpoint: 600px (as in 001; CSS cannot read custom properties here).
 */
 
@@ -81,7 +83,13 @@ html.js .ipod {
   align-items: center;
   height: 100%;
   padding: 6cqw 6cqw 7cqw;
-  background: var(--ipod-body);
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.022) 0 1px, transparent 1px 3px),
+    linear-gradient(150deg, var(--ipod-body-hi), var(--ipod-body) 45%, var(--ipod-body-lo));
+  box-shadow:
+    inset 0 1px 0 var(--ipod-hilite),
+    inset 0 -0.6cqw 1.4cqw var(--ipod-shade),
+    0 2cqw 5cqw var(--ipod-drop);
   border: var(--hairline-width) solid var(--ipod-edge);
   border-radius: 7cqw;
   font-family: var(--font-ipod), sans-serif;
@@ -98,6 +106,10 @@ html.js .ipod {
   background: var(--ipod-bezel);
   border: 1.3cqw solid var(--ipod-bezel);
   border-radius: 1.6cqw;
+  box-shadow:
+    0 0 0 0.3cqw var(--ipod-shade),
+    0 0.4cqw 0 0.2cqw var(--ipod-hilite);
+  position: relative;
   overflow: hidden;
   color: var(--ipod-row-text);
   font-size: max(1rem, 4.4cqw);
@@ -147,6 +159,15 @@ html.js .ipod {
 .ipod__back[hidden] {
   display: block;
   visibility: hidden;
+}
+
+/* Glass: a faint sheen across the top left corner */
+.ipod__screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(155deg, rgb(255 255 255 / 0.07), transparent 32%);
 }
 
 /* Screens */
@@ -331,10 +352,15 @@ html.js .ipod {
   width: 72cqw;
   aspect-ratio: 1;
   margin-top: auto;
-  background: var(--ipod-wheel);
+  background: radial-gradient(circle at 50% 36%, var(--ipod-wheel-hi), var(--ipod-wheel-lo));
   border: var(--hairline-width) solid var(--ipod-edge);
   border-radius: 50%;
+  box-shadow:
+    inset 0 1px 1px var(--ipod-hilite),
+    inset 0 -1.4cqw 2.4cqw var(--ipod-shade),
+    0 0.5cqw 1.2cqw var(--ipod-drop);
   color: var(--ipod-wheel-label);
+  text-shadow: 0 1px 0 var(--ipod-hilite);
   touch-action: none;
   cursor: grab;
 }
@@ -369,9 +395,12 @@ html.js .ipod {
   margin: auto;
   width: 28cqw;
   height: 28cqw;
-  background: var(--ipod-centre);
+  background: radial-gradient(circle at 50% 28%, var(--ipod-centre-hi), var(--ipod-centre-lo));
   border: var(--hairline-width) solid var(--ipod-edge);
   border-radius: 50%;
+  box-shadow:
+    inset 0 0.5cqw 1.2cqw var(--ipod-shade),
+    0 0.3cqw 0 var(--ipod-hilite);
 }
 
 .ipod__step {
@@ -390,6 +419,7 @@ html.js .ipod {
 }
 
 .ipod__step svg {
+  filter: drop-shadow(0 1px 0 var(--ipod-hilite));
   width: 5.6cqw;
   height: 3.4cqw;
   min-width: 18px;
@@ -409,11 +439,11 @@ html.js .ipod {
 
 .ipod__menu-btn:active,
 .ipod__step:active {
-  background: color-mix(in srgb, var(--ipod-wheel) 85%, var(--ipod-wheel-label));
+  background: var(--ipod-shade);
 }
 
 .ipod__centre:active {
-  background: color-mix(in srgb, var(--ipod-centre) 85%, var(--ipod-wheel-label));
+  filter: brightness(0.93);
 }
 
 .ipod__menu-btn:disabled,

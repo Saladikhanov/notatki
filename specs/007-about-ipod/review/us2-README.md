@@ -24,3 +24,11 @@ Date: 2026-12-09. Tasks T016 to T022. Phase 5 (US3) code exists but is not verif
 - The preview shows one big cover; the approved mock showed a montage. Changed to follow the owner photos.
 - Play/Pause is not shown. Say if you want it to do something (for example, jump to the plain-text view).
 - Ukrainian labels for Previous and Next are new and need native review.
+
+## Update: realistic shading (owner request, 2026-12-09)
+
+The iPod hardware is no longer flat. Body (faint brushed texture), bezel, wheel and centre button use gradients, inset highlights and one soft drop shadow. Screens are unchanged. Docs updated: `docs/design.md`, spec (FR-019 and assumptions), plan, `CLAUDE.md`. The constitution needed no change: it says gloss goes where `docs/design.md` names it.
+
+- `node scripts/check-contrast.ts`: all pass, now at the light and dark stops of the wheel and body (lowest: focus ring on the silver body dark stop, 3.31:1, needs 3).
+- Screenshots: `us2-silver-real-en-light-1280.png`, `us2-black-real-en-dark-1280.png` (they replace the flat ones).
+- Gap: the glass sheen over the screen is very faint (7% white); its effect on contrast is not measured.

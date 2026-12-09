@@ -106,6 +106,15 @@
   --ipod-wheel: #fbfbfc;
   --ipod-wheel-label: #1b1c1e;
   --ipod-centre: #d3d5d8;
+  --ipod-body-hi: #eceded;
+  --ipod-body-lo: #b7babf;
+  --ipod-wheel-hi: #ffffff;
+  --ipod-wheel-lo: #e3e5e8;
+  --ipod-centre-hi: #c9ccd0;
+  --ipod-centre-lo: #e6e8eb;
+  --ipod-hilite: rgb(255 255 255 / 0.85);
+  --ipod-shade: rgb(0 0 0 / 0.14);
+  --ipod-drop: rgb(0 0 0 / 0.3);
   /* Typographic covers: one colour per section, white letter. Each pair passes AA. */
   --ipod-cover-text: #ffffff;
   --ipod-cover-1: #7b3fa0;
@@ -157,6 +166,15 @@
     --ipod-wheel: #202022;
     --ipod-wheel-label: #ececec;
     --ipod-centre: #3a3a3d;
+    --ipod-body-hi: #4d4d52;
+    --ipod-body-lo: #25252a;
+    --ipod-wheel-hi: #2e2e31;
+    --ipod-wheel-lo: #151517;
+    --ipod-centre-hi: #2a2a2e;
+    --ipod-centre-lo: #47474c;
+    --ipod-hilite: rgb(255 255 255 / 0.14);
+    --ipod-shade: rgb(0 0 0 / 0.5);
+    --ipod-drop: rgb(0 0 0 / 0.7);
     color-scheme: dark;
   }
 }
@@ -193,5 +211,14 @@
   --ipod-wheel: #202022;
   --ipod-wheel-label: #ececec;
   --ipod-centre: #3a3a3d;
+  --ipod-body-hi: #4d4d52;
+  --ipod-body-lo: #25252a;
+  --ipod-wheel-hi: #2e2e31;
+  --ipod-wheel-lo: #151517;
+  --ipod-centre-hi: #2a2a2e;
+  --ipod-centre-lo: #47474c;
+  --ipod-hilite: rgb(255 255 255 / 0.14);
+  --ipod-shade: rgb(0 0 0 / 0.5);
+  --ipod-drop: rgb(0 0 0 / 0.7);
   color-scheme: dark;
 }

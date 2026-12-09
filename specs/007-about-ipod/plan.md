@@ -31,7 +31,7 @@ article. No dependency is added.
 
 **Performance Goals**: Lighthouse 95+ (accessibility, best practices, SEO now; performance once 006 measures it). CLS 0, including the moment the iPod becomes active. Script under 8 KB gzip (SC-009).
 
-**Constraints**: Zero third-party requests. Script loads on this page only. Gloss only on the selected row (and the existing pill, button, traffic lights). Wheel and body flat. State changes at most 150ms. Weights 400, 600, 700. Cyrillic `і ї є ґ` in Source Sans 3 (verified in 001).
+**Constraints**: Zero third-party requests. Script loads on this page only. Gloss only on the selected row, the existing pill, button and traffic lights, and the iPod hardware (shaded, by owner decision 2026-12-09). State changes at most 150ms. Weights 400, 600, 700. Cyrillic `і ї є ґ` in Source Sans 3 (verified in 001).
 
 **Scale/Scope**: 1 page type, 2 languages, 2 themes, 6 sections, about 6 to 15 items. About 6 new components and modules.
 

@@ -23,7 +23,7 @@ description: "Task list for 007 about as iPod"
 - No new package. The stack is `astro`, `typescript`, `@astrojs/check`, `@types/node` (dev). Anything else needs new approval.
 - Look up Astro APIs with the `astro-docs` MCP server. Do not rely on memory.
 - Write strict, valid HTML. Close all non-void tags.
-- Use tokens for every colour, space and radius. Gloss only on the selected row (plus the existing pill, button and traffic lights). Wheel and body are flat.
+- Use tokens for every colour, space and radius. Gloss only on the selected row, the existing pill, button and traffic lights, and the iPod hardware (shaded, owner decision 2026-12-09).
 - Ukrainian text is written, not machine-pasted. Mark each Ukrainian string for native review: `// uk: needs native review`.
 - Files that tests import use relative imports with the `.ts` extension and no `astro:` modules.
 - No fact is invented. Content files (done, talks, uses) wait for the author. Ship only sections built from the project record until then.
@@ -88,7 +88,7 @@ description: "Task list for 007 about as iPod"
 
 - [X] T016 [US2] Plan the iPod UI with the `frontend-design` skill (body, three screens, wheel, buttons, states from the plan's UI brief). Write the result to `specs/007-about-ipod/review/ui-plan.md` and check it against `docs/design.md` "Craft rules". Fix the covers: one original typographic cover per section, built from its title, no drawn art.
 - [X] T017 [US2] Create `src/components/ipod/IpodScreens.astro` and `src/components/ipod/IpodPlayer.astro`: frame (container with `aspect-ratio`), menu, list and reading layers, original typographic covers, wheel group with Menu and Centre buttons, help text, live region, "Read as plain text" link. Controls render `disabled` until ready. Markup follows `contracts/dom-contract.md`.
-- [X] T018 [US2] Style the iPod in `src/styles/ipod.css`: container units (`cqw`), flat body and wheel, selected row with the approved jelly gradient, white semibold label ≥16px with dark text shadow, header and rows, preview panel, reading screen with 11px progress bar, `max(1rem, …)` text floor. State changes ≤120ms; none under reduced motion.
+- [X] T018 [US2] Style the iPod in `src/styles/ipod.css`: container units (`cqw`), shaded body, bezel and wheel, selected row with the approved jelly gradient, white semibold label ≥16px with dark text shadow, header and rows, preview panel, reading screen with 11px progress bar, `max(1rem, …)` text floor. State changes ≤120ms; none under reduced motion.
 - [X] T019 [US2] Create `src/scripts/ipod/element.ts` and `src/scripts/ipod/index.ts`: `<ipod-player>` custom element that builds the screens from the article, uses `machine.ts` and `wheel.ts`, handles pointer drag with `setPointerCapture`, wheel events and button clicks, and sets `data-ready`. Include the script from `IpodPlayer.astro` with a processed `<script>`. Keep to the plan's file layout.
 - [X] T020 [US2] Highlight and scroll: set `data-selected` on the matching article section, scroll it into view (`block: 'nearest'`, `auto` under reduced motion), show the "Selected on iPod" label, and select on iPod when an `h2` in the article is clicked. Style the 4px bar and tint in `src/styles/ipod.css`.
 - [X] T021 [US2] Wide layout in `src/styles/ipod.css`: from `900px` two columns, sticky iPod (max 400px) left, article right. Text on the article is larger than the screen text (FR-013).

@@ -21,7 +21,7 @@ Scope: the About page (`/about/` and `/uk/about/`). It shows the author's profil
 - Q: What happens when the author supplies a section in one language only? → A: The build fails and names the missing language. A section needs content in both languages to appear, as posts do under feature 002.
 - Q: What should the page show on screens between 600px and about 900px wide? → A: The iPod only, centred at a comfortable size, as on phones. The side-by-side layout starts at about 900px.
 - Q: In what order should the main menu list the sections? → A: About me, What I have done, Talks, What I use, This blog, Contact. A section with no content is skipped, and the order of the others stays.
-- Q: What should the iPod look like? → A: Owner reference photos (2026-12-09): a silver iPod classic with a white wheel for the light theme, and a black one with a dark wheel for the dark theme. They are recreated as original flat art. Nothing is copied: no photo, no cover art, no Apple mark. The wheel shows Menu, Previous and Next labels that all work (Previous and Next step the selection). Play/Pause and the battery are left out because they would do nothing (FR-010). The preview panel shows a large original typographic cover of the selected section.
+- Q: What should the iPod look like? → A: Owner reference photos (2026-12-09): a silver iPod classic with a white wheel for the light theme, and a black one with a dark wheel for the dark theme. They are recreated as original art drawn in CSS with realistic shading (owner decision: not flat). Nothing is copied: no photo, no cover art, no Apple mark. The wheel shows Menu, Previous and Next labels that all work (Previous and Next step the selection). Play/Pause and the battery are left out because they would do nothing (FR-010). The preview panel shows a large original typographic cover of the selected section.
 - Q: Which content should the About page carry? → A: Three sections: what the author uses, what the author has done, and the public talks the author gave at meetups. The author supplies the facts. No fact is invented. A section with no supplied content does not appear in the menu or on the page.
 
 ## User Scenarios & Testing *(mandatory)*
@@ -169,7 +169,7 @@ A visitor sends a link to one section. The person who opens it sees that section
 - **FR-016**: On the reading screen at a 375px viewport, body text MUST be at least 16px and MUST NOT scroll sideways.
 - **FR-017**: Under the iPod on phones, the page MUST show a "Read as plain text" link. It MUST switch the page to the plain article from FR-002. The plain article view MUST have a link back to the iPod view.
 - **FR-018**: A section link MUST open the page with that section selected and highlighted. Without JavaScript the link MUST jump to that section in the plain article. Opening a section on the iPod MUST update the address without adding a history step.
-- **FR-019**: The wheel, the iPod body and all covers MUST be original art: flat colour, no Apple logo, no Apple icon, no copied artwork, and no sound. Gloss MUST stay inside the budget in `docs/design.md`: only the selected row and the traffic lights may use a gradient. The wheel and the body MUST be flat.
+- **FR-019**: The wheel, the iPod body and all covers MUST be original art drawn in CSS: realistic shading (gradients, highlights, one soft drop shadow) is allowed on the iPod hardware, no Apple logo, no Apple icon, no copied artwork, and no sound. Shading MUST stay inside the budget in `docs/design.md`: the selected row, the traffic lights and the iPod hardware (body, bezel, wheel, centre button) may use gradients. Nothing else on the page may. No glow, blur or backdrop-filter.
 - **FR-020**: The selected row MUST use the approved jelly gradient with white text. This is a documented exception to the AA contrast rule, the same as the active pill and the primary button. Its labels MUST stay semibold, 16px or larger, with the dark text shadow. The constitution (v1.4.0) covers the selected row. The exception covers no other element.
 - **FR-021**: Every other text and background pair on the page, in both themes, MUST meet AA contrast. Only the jelly-gradient pairs in FR-020 are exempt.
 - **FR-022**: Every label, section title, button name and announcement MUST exist in English and Ukrainian. The language switcher MUST go to the same page in the other language. The iPod font MUST show і, ї, є and ґ.
@@ -180,7 +180,7 @@ A visitor sends a link to one section. The person who opens it sees that section
 - **FR-027**: The page MUST NOT invent personal facts, dates, employers, talk titles, metrics or quotes. Every fact MUST come from the author or from the project record.
 - **FR-028**: All accessibility rules from feature 001 apply: skip link, visible focus, 44px targets, no hover-only meaning, and no layout overflow at 320px or at 200% text size.
 - **FR-029**: The page content MUST live in one content source that the author can edit without changing page code. Adding a section or an item MUST NOT need a change to the iPod code.
-- **FR-030**: `docs/design.md` MUST be updated so that it allows the click wheel on the About page only, as original flat art, and records the page as the user of all three iPod screens.
+- **FR-030**: `docs/design.md` MUST be updated so that it allows the click wheel on the About page only, as original art, and records the page as the user of all three iPod screens.
 
 ### Key Entities
 
@@ -215,7 +215,7 @@ A visitor sends a link to one section. The person who opens it sees that section
 - A section that holds several items (for example talks) uses the list screen. A section that holds one text opens the reading screen directly.
 - The right-hand text shows the whole page. When the selection changes, the matching section is highlighted and scrolled into view. A click on a section in the text selects it on the iPod. A link inside the text works as a normal link.
 - The wide breakpoint is about 900px. The plan sets the exact value. Between 600px and that breakpoint the layout is the iPod only, centred.
-- The click wheel and the iPod body are original flat art in the site palette. The wheel has no sound and no haptics.
+- The click wheel and the iPod body are original CSS art with realistic shading, in a silver (light) and a black (dark) finish. The wheel has no sound and no haptics.
 - Section links use the page address with a hash. Section changes use "replace", so the browser back button leaves the page.
 - The "Read as plain text" link is an addition for readers who prefer or need plain text on a phone. It is not in the original sketch.
 - The interactive part is the only script on the page. This spec states the need, and constitution v1.4.1 allows a page-scoped script (a custom element) that fits the budget in SC-009.

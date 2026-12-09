@@ -18,7 +18,7 @@ Silver body and white wheel in the light theme; black body and dark wheel in the
 | screen bezel | #0b0b0c | #0b0b0c |
 | iPod link | #1a56b8 | #9ccbff (derived; passes 5.14:1 on the lightest list stop) |
 
-Body and wheel are flat. The only gradients are the screen header, the list ground in dark, the preview panel, the progress track and fill (all from the approved screens) and the selected row.
+Owner decision 2026-12-09: the hardware is not flat. Body, bezel, wheel and centre button use gradients, inset highlights and one soft drop shadow (a faint brushed-metal texture on the body). The screens keep the approved looks. The gradients are the screen header, the list ground in dark, the preview panel, the progress track and fill (all from the approved screens) and the selected row.
 
 ## Covers
 
