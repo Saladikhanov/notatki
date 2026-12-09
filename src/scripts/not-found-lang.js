@@ -1,0 +1,1 @@
+if(location.pathname.indexOf('/uk/')===0){var en=document.querySelector('[data-nf=en]'),uk=document.querySelector('[data-nf=uk]');en.hidden=true;uk.hidden=false;document.documentElement.lang='uk';document.title=uk.getAttribute('data-title')}

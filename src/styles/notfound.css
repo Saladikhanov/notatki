@@ -1,0 +1,78 @@
+/* 404 page (feature 001 shell, owner request 2026-12-09): a static iPod beside the message.
+   The hardware comes from ipod.css (the About page iPod); this file only turns it into a dummy
+   and draws the error icon on the screen. */
+/* An error page is one focus, not a reading page: the device and the message sit as a pair in the
+   middle of the window, the text stays left-aligned beside the device. On phones they stack and centre. */
+.nf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8) var(--space-12);
+  min-block-size: clamp(24rem, 60dvh, 36rem);
+}
+
+.nf__device {
+  flex: 0 0 auto;
+  inline-size: 16rem;
+  max-inline-size: 100%;
+  margin: 0;
+}
+
+.nf__text {
+  flex: 0 1 22rem;
+}
+
+@media (max-width: 699px) {
+  .nf {
+    min-block-size: 0;
+  }
+
+  .nf__text {
+    flex-basis: 100%;
+    text-align: center;
+  }
+}
+
+.nf__text[hidden] {
+  display: none;
+}
+
+/* Dummy: nothing here reacts, and the page still scrolls and selects as usual over it */
+.ipod-dummy,
+.ipod-dummy .ipod__wheel,
+.ipod-dummy .ipod__menu-btn,
+.ipod-dummy .ipod__step,
+.ipod-dummy .ipod__centre {
+  cursor: default;
+  touch-action: auto;
+  pointer-events: none;
+}
+
+.ipod-dummy__layer {
+  display: grid;
+  place-items: center;
+}
+
+.ipod-dummy__glyph {
+  inline-size: 46%;
+  block-size: auto;
+  stroke: var(--ipod-row-text);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ipod-dummy__dot,
+.ipod-dummy__warn {
+  fill: var(--ipod-row-text);
+}
+
+.ipod-dummy__mark {
+  stroke: var(--ipod-list-top);
+}
+
+.ipod-dummy__markdot {
+  fill: var(--ipod-list-top);
+  stroke: none;
+}

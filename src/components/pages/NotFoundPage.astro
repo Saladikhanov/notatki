@@ -1,17 +1,52 @@
 ---
+/*
+  UI brief (404, owner request 2026-12-09): a static iPod (a dummy, no navigation) with the error icon, next to
+  the message. The way home is a real link and button in the text, never the drawing.
+  Hierarchy: the device first, then H1, one plain sentence, the home button, the other-language link.
+  States: link, hover, focus as everywhere. No script on the Ukrainian page.
+  `bilingual` is for the root 404 file: static hosting serves only /404.html for every unknown address,
+  including /uk/..., so it carries both languages. A tiny inline script shows the Ukrainian text when
+  the address starts with /uk/. Without script it shows English, with the Ukrainian link below.
+*/
 import type { Locale } from '../../i18n/locales.ts';
 import { otherLocale, localeInfo } from '../../i18n/locales.ts';
 import { localizedPath, t } from '../../i18n/utils.ts';
+import IpodDummy from '../IpodDummy.astro';
+// Runs before the content paints: on a /uk/ address, show the Ukrainian text.
+import swapToUkrainian from '../../scripts/not-found-lang.js?raw';
+import '../../styles/notfound.css';
 
 interface Props {
   locale: Locale;
+  bilingual?: boolean;
 }
 
-const { locale } = Astro.props;
-const other = otherLocale(locale);
+const { locale, bilingual = false } = Astro.props;
+const locales: Locale[] = bilingual ? [locale, otherLocale(locale)] : [locale];
 ---
 
-<h1>{t(locale, 'notFound.title')}</h1>
-<p>{t(locale, 'notFound.text')}</p>
-<p><a class="button" href={localizedPath('home', locale)}>{t(locale, 'notFound.home')}</a></p>
-<p><a href={localizedPath('home', other)} lang={localeInfo[other].tag} hreflang={localeInfo[other].tag}>{t(locale, 'notFound.otherLang')}</a></p>
+<div class="nf">
+  <div class="nf__device">
+    <IpodDummy locale={locale} />
+  </div>
+  {
+    locales.map((l, i) => (
+      <div class="nf__text" lang={localeInfo[l].tag} data-nf={l} hidden={i > 0} data-title={`${t(l, 'notFound.title')} | ${t(l, 'site.name')}`}>
+        <h1>{t(l, 'notFound.title')}</h1>
+        <p>{t(l, 'notFound.text')}</p>
+        <p>
+          <a class="button" href={localizedPath('home', l)}>
+            {t(l, 'notFound.home')}
+          </a>
+        </p>
+        <p>
+          <a href={localizedPath('home', otherLocale(l))} lang={localeInfo[otherLocale(l)].tag} hreflang={localeInfo[otherLocale(l)].tag}>
+            {t(l, 'notFound.otherLang')}
+          </a>
+        </p>
+      </div>
+    ))
+  }
+</div>
+
+{bilingual && <script is:inline set:html={swapToUkrainian} />}

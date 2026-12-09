@@ -6,6 +6,6 @@ import { pageMeta } from '../../i18n/utils.ts';
 const meta = pageMeta('notFound', 'uk');
 ---
 
-<Base title={meta.title} description={meta.description} pageKey="notFound" locale="uk">
+<Base wide paths={{ en: '/', uk: '/uk/' }} title={meta.title} description={meta.description} pageKey="notFound" locale="uk">
   <NotFoundPage locale="uk" />
 </Base>
