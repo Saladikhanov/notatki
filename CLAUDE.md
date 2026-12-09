@@ -10,7 +10,7 @@ Personal dev blog of a software engineer. A writing hub, not a template portfoli
 The site is part of the proof: fast, accessible, carefully crafted, not a generic template.
 
 ## Decisions (interview, 2026-12-07)
-- Site name: **Notatki**. No domain yet; keep the site URL in one config value.
+- Site name: **Notatki**. Domain: **notatki.dev** (bought 2026-12-09, DNS on Cloudflare, DNS only, hosted on Vercel; the apex is canonical and `www` redirects to it). Keep the site URL in one config value (`src/config/site-url.ts`).
 - **Bilingual from day one: English and Ukrainian.** Every post must exist in both languages before it is published. Localized metadata, canonical and hreflang are required. This replaces the earlier "i18n-ready only" idea.
 - Hosting: **Vercel**, deploy on git push.
 - Bio line: "Software engineer, Lisbon (remote-friendly)" (changed 2026-12-09; no years count). Availability: **not looking for a job**; the blog exists to share. Do not write "Open to roles".
@@ -90,6 +90,5 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 
 ## Open questions
 - Publishing posts without a code deploy: the site is static, so a new post needs a rebuild. Decide the editing flow (edit in the browser through Git, or another method) before feature 002 is planned.
-- Domain.
 - Whether to add a CV later.
 - Accent colour (blue by default) and the final screen-to-look mapping.
