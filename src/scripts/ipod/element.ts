@@ -29,6 +29,7 @@ export class IpodPlayer extends HTMLElement {
   private wheelRest = 0;
   private lastAngle = 0;
   private dragging = false;
+  private tourTimer = 0;
 
   private $<T extends HTMLElement>(selector: string): T {
     return this.querySelector(selector) as T;
@@ -61,6 +62,11 @@ export class IpodPlayer extends HTMLElement {
       b.disabled = false;
       b.addEventListener('click', () => {
         const action = b.dataset.action;
+        if (action === 'tour') {
+          this.touring() ? this.stopTour() : this.startTour();
+          return;
+        }
+        this.stopTour();
         if (action === 'open') this.apply(M.open(this.state, this.counts));
         else if (action === 'back') this.apply(M.back(this.state));
         else this.move(action === 'next' ? 1 : -1);
@@ -109,6 +115,7 @@ export class IpodPlayer extends HTMLElement {
 
   // Pointer drag around the wheel.
   private onDown(e: PointerEvent, wheel: HTMLElement): void {
+    this.stopTour();
     if (wheel.getAttribute('aria-disabled') === 'true' || (e.target as Element).closest('button')) return;
     this.dragging = true;
     this.rest = 0;
@@ -138,12 +145,14 @@ export class IpodPlayer extends HTMLElement {
 
   private onWheel(e: WheelEvent): void {
     e.preventDefault();
+    this.stopTour();
     const result = accumulate(this.wheelRest, e.deltaY, WHEEL_DELTA_PER_STEP);
     this.wheelRest = result.rest;
     this.move(result.steps);
   }
 
   private onKey(e: KeyboardEvent, wheel: HTMLElement): void {
+    if (e.key !== 'Tab' && e.key !== 'Shift') this.stopTour();
     if (e.key === 'Escape') {
       if (this.state.screen !== 'menu') {
         e.preventDefault();
@@ -160,6 +169,37 @@ export class IpodPlayer extends HTMLElement {
       e.preventDefault();
       this.apply(M.open(this.state, this.counts));
     }
+  }
+
+  // Play/Pause: an automatic tour. One move every 4 seconds; any other control stops it.
+  private touring(): boolean {
+    return this.tourTimer !== 0;
+  }
+
+  private startTour(): void {
+    this.tourTimer = window.setInterval(() => this.tick(), 4000);
+    this.$('[data-action=tour]').setAttribute('aria-pressed', 'true');
+    this.tick();
+  }
+
+  private stopTour(): void {
+    if (!this.tourTimer) return;
+    window.clearInterval(this.tourTimer);
+    this.tourTimer = 0;
+    this.$('[data-action=tour]').setAttribute('aria-pressed', 'false');
+  }
+
+  private tick(): void {
+    const text = this.$<HTMLElement>('[data-text]');
+    const atEnd = text.scrollTop + text.clientHeight >= text.scrollHeight - 1;
+    const action = M.tourAction(this.state, this.counts, atEnd);
+    if (action === 'stop') this.stopTour();
+    else if (action === 'scroll') text.scrollBy({ top: text.clientHeight * 0.8, behavior: 'auto' });
+    else this.apply(M.step(this.state, this.counts, 1));
+  }
+
+  disconnectedCallback(): void {
+    this.stopTour();
   }
 
   private section(): Section {

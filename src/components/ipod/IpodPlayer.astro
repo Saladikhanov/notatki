@@ -71,6 +71,9 @@ const rows = sections.map((section, index) => {
       <button type="button" class="ipod__step ipod__step--next" data-action="next" aria-label={t(locale, 'ipod.next')} disabled>
         <svg viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M18 1v10M2 1v10L10.5 6zM10.5 1v10L18.5 6z" /></svg>
       </button>
+      <button type="button" class="ipod__step ipod__play" data-action="tour" aria-pressed="false" aria-label={t(locale, 'ipod.tour')} disabled>
+        <svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path d="M1.5 1v10L9.5 6zM13 1v10M19 1v10" /></svg>
+      </button>
       <button type="button" class="ipod__centre" data-action="open" aria-label={t(locale, 'ipod.select')} disabled></button>
     </div>
    </div>

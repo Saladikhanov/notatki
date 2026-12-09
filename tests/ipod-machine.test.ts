@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { back, initial, open, selectSection, setScroll, step } from '../src/scripts/ipod/machine.ts';
+import { back, initial, open, selectSection, setScroll, step, tourAction } from '../src/scripts/ipod/machine.ts';
 
 const counts = [1, 3, 1]; // section 0 text, 1 list of 3, 2 text
 
@@ -77,4 +77,15 @@ test('opening again resets the item and scroll; selectSection resets to the menu
 test('setScroll clamps to 0..1', () => {
   assert.equal(setScroll(initial(), 3).scroll, 1);
   assert.equal(setScroll(initial(), -1).scroll, 0);
+});
+
+test('tour: steps on the menu and in a list, scrolls when reading, and stops at the end', () => {
+  assert.equal(tourAction(initial(0), counts, false), 'step');
+  assert.equal(tourAction(initial(2), counts, false), 'stop');
+  const list = open(initial(1), counts);
+  assert.equal(tourAction(list, counts, false), 'step');
+  assert.equal(tourAction(step(list, counts, 2), counts, false), 'stop');
+  const reading = open(initial(0), counts);
+  assert.equal(tourAction(reading, counts, false), 'scroll');
+  assert.equal(tourAction(reading, counts, true), 'stop');
 });

@@ -61,6 +61,16 @@ export function selectSection(sectionIndex: number, itemCounts: number[]): State
   return initial(clamp(sectionIndex, itemCounts.length - 1));
 }
 
+export type TourAction = 'step' | 'scroll' | 'stop';
+
+// Play/Pause runs an automatic tour of the current screen: it steps the selection, or scrolls
+// the text, one move at a time, and stops at the end.
+export function tourAction(state: State, itemCounts: number[], atEnd: boolean): TourAction {
+  if (state.screen === 'menu') return state.sectionIndex < itemCounts.length - 1 ? 'step' : 'stop';
+  if (state.screen === 'list') return state.itemIndex < (itemCounts[state.sectionIndex] ?? 0) - 1 ? 'step' : 'stop';
+  return atEnd ? 'stop' : 'scroll';
+}
+
 export function setScroll(state: State, scroll: number): State {
   return { ...state, scroll: Math.min(Math.max(scroll, 0), 1) };
 }

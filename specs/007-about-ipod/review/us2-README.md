@@ -22,7 +22,7 @@ Date: 2026-12-09. Tasks T016 to T022. Phase 5 (US3) code exists but is not verif
 - Real touch drag was not run; only `touch-action: none` on the wheel was confirmed.
 - Dark progress track colours are my own values (not in the approved dark palette).
 - The preview shows one big cover; the approved mock showed a montage. Changed to follow the owner photos.
-- Play/Pause is not shown. Say if you want it to do something (for example, jump to the plain-text view).
+- Play/Pause was added later at the owner's request: it runs an automatic tour (see below).
 - Ukrainian labels for Previous and Next are new and need native review.
 
 ## Update: realistic shading (owner request, 2026-12-09)
@@ -32,3 +32,11 @@ The iPod hardware is no longer flat. Body (faint brushed texture), bezel, wheel 
 - `node scripts/check-contrast.ts`: all pass, now at the light and dark stops of the wheel and body (lowest: focus ring on the silver body dark stop, 3.31:1, needs 3).
 - Screenshots: `us2-silver-real-en-light-1280.png`, `us2-black-real-en-dark-1280.png` (they replace the flat ones).
 - Gap: the glass sheen over the screen is very faint (7% white); its effect on contrast is not measured.
+
+## Update: Play/Pause (owner request, 2026-12-09)
+
+Play/Pause sits at the bottom of the wheel (`aria-pressed`). It runs a tour: one move every 4 seconds on the current screen (next row, or scroll the text by 80% of the screen), and stops at the end. Wheel, keys, buttons and drag stop it. Logic is `tourAction` in `src/scripts/ipod/machine.ts`, with a test.
+
+- Checked in the browser: Play moved 1/3 to 2/3 at once and 3/3 after 4 seconds, then stopped by itself (`aria-pressed` false). Pressing Play at the end stopped at once. An arrow key stopped a running tour.
+- Button size 47 x 44px, centred on the wheel. `npm test`: 40 of 40.
+- Gaps: screen readers hear a status update every 4 seconds while the tour runs. "Play tour" and the Ukrainian "Автоматичний показ" need native review. A tour on the reading screen was not run in the browser (only logic tested).

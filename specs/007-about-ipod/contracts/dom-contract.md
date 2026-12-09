@@ -56,6 +56,7 @@ Rules:
 | ArrowDown / ArrowRight | Next step. |
 | ArrowUp / ArrowLeft | Previous step. |
 | Previous / Next buttons | Previous or next step (same as a wheel turn). |
+| Play/Pause button (`aria-pressed`) | Starts or stops a tour: one move every 4s (menu and list: next row; reading: scroll 80% of the screen), stops at the end. Any other input stops it. |
 | Enter, Space on Centre | Open selected item. Enter on the wheel acts as Centre. |
 | Escape, or Menu button | Back one screen. On the menu: no-op. |
 | Click on an `h2` in the article | Select that section on the iPod (menu screen). |
