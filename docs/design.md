@@ -107,7 +107,7 @@ These are review criteria: a slice that breaks one is not done.
 
 ## Exception: album cover from the music source
 
-Owner decision 2026-12-09. The Music section shows the album cover that came with the four CC BY 4.0 tracks by Ketsa (Free Music Archive), in the menu preview and on Now Playing. It lives in `public/audio/cover.jpg`. The track licence covers the music; the source page does not state a licence for the cover art, so the owner confirms it before release. When the file is missing the screens fall back to the typographic cover. This is the only place where the page shows art that is not original.
+Owner decision 2026-12-09. The Music section shows the album cover that came with the four CC BY 4.0 tracks by Ketsa (Free Music Archive), in the menu preview and on Now Playing. It lives in `public/audio/cover.jpg`. The track licence covers the music; the source page does not state a separate licence for the cover art. The owner confirmed on 2026-12-09 that the cover belongs to the artist's tracks and falls under the same licence; this is the owner's statement, not something the page says. When the file is missing the screens fall back to the typographic cover. This is the only place where the page shows art that is not original.
 
 ## Exception: author photo cover, and an LCD grid on every menu cover
 
