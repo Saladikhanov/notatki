@@ -3,6 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import PostPage from '../../../components/PostPage.astro';
 import { postStaticPaths, renderPost } from '../../../lib/posts-data.ts';
 import { t } from '../../../i18n/utils.ts';
+import { blogPostingJsonLd } from '../../../lib/seo/data.ts';
 
 export async function getStaticPaths() {
   return postStaticPaths('uk');
@@ -10,8 +11,9 @@ export async function getStaticPaths() {
 
 const { post, paths, neighbours } = Astro.props;
 const { Content, headings } = await renderPost(post);
+const jsonLd = [blogPostingJsonLd(post, Astro.site!)];
 ---
 
-<Base title={`${post.title} | ${t('uk', 'site.name')}`} description={post.summary} pageKey="posts" locale="uk" paths={paths} wide>
+<Base title={`${post.title} | ${t('uk', 'site.name')}`} description={post.summary} pageKey="posts" locale="uk" paths={paths} wide ogType="article" published={post.date} modified={post.updated ?? post.date} jsonLd={jsonLd}>
   <PostPage post={post} locale="uk" Content={Content} headings={headings} neighbours={neighbours} />
 </Base>

@@ -2,10 +2,12 @@
 import Base from '../layouts/Base.astro';
 import HomePage from '../components/pages/HomePage.astro';
 import { pageMeta } from '../i18n/utils.ts';
+import { websiteJsonLd } from '../lib/seo/data.ts';
 
 const meta = pageMeta('home', 'en');
+const jsonLd = [websiteJsonLd('en', Astro.site!)];
 ---
 
-<Base title={meta.title} description={meta.description} pageKey="home" locale="en">
+<Base title={meta.title} description={meta.description} pageKey="home" locale="en" jsonLd={jsonLd}>
   <HomePage locale="en" />
 </Base>

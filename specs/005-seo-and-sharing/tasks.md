@@ -74,14 +74,14 @@ description: "Task list for 005 SEO and sharing"
 
 **Independent test**: quickstart 9 to 11.
 
-- [ ] T014 [P] [US3] Write `src/lib/seo/sitemap.ts` (`buildSitemap(entries)`: `urlset` with the `xhtml` namespace, one `url` per entry, alternates for `en`, `uk` and `x-default`, optional `lastmod`) and `tests/seo-sitemap.test.ts`. Per `contracts/sitemap-robots.md`.
-- [ ] T015 [US3] Add `src/pages/sitemap.xml.ts`: entries from the route table (home, posts, guides, life, about, tags, without `notFound`) in both languages plus every published post with `lastmod`. Per FR-015 and FR-014.
-- [ ] T016 [P] [US3] Add `src/pages/robots.txt.ts` with the allow rule and the absolute sitemap URL from `Astro.site`. Per FR-016.
-- [ ] T017 [P] [US3] Write `src/lib/seo/jsonld.ts`: `website(locale)`, `person(locale)`, `blogPosting(post, image)` and a `serialize()` that escapes `</script>`. Add `tests/seo-jsonld.test.ts` (required fields, no email, no `localhost`, escaping). Per `contracts/json-ld.md`.
-- [ ] T018 [US3] Wire `WebSite` into the home pages and `Person` into both About pages through the `jsonLd` prop. `Person.sameAs` comes from `site.links` and the `Website` links of the `tlaloc` and `cutler` About items (read through `src/lib/about.ts`). Per FR-017 and FR-018.
-- [ ] T019 [US3] Wire `BlogPosting`, everything except the image (T031 adds it), into `src/pages/posts/[slug].astro` and `src/pages/uk/posts/[slug].astro` (image URL comes from T029; until then pass none and mark the field pending in the review). Per FR-018.
-- [ ] T020 [US3] Extend `scripts/check-seo.ts`: sitemap lists every public page and no draft or 404; `robots.txt` names the sitemap; each JSON-LD block parses; no `localhost` in `dist/` (FR-021, SC-006).
-- [ ] T021 [US3] Review gate: run quickstart 9 to 11 including a structured-data validator, write `review/us3/README.md` with real output and gaps.
+- [X] T014 [P] [US3] Write `src/lib/seo/sitemap.ts` (`buildSitemap(entries)`: `urlset` with the `xhtml` namespace, one `url` per entry, alternates for `en`, `uk` and `x-default`, optional `lastmod`) and `tests/seo-sitemap.test.ts`. Per `contracts/sitemap-robots.md`. Done 2026-12-09: `src/lib/seo/sitemap.ts` (also `buildRobots`) and `tests/seo-sitemap.test.ts`.
+- [X] T015 [US3] Add `src/pages/sitemap.xml.ts`: entries from the route table (home, posts, guides, life, about, tags, without `notFound`) in both languages plus every published post with `lastmod`. Per FR-015 and FR-014. Done 2026-12-09: `src/pages/sitemap.xml.ts`; 12 entries in the default build, 18 with the samples published (scratch build).
+- [X] T016 [P] [US3] Add `src/pages/robots.txt.ts` with the allow rule and the absolute sitemap URL from `Astro.site`. Per FR-016. Done 2026-12-09: `src/pages/robots.txt.ts`.
+- [X] T017 [P] [US3] Write `src/lib/seo/jsonld.ts`: `website(locale)`, `person(locale)`, `blogPosting(post, image)` and a `serialize()` that escapes `</script>`. Add `tests/seo-jsonld.test.ts` (required fields, no email, no `localhost`, escaping). Per `contracts/json-ld.md`. Done 2026-12-09: `src/lib/seo/jsonld.ts`, `about-links.ts`, `data.ts` and tests.
+- [X] T018 [US3] Wire `WebSite` into the home pages and `Person` into both About pages through the `jsonLd` prop. `Person.sameAs` comes from `site.links` and the `Website` links of the `tlaloc` and `cutler` About items (read through `src/lib/about.ts`). Per FR-017 and FR-018. Done 2026-12-09: `WebSite` on both homes, `Person` on both About pages, no email.
+- [X] T019 [US3] Wire `BlogPosting`, everything except the image (T031 adds it), into `src/pages/posts/[slug].astro` and `src/pages/uk/posts/[slug].astro` (image URL comes from T029; until then pass none and mark the field pending in the review). Per FR-018. Done 2026-12-09: `BlogPosting` plus `article` type and dates on both post pages (image waits for T031).
+- [X] T020 [US3] Extend `scripts/check-seo.ts`: sitemap lists every public page and no draft or 404; `robots.txt` names the sitemap; each JSON-LD block parses; no `localhost` in `dist/` (FR-021, SC-006). Done 2026-12-09: sitemap, robots and JSON-LD checks in `scripts/check-seo.ts`, tested on a broken copy.
+- [X] T021 [US3] Review gate: run quickstart 9 to 11 including a structured-data validator, write `review/us3/README.md` with real output and gaps. Done 2026-12-09: `review/us3/README.md`; no external validator run (gap).
 
 **Checkpoint**: US3 works on its own.
 
