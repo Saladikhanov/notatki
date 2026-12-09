@@ -14,7 +14,7 @@
         <button type="button" class="ipod__centre" aria-label="Select"></button>
       </div>
       <p id="ipod-help" class="visually-hidden">Turn, or use the arrow keys, to move. Enter opens. Escape goes back.</p>
-      <p class="visually-hidden" role="status" aria-live="polite" data-live></p>
+      <p class="visually-hidden" role="status" data-live></p>
       <a class="ipod__plain" href="#plain">Read as plain text</a>
     </ipod-player>
     <div class="about__article" id="plain">

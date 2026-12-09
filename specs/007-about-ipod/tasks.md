@@ -57,7 +57,7 @@ description: "Task list for 007 about as iPod"
 - [ ] T006 [P] Create `src/scripts/ipod/wheel.ts` (pure): turns pointer positions around a centre into signed steps, one step per 30 degrees, wrap at ±180 degrees, plus a wheel-delta accumulator (one step per 100 units). Write `tests/ipod-wheel.test.ts` (clockwise, counter-clockwise, wrap, partial turns carry over, fast turns end on the right count).
 - [ ] T007 [P] Create `src/scripts/ipod/machine.ts` (pure): state `{ stack, screen, sectionIndex, itemIndex, scroll }` and transitions from `data-model.md` (menu to list or reading, list to reading, Menu pops, Menu on menu is a no-op, steps clamp, no wrap). Write `tests/ipod-machine.test.ts` covering every transition and SC-004 (back to menu in at most 2 presses).
 - [ ] T008 Update `src/scripts/theme-init.js` to also add class `js` to `<html>` before paint. Keep it inline and tiny. Check the new size.
-- [ ] T009 Extend `scripts/check-contrast.ts`: add the iPod pairs (screen text, row, meta line, progress bar, highlight, labels) in both themes. Allow below 4.5:1 only the pill, primary button and iPod selected row, and for those assert semibold, 16px or larger, dark text shadow (Constitution v1.4.0). Fail on any other low pair.
+- [ ] T009 Extend `scripts/check-contrast.ts`: add the iPod pairs (screen text, row, meta line, progress bar, highlight, labels) in both themes. Update its comment to constitution v1.4.1. The jelly pairs stay reported, never failing (the pill, primary button and iPod selected row); any other low pair MUST fail. The label rules (semibold, 16px or larger, dark text shadow) are checked in the browser in T022 and T035 with `getComputedStyle`.
 
 **Checkpoint**: `npm test` passes; `node scripts/check-contrast.ts` reports real output.
 
@@ -69,12 +69,12 @@ description: "Task list for 007 about as iPod"
 
 **Independent test**: JavaScript off, open `/about/` and `/uk/about/`. All text shows in order, no iPod control.
 
-- [ ] T010 [P] [US1] Create `src/content/about/about-me/index.en.md` and `index.uk.md`: one short text built only from the bio line in the project record ("Frontend team lead, 8+ years, Lisbon (remote-friendly)"). No other fact. Mark uk for native review. Author confirms before release (SC-011).
-- [ ] T011 [P] [US1] Create `src/content/about/blog/index.en.md` and `index.uk.md`: why the blog exists (to share notes, guides and stories from real work, in two languages; not looking for a job). Source: `CLAUDE.md`. No new facts.
+- [ ] T010 [P] [US1] Create `src/content/about/about-me/index.en.md` and `index.uk.md`: move the existing wording of `about.p1` in `src/i18n/ui.ts` (en and uk) into the files. Add no new fact. Mark uk for native review. Author confirms before release (SC-011).
+- [ ] T011 [P] [US1] Create `src/content/about/blog/index.en.md` and `index.uk.md`: move the existing wording of `about.p2` and `about.p3` in `src/i18n/ui.ts` (en and uk) into the files. Add no new fact.
 - [ ] T012 [US1] Create `src/components/ipod/AboutArticle.astro`: one `<section id data-section>` per About section with an `h2`, one `<article data-item>` per item with `h3` (only when it differs from the section title) and the meta line, rendered body via `render()`, and links. The contact section is generated from `contactLinks()` in `src/config/site.ts`. Follows the markup in `contracts/dom-contract.md`.
-- [ ] T013 [US1] Rewrite `src/components/pages/AboutPage.astro`: call `getCollection('about')` and `loadAbout`, render the H1 and `AboutArticle`; if no sections exist, render the written empty message and no iPod. Keep `src/pages/about.astro` and `src/pages/uk/about.astro` thin. Remove the unused placeholder `about.p1` to `about.p3` strings from `src/i18n/ui.ts`.
-- [ ] T014 [US1] Create `src/styles/ipod.css` with the article styles only: 65ch column, 18px text at wide, a visible skip target, no overflow at 320px and 200% text. Import it in `src/layouts/Base.astro` only for this page, or inside `AboutPage.astro`.
-- [ ] T015 [US1] Verify US1 (quickstart 3): no-JS iframe check in both languages; screen reader order by accessibility snapshot; no duplicated text; remove one language of a test item and confirm the build fails, then restore it.
+- [ ] T013 [US1] Rewrite `src/components/pages/AboutPage.astro`: call `getCollection('about')` and `loadAbout`, render the H1 and `AboutArticle`; if no sections exist, render the written empty message and no iPod. Keep `src/pages/about.astro` and `src/pages/uk/about.astro` thin. Remove the placeholder `about.p1` to `about.p3` strings from `src/i18n/ui.ts` only after T010 and T011 have moved them.
+- [ ] T014 [US1] Create `src/styles/ipod.css` with the article styles only: 65ch column, 18px text at wide, a visible skip target, no overflow at 320px and 200% text. Import it inside `src/components/pages/AboutPage.astro` so it loads on this page only.
+- [ ] T015 [US1] Verify US1 (quickstart 3): no-JS iframe check in both languages; confirm title, description, canonical and hreflang for the page in both languages (FR-026); screen reader order by accessibility snapshot; no duplicated text; remove one language of a test item and confirm the build fails, then restore it.
 
 **Checkpoint**: US1 works alone. Commit: `feat: render about page as plain article`.
 
@@ -86,12 +86,12 @@ description: "Task list for 007 about as iPod"
 
 **Independent test**: at 1280px turn the wheel through every section. The highlight always matches.
 
-- [ ] T016 [US2] Plan the iPod UI with the `frontend-design` skill (body, three screens, wheel, buttons, states from the plan's UI brief). Write the result to `specs/007-about-ipod/review/ui-plan.md` and check it against `docs/design.md` "Craft rules".
+- [ ] T016 [US2] Plan the iPod UI with the `frontend-design` skill (body, three screens, wheel, buttons, states from the plan's UI brief). Write the result to `specs/007-about-ipod/review/ui-plan.md` and check it against `docs/design.md` "Craft rules". Fix the covers: one original typographic cover per section, built from its title, no drawn art.
 - [ ] T017 [US2] Create `src/components/ipod/IpodScreens.astro` and `src/components/ipod/IpodPlayer.astro`: frame (container with `aspect-ratio`), menu, list and reading layers, original typographic covers, wheel group with Menu and Centre buttons, help text, live region, "Read as plain text" link. Controls render `disabled` until ready. Markup follows `contracts/dom-contract.md`.
 - [ ] T018 [US2] Style the iPod in `src/styles/ipod.css`: container units (`cqw`), flat body and wheel, selected row with the approved jelly gradient, white semibold label ≥16px with dark text shadow, header and rows, preview panel, reading screen with 11px progress bar, `max(1rem, …)` text floor. State changes ≤120ms; none under reduced motion.
 - [ ] T019 [US2] Create `src/scripts/ipod/element.ts` and `src/scripts/ipod/index.ts`: `<ipod-player>` custom element that builds the screens from the article, uses `machine.ts` and `wheel.ts`, handles pointer drag with `setPointerCapture`, wheel events and button clicks, and sets `data-ready`. Include the script from `IpodPlayer.astro` with a processed `<script>`. Keep to the plan's file layout.
 - [ ] T020 [US2] Highlight and scroll: set `data-selected` on the matching article section, scroll it into view (`block: 'nearest'`, `auto` under reduced motion), show the "Selected on iPod" label, and select on iPod when an `h2` in the article is clicked. Style the 4px bar and tint in `src/styles/ipod.css`.
-- [ ] T021 [US2] Wide layout in `src/styles/ipod.css`: from `56.25rem` two columns, sticky iPod (max 400px) left, article right. Text on the article is larger than the screen text (FR-013).
+- [ ] T021 [US2] Wide layout in `src/styles/ipod.css`: from `900px` two columns, sticky iPod (max 400px) left, article right. Text on the article is larger than the screen text (FR-013).
 - [ ] T022 [US2] Verify US2 (quickstart 4, mouse part) at 1280px in both themes: drag the wheel, press Centre and Menu, confirm highlight matches in every step (SC-006), reading progress, reduced motion. Screenshot.
 
 **Checkpoint**: US2 works. Commit: `feat: add click wheel ipod to about page`.
@@ -104,7 +104,7 @@ description: "Task list for 007 about as iPod"
 
 **Independent test**: at 375px read one full section on the screen without zooming.
 
-- [ ] T023 [US3] Narrow layout in `src/styles/ipod.css`: below `37.5rem` iPod full-bleed; from `37.5rem` to `56.25rem` centred, max 420px; under `html.js` hide the article below `56.25rem` until `#plain` is the target. Reserve the iPod frame size from first paint (no CLS).
+- [ ] T023 [US3] Narrow layout in `src/styles/ipod.css`: below 600px iPod full-bleed (`max-width: 599px`, as in 001); from 600px to 899px centred, max 420px; under `html.js` hide the article below 900px until `#plain` is the target. Reserve the iPod frame size from first paint (no CLS).
 - [ ] T024 [US3] `touch-action: none` on the wheel ring only. Confirm in the element that a touch drag on the ring does not scroll the page and a drag outside does. Landscape phone: iPod fits.
 - [ ] T025 [US3] "Read as plain text" and "Back to the iPod" links (CSS-only, `:target`). Style at 44px targets.
 - [ ] T026 [US3] Verify US3 (quickstart 5): emulate 375×667 touch; check computed font size ≥16px on the reading screen, no sideways scroll, drag behaviour, plain-text switch both ways. Check 320 and 768. Screenshot.
@@ -160,11 +160,11 @@ description: "Task list for 007 about as iPod"
 ## Phase 9: Polish and cross-cutting
 
 - [ ] T038 [P] Check script size: under 8 KB gzip on top of the theme scripts (SC-009), and 0 third-party requests (`list_network_requests`).
-- [ ] T039 [P] Update `docs/design.md` if iPod token values changed, and update `specs/001-site-foundation/review/craft-rules.md` references if any wording about the contrast exception still says "pill and button only".
+- [ ] T039 [P] Confirm `docs/design.md` allows the click wheel on the About page only and lists the page as the user of all three iPod screens (FR-030). Update it if iPod token values changed, and update `specs/001-site-foundation/review/craft-rules.md` references if any wording about the contrast exception still says "pill and button only".
 - [ ] T040 Run the full quickstart (`quickstart.md` 1–9) and write `specs/007-about-ipod/review/quickstart-results.md` with real output.
 - [ ] T041 Review gate: screenshots at three widths, both themes, both languages in `specs/007-about-ipod/review/`; craft-rules walkthrough; `web-design-guidelines` audit (ignore its Title Case rule).
 - [ ] T042 Ask the author to confirm every fact on the page (SC-011) and to supply "What I use", "What I have done" and talks content in both languages. Add each as files per `contracts/content-contract.md`; mark uk for native review.
-- [ ] T043 Add the Principle I wording question to the owner's review list (React island versus script). Do not amend without the owner's decision.
+- [ ] T043 Update `CLAUDE.md` line "React islands only where interactivity is needed" to match constitution v1.4.1 (page-scoped script first, React island only over budget). Ask the owner before saving.
 
 ---
 

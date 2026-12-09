@@ -37,11 +37,11 @@ article. No dependency is added.
 
 ## Constitution Check
 
-*GATE: passes before research and after design. Checked against v1.4.0.*
+*GATE: passes before research and after design. Checked against v1.4.1.*
 
 | Principle or rule | Result | How the plan meets it |
 |---|---|---|
-| I. Fast, accessible, zero-JS by default | Pass with note | The page is complete HTML. The script only upgrades it, loads on this page only, and stays under 8 KB. Principle I names "React island" for interactivity; this plan uses a custom element instead. See Complexity Tracking. |
+| I. Fast, accessible, zero-JS by default | Pass | The page is complete HTML. One page-scoped script (custom element) upgrades it, under 8 KB. Constitution v1.4.1 allows a script in place of a React island when it fits the budget. |
 | I. AA contrast | Pass | Every pair meets AA. The one exempt pair is white text on the jelly gradient of the selected row, now covered by the v1.4.0 exception (semibold, 16px or larger, dark text shadow). `check-contrast.ts` gets a test for these rules. |
 | II. Bilingual from day one | Pass | One route table entry already exists. Every label is in `ui.ts` in both languages. The build fails on a missing language for any section or item. |
 | III. Honest content | Pass | Sections without supplied content do not exist. No placeholder text. Contact links come from `src/config/site.ts`. |
@@ -50,8 +50,7 @@ article. No dependency is added.
 | Writing standard | Pass | Short, active sentences. |
 | Conventional Commits | Pass | One commit per slice. |
 
-Re-check after design (Phase 1): still passes. The only open point is the wording of Principle I
-(see Complexity Tracking).
+Re-check after design (Phase 1): still passes. Principle I was amended to v1.4.1 (owner decision, 2026-12-09) so a page-scoped script is allowed.
 
 ## Key decisions
 
@@ -60,9 +59,9 @@ Details and alternatives are in [research.md](research.md).
 1. **One text, two views.** The server renders the article once: one `<section>` per About section, with one `<article>` per item. The iPod screens do not copy text into a second tree. The custom element moves focus and state only; the reading screen shows the real item nodes (cloned into an `aria-hidden` screen layer) while a live region announces changes. See [contracts/dom-contract.md](contracts/dom-contract.md).
 2. **Content collection.** `about` collection, glob loader over `src/content/about/<section>/<item>.<locale>.md`. Zod validates frontmatter. A build-time check (`src/lib/about.ts`) compares the two languages for every section and item and throws a message that names the section and the missing language.
 3. **Section list is code, order is fixed.** `aboutSections` in `src/lib/about.ts`: about-me, done, talks, uses, blog, contact. Titles live in `ui.ts`. The contact section is generated from `contactLinks()`. A section with no entries is dropped.
-4. **Vanilla custom element, not a React island.** About 3 to 5 KB gzip against about 40 KB for React plus the island runtime. Meets SC-009.
+4. **Vanilla custom element, not a React island.** About 3 to 5 KB gzip against about 40 KB for React plus the island runtime. Meets SC-009 and Principle I (v1.4.1).
 5. **No CLS.** `theme-init.js` also adds a `js` class to `<html>` before first paint. CSS then reserves the iPod frame at its final size from the first paint and (on narrow screens) hides the article at once. The iPod is server-rendered with the main menu visible, so the script adds behaviour, not layout.
-6. **Layout.** Wide breakpoint is `900px` (written as `56.25rem`). Below it: iPod only, full-bleed under 600px, centred (max 420px wide) from 600px up. At 900px and wider: two columns, iPod sticky on the left (max 400px), article on the right at 65ch with larger type.
+6. **Layout.** Wide breakpoint is `900px`, written in px like the 600px breakpoint in 001. Below it: iPod only, full-bleed under 600px, centred (max 420px wide) from 600px up. At 900px and wider: two columns, iPod sticky on the left (max 400px), article on the right at 65ch with larger type.
 7. **Scaling.** The iPod is a CSS container. Sizes use `cqw` units so body, wheel and screen scale together. Screen text uses `max(1rem, …)` so the reading screen never falls below 16px on a 375px phone (FR-016). Fewer lines fit; the screen scrolls.
 8. **Wheel.** One pointer-event path (mouse, touch, pen) computes the angle around the wheel centre. One step per 30 degrees. `touch-action: none` on the ring only. Wheel events over the ring also step, with `preventDefault` only when the page is not at a scroll limit. Keyboard: the wheel is a focusable named group that takes arrow keys; Menu and Centre are real buttons (see the DOM contract).
 9. **No JavaScript path.** Without the `js` class the iPod markup is `display: none` and the article shows. With JavaScript, a CSS-only link (`href="#plain"`, `:target`) shows the article on narrow screens, and a back link returns to the iPod.
@@ -186,5 +185,4 @@ which shifts the layout. It now reserves space from the first paint (decision 5)
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |---|---|---|
-| Principle I says interactivity uses a React island. This plan uses a vanilla custom element. | The script must stay under 8 KB (SC-009). The page needs one widget with a small state machine. | A React island adds about 40 KB (library plus island runtime) and an extra dependency to approve. A custom element is the Astro-documented pattern for small scripts. **Recommend** a PATCH amendment of Principle I: "interactivity uses a lazily loaded script; a React island only when the script would exceed its budget". Not done here; the owner decides. |
 | Before the script runs, the iPod shows with disabled controls instead of staying hidden (spec edge case "script fails or loads late"). | A hidden iPod that appears later shifts the layout and breaks SC-002 (CLS 0). | Hiding until ready gives CLS above 0 on phones. The CSS-only "Read as plain text" link keeps the page readable if the script fails. **Spec wording to change** (see research.md, R5). |

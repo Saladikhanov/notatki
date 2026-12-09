@@ -217,7 +217,7 @@ A visitor sends a link to one section. The person who opens it sees that section
 - The click wheel and the iPod body are original flat art in the site palette. The wheel has no sound and no haptics.
 - Section links use the page address with a hash. Section changes use "replace", so the browser back button leaves the page.
 - The "Read as plain text" link is an addition for readers who prefer or need plain text on a phone. It is not in the original sketch.
-- The interactive part is the only script on the page, and the constitution allows it because this spec states the need. It is a lazily loaded island. The script budget is in SC-009.
+- The interactive part is the only script on the page. This spec states the need, and constitution v1.4.1 allows a page-scoped script (a custom element) that fits the budget in SC-009.
 - Dependencies stay within the list in `CLAUDE.md` and the constitution. Any other dependency needs the owner's approval first.
 - Ukrainian copy is written for this slice and gets native review before publishing.
 

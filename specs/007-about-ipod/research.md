@@ -18,7 +18,7 @@ Astro facts below come from the official docs (astro-docs MCP, 2026-12-09).
 
 - **Decision**: A custom element `<ipod-player>`, defined in a processed `<script>` in `IpodPlayer.astro`. Docs: processed scripts are bundled, deduplicated, typed and loaded once per page; custom elements run `connectedCallback` per instance. State machine and wheel maths are pure TypeScript modules.
 - **Rationale**: No dependency, small output, easy tests.
-- **Alternatives**: React island (about 40 KB, new approval, see Complexity Tracking). Alpine or similar (new dependency).
+- **Alternatives**: React island (about 40 KB, new approval; Principle I v1.4.1 allows a script instead when it fits the budget). Alpine or similar (new dependency).
 
 ## R4. How does the page avoid a layout shift?
 
@@ -75,4 +75,4 @@ Astro facts below come from the official docs (astro-docs MCP, 2026-12-09).
 
 - Content for "What I use", "What I have done", "Talks": from the author. Until then the page ships with About me, This blog and Contact only. About me needs facts from the project record: the bio line only, no more.
 - Native Ukrainian review.
-- The PATCH amendment of Principle I (R3, Complexity Tracking): owner decision.
+- Principle I wording: amended to v1.4.1 on 2026-12-09.
