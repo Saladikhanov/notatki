@@ -1,12 +1,14 @@
 ---
 /*
-  UI brief (US2): the language switcher sits at the right of the title bar, so it shows on every page and costs no extra row on phones.
-  It is a flat pill link that names the other language in that language
-  ("Українська", "English"). No flag, no globe, no icon. States: link, hover (flat tint),
-  focus (3px ring, US4), and "no translation" (plain text, never a dead link).
-  The label never wraps inside the pill; the bar wraps around it.
+  UI brief: the language switcher sits in the footer preferences row (owner decision 2026-12-09), next to the theme toggle.
+  It shows both languages as flat pills named in their own language ("English", "Українська").
+  The current language is the active (jelly) pill and is not a link. The other one is a link to the same page.
+  No flag, no globe, no icon. States: link, hover (flat tint), focus (3px ring), current, and
+  "no translation" (the other language shows as plain text with a written note, never a dead link).
+  The label never wraps inside a pill; the row wraps around it.
 */
 import type { Locale } from '../i18n/locales.ts';
+import { localeInfo, locales } from '../i18n/locales.ts';
 import type { PageKey } from '../i18n/routes.ts';
 import { switcherState, t } from '../i18n/utils.ts';
 
@@ -19,14 +21,23 @@ const { locale, pageKey } = Astro.props;
 const state = switcherState(pageKey, locale);
 ---
 
-<nav class="lang" aria-label={t(locale, 'lang.label')}>
-  {
-    state.kind === 'link' ? (
-      <a class="pill" href={state.href} lang={state.lang} hreflang={state.lang}>
-        {state.label}
-      </a>
-    ) : (
-      <span class="lang__missing">{state.message}</span>
-    )
-  }
-</nav>
+<div class="prefs__group">
+  <span class="prefs__label" aria-hidden="true">{t(locale, 'lang.label')}</span>
+  <nav class="lang" aria-label={t(locale, 'lang.label')}>
+    {
+      locales.map((code) =>
+        code === locale ? (
+          <span class="pill" aria-current="true" lang={localeInfo[code].tag}>
+            {localeInfo[code].label}
+          </span>
+        ) : state.kind === 'link' ? (
+          <a class="pill" href={state.href} lang={state.lang} hreflang={state.lang}>
+            {state.label}
+          </a>
+        ) : (
+          <span class="lang__missing">{state.message}</span>
+        ),
+      )
+    }
+  </nav>
+</div>

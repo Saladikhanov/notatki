@@ -1,13 +1,13 @@
 ---
 /*
-  UI brief (US3): the theme toggle is two pills, Light and Dark, in the nav bar.
+  UI brief (US3): the theme toggle is two pills, Light and Dark, in the footer preferences row (moved from the nav bar, owner decision 2026-12-09).
   The active one is jelly (aria-pressed), the other is flat. It has no icons and no third
   "system" option: the page follows the system until the visitor chooses.
   States:
   - Hidden without JavaScript (the hidden attribute stays; the theme follows the system).
   - Pressed (jelly), not pressed (flat), hover (flat tint), focus (3px ring, US4).
   - A saved choice wins over the system setting; an invalid saved value counts as none.
-  Hierarchy: quieter than the nav. It sits at the right of the bar and wraps below on phones.
+  Hierarchy: quiet. It sits in the footer next to the language switcher and wraps on phones.
 */
 import type { Locale } from '../i18n/locales.ts';
 import { t } from '../i18n/utils.ts';
@@ -19,9 +19,12 @@ interface Props {
 const { locale } = Astro.props;
 ---
 
-<div class="theme" role="group" aria-label={t(locale, 'theme.label')} data-theme-toggle hidden>
-  <button type="button" class="pill" data-theme-choice="light" aria-pressed="false">{t(locale, 'theme.light')}</button>
-  <button type="button" class="pill" data-theme-choice="dark" aria-pressed="false">{t(locale, 'theme.dark')}</button>
+<div class="prefs__group" data-theme-toggle hidden>
+  <span class="prefs__label" aria-hidden="true">{t(locale, 'theme.label')}</span>
+  <div class="theme" role="group" aria-label={t(locale, 'theme.label')}>
+    <button type="button" class="pill" data-theme-choice="light" aria-pressed="false">{t(locale, 'theme.light')}</button>
+    <button type="button" class="pill" data-theme-choice="dark" aria-pressed="false">{t(locale, 'theme.dark')}</button>
+  </div>
 </div>
 
 <script>

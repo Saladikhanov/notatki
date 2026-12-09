@@ -3,9 +3,9 @@
 ## Landmark and focus order
 
 1. Skip link (first focusable, visible on focus, targets `#main`).
-2. `header` with the site name link, `nav` (labelled), language switcher, theme toggle.
+2. `header` with the site name link and `nav` (labelled). Amended 2026-12-09: the language switcher and the theme toggle moved to the footer.
 3. `main#main` (tabindex `-1` so the skip link can move focus).
-4. `footer` with the bio line, contact links that exist, and the true statements.
+4. `footer` with the bio line, contact links that exist, the preferences row (language switcher and theme toggle), and the true statements.
 
 Decorative chrome (traffic lights, title-bar texture) is `aria-hidden="true"` and is never focusable.
 

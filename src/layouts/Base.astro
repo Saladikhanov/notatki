@@ -6,8 +6,6 @@ import PageHead from '../components/PageHead.astro';
 import WindowChrome from '../components/WindowChrome.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import LangSwitch from '../components/LangSwitch.astro';
-import ThemeToggle from '../components/ThemeToggle.astro';
 import SkipLink from '../components/SkipLink.astro';
 import '../styles/shell.css';
 
@@ -32,15 +30,9 @@ const { title, description, pageKey, locale, wide = false } = Astro.props;
     <SkipLink locale={locale} />
     <div class="window">
       <header>
-        <WindowChrome locale={locale}>
-          <LangSwitch locale={locale} pageKey={pageKey} />
-        </WindowChrome>
+        <WindowChrome locale={locale} />
         <div class="bar">
           <SiteNav locale={locale} pageKey={pageKey} />
-          <div class="tools">
-            <ThemeToggle locale={locale} />
-            <slot name="tools" />
-          </div>
         </div>
       </header>
       <main id="main" tabindex="-1">
@@ -48,7 +40,7 @@ const { title, description, pageKey, locale, wide = false } = Astro.props;
           <slot />
         </div>
       </main>
-      <SiteFooter locale={locale} showBio={pageKey !== 'home'} />
+      <SiteFooter locale={locale} pageKey={pageKey} showBio={pageKey !== 'home'} />
     </div>
   </body>
 </html>

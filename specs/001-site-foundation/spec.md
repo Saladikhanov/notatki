@@ -17,6 +17,7 @@ Scope: the shared base every later feature builds on: design tokens, self-hosted
 - Q: Which pages should exist at the end of this slice, in both languages? → A: Home, placeholder pages for every planned section (`/posts`, `/guides`, `/about`, `/tags`), and the 404 page.
 - Q: Should the site root redirect visitors to Ukrainian based on their browser language? → A: No. The root always shows English and `/uk` always shows Ukrainian; only the language switcher changes language.
 - Q: With JavaScript turned off, what should the theme toggle do? → A: It is hidden, and the theme follows the system setting.
+- Q (amendment, 2026-12-09): Where do the language switcher and the theme toggle sit? → A: In the footer, in one preferences row, so the header holds only the site name and the navigation. The behaviour in FR-005a and FR-010 does not change. The language switcher shows both languages as pills, the current one active.
 
 ## User Scenarios & Testing *(mandatory)*
 

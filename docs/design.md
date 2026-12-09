@@ -8,7 +8,7 @@ Mac OS X Aqua era (about 2002 to 2005): pinstripe ground, window chrome, glossy 
 ## Fixed and open decisions
 - Fixed: the Aqua shell (pinstripe page, window chrome, decorative traffic lights with `aria-hidden`, never fake controls) is on every page. Article pages are a plain 65ch reading layout inside it, with no gloss in the text.
 - Approved: three iPod classic 7G screens, below.
-- Approved: light and dark themes (below). Default follows `prefers-color-scheme`; a manual toggle (a pair of pills in the nav, active one in jelly blue) overrides it and persists, with no flash on load.
+- Approved: light and dark themes (below). Default follows `prefers-color-scheme`; a manual toggle (a pair of pills in the footer preferences row, active one in jelly blue) overrides it and persists, with no flash on load. Moved from the nav bar to the footer on 2026-12-09 (owner decision) to keep the header clean.
 - Decided 2026-12-09: the About page uses all three iPod screens, with a working click wheel (feature 007). Open: which other pages use which iPod screen. Decided when each page is designed, with a short brief per the review gate.
 - Not approved, so not to be built: the other gallery looks (LCD, backlit LCD, Mini, Photo, Nano, video-era, settings switches) and the classic 7G Cover Flow screen.
 - On phones (below about 600px) the Aqua window and the device frame go full-bleed.
@@ -94,7 +94,7 @@ These are review criteria: a slice that breaks one is not done.
 ### UX baseline
 - Skip link; focus ring 3px with offset, visible on both themes; targets at least 44px; nothing depends on hover.
 - Theme follows the system, can be toggled, persists, and does not flash on load.
-- The language switcher goes to the same page in the other language; if the translation is missing it says so.
+- The language switcher lives in the footer preferences row, next to the theme toggle (owner decision 2026-12-09). It shows both languages as pills, the current one active, and goes to the same page in the other language; if the translation is missing it says so.
 - Tag filters are plain links. Code blocks have copy buttons, filename tabs and keyboard-focusable scroll.
 - Motion: state changes only, at most 150ms, none under `prefers-reduced-motion`.
 - Long Ukrainian strings, 200% zoom and 320px width must not break any layout.

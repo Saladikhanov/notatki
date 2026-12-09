@@ -145,6 +145,7 @@ button.pill {
 
 /* The glossy pill: the current page, or the pressed theme button */
 .pill[aria-current='page'],
+.pill[aria-current='true'],
 .pill[aria-pressed='true'] {
   color: #fff;
   border-color: var(--jelly-edge);
@@ -157,15 +158,33 @@ button.pill {
   gap: var(--space-1);
 }
 
-.theme[hidden] {
+.prefs__group[hidden] {
   display: none;
 }
 
-.tools {
+/* Footer preferences row: language and theme, each with a short label */
+.prefs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: 0 0 var(--space-1);
+}
+
+.prefs__group {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
+}
+
+.prefs__label {
+  color: var(--c-text);
+}
+
+.lang {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
 }
 
 .lang__missing {
