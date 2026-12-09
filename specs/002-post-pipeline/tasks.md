@@ -158,15 +158,15 @@ description: "Task list for 002 post pipeline"
 
 ## Phase 9: Polish and cross-cutting
 
-- [ ] T041 [P] Write the sample story in both languages: `src/content/posts/language-switcher-layout-shift/index.en.mdx` and `index.uk.mdx`. Topic: the layout shift found in the language switcher, fixed by preloading the shell fonts (feature 001 record and `PageHead.astro`). Use only the project record. Type `story`. Mark the Ukrainian file for native review. Per FR-025.
-- [ ] T042 [P] Run `tests/i18n.test.ts` and a search for `uk: needs native review` to confirm every Ukrainian string and sample file carries the review mark (SC-009).
-- [ ] T043 Check that three sample posts exist in both languages, one of each type, and trace every factual claim in them to the project record. Write the trace in `specs/002-post-pipeline/review/samples.md`.
-- [ ] T044 Run Lighthouse on a post page, the three lists and the `/uk/` twins: accessibility, best practices and SEO at 95 or higher. Measure layout shift on every post page (SC-001, SC-002). Report real scores.
-- [ ] T045 Check SC-007: the script added on a post page is under 2 KB gzip and a network list shows zero third-party requests (FR-023).
-- [ ] T046 Check SC-006: 320, 375, 768 and 1280px, 200% text, the longest Ukrainian title and a code line wider than the column. No clipping, no sideways page scroll, the nav row does not overflow.
-- [ ] T047 Run all of `quickstart.md` (this covers SC-003: add one post as two files, rebuild, and nothing else changes; and SC-010: the review gate screenshots exist for every phase) and record the results in `specs/002-post-pipeline/review/quickstart-results.md`. List every gap.
-- [ ] T048 Update `CLAUDE.md` (feature status and the post pipeline facts), mark `spec.md` status, and tick the tasks. Do not edit decisions that are not changed by this feature.
-- [ ] T049 Run `/speckit-converge` and handle what it appends.
+- [X] T041 [P] Write the sample story in both languages: `src/content/posts/language-switcher-layout-shift/index.en.mdx` and `index.uk.mdx`. Topic: the layout shift found in the language switcher, fixed by preloading the shell fonts (feature 001 record and `PageHead.astro`). Use only the project record. Type `story`. Mark the Ukrainian file for native review. Per FR-025. Done 2026-12-09: facts come from feature 001 T070 and the `PageHead.astro` comment only (no numbers beyond 12 pages and 72 loads); Ukrainian file carries the review mark.
+- [X] T042 [P] Run `tests/i18n.test.ts` and a search for `uk: needs native review` to confirm every Ukrainian string and sample file carries the review mark (SC-009). Done 2026-12-09: `npm test` 90 of 90; the three uk sample files and the `uk` dictionary in `src/i18n/ui.ts` carry `uk: needs native review`.
+- [X] T043 Check that three sample posts exist in both languages, one of each type, and trace every factual claim in them to the project record. Write the trace in `specs/002-post-pipeline/review/samples.md`. Done 2026-12-09: `review/samples.md`; two claims listed as not traced.
+- [X] T044 Run Lighthouse on a post page, the three lists and the `/uk/` twins: accessibility, best practices and SEO at 95 or higher. Measure layout shift on every post page (SC-001, SC-002). Report real scores. Done 2026-12-09: Lighthouse 100/100/100 on 8 pages (light, desktop); CLS 0 on 11 of 12 page/width combinations, 0.0005 intermittently on `/posts/theme-without-flash/` at 1280 (gap in `review/quickstart-results.md`).
+- [X] T045 Check SC-007: the script added on a post page is under 2 KB gzip and a network list shows zero third-party requests (FR-023). Done 2026-12-09: copy script 527 B gzip; 0 third-party requests in the built HTML.
+- [X] T046 Check SC-006: 320, 375, 768 and 1280px, 200% text, the longest Ukrainian title and a code line wider than the column. No clipping, no sideways page scroll, the nav row does not overflow. Done 2026-12-09: 96 combinations, 0 problems.
+- [X] T047 Run all of `quickstart.md` (this covers SC-003: add one post as two files, rebuild, and nothing else changes; and SC-010: the review gate screenshots exist for every phase) and record the results in `specs/002-post-pipeline/review/quickstart-results.md`. List every gap. Done 2026-12-09: `review/quickstart-results.md`, gaps listed; screenshots saved in `review/screens/`.
+- [X] T048 Update `CLAUDE.md` (feature status and the post pipeline facts), mark `spec.md` status, and tick the tasks. Do not edit decisions that are not changed by this feature. Done 2026-12-09: status line in `CLAUDE.md`, spec status set to "Implemented (review gate pending)".
+- [X] T049 Run `/speckit-converge` and handle what it appends. Done 2026-12-09 (run by hand against this feature; the prerequisites script points at feature 008): 4 findings appended in Phase 10; all other FRs checked in code and the built HTML.
 
 **Checkpoint**: all checks pass with real output. Commit: `feat: finish the post pipeline`. Then feature 005 can build on posts.
 
@@ -188,3 +188,14 @@ description: "Task list for 002 post pipeline"
 ## Implementation strategy
 
 MVP is Phases 1 to 3: one post page that builds from a checked pair of files. Then US2 and US3 make the blog browsable and safe, which is enough to publish the first real post. US4 to US6 add code, navigation and the Life section. Stop at every checkpoint and report.
+
+---
+
+## Phase 10: Convergence
+
+Added by `/speckit-converge` on 2026-12-09. Open tasks that already exist are not repeated here.
+
+- [ ] T050 Find why `pre.astro-code` is reported as shifting to an empty rectangle at about 40 ms on `/posts/theme-without-flash/` at 1280px wide (0.0005, about 3 of 90 loads) and remove it, per SC-002 (partial)
+- [ ] T051 Run quickstart checks 8 and 14 in a real browser: JavaScript blocked (code readable and selectable, no copy button) and the network request list of a post page (zero third-party), per FR-015 and FR-023 (partial)
+- [ ] T052 Run Lighthouse in the dark theme on the post pages and the six lists, and re-run quickstart check 10 (previous and next on the middle and end posts), per SC-001 and FR-019 (partial)
+- [ ] T053 Decide whether the phase folders `review/us1` to `us6` need screenshots for SC-010 or whether `review/screens/` is enough; record the decision in `review/quickstart-results.md`, per SC-010 (partial)
