@@ -99,7 +99,7 @@ A recruiter sees the bio line and the footer on every page. The LinkedIn, GitHub
 
 **Acceptance Scenarios**:
 
-1. **Given** any page, **When** it renders, **Then** the bio line "Frontend team lead, 8+ years, Lisbon (remote-friendly)" is visible or reachable in the shell.
+1. **Given** any page, **When** it renders, **Then** the bio line "Software engineer, Lisbon (remote-friendly)" is visible or reachable in the shell.
 2. **Given** the owner has not provided a URL, **When** the footer renders, **Then** that link is omitted or marked as pending in code, never a made-up address.
 3. **Given** the footer, **When** it states a quality metric, **Then** the metric comes from a measured result, otherwise it is not shown.
 
@@ -135,7 +135,7 @@ A recruiter sees the bio line and the footer on every page. The LinkedIn, GitHub
 - **FR-012**: Motion MUST be limited to state changes of at most 150ms and MUST be removed under a reduced-motion preference.
 - **FR-013**: Pages MUST send no client JavaScript beyond what theme handling needs, and MUST include no analytics or trackers.
 - **FR-014**: The site MUST include written, themed 404 pages in both languages.
-- **FR-015**: The bio line MUST read "Frontend team lead, 8+ years, Lisbon (remote-friendly)" in English, with a natural Ukrainian version; availability copy MUST NOT claim openness to roles.
+- **FR-015**: The bio line MUST read "Software engineer, Lisbon (remote-friendly)" in English, with a natural Ukrainian version; availability copy MUST NOT claim openness to roles.
 - **FR-016**: LinkedIn, GitHub and email links MUST NOT be invented; they are included only when the owner provides them.
 - **FR-017**: Images and fonts MUST be sized so that loading causes no layout shift.
 - **FR-018**: Placeholder page copy MUST be real, short, honest text in both languages; no lorem ipsum.

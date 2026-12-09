@@ -4,9 +4,9 @@ import type { Locale } from '../i18n/locales.ts';
 export const site = {
   name: 'Notatki',
   bio: {
-    en: 'Frontend team lead, 8+ years, Lisbon (remote-friendly)',
+    en: 'Software engineer, Lisbon (remote-friendly)',
     // uk: needs native review
-    uk: 'Тімлід фронтенду, понад 8 років досвіду, Лісабон (можлива віддалена робота)',
+    uk: 'Software engineer, Лісабон (можлива віддалена робота)',
   } satisfies Record<Locale, string>,
   // Contact links come from the owner (2026-12-07). A null link renders nothing. Never invent one.
   links: {

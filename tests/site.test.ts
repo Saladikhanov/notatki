@@ -31,5 +31,5 @@ test('the bio line is set in both languages and does not claim openness to roles
     assert.ok(site.bio[locale].length > 0);
     assert.doesNotMatch(site.bio[locale], /open to roles/i);
   }
-  assert.equal(site.bio.en, 'Frontend team lead, 8+ years, Lisbon (remote-friendly)');
+  assert.equal(site.bio.en, 'Software engineer, Lisbon (remote-friendly)');
 });

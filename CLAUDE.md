@@ -1,6 +1,6 @@
 # Notatki
 
-Personal dev blog of a frontend team lead (8+ years). A writing hub, not a template portfolio. Repo: `notatki`, public.
+Personal dev blog of a software engineer. A writing hub, not a template portfolio. Repo: `notatki`, public.
 
 ## Intention
 1. Publish notes, guides and stories from real work (decisions, leadership, performance, accessibility, hiring).
@@ -13,7 +13,7 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 - Site name: **Notatki**. No domain yet; keep the site URL in one config value.
 - **Bilingual from day one: English and Ukrainian.** Every post must exist in both languages before it is published. Localized metadata, canonical and hreflang are required. This replaces the earlier "i18n-ready only" idea.
 - Hosting: **Vercel**, deploy on git push.
-- Bio line: "Frontend team lead, 8+ years, Lisbon (remote-friendly)". Availability: **not looking for a job**; the blog exists to share. Do not write "Open to roles".
+- Bio line: "Software engineer, Lisbon (remote-friendly)" (changed 2026-12-09; no years count). Availability: **not looking for a job**; the blog exists to share. Do not write "Open to roles".
 - Public links: LinkedIn, GitHub, contact email. **Provided 2026-12-07** and set in `src/config/site.ts`. Never invent or change them without asking. No CV for now.
 - First post topics: leadership and hiring, performance, accessibility, postmortems and decisions.
 - Design: Mac OS X Aqua as the main look, with three approved iPod classic 7G screens (main menu, list, Now Playing) for pages to be designed. Approved screens, tokens and craft rules in `docs/design.md`; mock in `docs/design-reference/`. Replaced the earlier Hotline Miami pixel direction.

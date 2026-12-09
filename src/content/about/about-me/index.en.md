@@ -2,7 +2,7 @@
 title: "About me"
 ---
 
-Frontend tech lead, 8+ years, based in Lisbon. I work across the whole stack.
+Software engineer based in Lisbon. I work across the whole stack and lead teams when needed.
 
 I build real-time web platforms with React, Next.js and TypeScript, and I lead the team that ships them. I know the backend too: Java and Spring, NestJS, PostgreSQL and MongoDB.
 

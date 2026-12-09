@@ -277,6 +277,6 @@ A visitor opens Music on the iPod, picks one of three songs and presses Select. 
 - Where Music sits in the menu: between This blog and Contact (proposed; the owner may move it to the top, as on a real iPod).
 - Closed 2026-12-09: no volume control, because iOS ignores the page volume. The wheel may later scrub the track; not decided.
 - Native Ukrainian review of the labels, the profile text and the new content.
-- Closed 2026-12-09: the role is "tech lead" and the Mercedes-Benz.io talk date is 29 Oct 2025. The site bio line in `CLAUDE.md` still says "Frontend team lead": the owner decides whether to align it.
+- Closed 2026-12-09: the role is "tech lead" and the Mercedes-Benz.io talk date is 29 Oct 2025. The owner then changed the site bio to "Software engineer, Lisbon (remote-friendly)" (no years count), applied to `CLAUDE.md`, the footer, home and About me.
 - Closed 2026-12-09: the owner took part in DevFest (not a speaker). Whether it stays under Talks is open.
 - Whether the iPod should also appear on the home page later, as a small preview.
