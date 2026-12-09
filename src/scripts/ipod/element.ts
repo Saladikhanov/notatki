@@ -110,6 +110,10 @@ export class IpodPlayer extends HTMLElement {
     });
     window.addEventListener('resize', () => this.paintBars(), { passive: true });
 
+    // Share links: #<section id> selects that section on load, and when the hash changes (back button, link in the text).
+    this.fromHash(false);
+    window.addEventListener('hashchange', () => this.fromHash(true));
+
     wheel.removeAttribute('aria-disabled');
     const root = this.closest<HTMLElement>('.about');
     if (root) root.dataset.ready = 'true';
@@ -126,11 +130,28 @@ export class IpodPlayer extends HTMLElement {
     screen.querySelectorAll<HTMLElement>('a').forEach((a) => (wide ? a.setAttribute('tabindex', '-1') : a.removeAttribute('tabindex')));
   }
 
+  // Selects the section named by the address hash. An unknown hash (such as #plain) is ignored.
+  private fromHash(render: boolean): void {
+    const index = this.sections.findIndex((s) => s.id === decodeURIComponent(location.hash.slice(1)));
+    if (index < 0 || index === this.state.sectionIndex) return;
+    this.state = M.selectSection(index, this.counts);
+    if (render) this.render(true);
+  }
+
+  // The address always names the selected section. `replaceState` adds no history step.
+  private syncHash(): void {
+    const id = this.section().id;
+    if (decodeURIComponent(location.hash.slice(1)) === id) return;
+    history.replaceState(history.state, '', `${location.pathname}${location.search}#${id}`);
+  }
+
   private apply(next: M.State): void {
     if (next === this.state) return;
     this.dismissTip();
     const opened = next.screen === 'playing' && this.state.screen !== 'playing';
+    const changed = next.sectionIndex !== this.state.sectionIndex;
     this.state = next;
+    if (changed) this.syncHash();
     // Select on a track opens Now Playing and plays it. Sound starts only here, after a press.
     if (opened) {
       this.failedTrack = false;

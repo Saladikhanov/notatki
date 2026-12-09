@@ -104,10 +104,10 @@ description: "Task list for 007 about as iPod"
 
 **Independent test**: at 375px read one full section on the screen without zooming.
 
-- [ ] T023 [US3] Narrow layout in `src/styles/ipod.css`: below 600px iPod full-bleed (`max-width: 599px`, as in 001); from 600px to 899px centred, max 420px; under `html.js` hide the article below 900px until `#plain` is the target. Reserve the iPod frame size from first paint (no CLS).
+- [X] T023 [US3] Narrow layout in `src/styles/ipod.css`: below 600px iPod full-bleed (`max-width: 599px`, as in 001); from 600px to 899px centred, max 420px; under `html.js` hide the article below 900px until `#plain` is the target. Reserve the iPod frame size from first paint (no CLS).
 - [ ] T024 [US3] `touch-action: none` on the wheel ring only. Confirm in the element that a touch drag on the ring does not scroll the page and a drag outside does. Landscape phone: iPod fits.
-- [ ] T025 [US3] "Read as plain text" and "Back to the iPod" links (CSS-only, `:target`). Style at 44px targets.
-- [ ] T026 [US3] Verify US3 (quickstart 5): emulate 375×667 touch; check computed font size ≥16px on the reading screen, no sideways scroll, drag behaviour, plain-text switch both ways. Check 320 and 768. Screenshot.
+- [X] T025 [US3] "Read as plain text" and "Back to the iPod" links (CSS-only, `:target`). Style at 44px targets.
+- [X] T026 [US3] Verify US3 (quickstart 5): emulate 375×667 touch; check computed font size ≥16px on the reading screen, no sideways scroll, drag behaviour, plain-text switch both ways. Check 320 and 768. Screenshot.
 - [ ] T027 [US3] Measure CLS in 72 loads at 375px and 1280px (same method as 001). Expected 0. If not 0, fix before the checkpoint.
 
 **Checkpoint**: US3 works. Commit: `feat: make about ipod work on phones`.
@@ -120,9 +120,9 @@ description: "Task list for 007 about as iPod"
 
 **Independent test**: with the keyboard only, open every section, read it, return to the menu.
 
-- [ ] T028 [US4] Keyboard in `src/scripts/ipod/element.ts`: arrows step, Enter acts as Centre, Space on buttons, Escape acts as Menu. Focus order: skip link, nav, ring, Menu, Centre, plain-text link. No trap.
-- [ ] T029 [US4] Live region: announce `"<screen>, <item>, <n> of <total>"` in the page language, debounced to the last value within 120ms. Keep the visible screen `aria-hidden` and the article as the only reading source.
-- [ ] T030 [US4] Focus rings: 3px ring on the ring group, Menu, Centre and the plain-text link, in both themes. Targets ≥44px.
+- [X] T028 [US4] Keyboard in `src/scripts/ipod/element.ts`: arrows step, Enter acts as Centre, Space on buttons, Escape acts as Menu. Focus order: skip link, nav, ring, Menu, Centre, plain-text link. No trap.
+- [X] T029 [US4] Live region: announce `"<screen>, <item>, <n> of <total>"` in the page language, debounced to the last value within 120ms. Keep the visible screen `aria-hidden` and the article as the only reading source.
+- [X] T030 [US4] Focus rings: 3px ring on the ring group, Menu, Centre and the plain-text link, in both themes. Targets ≥44px.
 - [ ] T031 [US4] Verify US4 (quickstart 4, keyboard part): keyboard-only run of SC-005 in both languages; accessibility snapshot for roles and names; Lighthouse accessibility on both pages.
 
 **Checkpoint**: US4 works. Commit: `feat: add keyboard and screen reader support to about ipod`.
@@ -150,8 +150,8 @@ description: "Task list for 007 about as iPod"
 
 **Independent test**: open `/about/#talks` with and without JavaScript.
 
-- [ ] T036 [US6] On load, read `location.hash` and select that section. On every open, call `history.replaceState` with the section hash (no history step). Hash links in the article select the section on the iPod.
-- [ ] T037 [US6] Verify US6 (quickstart 7). Without JavaScript the hash jumps to the section. With JavaScript back leaves the page. A hash that matches no section is ignored.
+- [X] T036 [US6] On load, read `location.hash` and select that section. On every open, call `history.replaceState` with the section hash (no history step). Hash links in the article select the section on the iPod.
+- [X] T037 [US6] Verify US6 (quickstart 7). Without JavaScript the hash jumps to the section. With JavaScript back leaves the page. A hash that matches no section is ignored.
 
 **Checkpoint**: US6 works. Commit: `feat: add section links to about page`.
 
