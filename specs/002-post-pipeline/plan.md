@@ -12,7 +12,7 @@ Turn a pair of MDX files (English and Ukrainian) into post pages, three list pag
 
 **Language/Version**: TypeScript; Astro 7.4.x; Node.js 22.23.4 or later (as in 001).
 
-**Primary Dependencies**: `astro` (content collections, `astro/loaders`, `astro/zod`, built-in Shiki). New, both on the approved stack list: `@astrojs/mdx` and `@shikijs/transformers` (see Constitution Check; the second needs the owner's confirmation).
+**Primary Dependencies**: `astro` (content collections, `astro/loaders`, `astro/zod`, built-in Shiki). New, both on the approved stack list: `@astrojs/mdx` (8.1.6, installed 2026-12-09, brings `@astrojs/markdown-satteri` 0.4.10 as its processor) and `@shikijs/transformers` (4.6.1, approved and installed 2026-12-09). Markdown and MDX render with Sätteri, the Astro 7 default (research R-13); no remark or rehype package is added.
 
 **Storage**: MDX files in `src/content/posts/<slug>/index.<locale>.mdx`, images next to them. No database.
 

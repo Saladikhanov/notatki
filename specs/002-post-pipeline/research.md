@@ -12,8 +12,9 @@ Sources: the `astro-docs` MCP server (content collections, `glob()` loader, `ren
 
 ### R-1 Images with alt text, size and AVIF or WebP
 
-- **Decision**: map `img` in MDX to a small component that renders Astro's `<Image>` with `format="webp"`, and fail the build in the pure module when a Markdown image has empty alt text. Confirm in the first implementation task (spike): does the mapped `img` receive image metadata for a relative path? If not, use an explicit `<Figure src={import} alt="…" />` component in MDX.
-- **Rationale**: Astro's image pipeline gives width and height, so the page has no layout shift. The docs do not say what the mapped `img` receives for relative paths, so this is a spike, not a guess.
+- **Decision (spike done 2026-12-09)**: map `img` in MDX to a small component that renders Astro's `<Image>` with `format="webp"`, and fail the build in the pure module when a Markdown image has empty alt text.
+- **Spike result**: with `<Content components={{ img: Component }} />`, the component receives `alt` and `src` as image metadata (`{ src, width, height, format }`) for a relative path such as `./photo.jpg`. An image written as `![](./photo.jpg)` arrives with `alt` equal to an empty string, so the empty alt check is a build rule in the pure module, not something Astro does.
+- **Rationale**: Astro's image pipeline gives width and height, so the page has no layout shift.
 - **Alternatives**: plain `<img>` with manual size. Rejected: easy to forget.
 
 ### R-2 Code highlighting
@@ -65,11 +66,18 @@ Sources: the `astro-docs` MCP server (content collections, `glob()` loader, `ren
 
 - **Decision (updated 2026-12-09)**: the nav is Posts, Guides, About. Home left the nav (the site name in the title bar is the home link) and Tags moved to the footer. The Life task adds the Life pill after Guides. On phones the pills share one full-width row with the normal padding and text size. Measured in Ukrainian at 360px with four pills (Дописи, Гайди, Життя, Про мене): one row, 336px of 344px. At 320px or 200% text the row may wrap; it never scrolls. Re-measure when the Life pill lands.
 
+### R-13 Markdown processor in Astro 7
+
+- **Finding (docs, 2026-12-09)**: since Astro 7, Sätteri is the default Markdown and MDX processor, not remark and rehype. `@astrojs/markdown-remark` is not installed. The Shiki options stay under `markdown.shikiConfig`.
+- **Decision**: keep the default processor. Do not install `@astrojs/markdown-remark`. The MDX integration brought `@astrojs/markdown-satteri` as its own dependency (installed with `npx astro add mdx`, pinned to 0.4.10; `@astrojs/mdx` pinned to 8.1.6).
+- **Spike result**: Sätteri keeps Cyrillic in heading ids, lowercases them and joins words with hyphens (`привіт-світ`). A duplicate heading gets `-1` (`привіт-світ-1`). `getHeadings()` returns the same slugs, so FR-017 holds with no plugin. The three transformers from `@shikijs/transformers` work: `{2}` and `[!code highlight]` give `line highlighted`, `[!code ++]` and `[!code --]` give `line diff add` and `line diff remove`, and the `pre` gets `has-highlighted` and `has-diff`. The fence meta reaches a transformer as `this.options.meta.__raw` (for example `title="theme-init.js" {2}`). The `pre` already has `tabindex="0"`.
+
 ## Risks
 
 | ID | Risk | Plan |
 |---|---|---|
-| R-1 | The mapped `img` may not get image metadata. | First task is a spike with a fallback component. |
+| R-1 | The mapped `img` may not get image metadata. | Closed: the spike shows it does (see R-1). |
 | D-1 | `@shikijs/transformers` is not named in the constitution list. | Ask the owner before install. |
 | R-11 | The `@astrojs/mdx` version must match Astro 7.4. | Install with `npx astro add mdx` and check `astro check` and the build. |
+| R-14 | Sätteri is newer than the remark pipeline; a plugin ecosystem is smaller. | The plan needs no plugin. If one is needed later, write a small Sätteri plugin or switch to `unified()` with the owner's approval. |
 | R-12 | Dual-theme CSS must match the toggle (`data-theme`) and the media query. | Reuse the selectors from `tokens.css`; test both themes in the review. |

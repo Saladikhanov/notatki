@@ -1,4 +1,5 @@
 import { defineConfig, fontProviders } from 'astro/config';
+import mdx from '@astrojs/mdx';
 import { resolveSiteUrl } from './src/config/site-url.ts';
 
 // Fonts are self-hosted: variable woff2 files in src/assets/fonts (OFL-1.1 licenses in ./licenses).
@@ -52,4 +53,5 @@ export default defineConfig({
       options: { variants: variants('jetbrains-mono') },
     },
   ],
+  integrations: [mdx()],
 });

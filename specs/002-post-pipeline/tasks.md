@@ -38,8 +38,8 @@ description: "Task list for 002 post pipeline"
 
 ## Phase 1: Setup
 
-- [ ] T001 Install the MDX integration with `npx astro add mdx`. Check that `astro.config.mjs` keeps the `site`, `trailingSlash`, `build`, `i18n` and `fonts` settings. Run `npm run check` and `npm run build`. Per plan R-11.
-- [ ] T002 Spike R-1 in a scratch folder under the session scratchpad, not in `src/`: render an MDX file with `![alt](./photo.jpg)` and learn what the mapped `img` receives for a relative path (image metadata or a string). Record the answer in `specs/002-post-pipeline/research.md` under R-1, and choose the `<PostImage>` approach (mapped `img` or an explicit `<Figure>` component).
+- [X] T001 Install the MDX integration with `npx astro add mdx`. Check that `astro.config.mjs` keeps the `site`, `trailingSlash`, `build`, `i18n` and `fonts` settings. Run `npm run check` and `npm run build`. Per plan R-11.
+- [X] T002 Spike R-1 in a scratch folder under the session scratchpad, not in `src/`: render an MDX file with `![alt](./photo.jpg)` and learn what the mapped `img` receives for a relative path (image metadata or a string). Record the answer in `specs/002-post-pipeline/research.md` under R-1, and choose the `<PostImage>` approach (mapped `img` or an explicit `<Figure>` component). Done 2026-12-09: the mapped `img` receives image metadata; the spike also confirmed Cyrillic and duplicate heading ids and the Shiki transformers on Sätteri (research R-1 and R-13).
 
 **Checkpoint**: MDX builds. R-1 is decided.
 
