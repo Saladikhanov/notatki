@@ -129,11 +129,11 @@ description: "Task list for 005 SEO and sharing"
 
 ## Phase 7: Polish and cross-cutting
 
-- [ ] T040 Run Lighthouse on every page type (home, posts, guides, life, About, a post, tags, the `uk` twins): SEO 100, accessibility and best practices 95 or higher. Measure layout shift on a post page. Report real scores (SC-004).
-- [ ] T041 Check SC-007: build time with and without one extra post (under 5 seconds more), that adding the post needs no other edit (FR-020), and the JavaScript size of a post page before and after the feature (no growth). Per FR-022.
-- [ ] T042 Run `grep -r localhost dist` after a default build (SC-006) and a build with `PUBLIC_SITE_URL` unset.
-- [ ] T043 Run the full `quickstart.md` and write `review/quickstart-results.md` with real output. List every gap.
-- [ ] T044 Review gate screenshots at 375, 768 and 1280 px, both themes and languages, for every page that changed (here: the pages are unchanged visually; take the About and one post page), plus the six cards, in `review/screens/`.
+- [x] T040 Run Lighthouse on every page type (home, posts, guides, life, About, a post, tags, the `uk` twins): SEO 100, accessibility and best practices 95 or higher. Measure layout shift on a post page. Report real scores (SC-004).
+- [x] T041 Check SC-007: build time with and without one extra post (under 5 seconds more), that adding the post needs no other edit (FR-020), and the JavaScript size of a post page before and after the feature (no growth). Per FR-022.
+- [x] T042 Run `grep -r localhost dist` after a default build (SC-006) and a build with `PUBLIC_SITE_URL` unset.
+- [x] T043 Run the full `quickstart.md` and write `review/quickstart-results.md` with real output. List every gap.
+- [x] T044 Review gate screenshots at 375, 768 and 1280 px, both themes and languages, for every page that changed (here: the pages are unchanged visually; take the About and one post page), plus the six cards, in `review/screens/`.
 - [ ] T045 Update `CLAUDE.md` (feature 005 status and the SEO facts; the open question about comments stays) and the memory item `seo-todo-feature-005`. Ask the owner before saving changes to `CLAUDE.md`. Mark `spec.md` status.
 - [ ] T047 Delete the three sample posts under `src/content/posts/` (six files; owner decision 2026-12-09, they are drafts for now) and rebuild. Keep the pipeline tests. Do this only after all current tasks are done and the owner confirms.
 - [ ] T046 Run `/speckit-converge` and handle what it appends.
