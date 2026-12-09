@@ -131,11 +131,11 @@ description: "Task list for 002 post pipeline"
 
 **Independent Test**: quickstart checks 9 and 10.
 
-- [ ] T032 [P] [US5] Create `src/components/mdx/Heading.astro` for `h2` and `h3`: keep the id from Astro, add a quiet `#` anchor link that shows on hover and focus and is always focusable, and set `scroll-margin-top` so a followed anchor is not hidden (FR-017). Map it in `PostPage.astro` through the `components` prop of `Content`.
-- [ ] T033 [P] [US5] Create `src/components/PostToc.astro` from the `headings` that `render()` returns (depth 2 and 3). Show it only with two or more headings (FR-018). Add the styles: a plain list before the article on narrow screens, and sticky in the side column from 1100px.
-- [ ] T034 [P] [US5] Create `src/components/PostNav.astro` with previous and next links from `neighbours` (same language, same section, ordered by date, one link when a neighbour is missing, FR-019).
-- [ ] T035 [US5] Wire the three components into `PostPage.astro` and check the anchors in the built HTML: Cyrillic letters kept, lowercase, hyphens, duplicate headings get distinct ids.
-- [ ] T036 [US5] Review gate: screenshots of a post with the table of contents at 1280px and 375px, anchor landing below the bar, previous and next on first, middle and last posts. Record in `specs/002-post-pipeline/review/us5/README.md`. The middle-post check needs three posts, so run it after T041.
+- [x] T032 [P] [US5] Create `src/components/mdx/Heading.astro` for `h2` and `h3`: keep the id from Astro, add a quiet `#` anchor link that shows on hover and focus and is always focusable, and set `scroll-margin-top` so a followed anchor is not hidden (FR-017). Map it in `PostPage.astro` through the `components` prop of `Content`.
+- [x] T033 [P] [US5] Create `src/components/PostToc.astro` from the `headings` that `render()` returns (depth 2 and 3). Show it only with two or more headings (FR-018). Add the styles: a plain list before the article on narrow screens, and sticky in the side column from 1100px.
+- [x] T034 [P] [US5] Create `src/components/PostNav.astro` with previous and next links from `neighbours` (same language, same section, ordered by date, one link when a neighbour is missing, FR-019).
+- [x] T035 [US5] Wire the three components into `PostPage.astro` and check the anchors in the built HTML: Cyrillic letters kept, lowercase, hyphens, duplicate headings get distinct ids.
+- [x] T036 [US5] Review gate: screenshots of a post with the table of contents at 1280px and 375px, anchor landing below the bar, previous and next on first, middle and last posts. Record in `specs/002-post-pipeline/review/us5/README.md`. The middle-post check needs three posts, so run it after T041.
 
 **Checkpoint**: US5 passes. Commit: `feat: add anchors, contents and neighbours`.
 

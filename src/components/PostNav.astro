@@ -1,0 +1,36 @@
+---
+/*
+  UI brief (US5): two rows at the end of the article, "Previous" and "Next" in mono, the post title as the link.
+  Same language and same section, older and newer. A missing neighbour shows no row (FR-019).
+*/
+import type { Locale } from '../i18n/locales.ts';
+import type { Post } from '../lib/posts.ts';
+import { t } from '../i18n/utils.ts';
+
+interface Props {
+  previous?: Post | undefined;
+  next?: Post | undefined;
+  locale: Locale;
+}
+
+const { previous, next, locale } = Astro.props;
+---
+
+{
+  (previous || next) && (
+    <nav class="postnav" aria-label={t(locale, 'nav.posts')}>
+      {previous && (
+        <a class="postnav__link" rel="prev" href={previous.href}>
+          <span class="postnav__label">{t(locale, 'post.previous')}</span>
+          <span class="postnav__title">{previous.title}</span>
+        </a>
+      )}
+      {next && (
+        <a class="postnav__link" rel="next" href={next.href}>
+          <span class="postnav__label">{t(locale, 'post.next')}</span>
+          <span class="postnav__title">{next.title}</span>
+        </a>
+      )}
+    </nav>
+  )
+}

@@ -1,0 +1,16 @@
+---
+// h2 and h3 inside a post. Astro gives the heading its id; the heading text becomes the link to it, so
+// the anchor is always focusable and has the heading as its name. A quiet "#" shows on hover and focus
+// (post.css). H2.astro and H3.astro set the level, because MDX maps one component per tag.
+interface Props {
+  level: 2 | 3;
+  id?: string;
+}
+
+const { level, id } = Astro.props;
+const Tag = `h${level}` as const;
+---
+
+<Tag id={id}>
+  {id ? <a class="anchor" href={`#${id}`}><slot /></a> : <slot />}
+</Tag>

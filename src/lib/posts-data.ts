@@ -1,7 +1,7 @@
 import { getCollection, getEntry, render } from 'astro:content';
 import type { Locale } from '../i18n/locales.ts';
 import type { Post, PostEntryLike } from './posts.ts';
-import { publishedPosts, validatePosts } from './posts.ts';
+import { neighbours, publishedPosts, validatePosts } from './posts.ts';
 
 // Astro wrapper around the pure rules in posts.ts. Reads the collection once per build, checks it
 // (the build fails on a bad file name, a missing language, a mismatched pair or an image without alt text),
@@ -30,7 +30,7 @@ export async function postStaticPaths(locale: Locale) {
     .map((post) => {
       const paths: PostPaths = {};
       for (const other of all.filter((p) => p.slug === post.slug)) paths[other.locale] = other.href;
-      return { params: { slug: post.slug }, props: { post, paths } };
+      return { params: { slug: post.slug }, props: { post, paths, neighbours: neighbours(all, post) } };
     });
 }
 

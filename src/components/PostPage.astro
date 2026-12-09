@@ -9,15 +9,21 @@ import type { Locale } from '../i18n/locales.ts';
 import type { Post } from '../lib/posts.ts';
 import { formatDate, t } from '../i18n/utils.ts';
 import PostImage from './mdx/PostImage.astro';
+import H2 from './mdx/H2.astro';
+import H3 from './mdx/H3.astro';
+import PostToc from './PostToc.astro';
+import PostNav from './PostNav.astro';
 import '../styles/post.css';
 
 interface Props {
   post: Post;
   locale: Locale;
   Content: any;
+  headings: { depth: number; slug: string; text: string }[];
+  neighbours: { previous?: Post | undefined; next?: Post | undefined };
 }
 
-const { post, locale, Content } = Astro.props;
+const { post, locale, Content, headings, neighbours } = Astro.props;
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
@@ -47,9 +53,11 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
       )
     }
   </header>
+  <PostToc headings={headings} locale={locale} />
   <div class="prose post__body">
-    <Content components={{ img: PostImage }} />
+    <Content components={{ img: PostImage, h2: H2, h3: H3 }} />
   </div>
+  <PostNav previous={neighbours.previous} next={neighbours.next} locale={locale} />
 </article>
 
 <script>

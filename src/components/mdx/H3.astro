@@ -1,0 +1,10 @@
+---
+import Heading from './Heading.astro';
+
+interface Props {
+  id?: string;
+}
+const { id } = Astro.props;
+---
+
+<Heading level={3} id={id}><slot /></Heading>

@@ -293,3 +293,124 @@ html.js .code__title {
 .rows .meta {
   margin: 0;
 }
+
+/* Heading anchors (US5): the heading text is the link. A quiet "#" hangs to the left on hover and focus. */
+.post__body h2,
+.post__body h3 {
+  position: relative;
+  scroll-margin-block-start: var(--space-6);
+}
+
+.post__body .anchor {
+  color: inherit;
+  text-decoration: none;
+}
+
+.post__body .anchor:hover {
+  text-decoration: underline;
+}
+
+.post__body .anchor::before {
+  content: '#';
+  position: absolute;
+  inset-inline-start: calc(-1 * var(--space-4));
+  color: var(--c-muted);
+  font-weight: var(--weight-regular);
+  opacity: 0;
+}
+
+.post__body .anchor:hover::before,
+.post__body .anchor:focus-visible::before {
+  opacity: 1;
+}
+
+/* Table of contents: a quiet block before the article; a sticky column from 1100px */
+.toc {
+  margin-block-end: var(--space-8);
+  padding-block: var(--space-4);
+  border-block: var(--hairline-width) solid var(--c-hairline);
+}
+
+.toc__title {
+  margin: 0 0 var(--space-2);
+  color: var(--c-muted);
+  font-family: var(--font-mono), monospace;
+  font-size: var(--text-sm);
+}
+
+.toc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc li {
+  margin: 0;
+}
+
+.toc__sub {
+  padding-inline-start: var(--space-4);
+}
+
+.toc a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+}
+
+/* Previous and next: two rows, hairline between */
+.postnav {
+  margin-block-start: var(--space-12);
+  border-block-start: var(--hairline-width) solid var(--c-hairline);
+}
+
+.postnav__link {
+  display: block;
+  padding-block: var(--space-3);
+  border-block-end: var(--hairline-width) solid var(--c-hairline);
+  text-decoration: none;
+}
+
+.postnav__link:hover {
+  background: var(--c-hover);
+}
+
+.postnav__label {
+  display: block;
+  color: var(--c-muted);
+  font-family: var(--font-mono), monospace;
+  font-size: var(--text-sm);
+}
+
+.postnav__title {
+  display: block;
+  color: var(--c-link);
+  font-weight: var(--weight-semibold);
+}
+
+@media (min-width: 1100px) {
+  .post {
+    display: grid;
+    grid-template-columns: minmax(0, var(--measure)) 16rem;
+    column-gap: var(--space-8);
+    align-items: start;
+    max-width: none;
+  }
+
+  .post > * {
+    grid-column: 1;
+  }
+
+  .post > .toc {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    position: sticky;
+    inset-block-start: var(--space-6);
+    max-block-size: calc(100dvh - 2 * var(--space-6));
+    overflow-y: auto;
+    margin-block-end: 0;
+    border-block: 0;
+    border-inline-start: var(--hairline-width) solid var(--c-hairline);
+    padding: 0 0 0 var(--space-4);
+  }
+}
