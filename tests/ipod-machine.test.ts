@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { back, initial, open, selectSection, setScroll, step } from '../src/scripts/ipod/machine.ts';
+import { back, initial, open, sectionFromHash, selectSection, setScroll, step } from '../src/scripts/ipod/machine.ts';
 
 const counts = [1, 3, 1]; // section 0 text, 1 list of 3, 2 text
 
@@ -111,4 +111,25 @@ test('a leaf function can send an item straight to the links screen', () => {
   const leaf = (section: number) => (section === 2 ? 'links' : 'reading');
   assert.equal(open(initial(2), counts, leaf, 3).screen, 'links');
   assert.equal(open(initial(0), counts, leaf, 3).screen, 'reading');
+});
+
+test('hash: a known section id gives its index', () => {
+  const ids = ['about-me', 'done', 'talks'];
+  assert.equal(sectionFromHash('#talks', ids), 2);
+  assert.equal(sectionFromHash('#about-me', ids), 0);
+  assert.equal(sectionFromHash('done', ids), 1);
+});
+
+test('hash: empty, unknown, #plain and bad encoding give -1', () => {
+  const ids = ['about-me', 'done', 'talks'];
+  assert.equal(sectionFromHash('', ids), -1);
+  assert.equal(sectionFromHash('#', ids), -1);
+  assert.equal(sectionFromHash('#nonsense', ids), -1);
+  assert.equal(sectionFromHash('#plain', ids), -1);
+  assert.equal(sectionFromHash('#%E0%A4%A', ids), -1);
+  assert.equal(sectionFromHash('#Talks', ids), -1);
+});
+
+test('hash: an encoded id is decoded', () => {
+  assert.equal(sectionFromHash('#about%2Dme', ['about-me']), 0);
 });

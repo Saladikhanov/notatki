@@ -132,7 +132,7 @@ export class IpodPlayer extends HTMLElement {
 
   // Selects the section named by the address hash. An unknown hash (such as #plain) is ignored.
   private fromHash(render: boolean): void {
-    const index = this.sections.findIndex((s) => s.id === decodeURIComponent(location.hash.slice(1)));
+    const index = M.sectionFromHash(location.hash, this.sections.map((s) => s.id));
     if (index < 0 || index === this.state.sectionIndex) return;
     this.state = M.selectSection(index, this.counts);
     if (render) this.render(true);
@@ -141,7 +141,7 @@ export class IpodPlayer extends HTMLElement {
   // The address always names the selected section. `replaceState` adds no history step.
   private syncHash(): void {
     const id = this.section().id;
-    if (decodeURIComponent(location.hash.slice(1)) === id) return;
+    if (location.hash === `#${id}`) return;
     history.replaceState(history.state, '', `${location.pathname}${location.search}#${id}`);
   }
 

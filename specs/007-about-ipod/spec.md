@@ -187,7 +187,7 @@ A visitor opens Music on the iPod, picks one of three songs and presses Select. 
 - **FR-008**: The click wheel MUST move the selection one step for each fixed amount of turn. Clockwise moves down or forward. Counter-clockwise moves up or back. Turning the wheel on the reading screen MUST scroll the text.
 - **FR-009**: The wheel MUST accept a pointer drag, a touch drag, and a scroll gesture made over the wheel. A drag starts after the pointer has turned 12 degrees, so a tap does not count as a turn. A mouse wheel turns the click wheel only while keyboard focus is inside it. A touch drag on the wheel MUST NOT scroll the page. A touch outside the wheel MUST scroll the page as normal.
 - **FR-010**: The iPod MUST have a centre button that opens the selected item, a Menu button that goes back one screen, and Previous and Next buttons. On the Now Playing screen of a track, Previous and Next skip tracks. On every other screen they step the selection like a wheel turn. A Play/Pause button MUST appear only when the Music section has tracks. Every visible control MUST work. The iPod MUST NOT show a battery or any control that does nothing.
-- **FR-011**: Every control MUST work by keyboard: arrow keys turn the wheel, Enter acts as the centre button, and Escape acts as the Menu button. Every control MUST show a visible focus ring in both themes and have a target of at least 44px.
+- **FR-011**: Every control MUST work by keyboard: arrow keys turn the wheel, Enter acts as the centre button, and Escape acts as the Menu button. Every control MUST show a visible focus ring in both themes and have a target of at least 44px. The picture on the iPod screen (rows, header arrow) scales with the device and is exempt from 44px: its targets stay at least 24px high (WCAG 2.5.8), and the full-size controls (wheel buttons, Menu, Select, the plain-text link) cover the same actions.
 - **FR-012**: When the screen or the selection changes, the page MUST announce the screen title and the selected item to assistive technology. The iPod MUST have an accessible name, and the wheel MUST have an accessible description of how to use it.
 - **FR-013**: On viewports of about 900px and wider, the page MUST show the iPod beside the full page text. The text MUST be larger and more readable than the text on the iPod screen. The plan sets the exact breakpoint.
 - **FR-014**: The section chosen on the iPod MUST be highlighted in the text beside it and MUST scroll into view. The highlight MUST NOT rely on colour alone.
@@ -223,6 +223,9 @@ A visitor opens Music on the iPod, picks one of three songs and presses Select. 
 - **FR-043**: A press on a wheel button MUST give visible feedback: a shade on the pressed wedge and a sunk centre button. On Android the device MUST vibrate for 8 ms. Reduced motion MUST be respected.
 - **FR-044**: Text on the iPod MUST NOT be selectable, and a double tap MUST NOT zoom the page.
 - **FR-045**: The four wheel buttons MUST be quarter wedges that fill the circle, so the whole wheel is a target.
+- **FR-046**: A tap on the arrow at the left of the screen header MUST go back one screen, like the Menu button. On the main menu the arrow MUST be hidden and do nothing.
+- **FR-047**: Each menu cover MUST be a drawn glyph in one stroke weight (flat, no gradient), except About me, which shows the author's photo, and Music, which shows the album cover. An LCD pixel grid lies over every menu cover (see FR-019).
+- **FR-048**: The address MUST name the selected section (`#<section>`) whenever the selection changes, including when Music opens Now Playing. Opening Now Playing leaves Music as the selected section until another section is chosen.
 
 ### Key Entities
 

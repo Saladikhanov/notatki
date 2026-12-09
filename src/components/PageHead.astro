@@ -26,6 +26,12 @@ const ownPath = pathFor(pageKey, locale, routes);
 const shellFaces = fontData['--font-shell']
   .map((face) => face.src[0]?.url)
   .filter((url): url is string => Boolean(url));
+// The About page paints the iPod (Source Sans 3) on first load, so its two faces are preloaded there only.
+// Without it the screen text swaps fonts after paint.
+const ipodFaces =
+  pageKey === 'about'
+    ? fontData['--font-ipod'].map((face) => face.src[0]?.url).filter((url): url is string => Boolean(url))
+    : [];
 ---
 
 <meta charset="utf-8" />
@@ -48,6 +54,7 @@ const shellFaces = fontData['--font-shell']
 }
 {!isNotFound && <link rel="alternate" hreflang="x-default" href={absolute(routes[pageKey].en ?? '/')} />}
 {shellFaces.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+{ipodFaces.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
 <Font cssVariable="--font-shell" />
 <Font cssVariable="--font-ipod" />
 <Font cssVariable="--font-mono" />

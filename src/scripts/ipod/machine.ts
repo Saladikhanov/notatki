@@ -76,3 +76,15 @@ export function selectSection(sectionIndex: number, itemCounts: number[]): State
 export function setScroll(state: State, scroll: number): State {
   return { ...state, scroll: Math.min(Math.max(scroll, 0), 1) };
 }
+
+// The section index named by an address hash (`#talks`), or -1 when the hash names no section
+// (empty, `#plain`, unknown or badly encoded).
+export function sectionFromHash(hash: string, sectionIds: string[]): number {
+  let id = hash.startsWith('#') ? hash.slice(1) : hash;
+  try {
+    id = decodeURIComponent(id);
+  } catch {
+    return -1;
+  }
+  return id ? sectionIds.indexOf(id) : -1;
+}
