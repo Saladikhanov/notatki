@@ -1,4 +1,6 @@
 import { getCollection, getEntry, render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import { COVER_HEIGHT, COVER_WIDTH } from './posts.ts';
 import type { Locale } from '../i18n/locales.ts';
 import type { Post, PostEntryLike } from './posts.ts';
 import { neighbours, publishedPosts, validatePosts } from './posts.ts';
@@ -39,4 +41,27 @@ export async function renderPost(post: Post) {
   const entry = await getEntry('posts', post.id);
   if (!entry) throw new Error(`Posts: entry not found for ${post.id}`);
   return render(entry);
+}
+
+export interface Preview {
+  url: string; // absolute
+  width: number;
+  height: number;
+  alt: string;
+}
+
+// The share image of a post: its own cover (a 1200 by 630 JPEG made by Astro) or the generated card (feature 005).
+export async function previewFor(post: Post, siteUrl: URL): Promise<Preview> {
+  if (post.cover) {
+    const img = await getImage({
+      src: post.cover as unknown as ImageMetadata,
+      width: COVER_WIDTH,
+      height: COVER_HEIGHT,
+      format: 'jpeg',
+      fit: 'cover',
+    });
+    return { url: new URL(img.src, siteUrl).href, width: COVER_WIDTH, height: COVER_HEIGHT, alt: post.title };
+  }
+  const prefix = post.locale === 'uk' ? '/uk' : '';
+  return { url: new URL(`${prefix}/og/${post.slug}.png`, siteUrl).href, width: COVER_WIDTH, height: COVER_HEIGHT, alt: post.title };
 }

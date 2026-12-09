@@ -5,6 +5,7 @@
 //   it is reported, and it does not fail the run.
 // - The two dark blocks in tokens.css must have identical values.
 import { readFileSync } from 'node:fs';
+import { cardColors } from '../src/lib/seo/card.ts';
 import { darkPalette, lightPalette } from '../src/config/shiki/themes.ts';
 
 const css = readFileSync(new URL('../src/styles/tokens.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -105,6 +106,23 @@ for (const [name, theme] of [['light', light], ['dark', dark]] as const) {
     console.log(`  ${ok ? 'pass' : 'FAIL'}  ${r.toFixed(2).padStart(5)}:1  (needs ${p.min})  ${p.label}  ${theme[p.fg]} on ${theme[p.bg]}`);
     if (!ok) failures.push(`${name}: ${p.label} is ${r.toFixed(2)}:1, needs ${p.min}`);
   }
+}
+
+// Share card (feature 005): fixed colours, dark in both themes.
+console.log('\nshare card');
+const cardPairs: [string, string, string][] = [
+  ['title on panel', cardColors.title, cardColors.panel],
+  ['text on panel', cardColors.text, cardColors.panel],
+  ['muted (domain) on panel', cardColors.muted, cardColors.panel],
+  ['label on header light stop', cardColors.text, cardColors.headerTop],
+  ['label on header dark stop', cardColors.text, cardColors.headerBottom],
+  ['glyph on tile', cardColors.glyph, cardColors.tile],
+];
+for (const [label, fg, bg] of cardPairs) {
+  const r = ratio(fg, bg);
+  const ok = r >= text;
+  console.log(`  ${ok ? 'pass' : 'FAIL'}  ${r.toFixed(2).padStart(5)}:1  (needs ${text})  card ${label}  ${fg} on ${bg}`);
+  if (!ok) failures.push(`card: ${label} is ${r.toFixed(2)}:1, needs ${text}`);
 }
 
 // Code blocks (feature 002): every code colour on the surface, the highlight and both diff backgrounds.

@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PostPage from '../../components/PostPage.astro';
-import { postStaticPaths, renderPost } from '../../lib/posts-data.ts';
+import { postStaticPaths, previewFor, renderPost } from '../../lib/posts-data.ts';
 import { t } from '../../i18n/utils.ts';
 import { blogPostingJsonLd } from '../../lib/seo/data.ts';
 
@@ -11,9 +11,10 @@ export async function getStaticPaths() {
 
 const { post, paths, neighbours } = Astro.props;
 const { Content, headings } = await renderPost(post);
-const jsonLd = [blogPostingJsonLd(post, Astro.site!)];
+const image = await previewFor(post, Astro.site!);
+const jsonLd = [blogPostingJsonLd(post, Astro.site!, image.url)];
 ---
 
-<Base title={`${post.title} | ${t('en', 'site.name')}`} description={post.summary} pageKey="posts" locale="en" paths={paths} wide ogType="article" published={post.date} modified={post.updated ?? post.date} jsonLd={jsonLd}>
+<Base title={`${post.title} | ${t('en', 'site.name')}`} description={post.summary} pageKey="posts" locale="en" paths={paths} wide image={image} ogType="article" published={post.date} modified={post.updated ?? post.date} jsonLd={jsonLd}>
   <PostPage post={post} locale="en" Content={Content} headings={headings} neighbours={neighbours} />
 </Base>

@@ -2,7 +2,7 @@
 // Run after a build:  npm run build && node scripts/check-seo.ts [dist-folder]
 // Exit code 1 when any rule fails. Every failure names the file.
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { join, relative, sep } from 'node:path';
 
 const dist = process.argv[2] ?? 'dist';
 const failures: string[] = [];
@@ -73,6 +73,57 @@ function checkJsonLd(name: string, head: string): void {
 const SITE = /^https:\/\/notatki\.dev\//;
 const canonicals = new Set<string>();
 
+// Share image (FR-005, FR-006, FR-014): a post has one, it exists in dist/, at most 300 KB, 1200 by 630 (PNG or JPEG header).
+// Every other page has none and uses twitter:card "summary".
+function imageSize(bytes: Buffer): { width: number; height: number } | undefined {
+  if (bytes.subarray(1, 4).toString() === 'PNG') return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
+  if (bytes[0] === 0xff && bytes[1] === 0xd8) {
+    let i = 2;
+    while (i + 9 < bytes.length) {
+      if (bytes[i] !== 0xff) return undefined;
+      const marker = bytes[i + 1] as number;
+      if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+        return { height: bytes.readUInt16BE(i + 5), width: bytes.readUInt16BE(i + 7) };
+      }
+      i += 2 + bytes.readUInt16BE(i + 2);
+    }
+  }
+  return undefined;
+}
+
+function checkImage(name: string, head: string, meta: (key: string) => string | undefined): void {
+  const isPost = /^(uk\/)?posts\/[^/]+\/index\.html$/.test(name.split(sep).join('/'));
+  const image = meta('og:image');
+  if (!isPost) {
+    if (image) fail(name, 'only posts have a share image');
+    if (meta('twitter:card') !== 'summary') fail(name, 'twitter:card must be "summary" on a page without an image');
+    return;
+  }
+  if (!image || !SITE.test(image)) {
+    fail(name, `og:image missing or not absolute: ${image}`);
+    return;
+  }
+  if (meta('twitter:card') !== 'summary_large_image') fail(name, 'twitter:card must be "summary_large_image" on a post');
+  if (meta('twitter:image') !== image) fail(name, 'twitter:image differs from og:image');
+  for (const key of ['og:image:width', 'og:image:height', 'og:image:alt', 'twitter:image:alt']) {
+    if (!meta(key)) fail(name, `missing ${key}`);
+  }
+  if (meta('og:image:width') !== '1200' || meta('og:image:height') !== '630') fail(name, 'og:image size tags must be 1200 and 630');
+  const ld = [...head.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)].map((m) => JSON.parse(m[1] as string));
+  const posting = ld.find((b) => b['@type'] === 'BlogPosting');
+  if (posting?.image !== image) fail(name, 'BlogPosting image differs from og:image');
+  const file = join(dist, new URL(image).pathname);
+  if (!existsSync(file)) {
+    fail(name, `image file not in dist: ${new URL(image).pathname}`);
+    return;
+  }
+  const bytes = readFileSync(file);
+  if (bytes.length > 300 * 1024) fail(name, `image is ${(bytes.length / 1024).toFixed(0)} KB, the limit is 300 KB`);
+  const size = imageSize(bytes);
+  if (!size) fail(name, 'image is not a readable PNG or JPEG');
+  else if (size.width !== 1200 || size.height !== 630) fail(name, `image is ${size.width} by ${size.height}, must be 1200 by 630`);
+}
+
 for (const file of pages) {
   const name = rel(file);
   const html = readFileSync(file, 'utf8');
@@ -119,6 +170,7 @@ for (const file of pages) {
   if (meta('og:url') !== canonical) fail(name, 'og:url differs from the canonical URL');
 
   checkJsonLd(name, head);
+  checkImage(name, head, meta);
 
   // Home: the blog is software engineering, not frontend only (FR-003).
   if (name === 'index.html' || name === join('uk', 'index.html')) {
