@@ -29,8 +29,10 @@ const posts = defineCollection({
   loader: glob({
     pattern: '**/*.{md,mdx}',
     base: './src/content/posts',
-    // Keep the path without the extension as the id, for example "my-post/index.uk".
-    generateId: ({ entry }) => entry.replace(/\.(md|mdx)$/, ''),
+    // Keep the whole path as the id, for example "my-post/index.uk.mdx". With the extension kept,
+    // index.en.md and index.en.mdx stay two entries, and posts.ts reports the duplicate instead of
+    // Astro silently keeping one.
+    generateId: ({ entry }) => entry,
   }),
   schema: z.object({
     title: z.string().min(1).max(120),

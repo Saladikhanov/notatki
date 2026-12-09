@@ -41,7 +41,8 @@ export interface Post {
   href: string;
 }
 
-const idPattern = /^([^/]+)\/index\.(en|uk)$/;
+// The extension is optional so tests can use short ids; the collection always includes it.
+const idPattern = /^([^/]+)\/index\.(en|uk)(?:\.mdx?)?$/;
 const slugPattern = /^[a-z0-9-]{1,80}$/;
 const WORDS_PER_MINUTE = 200;
 const LIFE_TAG = 'life';

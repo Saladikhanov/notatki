@@ -94,6 +94,15 @@ test('the same slug twice in one language fails and names both files', () => {
   );
 });
 
+test('index.en.md and index.en.mdx for one slug count as a duplicate and name both files', () => {
+  assert.throws(
+    () => validatePosts([entry('dup/index.en.md'), entry('dup/index.en.mdx'), entry('dup/index.uk.mdx')]),
+    /Posts: duplicate slug "dup" \(en\): dup\/index\.en\.md, dup\/index\.en\.mdx/,
+  );
+  assert.deepEqual(parsePostId('a/index.uk.mdx'), { slug: 'a', locale: 'uk' });
+  assert.throws(() => parsePostId('a/index.en.txt'), /Posts: bad file name/);
+});
+
 test('a pair that differs in draft, type or life fails and names both files', () => {
   assert.throws(
     () => validatePosts([entry('p/index.en', { draft: true }), entry('p/index.uk')]),
