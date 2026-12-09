@@ -34,5 +34,5 @@
 - One scope question was asked and answered (content). No markers remain.
 - Accepted wording that touches implementation: FR-009 and FR-011 name input methods (pointer, touch, keyboard), FR-025 and SC-009 mention script and third-party requests, and FR-029 asks for one content source. They restate constitution rules (Principles I and V) or user-visible behaviour. The spec names no framework or library.
 - The spec conflicts with the older line in `docs/design.md` that excluded the click wheel. The owner asked for the wheel, so FR-030 amends that file.
-- The spec asks the selected row to pass AA contrast. The approved gradient does not at its light end. This is an open question for the owner (see Open Questions in the spec).
+- The owner chose to extend the contrast exception to the iPod selected row (FR-020). This needs a constitution amendment through `/speckit-constitution` before planning passes its constitution check.
 - The page content is not available yet. The author must supply it (open question). The feature can still be planned and built with the known facts.

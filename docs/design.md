@@ -27,7 +27,7 @@ Shared details:
 - Now Playing progress: 11px track with a jelly fill; it can show reading progress through an article. Times in JetBrains Mono.
 - Behaviour: arrow keys move the selection, Enter opens, Escape goes back. Reduced motion removes any slide or tilt.
 - Excluded: Apple icons, the Apple logo, a battery indicator, and fake controls. The click wheel is allowed on the About page only (owner decision, 2026-12-09). It is original flat art, every visible control works, and it has no gloss and no sound.
-- The selected-row gradient is gloss and uses the gloss budget. White text must pass WCAG AA at the lighter end; darken the gradient if it does not.
+- The selected-row gradient is gloss and uses the gloss budget. Owner decision 2026-12-09: the approved gradient stays, and white text on it joins the contrast exception below, with the same label rules (semibold, 16px or larger, dark text shadow).
 
 ## Gloss budget
 Gloss means any gradient or highlight. It is allowed only on: the active tab or pill, the primary button, the selected row, and the traffic lights. Everything else is flat. One soft window shadow is allowed per view. No glow, blur or `backdrop-filter`.
@@ -61,7 +61,7 @@ Graphite Aqua. Reference: `docs/design-reference/mood-dark.html`.
 
 Light reference: `docs/design-reference/mood-light.html`.
 
-Text on the jelly gradient: white text on the approved gradient (#58acf5, #1f74e0, #1566d6, #2b84ec) measures 2.43:1 to 5.38:1 and does not pass AA. The owner chose to keep the approved look on 2026-12-07. This is the only exception, and it covers only the active pill and the primary button. Labels stay semibold, 16px or larger, with the #0a3d85 text shadow. Accent colour (blue as above, or another) is an open question.
+Text on the jelly gradient: white text on the approved gradient (#58acf5, #1f74e0, #1566d6, #2b84ec) measures 2.43:1 to 5.38:1 and does not pass AA. The owner chose to keep the approved look on 2026-12-07. This is the only exception. It covers the active pill, the primary button and, from 2026-12-09, the iPod selected row. Labels stay semibold, 16px or larger, with the #0a3d85 text shadow. Accent colour (blue as above, or another) is an open question.
 
 ## Type
 - **Open Sans** for the Aqua shell and article text (headings and body): the closest open face to Lucida Grande.
