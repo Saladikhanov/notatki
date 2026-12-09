@@ -219,3 +219,14 @@ description: "Task list for 007 about as iPod"
 ## Implementation strategy
 
 MVP is Phases 1–3: a complete plain article in both languages. The iPod follows in Phases 4–5 (US2 and US3 are both P1 and ship together on the phone). Stop at each checkpoint for review.
+
+## Phase 12: Convergence
+
+Added by `/speckit-converge` on 2026-12-09. Open tasks that already exist (T024, T027, T031 to T035, T038 to T043, T054, T055, T061) are not repeated here.
+
+- [ ] T062 CRITICAL Confirm the licence of the album cover in `public/audio/cover.jpg` with the artist page (Free Music Archive does not state one), or replace it with a drawn cover and delete the file, per Constitution III and FR-019 (partial)
+- [ ] T063 Decide whether to keep the LCD pixel grid on the author photo cover (`.ipod__cover--photo::after` in `src/styles/ipod.css` uses two `repeating-linear-gradient` layers). Keep: record it, and the photo itself, as exceptions in FR-019 and the gradient budget in `docs/design.md`. Drop: delete the rule. Per FR-019 (contradicts)
+- [ ] T064 Add requirements to `spec.md` for work built without one: the tappable header back arrow (`.ipod__back` in `src/scripts/ipod/element.ts`), the drawn cover glyphs (`src/components/ipod/CoverGlyph.astro`), the author photo cover, and the rule that the address follows the selected section, including while a track plays, per FR-018 (unrequested)
+- [ ] T065 Move the hash-to-section lookup out of `src/scripts/ipod/element.ts` into a pure function in `src/scripts/ipod/machine.ts` and add cases to `tests/ipod-machine.test.ts` (known hash, unknown hash, `#plain`, encoded hash), per plan: pure logic is tested with `node:test` (partial)
+- [ ] T066 Get a native Ukrainian review of the labels in `src/i18n/ui.ts`, the profile text and all `*.uk.md` items under `src/content/about/` (and the credit text), then remove the `// uk: needs native review` marks, per FR-022 and Constitution II (partial)
+- [ ] T067 Resolve the tap target of the header back arrow: it is about 46 by 27 px, below the 44 px rule for controls. Either enlarge it without taking taps from the first row, or record screen taps as exempt in FR-011, per FR-011 (partial)
