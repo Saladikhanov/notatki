@@ -113,15 +113,140 @@
   margin-block: var(--space-6);
 }
 
-/* Code blocks: the full treatment arrives in US4. Until then they scroll inside their own box. */
+/* Code blocks (US4). The block is figure.code > [figcaption] > pre. Shiki writes both colour sets
+   into the HTML (--shiki-light, --shiki-dark); the rules below pick one with the same rule as the page
+   theme: a saved choice wins, else the system setting. */
+.post__body figure.code {
+  margin: 0 0 var(--space-4);
+}
+
+.code__title {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  padding: var(--space-1) var(--space-3);
+  border: var(--hairline-width) solid var(--c-chrome-border);
+  border-block-end: 0;
+  background: var(--c-window);
+  color: var(--c-text);
+  font-family: var(--font-mono), monospace;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
 .post__body pre {
   overflow-x: auto;
-  margin: 0 0 var(--space-4);
-  padding: var(--space-4);
+  margin: 0;
+  padding: var(--space-4) 0;
   border: var(--hairline-width) solid var(--c-chrome-border);
+  background: var(--c-surface);
   font-family: var(--font-mono), monospace;
   font-size: var(--text-sm);
   line-height: 1.5;
+}
+
+/* A grid ignores the newline text between Shiki's line spans, so lines do not double-space */
+.post__body pre code {
+  display: grid;
+  min-inline-size: max-content;
+}
+
+.post__body pre .line {
+  position: relative;
+  /* The left padding holds the + or - of a diff line */
+  padding-inline: calc(var(--space-6) - 3px) var(--space-4);
+  border-inline-start: 3px solid transparent;
+}
+
+/* Highlighted line: a flat tint and a 3px bar */
+.post__body pre .line.highlighted {
+  background: var(--code-mark);
+  border-inline-start-color: var(--c-link);
+}
+
+/* Added and removed lines: a tint and a + or - in the gutter, so colour is not the only cue (FR-014) */
+.post__body pre .line.diff.add {
+  background: var(--code-add);
+}
+
+.post__body pre .line.diff.remove {
+  background: var(--code-del);
+}
+
+.post__body pre .line.diff::before {
+  position: absolute;
+  inset-inline-start: var(--space-2);
+  color: var(--c-text);
+  font-weight: var(--weight-bold);
+}
+
+.post__body pre .line.diff.add::before {
+  content: '+';
+}
+
+.post__body pre .line.diff.remove::before {
+  content: '-';
+}
+
+/* Colours: light by default */
+.post__body pre,
+.post__body pre span {
+  color: var(--shiki-light);
+}
+
+:root[data-theme='dark'] .post__body pre,
+:root[data-theme='dark'] .post__body pre span {
+  color: var(--shiki-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .post__body pre,
+  :root:not([data-theme='light']) .post__body pre span {
+    color: var(--shiki-dark);
+  }
+}
+
+/* With JavaScript the copy button joins the block. The strip for it is reserved from the first paint
+   (html.js is set by the inline theme script), so nothing moves when the script runs. */
+html.js .post__body figure.code {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+
+html.js .post__body figure.code > pre {
+  grid-column: 1 / -1;
+}
+
+html.js .code__title {
+  grid-column: 1;
+}
+
+.code__copy {
+  grid-column: 2;
+  align-self: center;
+  min-inline-size: var(--target-min);
+  padding: 0 var(--space-3);
+  border: var(--hairline-width) solid var(--c-chrome-border);
+  border-radius: var(--radius-pill);
+  background: var(--c-surface);
+  color: var(--c-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.code__copy:hover {
+  background: var(--c-hover);
+}
+
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Lists (US2): rows with a hairline between them. No cards. */

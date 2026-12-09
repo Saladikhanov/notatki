@@ -80,6 +80,11 @@
   /* Focus colour. Measured contrast: 6.44 on surface #ffffff, 5.45 on window #ececec,
      4.79 on pinstripe #dedede. All pass the 3:1 minimum for UI parts. */
   --c-focus: #0a58ca;
+  /* Code blocks (feature 002). Backgrounds only; the colours of the code text are in
+     src/config/shiki/themes.ts. scripts/check-contrast.ts checks every code colour on these. */
+  --code-mark: #eef3fb; /* highlighted line */
+  --code-add: #e9f5ee; /* added line */
+  --code-del: #fdeef0; /* removed line */
   /* iPod screen (docs/design.md, approved 2026-12-07). Body and wheel colours wait for the 007 UI plan.
      *-hi and *-lo are the lightest and darkest stops, kept as plain hex for scripts/check-contrast.ts. */
   --ipod-header-hi: #e4e6e8;
@@ -149,6 +154,9 @@
     --c-hover: #48484b;
     --shadow-window: 0 10px 30px rgb(0 0 0 / 0.6), 0 0 0 1px #000000;
     --c-focus: #6cb2ff;
+  --code-mark: #252c3a;
+  --code-add: #1c3326;
+  --code-del: #3a2024;
     --ipod-header-hi: #5d5f63;
     --ipod-header-lo: #35373a;
     --ipod-header: linear-gradient(#5d5f63, #35373a);
@@ -195,6 +203,9 @@
   --c-hover: #48484b;
   --shadow-window: 0 10px 30px rgb(0 0 0 / 0.6), 0 0 0 1px #000000;
   --c-focus: #6cb2ff;
+  --code-mark: #252c3a;
+  --code-add: #1c3326;
+  --code-del: #3a2024;
   --ipod-header-hi: #5d5f63;
   --ipod-header-lo: #35373a;
   --ipod-header: linear-gradient(#5d5f63, #35373a);

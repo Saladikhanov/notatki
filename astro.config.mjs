@@ -1,5 +1,8 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import mdx from '@astrojs/mdx';
+import { transformerMetaHighlight, transformerNotationDiff, transformerNotationHighlight } from '@shikijs/transformers';
+import { darkTheme, lightTheme } from './src/config/shiki/themes.ts';
+import { codeBlock } from './src/config/shiki/transformers.ts';
 import { resolveSiteUrl } from './src/config/site-url.ts';
 
 // Fonts are self-hosted: variable woff2 files in src/assets/fonts (OFL-1.1 licenses in ./licenses).
@@ -53,5 +56,19 @@ export default defineConfig({
       options: { variants: variants('jetbrains-mono') },
     },
   ],
+  markdown: {
+    // Two themes built from the site palette. defaultColor false puts both colour sets in the HTML as
+    // --shiki-light and --shiki-dark; post.css picks one with the same rule as the page theme.
+    shikiConfig: {
+      themes: { light: lightTheme, dark: darkTheme },
+      defaultColor: false,
+      transformers: [
+        transformerNotationHighlight(),
+        transformerNotationDiff(),
+        transformerMetaHighlight(),
+        codeBlock(),
+      ],
+    },
+  },
   integrations: [mdx()],
 });

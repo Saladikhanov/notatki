@@ -21,7 +21,7 @@ const { post, locale, Content } = Astro.props;
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
-<article class="post">
+<article class="post" data-code-strings data-copy={t(locale, 'code.copy')} data-copied={t(locale, 'code.copied')} data-manual={t(locale, 'code.manual')}>
   <header class="post__head">
     <h1>{post.title}</h1>
     <p class="lead">{post.summary}</p>
@@ -51,3 +51,7 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
     <Content components={{ img: PostImage }} />
   </div>
 </article>
+
+<script>
+  import '../scripts/copy-code.ts';
+</script>

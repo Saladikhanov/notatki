@@ -5,6 +5,7 @@
 //   it is reported, and it does not fail the run.
 // - The two dark blocks in tokens.css must have identical values.
 import { readFileSync } from 'node:fs';
+import { darkPalette, lightPalette } from '../src/config/shiki/themes.ts';
 
 const css = readFileSync(new URL('../src/styles/tokens.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
@@ -104,6 +105,26 @@ for (const [name, theme] of [['light', light], ['dark', dark]] as const) {
     console.log(`  ${ok ? 'pass' : 'FAIL'}  ${r.toFixed(2).padStart(5)}:1  (needs ${p.min})  ${p.label}  ${theme[p.fg]} on ${theme[p.bg]}`);
     if (!ok) failures.push(`${name}: ${p.label} is ${r.toFixed(2)}:1, needs ${p.min}`);
   }
+}
+
+// Code blocks (feature 002): every code colour on the surface, the highlight and both diff backgrounds.
+for (const [name, theme, palette] of [['light', light, lightPalette], ['dark', dark, darkPalette]] as const) {
+  console.log(`\n${name} code colours`);
+  for (const [role, fg] of Object.entries(palette)) {
+    for (const bgToken of ['--c-surface', '--code-mark', '--code-add', '--code-del']) {
+      const r = ratio(fg, theme[bgToken]);
+      const ok = r >= text;
+      if (!ok) failures.push(`${name}: code ${role} ${fg} on ${bgToken} is ${r.toFixed(2)}:1, needs ${text}`);
+      console.log(`  ${ok ? 'pass' : 'FAIL'}  ${r.toFixed(2).padStart(5)}:1  (needs ${text})  code ${role} on ${bgToken}`);
+    }
+  }
+  // Diff gutter signs and the 3px highlight bar use the page text and link colours.
+  for (const bgToken of ['--code-mark', '--code-add', '--code-del']) {
+    const r = ratio(theme['--c-text'], theme[bgToken]);
+    if (r < text) failures.push(`${name}: text on ${bgToken} is ${r.toFixed(2)}:1`);
+  }
+  const bar = ratio(theme['--c-link'], theme['--c-surface']);
+  if (bar < ui) failures.push(`${name}: highlight bar is ${bar.toFixed(2)}:1, needs ${ui}`);
 }
 
 // Documented exception: white text on each jelly stop. Reported, never failing.

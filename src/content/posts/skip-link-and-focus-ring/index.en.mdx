@@ -1,0 +1,55 @@
+---
+title: A skip link and a focus ring that work
+summary: "The two small pieces that make this site usable by keyboard: a skip link that appears on focus, and one 3px focus ring on every control."
+date: 2026-12-09
+type: guide
+tags: [accessibility]
+---
+
+A keyboard user has no mouse to jump past the navigation. Two small pieces fix most of that: a skip link, and a focus ring you can always see. Both are short. Both are easy to break.
+
+## The skip link
+
+It is the first focusable element on every page. It is hidden off-screen until it has focus, then it shows as a pill at the top left and moves focus to the main content.
+
+```astro title="SkipLink.astro" {4}
+const { locale } = Astro.props;
+---
+
+<a class="skip" href="#main">{t(locale, 'skip.link')}</a>
+```
+
+The link text comes from the same strings file as the rest of the interface, so it exists in English and Ukrainian. The target is `#main`, and `main` has `tabindex="-1"`, so focus really moves there and the next Tab starts inside the content.
+
+## One focus ring
+
+Every interactive element gets the same ring: 3px, with a 2px offset, in a colour that keeps at least 3:1 against every background it sits on. One rule does it:
+
+```css title="base.css"
+:focus {/* [!code --] */
+:focus-visible {/* [!code ++] */
+  outline: 3px solid var(--c-focus);
+  outline-offset: 2px;
+}
+```
+
+The change in the diff matters. `:focus` also fires on a mouse click, so the ring shows up where it is not needed, and people remove it. `:focus-visible` shows the ring for keyboard use and keeps it for everyone who needs it.
+
+The one exception is the `main` element. The skip link moves focus there, but `main` is not a control, so a ring around the whole page would only be noise:
+
+```css title="base.css"
+/* The skip link moves focus to main. Main is not a control, so it shows no ring. */
+main:focus {
+  outline: none;
+}
+```
+
+## Targets you can hit
+
+Links and buttons have a minimum height of 44px. Inline links in running text are the exception, because a 44px line would break the text. Everywhere else, the target is large enough for a thumb.
+
+## What I check
+
+- Press Tab on a fresh page load. The skip link must be first and visible.
+- Tab through the page. The ring must be visible on every control, in both themes.
+- Press Enter on the skip link. The next Tab must land inside the content.
