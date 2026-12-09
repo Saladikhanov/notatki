@@ -70,7 +70,7 @@ an item opens only from the list.
 - **Section** `music` joins the fixed list, between `blog` and `contact`.
 - **AboutEntry** gains `audio`: a path that starts with `/audio/` and ends with `.mp3`, `.m4a` or `.ogg`. Required for `music` items, forbidden for all others. `meta` holds the artist. The body holds the licence and credit text. `links` holds the source link (`https://`).
 - **Track** = a music item in one language. Titles and artists are proper names and match across languages; the credit text is translated.
-- **Player state** (browser only): `trackIndex` (or none), `playing` (boolean), `elapsed` and `duration` in seconds, `volume` in 16 steps (default 12 of 16).
+- **Player state** (browser only): `trackIndex` (or none), `playing` (boolean), `elapsed` and `duration` in seconds.
 
 State rules (`player.ts`, pure):
 
@@ -78,5 +78,4 @@ State rules (`player.ts`, pure):
 Previous: elapsed > 3s -> restart the track; else previous track (stay on the first at index 0)
 Next: next track; on the last track -> stop and reset to the start, paused
 ended: same as Next
-volume: clamp to 0..16, one step per wheel step
 ```

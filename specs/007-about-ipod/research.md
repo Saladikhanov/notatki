@@ -91,8 +91,8 @@ Astro facts below come from the official docs (astro-docs MCP, 2026-12-09).
 
 ## R16. Music: what do the controls do on a real iPod?
 
-- Select on a song starts it. Play/Pause toggles. Next and Previous skip (Previous restarts after a few seconds). The wheel sets the volume on the Now Playing screen. Menu leaves the screen and the music keeps playing. After the last song, playback stops.
-- The plan copies these rules. They stay inside what the owner asked (play, pause, next, previous, a Now Playing screen). The volume wheel is a proposal in the spec's open questions.
+- Select on a song starts it. Play/Pause toggles. Next and Previous skip (Previous restarts after a few seconds). Menu leaves the screen and the music keeps playing. After the last song, playback stops.
+- The plan copies these rules. They stay inside what the owner asked (play, pause, next, previous, a Now Playing screen). Volume was dropped: iOS ignores `audio.volume`, so it would do nothing on phones (owner decision 2026-12-09).
 
 ## R17. Music: risks
 

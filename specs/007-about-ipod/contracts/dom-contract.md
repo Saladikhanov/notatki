@@ -88,14 +88,14 @@ Article: each music item is `<article data-item="<id>" data-audio="/audio/x.mp3"
 
 Play/Pause: `<button class="ipod__play" aria-pressed="false">`, rendered only when tracks exist.
 
-Now Playing (track): cover, title, artist, `n/N`, progress bar with `0:00` and `-3:12` in mono, volume bar (shown 2 seconds after a volume change). Elapsed and remaining text is `aria-hidden`; the live region announces `"<title>, <artist>, <n> of <N>"` on every track change, and "playing" or "paused" is the `aria-pressed` state.
+Now Playing (track): cover, title, artist, `n/N`, progress bar with `0:00` and `-3:12` in mono. Elapsed and remaining text is `aria-hidden`; the live region announces `"<title>, <artist>, <n> of <N>"` on every track change, and "playing" or "paused" is the `aria-pressed` state.
 
 | Input (Now Playing of a track) | Result |
 |---|---|
 | Play/Pause | Toggle playback. No current track: start track 1. |
 | Next | Next track. On the last track: stop and reset. |
 | Previous | Restart if more than 3s played; else previous track. |
-| Wheel, arrows | Volume, one of 16 steps per step. |
+| Wheel, arrows | Nothing (no volume control). |
 | Menu | Back; the track keeps playing. |
 | Select on a track row (list) | Open Now Playing and play; if it is the current track, only open the screen. |
 

@@ -22,6 +22,17 @@
 
 /* ---------- Article (the one copy of the text) ---------- */
 
+html.js .about__audio {
+  display: none;
+}
+
+.about__audio {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  margin-block: var(--space-3);
+}
+
 .about__article {
   max-width: var(--measure);
 }
@@ -68,6 +79,11 @@ html.js .ipod {
   width: 100%;
   max-width: 420px;
   margin-inline: auto;
+  /* A fast double tap must not select text (the hidden help and live-region lines included) or zoom. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
 }
 
 /* The container. Its height comes from the ratio, so the space is the same before the script runs. */
@@ -172,6 +188,7 @@ html.js .ipod {
 
 /* Screens */
 .ipod__layer {
+  position: relative;
   flex: 1;
   min-height: 0;
   background: linear-gradient(var(--ipod-list-top), var(--ipod-list-bottom));
@@ -200,6 +217,30 @@ html.js .ipod {
   display: none;
 }
 
+.ipod__rows .ipod__row {
+  cursor: pointer;
+}
+
+/* Scroll indicator: shows when rows do not all fit, so the visitor knows more is below. */
+.ipod__scrollbar {
+  position: absolute;
+  width: max(3px, 0.9cqw);
+  translate: calc(-100% - 2px) 0;
+  pointer-events: none;
+}
+
+.ipod__scrollbar[hidden] {
+  display: none;
+}
+
+.ipod__scrollbar b {
+  display: block;
+  width: 100%;
+  background: var(--ipod-row-meta);
+  border-radius: 99px;
+  opacity: 0.75;
+}
+
 .ipod__list .ipod__rows {
   height: 100%;
 }
@@ -213,6 +254,36 @@ html.js .ipod {
   padding-inline: 2.6cqw 2cqw;
   border-bottom: var(--hairline-width) solid var(--ipod-row-line);
   white-space: nowrap;
+}
+
+/* List rows stack the title above the meta (dates, artist), so a long meta never squeezes the title. */
+.ipod__list .ipod__row {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.1em;
+  min-height: max(3.25rem, 12.4cqw);
+  padding-block: 0.8cqw;
+}
+
+/* A long title wraps to two lines instead of being cut off. */
+.ipod__list .ipod__label {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.ipod__list .ipod__label,
+.ipod__list .ipod__meta {
+  max-width: 100%;
+}
+
+.ipod__list .ipod__meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .ipod__label {
@@ -278,7 +349,7 @@ html.js .ipod {
   overflow-wrap: anywhere;
 }
 
-/* Reading screen (Now Playing) */
+/* Reading screen */
 .ipod__reading {
   display: flex;
   flex-direction: column;
@@ -327,6 +398,20 @@ html.js .ipod {
   overflow-wrap: anywhere;
 }
 
+.ipod__hint {
+  flex: none;
+  margin: 0;
+  padding: 0.6cqw 3.2cqw 0;
+  color: var(--ipod-link);
+  font-size: max(1rem, 3.6cqw);
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+}
+
+.ipod__hint[hidden] {
+  display: none;
+}
+
 .ipod__progress {
   flex: none;
   height: max(0.6875rem, 2.8cqw);
@@ -342,6 +427,125 @@ html.js .ipod {
   width: 0;
   height: 100%;
   background: var(--ipod-fill);
+}
+
+/* Now Playing (music) */
+.ipod__playing {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 2.4cqw 3.2cqw 0;
+}
+
+.ipod__np {
+  display: flex;
+  gap: 3cqw;
+  min-height: 0;
+  flex: 1;
+}
+
+.ipod__cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ipod__np-cover {
+  position: relative;
+  overflow: hidden;
+  flex: none;
+  align-self: flex-start;
+  display: grid;
+  place-items: center;
+  width: 38cqw;
+  aspect-ratio: 1;
+  background: var(--cover, var(--ipod-cover-2));
+  color: var(--ipod-cover-text);
+  font-size: 15cqw;
+  font-weight: var(--weight-bold);
+  line-height: 1;
+}
+
+.ipod__np-info {
+  min-width: 0;
+  font-size: 1.1em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+}
+
+.ipod__np-of {
+  color: var(--ipod-row-meta);
+  font-size: max(1rem, 0.85em);
+}
+
+/* Real Now Playing layout: title left, play state right, one row for time, bar and time left. */
+.ipod[data-screen='playing'] .ipod__title {
+  text-align: start;
+}
+
+.ipod[data-screen='playing'] .ipod__back {
+  display: none;
+}
+
+.ipod[data-screen='playing'] .ipod__count {
+  color: var(--ipod-link);
+  text-shadow: none;
+}
+
+/* Play and pause shapes, drawn (no text glyph, so iOS cannot swap in an emoji). */
+.ipod[data-screen='playing'] .ipod__count::before {
+  content: '';
+  display: inline-block;
+  width: 0.75em;
+  height: 0.85em;
+  background: currentcolor;
+}
+
+.ipod[data-screen='playing'] .ipod__count[data-state='play']::before {
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.ipod[data-screen='playing'] .ipod__count[data-state='pause']::before {
+  background: linear-gradient(90deg, currentcolor 0 36%, transparent 36% 64%, currentcolor 64%);
+}
+
+.ipod__np-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  padding-block: 1.5cqw 2.4cqw;
+}
+
+.ipod__np-time {
+  flex: none;
+  min-width: 3.4em;
+  font: var(--weight-bold) max(1rem, 3.6cqw) / 1 var(--font-mono), monospace;
+}
+
+.ipod__np-time:last-of-type {
+  text-align: end;
+}
+
+.ipod__progress--np {
+  flex: 1;
+  margin: 0;
+  height: max(0.75rem, 3.4cqw);
+}
+
+.ipod__np-artist {
+  color: var(--ipod-row-meta);
+  font-size: max(1rem, 0.85em);
+  overflow-wrap: anywhere;
+}
+
+.ipod__np-error {
+  margin: 0;
+  font-size: 0.85em;
+  font-weight: var(--weight-semibold);
 }
 
 /* ---------- Click wheel: flat ---------- */
@@ -363,10 +567,66 @@ html.js .ipod {
   text-shadow: 0 1px 0 var(--ipod-hilite);
   touch-action: none;
   cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .ipod__wheel:active {
   cursor: grabbing;
+}
+
+/* Physical click. The wheel stays a perfect circle and does not move; the pressed edge of the
+   pad dips, shown as a soft shade on that side (a pad pivoting under the finger). */
+.ipod__wheel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--dip, none);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 70ms ease-out;
+}
+
+.ipod__wheel[data-press]:not([data-press='centre'])::after {
+  opacity: 1;
+}
+
+.ipod__wheel[data-press='top'] {
+  --dip: linear-gradient(to bottom, var(--ipod-dip), transparent 48%);
+}
+
+.ipod__wheel[data-press='bottom'] {
+  --dip: linear-gradient(to top, var(--ipod-dip), transparent 48%);
+}
+
+.ipod__wheel[data-press='left'] {
+  --dip: linear-gradient(to right, var(--ipod-dip), transparent 48%);
+}
+
+.ipod__wheel[data-press='right'] {
+  --dip: linear-gradient(to left, var(--ipod-dip), transparent 48%);
+}
+
+.ipod__centre {
+  transition:
+    transform 70ms ease-out,
+    box-shadow 70ms ease-out,
+    filter 70ms ease-out;
+}
+
+.ipod__wheel[data-press='centre'] .ipod__centre {
+  filter: brightness(0.93);
+  box-shadow:
+    inset 0 0.9cqw 1.8cqw var(--ipod-shade),
+    0 0.1cqw 0 var(--ipod-hilite);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ipod__wheel[data-press='centre'] .ipod__centre {
+    transform: scale(0.96);
+  }
 }
 
 .ipod__wheel[aria-disabled='true'] {
@@ -374,23 +634,33 @@ html.js .ipod {
   opacity: 0.6;
 }
 
-.ipod__menu-btn {
+.ipod__menu-btn,
+.ipod__step {
+  /* Each of the four buttons is a quarter of the wheel (a wedge), so the whole quarter is the target. */
   position: absolute;
-  inset-block-start: 3cqw;
-  inset-inline-start: 50%;
-  translate: -50% 0;
-  min-width: var(--target-min);
-  min-height: var(--target-min);
-  padding-inline: 3cqw;
+  inset: 0;
+  display: grid;
+  padding: 0;
   background: transparent;
   border: 0;
-  border-radius: var(--radius-pill);
+  border-radius: 50%;
   color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+.ipod__menu-btn {
+  clip-path: polygon(50% 50%, 0 0, 100% 0);
+  place-content: start center;
+  padding-top: 5cqw;
   font: var(--weight-semibold) max(1rem, 4.4cqw) / 1 var(--font-ipod), sans-serif;
 }
 
 .ipod__centre {
   position: absolute;
+  z-index: 1;
+  cursor: pointer;
   inset: 0;
   margin: auto;
   width: 28cqw;
@@ -401,21 +671,6 @@ html.js .ipod {
   box-shadow:
     inset 0 0.5cqw 1.2cqw var(--ipod-shade),
     0 0.3cqw 0 var(--ipod-hilite);
-}
-
-.ipod__step {
-  position: absolute;
-  inset-block-start: 50%;
-  translate: 0 -50%;
-  display: grid;
-  place-items: center;
-  min-width: var(--target-min);
-  min-height: var(--target-min);
-  padding: 0;
-  background: transparent;
-  border: 0;
-  border-radius: var(--radius-pill);
-  color: inherit;
 }
 
 .ipod__step svg {
@@ -430,11 +685,9 @@ html.js .ipod {
 }
 
 .ipod__play {
-  inset-block-start: auto;
-  inset-block-end: 3cqw;
-  inset-inline-start: 50%;
-  translate: -50% 0;
-  padding-inline: 3cqw;
+  clip-path: polygon(50% 50%, 0 100%, 100% 100%);
+  place-content: end center;
+  padding-bottom: 5cqw;
 }
 
 .ipod__play svg {
@@ -442,21 +695,30 @@ html.js .ipod {
   min-width: 24px;
 }
 
-.ipod__play[aria-pressed='true'] {
-  background: var(--ipod-shade);
-}
-
 .ipod__step--prev {
-  inset-inline-start: 3.4cqw;
+  clip-path: polygon(50% 50%, 0 0, 0 100%);
+  place-content: center start;
+  padding-left: 5cqw;
 }
 
 .ipod__step--next {
-  inset-inline-end: 3.4cqw;
+  clip-path: polygon(50% 50%, 100% 0, 100% 100%);
+  place-content: center end;
+  padding-right: 5cqw;
 }
 
-.ipod__menu-btn:active,
-.ipod__step:active {
-  background: var(--ipod-shade);
+/* The clip-path would cut an outline, so the focus ring is an inset ring plus a tint of the wedge. */
+.ipod__wheel button:focus-visible {
+  outline: none;
+  background: color-mix(in srgb, var(--c-focus) 22%, transparent);
+  box-shadow: inset 0 0 0 var(--focus-ring) var(--c-focus);
+}
+
+.ipod__centre:focus-visible {
+  outline: var(--focus-ring) solid var(--c-focus);
+  outline-offset: var(--focus-offset);
+  box-shadow: inset 0 0.5cqw 1.2cqw var(--ipod-shade);
+  background: radial-gradient(circle at 50% 28%, var(--ipod-centre-hi), var(--ipod-centre-lo));
 }
 
 .ipod__centre:active {
@@ -467,6 +729,13 @@ html.js .ipod {
 .ipod__step:disabled,
 .ipod__centre:disabled {
   cursor: default;
+}
+
+.ipod__tip {
+  margin: var(--space-3) 0 0;
+  color: var(--c-muted);
+  font-size: var(--text-sm);
+  text-align: center;
 }
 
 .ipod__plain {
@@ -498,15 +767,6 @@ html.js .ipod {
     align-items: center;
     min-height: var(--target-min);
     margin-bottom: var(--space-4);
-  }
-}
-
-/* Below 600px: the iPod runs edge to edge (main has 16px side padding here) */
-@media (max-width: 599px) {
-  html.js .ipod {
-    width: calc(100% + 2 * var(--space-4));
-    max-width: none;
-    margin-inline: calc(-1 * var(--space-4));
   }
 }
 

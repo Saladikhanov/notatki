@@ -86,3 +86,47 @@ test('meta and links carry over', () => {
   assert.deepEqual(item?.links, [{ label: 'Slides', href: 'https://example.test/s' }]);
   assert.deepEqual(loadAbout(entries, 'uk')[0]?.items[0]?.links, []);
 });
+
+const track = (id: string, extra: Partial<AboutEntryLike['data']> = {}, body = 'Credit.'): AboutEntryLike => ({
+  id,
+  data: { title: 'T', meta: 'Artist', audio: '/audio/a.m4a', ...extra },
+  body,
+});
+
+test('music sits between blog and contact', () => {
+  const entries = [e('blog/index.en'), e('blog/index.uk'), track('music/a.en'), track('music/a.uk')];
+  assert.deepEqual(loadAbout(entries, 'en', true).map((s) => s.id), ['blog', 'music', 'contact']);
+  assert.equal(loadAbout(entries, 'en')[1]?.items[0]?.audio, '/audio/a.m4a');
+});
+
+test('music: missing audio, audio elsewhere, missing credit, missing file', () => {
+  const pair = (make: (l: string) => AboutEntryLike) => [make('en'), make('uk')];
+  assert.throws(
+    () => loadAbout(pair((l) => track(`music/x.${l}`, { audio: undefined })), 'en'),
+    { message: 'About: section "music", item "x": missing audio file path.' },
+  );
+  assert.throws(
+    () => loadAbout(pair((l) => track(`music/x.${l}`, { audio: '/elsewhere/a.mp3' })), 'en'),
+    /missing audio file path/,
+  );
+  assert.throws(
+    () => loadAbout(pair((l) => track(`talks/x.${l}`)), 'en'),
+    { message: 'About: section "talks", item "x": audio is only allowed in music.' },
+  );
+  assert.throws(
+    () => loadAbout(pair((l) => track(`music/x.${l}`, {}, '  ')), 'en'),
+    { message: 'About: section "music", item "x": missing licence credit or source link.' },
+  );
+  assert.doesNotThrow(() =>
+    loadAbout(pair((l) => track(`music/x.${l}`, { links: [{ label: 'S', href: 'https://example.test' }] }, '')), 'en'),
+  );
+  assert.throws(
+    () => loadAbout(pair((l) => track(`music/x.${l}`)), 'en', false, () => false),
+    { message: 'About: section "music", item "x": audio file not found.' },
+  );
+});
+
+test('music: more than 3 tracks fail', () => {
+  const entries = ['a', 'b', 'c', 'd'].flatMap((n) => [track(`music/${n}.en`), track(`music/${n}.uk`)]);
+  assert.throws(() => loadAbout(entries, 'en'), /4 tracks/);
+});

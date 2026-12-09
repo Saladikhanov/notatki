@@ -70,7 +70,7 @@ Details and alternatives are in [research.md](research.md).
 12. **Fonts.** `--font-ipod` (Source Sans 3) is preloaded on this page only, as `fontData` already does for the shell faces.
 13. **Music, content.** `music` is a seventh section id (between blog and contact). Tracks are Markdown items in `src/content/about/music/<track>.<locale>.md` with an extra frontmatter field `audio` (a path under `/audio/`). `meta` holds the artist. The body holds the licence and credit text; `links` holds the source. A music item without `audio`, or any other item with it, fails the build. Files live in `public/audio/`. Details: [contracts/content-contract.md](contracts/content-contract.md).
 14. **Music, playback.** One `Audio` object, created on the first Play or Select, with `preload` unset. The element listens to `timeupdate`, `ended` and `error`. Skip, volume and time formatting are pure functions in `src/scripts/ipod/player.ts` with tests. Without JavaScript the article shows a native `<audio controls preload="none">` per track; with `html.js` it is hidden.
-15. **Music, controls.** Play/Pause renders only when tracks exist. On the Now Playing screen of a track, Previous and Next skip tracks (Previous restarts after 3 seconds) and the wheel sets the volume (16 steps, bar shown 2 seconds). Elsewhere Previous and Next step the selection. Menu leaves the screen and the track keeps playing. The automatic tour from the first slice is removed.
+15. **Music, controls.** Play/Pause renders only when tracks exist. On the Now Playing screen of a track, Previous and Next skip tracks (Previous restarts after 3 seconds). Elsewhere Previous and Next step the selection. Menu leaves the screen and the track keeps playing. The automatic tour from the first slice is removed.
 16. **Music, honesty.** No track without licence and source (FR-031, FR-027). The credit shows in the article in both languages. The assistant does not download or invent music.
 
 ## Project Structure
@@ -111,7 +111,7 @@ src/
 ├── scripts/ipod/
 │   ├── wheel.ts                      # angle to steps (pure)
 │   ├── machine.ts                    # screen stack and selection (pure)
-│   ├── player.ts                     # skip, volume, time format (pure)
+│   ├── player.ts                     # skip, time format (pure)
 │   ├── element.ts                    # <ipod-player> custom element
 │   └── index.ts                      # defines the element
 ├── styles/ipod.css                   # frame, wheel, screens, layouts

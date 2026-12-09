@@ -149,7 +149,7 @@ A visitor opens Music on the iPod, picks one of three songs and presses Select. 
 3. **Given** a playing track, **When** the visitor presses Play/Pause, **Then** it pauses. **When** they press it again, **Then** it resumes from the same time.
 4. **Given** a playing track, **When** the visitor presses Next, **Then** the next track plays. **When** they press Previous after 3 seconds, **Then** the track restarts. **When** they press it within 3 seconds, **Then** the previous track plays.
 5. **Given** the last track ends, **When** it finishes, **Then** playback stops and the screen shows the track at the start, paused. A track that ends earlier moves on to the next track.
-6. **Given** the Now Playing screen, **When** the visitor turns the wheel, **Then** the volume changes in steps and a volume bar shows briefly.
+6. **Given** the Now Playing screen, **When** the visitor turns the wheel, **Then** nothing changes. There is no volume control (owner decision 2026-12-09: iOS ignores the page volume).
 7. **Given** the visitor leaves the Now Playing screen with Menu, **When** a track is playing, **Then** it keeps playing, and Play/Pause still pauses it.
 8. **Given** a track file that cannot load, **When** the visitor presses Play, **Then** the screen shows a written message, playback stops and the button resets.
 9. **Given** JavaScript is off, **When** the visitor opens the page, **Then** each track in the plain article has a native audio control.
@@ -211,7 +211,7 @@ A visitor opens Music on the iPod, picks one of three songs and presses Select. 
 - **FR-032**: No audio MAY load or play before the visitor presses Play or Select on a track. The audio file of a track MUST load only when that track is chosen. There MUST be no autoplay.
 - **FR-033**: The Now Playing screen of a track MUST show an original typographic cover, the title, the artist, "n of N", a progress bar with elapsed and remaining time in mono type, and the state (playing or paused) by the Play/Pause button.
 - **FR-034**: Play/Pause MUST toggle playback of the current track. With no current track it MUST start track 1. Next and Previous MUST follow User Story 7 scenario 4. A track that ends MUST move on to the next one, and playback MUST stop after the last.
-- **FR-035**: On the Now Playing screen of a track, the wheel and the arrow keys MUST change the volume in 16 steps, and a volume bar MUST show for about 2 seconds. The volume MUST NOT change on other screens.
+- **FR-035**: The page MUST NOT offer a volume control. The wheel and the arrow keys do nothing on the Now Playing screen. The device sets the volume (owner decision 2026-12-09).
 - **FR-036**: The credit (title, artist, licence, source link) of every track MUST show in the plain article, in both languages, so the licence terms are met without JavaScript.
 - **FR-037**: When JavaScript is off, each track in the plain article MUST have a native audio control that loads its file only when played. With JavaScript on, those controls MUST be hidden because the iPod replaces them.
 - **FR-038**: When a track fails to load or play, the screen MUST show a written message in the page language, playback MUST stop, and Play/Pause MUST reset.
@@ -264,6 +264,6 @@ A visitor opens Music on the iPod, picks one of three songs and presses Select. 
 - Content from the author: the tools and practices to list under "what I use", the roles and work to list under "what I have done", and each public talk (title, event, date, and any link to slides or a recording). Without it, the page ships with the bio and blog purpose only.
 - Music from the owner: three royalty-free tracks (files, title, artist, licence, source link). No music is invented or downloaded by the assistant. Until they arrive, the Music section and the Play button do not appear.
 - Where Music sits in the menu: between This blog and Contact (proposed; the owner may move it to the top, as on a real iPod).
-- Wheel on the Now Playing screen sets the volume (proposed, as on a real iPod). The owner may prefer another use.
+- Closed 2026-12-09: no volume control, because iOS ignores the page volume. The wheel may later scrub the track; not decided.
 - Native Ukrainian review of the labels and the profile text.
 - Whether the iPod should also appear on the home page later, as a small preview.

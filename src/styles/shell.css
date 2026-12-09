@@ -33,7 +33,8 @@ body {
 .window {
   max-width: 60rem;
   margin: 0 auto;
-  overflow: hidden;
+  /* clip, not hidden: hidden makes the window a scroll container and breaks position: sticky inside it */
+  overflow: clip;
   border-radius: var(--radius-window);
   background: var(--c-window);
   box-shadow: var(--shadow-window);

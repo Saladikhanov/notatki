@@ -15,6 +15,8 @@ const about = defineCollection({
     title: z.string().min(1).max(80),
     meta: z.string().max(100).optional(),
     order: z.number().int().optional(),
+    // Music items only (src/lib/about.ts enforces it): a file under public/audio/.
+    audio: z.string().optional(),
     links: z
       .array(z.object({ label: z.string().min(1), href: z.string().startsWith('https://') }))
       .default([]),

@@ -9,9 +9,11 @@ import type { AboutSection } from '../../lib/about.ts';
 interface Props {
   locale: Locale;
   sections: AboutSection[];
+  coverUrl?: string | undefined; // proof of concept: a real cover for the Music section
 }
 
-const { locale, sections } = Astro.props;
+const { locale, sections, coverUrl } = Astro.props;
+const hasMusic = sections.some((section) => section.id === 'music');
 const rows = sections.map((section, index) => {
   const title = t(locale, `about.sec.${section.id}` as UiKey);
   return { id: section.id, title, letter: title.charAt(0).toLocaleUpperCase(locale), cover: (index % 5) + 1 };
@@ -24,6 +26,12 @@ const rows = sections.map((section, index) => {
   data-pattern={t(locale, 'ipod.live')}
   data-selected-label={t(locale, 'ipod.selected')}
   data-menu-title={t(locale, 'about.title')}
+  data-now-title={t(locale, 'ipod.now')}
+  data-audio-error={t(locale, 'ipod.audio-error')}
+  data-of={t(locale, 'ipod.of')}
+  data-links-title={t(locale, 'ipod.links')}
+  data-link-hint={t(locale, 'ipod.linkhint')}
+  data-cover-url={coverUrl}
 >
   <div class="ipod__body">
    <div class="ipod__face">
@@ -46,10 +54,16 @@ const rows = sections.map((section, index) => {
         </ul>
         <div class="ipod__preview" aria-hidden="true">
           {
-            rows.map((row, index) => (
+            rows.map((row) => (
               <span class="ipod__cover" data-cover style={`--cover: var(--ipod-cover-${row.cover})`}>
-                <b>{row.letter}</b>
-                <small>{row.title}</small>
+                {row.id === 'music' && coverUrl ? (
+                  <img class="ipod__cover-img" src={coverUrl} alt="" width="700" height="700" loading="lazy" decoding="async" />
+                ) : (
+                  <>
+                    <b>{row.letter}</b>
+                    <small>{row.title}</small>
+                  </>
+                )}
               </span>
             ))
           }
@@ -58,26 +72,55 @@ const rows = sections.map((section, index) => {
       <div class="ipod__layer ipod__list" data-layer="list" hidden>
         <ul class="ipod__rows" data-rows="list"></ul>
       </div>
+      <div class="ipod__layer ipod__list" data-layer="links" hidden>
+        <ul class="ipod__rows" data-rows="links"></ul>
+      </div>
       <div class="ipod__layer ipod__reading" data-layer="reading" hidden>
         <div class="ipod__text" data-text></div>
+        <p class="ipod__hint" data-hint hidden></p>
         <div class="ipod__progress" aria-hidden="true"><i data-fill></i></div>
       </div>
+      {
+        hasMusic && (
+          <div class="ipod__layer ipod__playing" data-layer="playing" hidden>
+            <div class="ipod__np">
+              <span class="ipod__np-cover" data-np-cover aria-hidden="true"><b data-np-letter></b><img class="ipod__cover-img" data-np-img alt="" width="700" height="700" decoding="async" hidden /></span>
+              <div class="ipod__np-info">
+                <div class="ipod__item-title" data-np-title></div>
+                <div class="ipod__np-artist" data-np-artist></div>
+                <div class="ipod__np-of" data-np-of></div>
+              </div>
+            </div>
+            <p class="ipod__np-error" data-np-error hidden></p>
+            <div class="ipod__np-bar">
+              <span class="ipod__np-time" data-elapsed aria-hidden="true">0:00</span>
+              <div class="ipod__progress ipod__progress--np" aria-hidden="true"><i data-np-fill></i></div>
+              <span class="ipod__np-time" data-remaining aria-hidden="true">-0:00</span>
+            </div>
+          </div>
+        )
+      }
     </div>
     <div class="ipod__wheel" role="group" tabindex="0" aria-disabled="true" aria-label={t(locale, 'ipod.wheel')} aria-describedby="ipod-help">
-      <button type="button" class="ipod__menu-btn" data-action="back" disabled>{t(locale, 'ipod.menu')}</button>
+      <button type="button" class="ipod__menu-btn" data-action="back" disabled><span>{t(locale, 'ipod.menu')}</span></button>
       <button type="button" class="ipod__step ipod__step--prev" data-action="prev" aria-label={t(locale, 'ipod.prev')} disabled>
         <svg viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M2 1v10M18 1v10L9.5 6zM9.5 1v10L1.5 6z" /></svg>
       </button>
       <button type="button" class="ipod__step ipod__step--next" data-action="next" aria-label={t(locale, 'ipod.next')} disabled>
         <svg viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M18 1v10M2 1v10L10.5 6zM10.5 1v10L18.5 6z" /></svg>
       </button>
-      <button type="button" class="ipod__step ipod__play" data-action="tour" aria-pressed="false" aria-label={t(locale, 'ipod.tour')} disabled>
-        <svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path d="M1.5 1v10L9.5 6zM13 1v10M19 1v10" /></svg>
-      </button>
+      {
+        hasMusic && (
+          <button type="button" class="ipod__step ipod__play" data-action="play" aria-pressed="false" aria-label={t(locale, 'ipod.play')} disabled>
+            <svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path d="M1.5 1v10L9.5 6zM13 1v10M19 1v10" /></svg>
+          </button>
+        )
+      }
       <button type="button" class="ipod__centre" data-action="open" aria-label={t(locale, 'ipod.select')} disabled></button>
     </div>
    </div>
   </div>
+  <p class="ipod__tip" data-tip>{t(locale, 'ipod.tip')}</p>
   <p id="ipod-help" class="visually-hidden">{t(locale, 'ipod.help')}</p>
   <p class="visually-hidden" role="status" data-live></p>
   <a class="ipod__plain" href="#plain">{t(locale, 'ipod.plain')}</a>

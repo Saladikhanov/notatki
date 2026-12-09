@@ -64,7 +64,7 @@ Use three test files you have the right to use (the owner's real tracks, or shor
 
 - Load the page with the network panel open: no audio request.
 - Open Music, select a track: Now Playing opens, one audio request, sound plays. Pause, resume, Next, Previous (before and after 3 seconds), let a track end, let the last track end.
-- Turn the wheel on Now Playing: the volume bar shows and the volume moves. Press Menu: the track keeps playing.
+- Turn the wheel on Now Playing: nothing changes (no volume control). Press Menu: the track keeps playing.
 - Break a file path: the screen shows a written error and Play/Pause resets.
 - JavaScript off: each track has a native audio control and the credit text.
 - Script size under 8 KB gzip. 0 third-party requests. Lighthouse accessibility 100.

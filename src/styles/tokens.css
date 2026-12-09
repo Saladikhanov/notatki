@@ -115,6 +115,7 @@
   --ipod-hilite: rgb(255 255 255 / 0.85);
   --ipod-shade: rgb(0 0 0 / 0.14);
   --ipod-drop: rgb(0 0 0 / 0.3);
+  --ipod-dip: rgb(0 0 0 / 0.24); /* derived: shade on the pressed side of the wheel */
   /* Typographic covers: one colour per section, white letter. Each pair passes AA. */
   --ipod-cover-text: #ffffff;
   --ipod-cover-1: #7b3fa0;
@@ -175,6 +176,7 @@
     --ipod-hilite: rgb(255 255 255 / 0.14);
     --ipod-shade: rgb(0 0 0 / 0.5);
     --ipod-drop: rgb(0 0 0 / 0.7);
+    --ipod-dip: rgb(0 0 0 / 0.55);
     color-scheme: dark;
   }
 }
@@ -220,5 +222,6 @@
   --ipod-hilite: rgb(255 255 255 / 0.14);
   --ipod-shade: rgb(0 0 0 / 0.5);
   --ipod-drop: rgb(0 0 0 / 0.7);
+  --ipod-dip: rgb(0 0 0 / 0.55);
   color-scheme: dark;
 }

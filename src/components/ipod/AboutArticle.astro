@@ -52,10 +52,11 @@ const linkLabel = { linkedin: 'footer.linkedin', github: 'footer.github', email:
         </ul>
       ) : (
         items.map(({ item, Content }) => (
-          <article class="about__item" data-item={item.id}>
+          <article class="about__item" data-item={item.id} data-audio={item.audio}>
             {item.title !== title && <h3>{item.title}</h3>}
             {item.meta && <p class="about__meta">{item.meta}</p>}
             <Content />
+            {item.audio && <audio class="about__audio" controls preload="none" src={item.audio} />}
             {item.links.length > 0 && (
               <ul class="about__links">
                 {item.links.map((link) => (

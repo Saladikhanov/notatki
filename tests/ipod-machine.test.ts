@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { back, initial, open, selectSection, setScroll, step, tourAction } from '../src/scripts/ipod/machine.ts';
+import { back, initial, open, selectSection, setScroll, step } from '../src/scripts/ipod/machine.ts';
 
 const counts = [1, 3, 1]; // section 0 text, 1 list of 3, 2 text
 
@@ -79,13 +79,36 @@ test('setScroll clamps to 0..1', () => {
   assert.equal(setScroll(initial(), -1).scroll, 0);
 });
 
-test('tour: steps on the menu and in a list, scrolls when reading, and stops at the end', () => {
-  assert.equal(tourAction(initial(0), counts, false), 'step');
-  assert.equal(tourAction(initial(2), counts, false), 'stop');
-  const list = open(initial(1), counts);
-  assert.equal(tourAction(list, counts, false), 'step');
-  assert.equal(tourAction(step(list, counts, 2), counts, false), 'stop');
+test('music items open the Now Playing screen; other sections open reading', () => {
+  const counts = [1, 3, 3];
+  const list = open(initial(2), counts, 2);
+  assert.equal(list.screen, 'list');
+  assert.equal(open(list, counts, 2).screen, 'playing');
+  assert.equal(open(initial(1), counts, 2).screen, 'list');
+  assert.equal(open(open(initial(1), counts, 2), counts, 2).screen, 'reading');
+  assert.equal(open(initial(0), counts, 0).screen, 'playing');
+  assert.equal(back(open(list, counts, 2)).screen, 'list');
+  assert.equal(step(open(list, counts, 2), counts, 1).screen, 'playing');
+});
+
+test('links: select on a reading screen with links opens them; the wheel clamps; back returns', () => {
   const reading = open(initial(0), counts);
-  assert.equal(tourAction(reading, counts, false), 'scroll');
-  assert.equal(tourAction(reading, counts, true), 'stop');
+  assert.equal(open(reading, counts, -1, 0).screen, 'reading'); // no links: nothing opens
+  let s = open(reading, counts, -1, 3);
+  assert.equal(s.screen, 'links');
+  assert.equal(s.linkIndex, 0);
+  s = step(s, counts, 5, 3);
+  assert.equal(s.linkIndex, 2);
+  s = step(s, counts, -9, 3);
+  assert.equal(s.linkIndex, 0);
+  assert.equal(open(s, counts, -1, 3), s); // select on a link is handled by the caller
+  s = back(s);
+  assert.equal(s.screen, 'reading');
+  assert.equal(back(s).screen, 'menu');
+});
+
+test('a leaf function can send an item straight to the links screen', () => {
+  const leaf = (section: number) => (section === 2 ? 'links' : 'reading');
+  assert.equal(open(initial(2), counts, leaf, 3).screen, 'links');
+  assert.equal(open(initial(0), counts, leaf, 3).screen, 'reading');
 });

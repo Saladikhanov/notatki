@@ -26,7 +26,7 @@ Shared details:
 - Preview panel: #2a2c30 to #000 gradient, covers about 64px with a 1px translucent border; covers are original (typographic or drawn), never borrowed artwork.
 - Now Playing progress: 11px track with a jelly fill; it can show reading progress through an article. Times in JetBrains Mono.
 - Behaviour: arrow keys move the selection, Enter opens, Escape goes back. Reduced motion removes any slide or tilt.
-- Excluded: Apple icons, the Apple logo, a battery indicator, and fake controls. The click wheel is allowed on the About page only (owner decision, 2026-12-09). It is original art, drawn in CSS with realistic shading (owner decision, 2026-12-09), every visible control works, and it has no sound. Look (owner reference photos, 2026-12-09): silver body with a white wheel in the light theme, black body with a dark wheel in the dark theme. The wheel shows Menu, Previous, Next and Play/Pause. All work; Play/Pause runs an automatic tour of the current screen. No battery.
+- Excluded: Apple icons, the Apple logo, a battery indicator, and fake controls. The click wheel is allowed on the About page only (owner decision, 2026-12-09). It is original art, drawn in CSS with realistic shading (owner decision, 2026-12-09), every visible control works, and it makes sound only after a press (Music section). Look (owner reference photos, 2026-12-09): silver body with a white wheel in the light theme, black body with a dark wheel in the dark theme. The wheel shows Menu, Previous, Next and Play/Pause. All work. Each of the four buttons is a quarter of the wheel, so the whole quarter is the click target (owner request, 2026-12-09). Play/Pause plays and pauses the Music section; sound starts only after a press. No battery.
 - The selected-row gradient is gloss and uses the gloss budget. Owner decision 2026-12-09: the approved gradient stays, and white text on it joins the contrast exception below, with the same label rules (semibold, 16px or larger, dark text shadow).
 
 ## Gloss budget
@@ -104,3 +104,7 @@ These are review criteria: a slice that breaks one is not done.
 2. After building: screenshots at 375, 768 and 1280px, in light and dark, in en and uk.
 3. Audit with `web-design-guidelines`, run Lighthouse, and check contrast of every colour pair.
 4. Walk this section as a checklist; report any rule that is broken and why.
+
+## Temporary exception: real album cover (proof of concept)
+
+Owner decision 2026-12-09. The Music section shows the embedded album cover of the proof-of-concept tracks, in the menu preview and on Now Playing. It lives in `public/audio/cover.jpg`, which git ignores, so it never reaches the repository or a deploy. When the file is missing the screens fall back to the typographic cover. This breaks the "original art only" rule on purpose and only until the owner supplies cleared tracks (task T056); then the file and this section go.
