@@ -22,7 +22,7 @@ export interface AboutEntryLike {
   body?: string | undefined; // the Markdown text; music items need credit text or a source link
 }
 
-export const MAX_TRACKS = 3;
+export const MAX_TRACKS = 4;
 
 export interface AboutItem {
   id: string;

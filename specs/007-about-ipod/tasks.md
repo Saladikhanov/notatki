@@ -177,7 +177,7 @@ description: "Task list for 007 about as iPod"
 - [X] T053 [P] [US7] Update `docs/design.md`: sound plays only after a press, the Music section and Now Playing music screen, the Play/Pause button. Update `specs/007-about-ipod/review/ui-plan.md`.
 - [ ] T054 [US7] Verify US7 (quickstart 10) with temporary test tones: no audio request before a press, play, pause, resume, skip both ways, track end, last track end, volume, Menu keeps playing, broken path message, JavaScript off. Delete the test files. Report real output.
 - [ ] T055 [US7] Check script size under 8 KB gzip, 0 third-party requests, CLS 0 with the Now Playing screen open, Lighthouse accessibility, and screenshots of the Now Playing screen in both themes and both languages.
-- [ ] T056 [US7] **Owner task and release blocker** (no push or deploy before it is done; also delete `public/audio/*`, the real cover and the exception in `docs/design.md`): supply three royalty-free tracks (files up to about 3 MB each), their titles and artists, the licence and source link for each, in en and uk credit text. Add them as `public/audio/<track>.mp3` and `src/content/about/music/<track>.<locale>.md`. The assistant checks the licence text shows in the article.
+- [X] T056 [US7] Owner supplied four CC BY 4.0 tracks by Ketsa (Free Music Archive) and one album cover (2026-12-09). Clips cut to 60 s with fades, credits in en and uk, limit raised to 4. Open: confirm the licence of the cover art before release.
 
 **Checkpoint**: US7 works with the owner's tracks. Commit: `feat: add music player to about ipod`.
 

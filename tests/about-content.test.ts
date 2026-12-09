@@ -126,7 +126,7 @@ test('music: missing audio, audio elsewhere, missing credit, missing file', () =
   );
 });
 
-test('music: more than 3 tracks fail', () => {
-  const entries = ['a', 'b', 'c', 'd'].flatMap((n) => [track(`music/${n}.en`), track(`music/${n}.uk`)]);
-  assert.throws(() => loadAbout(entries, 'en'), /4 tracks/);
+test('music: more than 4 tracks fail', () => {
+  const entries = ['a', 'b', 'c', 'd', 'e'].flatMap((n) => [track(`music/${n}.en`), track(`music/${n}.uk`)]);
+  assert.throws(() => loadAbout(entries, 'en'), /5 tracks/);
 });

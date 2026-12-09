@@ -336,10 +336,10 @@ html.js .ipod {
   display: flex;
 }
 
-.ipod__cover b {
-  font-size: 22cqw;
-  font-weight: var(--weight-bold);
-  line-height: 1;
+.ipod__glyph {
+  width: 64%;
+  height: auto;
+  margin: auto;
 }
 
 .ipod__cover small {
@@ -450,6 +450,17 @@ html.js .ipod {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Photo cover: an LCD pixel grid over the photo (trial; delete this block to remove it) */
+.ipod__cover--photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.22) 0 1px, transparent 1px 2px),
+    repeating-linear-gradient(to right, rgb(0 0 0 / 0.14) 0 1px, transparent 1px 2px);
+  pointer-events: none;
 }
 
 .ipod__np-cover {

@@ -105,6 +105,6 @@ These are review criteria: a slice that breaks one is not done.
 3. Audit with `web-design-guidelines`, run Lighthouse, and check contrast of every colour pair.
 4. Walk this section as a checklist; report any rule that is broken and why.
 
-## Temporary exception: real album cover (proof of concept)
+## Exception: album cover from the music source
 
-Owner decision 2026-12-09. The Music section shows the embedded album cover of the proof-of-concept tracks, in the menu preview and on Now Playing. It lives in `public/audio/cover.jpg`, which git ignores, so it never reaches the repository or a deploy. When the file is missing the screens fall back to the typographic cover. This breaks the "original art only" rule on purpose and only until the owner supplies cleared tracks (task T056); then the file and this section go.
+Owner decision 2026-12-09. The Music section shows the album cover that came with the four CC BY 4.0 tracks by Ketsa (Free Music Archive), in the menu preview and on Now Playing. It lives in `public/audio/cover.jpg`. The track licence covers the music; the source page does not state a licence for the cover art, so the owner confirms it before release. When the file is missing the screens fall back to the typographic cover. This is the only place where the page shows art that is not original.

@@ -1,6 +1,8 @@
 ---
 import { existsSync } from 'node:fs';
 import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import photo from '../../assets/about-me.jpg';
 import type { Locale } from '../../i18n/locales.ts';
 import { t } from '../../i18n/utils.ts';
 import { contactLinks } from '../../config/site.ts';
@@ -20,6 +22,7 @@ const entries = await getCollection('about');
 const sections = loadAbout(entries, locale, contactLinks().length > 0, (path) => existsSync(`public${path}`));
 
 // Proof of concept only: a real cover for the Music section, never committed (public/audio/ is ignored).
+const photoUrl = (await getImage({ src: photo, width: 300, height: 428, format: 'webp' })).src;
 const coverUrl = existsSync('public/audio/cover.jpg') ? '/audio/cover.jpg' : undefined;
 ---
 
@@ -30,7 +33,7 @@ const coverUrl = existsSync('public/audio/cover.jpg') ? '/audio/cover.jpg' : und
       <p>{t(locale, 'section.soon')}</p>
     ) : (
       <>
-        <IpodPlayer locale={locale} sections={sections} coverUrl={coverUrl} />
+        <IpodPlayer locale={locale} sections={sections} coverUrl={coverUrl} photoUrl={photoUrl} />
         <div class="about__article" id="plain">
           <a class="about__back" href="#main">{t(locale, 'ipod.back')}</a>
           <AboutArticle locale={locale} sections={sections} entries={entries} />

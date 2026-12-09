@@ -9,4 +9,3 @@ dist/
 *.log
 
 # Proof-of-concept music clips. Licence not cleared: never commit or deploy these.
-public/audio/

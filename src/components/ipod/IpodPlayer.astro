@@ -1,4 +1,5 @@
 ---
+import CoverGlyph from './CoverGlyph.astro';
 import type { Locale } from '../../i18n/locales.ts';
 import { t } from '../../i18n/utils.ts';
 import type { UiKey } from '../../i18n/ui.ts';
@@ -9,10 +10,11 @@ import type { AboutSection } from '../../lib/about.ts';
 interface Props {
   locale: Locale;
   sections: AboutSection[];
+  photoUrl?: string | undefined; // the author's photo, shown on the About me cover
   coverUrl?: string | undefined; // proof of concept: a real cover for the Music section
 }
 
-const { locale, sections, coverUrl } = Astro.props;
+const { locale, sections, coverUrl, photoUrl } = Astro.props;
 const hasMusic = sections.some((section) => section.id === 'music');
 const rows = sections.map((section, index) => {
   const title = t(locale, `about.sec.${section.id}` as UiKey);
@@ -55,12 +57,14 @@ const rows = sections.map((section, index) => {
         <div class="ipod__preview" aria-hidden="true">
           {
             rows.map((row) => (
-              <span class="ipod__cover" data-cover style={`--cover: var(--ipod-cover-${row.cover})`}>
+              <span class={`ipod__cover${row.id === 'about-me' && photoUrl ? ' ipod__cover--photo' : ''}`} data-cover style={`--cover: var(--ipod-cover-${row.cover})`}>
                 {row.id === 'music' && coverUrl ? (
                   <img class="ipod__cover-img" src={coverUrl} alt="" width="700" height="700" loading="lazy" decoding="async" />
+                ) : row.id === 'about-me' && photoUrl ? (
+                  <img class="ipod__cover-img" src={photoUrl} alt="" width="300" height="428" decoding="async" />
                 ) : (
                   <>
-                    <b>{row.letter}</b>
+                    <CoverGlyph id={row.id} />
                     <small>{row.title}</small>
                   </>
                 )}
