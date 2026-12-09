@@ -68,7 +68,7 @@ an item opens only from the list.
 ## Music additions
 
 - **Section** `music` joins the fixed list, between `blog` and `contact`.
-- **AboutEntry** gains `audio`: a path that starts with `/audio/` and ends with `.mp3`, `.m4a` or `.ogg`. Required for `music` items, forbidden for all others. `meta` holds the artist. The body holds the licence and credit text. `links` holds the source link (`https://`).
+- **AboutEntry** gains `audio`: a path that starts with `/audio/` and ends with `.mp3`, `.m4a` or `.ogg`. Required for `music` items, forbidden for all others. `meta` holds the artist. The body holds the licence and credit text. `links` holds the licence and source links (`https://`). At most 4 tracks per language.
 - **Track** = a music item in one language. Titles and artists are proper names and match across languages; the credit text is translated.
 - **Player state** (browser only): `trackIndex` (or none), `playing` (boolean), `elapsed` and `duration` in seconds.
 

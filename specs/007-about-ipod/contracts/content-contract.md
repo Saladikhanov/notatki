@@ -47,19 +47,21 @@ raw HTML and images (the build rejects them).
 
 ```text
 src/content/about/music/<track>.<locale>.md
-public/audio/<track>.mp3
+public/audio/<track>.m4a
 ```
 
 ```yaml
 ---
 title: "Track title"
 meta: "Artist name"
-audio: "/audio/track-id.mp3"     # required in music/, forbidden elsewhere
+audio: "/audio/track-id.m4a"     # required in music/, forbidden elsewhere
 links:
-  - label: "Source"
+  - label: "Licence: CC BY 4.0"
+    href: "https://creativecommons.org/licenses/by/4.0/"
+  - label: "Source: Free Music Archive"
     href: "https://example.com/the-track-page"
 ---
-Licence and credit text, for example: "CC0. Free to use." or the attribution the licence asks for.
+Credit text, for example: "\"Title\" by Artist. Licensed under CC BY 4.0. I cut the track to 60 seconds and added fades." Up to 4 tracks per language (FR-031).
 ```
 
 Extra build errors:

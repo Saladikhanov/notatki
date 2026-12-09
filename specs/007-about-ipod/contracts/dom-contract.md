@@ -7,13 +7,15 @@
   <h1>About | Про мене</h1>
   <div class="about" data-ready="false">
     <ipod-player class="ipod" aria-label="iPod: about the author">
-      <div class="ipod__screen">  menu | list | reading layers  </div>  <!-- aria-hidden only while the article is visible (>= 900px) -->
+      <div class="ipod__screen">  menu | list | links | reading | playing layers  </div>  <!-- aria-hidden only while the article is visible (>= 900px) -->
       <div class="ipod__wheel" role="group" tabindex="0"
            aria-label="Click wheel" aria-describedby="ipod-help">
-        <button type="button" class="ipod__menu">Menu</button>
-        <button type="button" class="ipod__step ipod__step--prev" aria-label="Previous"></button>
-        <button type="button" class="ipod__step ipod__step--next" aria-label="Next"></button>
-        <button type="button" class="ipod__centre" aria-label="Select"></button>
+        <!-- four quarter-wedge buttons (clip-path) that fill the ring, and the centre on top -->
+        <button type="button" data-action="back">Menu</button>
+        <button type="button" data-action="prev" aria-label="Previous"></button>
+        <button type="button" data-action="next" aria-label="Next"></button>
+        <button type="button" data-action="play" aria-label="Play or pause"></button>
+        <button type="button" data-action="open" aria-label="Select"></button>
       </div>
       <p id="ipod-help" class="visually-hidden">Turn, or use the arrow keys, to move. Enter opens. Escape goes back.</p>
       <p class="visually-hidden" role="status" data-live></p>
@@ -51,18 +53,28 @@ Rules:
 
 | Input | Result |
 |---|---|
-| Pointer drag around the ring | One step per 30 degrees. Clockwise = next. |
-| Wheel event over the ring | One step per 100 delta units. Always calls `preventDefault`. |
+| Pointer drag around the ring | The drag starts after 12 degrees, then one step per 30 degrees. Clockwise = next. A tap is not a turn. |
+| Mouse wheel | One step per 100 delta units, only while keyboard focus is inside the wheel. |
+| Tap on a menu or list row | Select and open it. On the links screen, follow the link. |
+| Press on a wheel button | Shade on the wedge, centre sinks (`data-press` on the wheel). Android vibrates 8 ms. |
 | ArrowDown / ArrowRight | Next step. |
 | ArrowUp / ArrowLeft | Previous step. |
 | Previous / Next buttons | Previous or next step (same as a wheel turn). |
-| Play/Pause button (`aria-pressed`) | Starts or stops a tour: one move every 4s (menu and list: next row; reading: scroll 80% of the screen), stops at the end. Any other input stops it. |
-| Enter, Space on Centre | Open selected item. Enter on the wheel acts as Centre. |
+| Play/Pause button (`aria-pressed`) | Plays or pauses the current track. Only rendered when tracks exist. There is no tour. |
+| Enter, Space on Centre | Open selected item. On a reading screen with links, Select opens the links screen. Enter on the wheel acts as Centre. |
 | Escape, or Menu button | Back one screen. On the menu: no-op. |
 | Click on an `h2` in the article | Select that section on the iPod (menu screen). |
-| `#<section>` on load | Select that section. `replaceState` on every open. |
+| `#<section>` on load or on `hashchange` | Select that section on the main menu. An unknown hash (such as `#plain`) is ignored. |
+| Selected section changes | `history.replaceState` writes `#<section>`. No history step. |
 
-Touch: `touch-action: none` on the ring only. Targets: ring, Centre, Menu and the plain-text link are at least 44px.
+Text on the iPod is not selectable (`user-select` and `selectstart`). Touch: `touch-action: none` on the ring only. Targets: ring, Centre, Menu and the plain-text link are at least 44px.
+
+## Links screen, tip, scroll indicator
+
+- A reading screen whose item has links shows the hint "Select: links (n)" (`data-hint`). Select opens the links screen: one row per link, the wheel moves between them, Select or a tap follows the link, Menu goes back.
+- The contact section opens straight to its links.
+- The first visit shows a one-line tip (`data-tip`). It goes away at the first use.
+- Reading, list and menu layers show a scroll indicator (`.ipod__scrollbar`). The reading header shows the section title.
 
 ## Announcements (live region)
 
@@ -84,11 +96,12 @@ announce once.
 
 ## Music
 
-Article: each music item is `<article data-item="<id>" data-audio="/audio/x.mp3">` with title, artist (meta), credit text, source link, and `<audio class="about__audio" controls preload="none" src="/audio/x.mp3">`. Under `html.js` the `<audio>` is `display: none`.
+Article: each music item is `<article data-item="<id>" data-audio="/audio/x.m4a">` with title, artist (meta), credit text, licence and source links, and `<audio class="about__audio" controls preload="none" src="/audio/x.mp3">`. Under `html.js` the `<audio>` is `display: none`.
 
-Play/Pause: `<button class="ipod__play" aria-pressed="false">`, rendered only when tracks exist.
+Play/Pause: `<button data-action="play" aria-pressed="false">`, rendered only when tracks exist.
 
-Now Playing (track): cover, title, artist, `n/N`, progress bar with `0:00` and `-3:12` in mono. Elapsed and remaining text is `aria-hidden`; the live region announces `"<title>, <artist>, <n> of <N>"` on every track change, and "playing" or "paused" is the `aria-pressed` state.
+Now Playing (track), laid out like a real iPod (title left, play state right, then cover, title, artist, "n of N"):
+ cover (the album cover supplied with the tracks, else a typographic one), progress bar with `0:00` and `-3:12` in mono. Elapsed and remaining text is `aria-hidden`; the live region announces `"<title>, <artist>, <n> of <N>"` on every track change, and "playing" or "paused" is the `aria-pressed` state.
 
 | Input (Now Playing of a track) | Result |
 |---|---|
