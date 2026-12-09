@@ -81,6 +81,16 @@ const pairs: Pair[] = [
   { fg: '--ipod-row-text', bg: '--ipod-list-bottom', min: text, label: 'iPod row text on list bottom' },
   { fg: '--ipod-row-meta', bg: '--ipod-list-top', min: text, label: 'iPod row meta on list top' },
   { fg: '--ipod-row-meta', bg: '--ipod-list-bottom', min: text, label: 'iPod row meta on list bottom' },
+  { fg: '--ipod-link', bg: '--ipod-list-top', min: text, label: 'link on iPod list top' },
+  { fg: '--ipod-link', bg: '--ipod-list-bottom', min: text, label: 'link on iPod list bottom' },
+  { fg: '--ipod-wheel-label', bg: '--ipod-wheel', min: text, label: 'wheel label on wheel' },
+  { fg: '--c-focus', bg: '--ipod-body', min: ui, label: 'focus ring on iPod body' },
+  { fg: '--c-focus', bg: '--ipod-wheel', min: ui, label: 'focus ring on wheel' },
+  { fg: '--ipod-cover-text', bg: '--ipod-cover-1', min: text, label: 'cover letter on cover 1' },
+  { fg: '--ipod-cover-text', bg: '--ipod-cover-2', min: text, label: 'cover letter on cover 2' },
+  { fg: '--ipod-cover-text', bg: '--ipod-cover-3', min: text, label: 'cover letter on cover 3' },
+  { fg: '--ipod-cover-text', bg: '--ipod-cover-4', min: text, label: 'cover letter on cover 4' },
+  { fg: '--ipod-cover-text', bg: '--ipod-cover-5', min: text, label: 'cover letter on cover 5' },
 ];
 
 for (const [name, theme] of [['light', light], ['dark', dark]] as const) {

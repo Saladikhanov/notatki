@@ -1,0 +1,85 @@
+---
+import type { Locale } from '../../i18n/locales.ts';
+import { t } from '../../i18n/utils.ts';
+import type { UiKey } from '../../i18n/ui.ts';
+import type { AboutSection } from '../../lib/about.ts';
+
+// The iPod. It is server-rendered with the main menu visible, so the page does not move when
+// the script starts. The script (src/scripts/ipod) reads the article for all text.
+interface Props {
+  locale: Locale;
+  sections: AboutSection[];
+}
+
+const { locale, sections } = Astro.props;
+const rows = sections.map((section, index) => {
+  const title = t(locale, `about.sec.${section.id}` as UiKey);
+  return { id: section.id, title, letter: title.charAt(0).toLocaleUpperCase(locale), cover: (index % 5) + 1 };
+});
+---
+
+<ipod-player
+  class="ipod"
+  aria-label={t(locale, 'ipod.label')}
+  data-pattern={t(locale, 'ipod.live')}
+  data-selected-label={t(locale, 'ipod.selected')}
+  data-menu-title={t(locale, 'about.title')}
+>
+  <div class="ipod__body">
+   <div class="ipod__face">
+    <div class="ipod__screen">
+      <div class="ipod__header">
+        <span class="ipod__back" aria-hidden="true" hidden>‹</span>
+        <span class="ipod__title" data-title>{t(locale, 'about.title')}</span>
+        <span class="ipod__count" data-count>{`1/${rows.length}`}</span>
+      </div>
+      <div class="ipod__layer ipod__menu" data-layer="menu">
+        <ul class="ipod__rows" data-rows="menu">
+          {
+            rows.map((row, index) => (
+              <li class="ipod__row" data-row aria-current={index === 0 ? 'true' : undefined}>
+                <span class="ipod__label">{row.title}</span>
+                <span class="ipod__chev" aria-hidden="true">›</span>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="ipod__preview" aria-hidden="true">
+          {
+            rows.map((row, index) => (
+              <span class="ipod__cover" data-cover style={`--cover: var(--ipod-cover-${row.cover})`}>
+                <b>{row.letter}</b>
+                <small>{row.title}</small>
+              </span>
+            ))
+          }
+        </div>
+      </div>
+      <div class="ipod__layer ipod__list" data-layer="list" hidden>
+        <ul class="ipod__rows" data-rows="list"></ul>
+      </div>
+      <div class="ipod__layer ipod__reading" data-layer="reading" hidden>
+        <div class="ipod__text" data-text></div>
+        <div class="ipod__progress" aria-hidden="true"><i data-fill></i></div>
+      </div>
+    </div>
+    <div class="ipod__wheel" role="group" tabindex="0" aria-disabled="true" aria-label={t(locale, 'ipod.wheel')} aria-describedby="ipod-help">
+      <button type="button" class="ipod__menu-btn" data-action="back" disabled>{t(locale, 'ipod.menu')}</button>
+      <button type="button" class="ipod__step ipod__step--prev" data-action="prev" aria-label={t(locale, 'ipod.prev')} disabled>
+        <svg viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M2 1v10M18 1v10L9.5 6zM9.5 1v10L1.5 6z" /></svg>
+      </button>
+      <button type="button" class="ipod__step ipod__step--next" data-action="next" aria-label={t(locale, 'ipod.next')} disabled>
+        <svg viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M18 1v10M2 1v10L10.5 6zM10.5 1v10L18.5 6z" /></svg>
+      </button>
+      <button type="button" class="ipod__centre" data-action="open" aria-label={t(locale, 'ipod.select')} disabled></button>
+    </div>
+   </div>
+  </div>
+  <p id="ipod-help" class="visually-hidden">{t(locale, 'ipod.help')}</p>
+  <p class="visually-hidden" role="status" data-live></p>
+  <a class="ipod__plain" href="#plain">{t(locale, 'ipod.plain')}</a>
+</ipod-player>
+
+<script>
+  import '../../scripts/ipod/index.ts';
+</script>

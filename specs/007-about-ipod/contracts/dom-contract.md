@@ -7,10 +7,12 @@
   <h1>About | Про мене</h1>
   <div class="about" data-ready="false">
     <ipod-player class="ipod" aria-label="iPod: about the author">
-      <div class="ipod__screen" aria-hidden="true">  menu | list | reading layers  </div>
+      <div class="ipod__screen">  menu | list | reading layers  </div>  <!-- aria-hidden only while the article is visible (>= 900px) -->
       <div class="ipod__wheel" role="group" tabindex="0"
            aria-label="Click wheel" aria-describedby="ipod-help">
         <button type="button" class="ipod__menu">Menu</button>
+        <button type="button" class="ipod__step ipod__step--prev" aria-label="Previous"></button>
+        <button type="button" class="ipod__step ipod__step--next" aria-label="Next"></button>
         <button type="button" class="ipod__centre" aria-label="Select"></button>
       </div>
       <p id="ipod-help" class="visually-hidden">Turn, or use the arrow keys, to move. Enter opens. Escape goes back.</p>
@@ -30,7 +32,7 @@
 
 Rules:
 
-1. The article exists once. Screens are built from it by the script (clone into the screen layer). The screen layer is `aria-hidden`.
+1. The article exists once. Screens are built from it by the script (clone into the screen layer). The screen layer is `aria-hidden` while the article is visible (900px and wider). Below that the article is `display: none` and the screen is the accessible text.
 2. One `<h1>`. Section headings are `h2`, item headings `h3`. A one-item section shows the item heading only if it differs from the section title.
 3. All visible text of the controls comes from `ui.ts` in the page language.
 4. `.about` carries `data-ready="false"` until the element upgrades, then `"true"`. CSS uses it only to enable controls, never to change layout (CLS 0).
@@ -50,9 +52,10 @@ Rules:
 | Input | Result |
 |---|---|
 | Pointer drag around the ring | One step per 30 degrees. Clockwise = next. |
-| Wheel event over the ring | One step per 100 delta units. Calls `preventDefault` only when it steps. |
+| Wheel event over the ring | One step per 100 delta units. Always calls `preventDefault`. |
 | ArrowDown / ArrowRight | Next step. |
 | ArrowUp / ArrowLeft | Previous step. |
+| Previous / Next buttons | Previous or next step (same as a wheel turn). |
 | Enter, Space on Centre | Open selected item. Enter on the wheel acts as Centre. |
 | Escape, or Menu button | Back one screen. On the menu: no-op. |
 | Click on an `h2` in the article | Select that section on the iPod (menu screen). |

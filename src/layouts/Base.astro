@@ -16,9 +16,11 @@ interface Props {
   description: string;
   pageKey: PageKey;
   locale: Locale;
+  // Wide pages skip the 65ch reading column and set their own widths.
+  wide?: boolean;
 }
 
-const { title, description, pageKey, locale } = Astro.props;
+const { title, description, pageKey, locale, wide = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -42,7 +44,7 @@ const { title, description, pageKey, locale } = Astro.props;
         </div>
       </header>
       <main id="main" tabindex="-1">
-        <div class="prose">
+        <div class:list={[!wide && 'prose']}>
           <slot />
         </div>
       </main>

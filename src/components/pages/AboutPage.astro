@@ -5,6 +5,7 @@ import { t } from '../../i18n/utils.ts';
 import { contactLinks } from '../../config/site.ts';
 import { loadAbout } from '../../lib/about.ts';
 import AboutArticle from '../ipod/AboutArticle.astro';
+import IpodPlayer from '../ipod/IpodPlayer.astro';
 import '../../styles/ipod.css';
 
 interface Props {
@@ -24,9 +25,13 @@ const sections = loadAbout(entries, locale, contactLinks().length > 0);
     sections.length === 0 ? (
       <p>{t(locale, 'section.soon')}</p>
     ) : (
-      <div class="about__article" id="plain">
-        <AboutArticle locale={locale} sections={sections} entries={entries} />
-      </div>
+      <>
+        <IpodPlayer locale={locale} sections={sections} />
+        <div class="about__article" id="plain">
+          <a class="about__back" href="#main">{t(locale, 'ipod.back')}</a>
+          <AboutArticle locale={locale} sections={sections} entries={entries} />
+        </div>
+      </>
     )
   }
 </div>
