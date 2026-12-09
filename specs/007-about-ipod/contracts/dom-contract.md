@@ -1,0 +1,79 @@
+# DOM and behaviour contract: About page
+
+## Markup (server-rendered)
+
+```text
+<main id="main">
+  <h1>About | Про мене</h1>
+  <div class="about" data-ready="false">
+    <ipod-player class="ipod" aria-label="iPod: about the author">
+      <div class="ipod__screen" aria-hidden="true">  menu | list | reading layers  </div>
+      <div class="ipod__wheel" role="group" tabindex="0"
+           aria-label="Click wheel" aria-describedby="ipod-help">
+        <button type="button" class="ipod__menu">Menu</button>
+        <button type="button" class="ipod__centre" aria-label="Select"></button>
+      </div>
+      <p id="ipod-help" class="visually-hidden">Turn, or use the arrow keys, to move. Enter opens. Escape goes back.</p>
+      <p class="visually-hidden" role="status" aria-live="polite" data-live></p>
+      <a class="ipod__plain" href="#plain">Read as plain text</a>
+    </ipod-player>
+    <div class="about__article" id="plain">
+      <a class="about__back" href="#main">Back to the iPod</a>
+      <section id="<section-id>" data-section aria-labelledby="h-<id>">
+        <h2 id="h-<id>">Section title</h2>
+        <article data-item="<item-id>"> <h3>Item title</h3> <p class="meta">…</p> body </article>
+      </section>
+    </div>
+  </div>
+</main>
+```
+
+Rules:
+
+1. The article exists once. Screens are built from it by the script (clone into the screen layer). The screen layer is `aria-hidden`.
+2. One `<h1>`. Section headings are `h2`, item headings `h3`. A one-item section shows the item heading only if it differs from the section title.
+3. All visible text of the controls comes from `ui.ts` in the page language.
+4. `.about` carries `data-ready="false"` until the element upgrades, then `"true"`. CSS uses it only to enable controls, never to change layout (CLS 0).
+
+## States and CSS hooks
+
+| Hook | Set by | Effect |
+|---|---|---|
+| `html.js` | `theme-init.js`, before paint | Shows the iPod frame, hides the article below 900px. |
+| `.about[data-ready=true]` | element | Enables wheel and buttons. Before that they are `disabled` / `aria-disabled`. |
+| `[data-section][data-selected]` | element | Highlight bar, tint and "Selected on iPod" label (≥900px). |
+| `:target` on `#plain` | browser | Below 900px: shows the article, hides the iPod. |
+| `prefers-reduced-motion` | CSS | No transitions, `scrollIntoView` with `behavior: auto`. |
+
+## Input
+
+| Input | Result |
+|---|---|
+| Pointer drag around the ring | One step per 30 degrees. Clockwise = next. |
+| Wheel event over the ring | One step per 100 delta units. Calls `preventDefault` only when it steps. |
+| ArrowDown / ArrowRight | Next step. |
+| ArrowUp / ArrowLeft | Previous step. |
+| Enter, Space on Centre | Open selected item. Enter on the wheel acts as Centre. |
+| Escape, or Menu button | Back one screen. On the menu: no-op. |
+| Click on an `h2` in the article | Select that section on the iPod (menu screen). |
+| `#<section>` on load | Select that section. `replaceState` on every open. |
+
+Touch: `touch-action: none` on the ring only. Targets: ring, Centre, Menu and the plain-text link are at least 44px.
+
+## Announcements (live region)
+
+Text: `"<screen title>, <selected item>, <n> of <total>"` (translated). Updated on every
+screen change and every selection change, debounced to the last value within 120ms so fast turns
+announce once.
+
+## Failure behaviour
+
+- No JavaScript: no `js` class. iPod `display: none`. Article visible. No controls.
+- JavaScript on, script not upgraded yet or failed: iPod visible, controls disabled, the plain-text link works.
+- Reduced motion: no animation.
+
+## Budgets
+
+- Script under 8 KB gzip on top of the theme scripts (SC-009).
+- No third-party requests.
+- CLS 0 in 72 loads (same method as 001).

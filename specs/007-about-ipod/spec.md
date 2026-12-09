@@ -139,7 +139,7 @@ A visitor sends a link to one section. The person who opens it sees that section
 - A section has one item. It opens the reading screen directly, with no list.
 - A talk or item has a very long title. It wraps in the reading screen and stays on one line, shortened, in a list row.
 - A section links to a talk page, slides or a video on another site. The link is a plain link. The page never loads content from that site.
-- The script fails or loads late. The plain article stays readable, and the iPod stays hidden until it works.
+- The script fails or loads late. The iPod controls stay disabled until the script works, and the "Read as plain text" link shows the plain article.
 - A visitor turns the wheel faster than the screen can update. The selection still ends on the right item.
 - The viewport is a phone in landscape. The iPod fits without hiding the wheel or the screen.
 - Text is enlarged to 200%. The page reflows with no clipped text and no sideways scroll.
@@ -169,7 +169,7 @@ A visitor sends a link to one section. The person who opens it sees that section
 - **FR-017**: Under the iPod on phones, the page MUST show a "Read as plain text" link. It MUST switch the page to the plain article from FR-002. The plain article view MUST have a link back to the iPod view.
 - **FR-018**: A section link MUST open the page with that section selected and highlighted. Without JavaScript the link MUST jump to that section in the plain article. Opening a section on the iPod MUST update the address without adding a history step.
 - **FR-019**: The wheel, the iPod body and all covers MUST be original art: flat colour, no Apple logo, no Apple icon, no copied artwork, and no sound. Gloss MUST stay inside the budget in `docs/design.md`: only the selected row and the traffic lights may use a gradient. The wheel and the body MUST be flat.
-- **FR-020**: The selected row MUST use the approved jelly gradient with white text. This is a documented exception to the AA contrast rule, the same as the active pill and the primary button. Its labels MUST stay semibold, 16px or larger, with the dark text shadow. The exception takes effect when the constitution is amended to cover the selected row. It covers no other element.
+- **FR-020**: The selected row MUST use the approved jelly gradient with white text. This is a documented exception to the AA contrast rule, the same as the active pill and the primary button. Its labels MUST stay semibold, 16px or larger, with the dark text shadow. The constitution (v1.4.0) covers the selected row. The exception covers no other element.
 - **FR-021**: Every other text and background pair on the page, in both themes, MUST meet AA contrast. Only the jelly-gradient pairs in FR-020 are exempt.
 - **FR-022**: Every label, section title, button name and announcement MUST exist in English and Ukrainian. The language switcher MUST go to the same page in the other language. The iPod font MUST show і, ї, є and ґ.
 - **FR-023**: The page MUST follow the active theme and the manual toggle, with the approved light and dark iPod screens, and MUST NOT flash the wrong theme.
@@ -224,6 +224,5 @@ A visitor sends a link to one section. The person who opens it sees that section
 ## Open Questions
 
 - Content from the author: the tools and practices to list under "what I use", the roles and work to list under "what I have done", and each public talk (title, event, date, and any link to slides or a recording). Without it, the page ships with the bio and blog purpose only.
-- Constitution amendment: the owner chose to extend the contrast exception to the iPod selected row. The amendment (a MINOR version bump) MUST be made with `/speckit-constitution` before the plan passes its constitution check.
 - Native Ukrainian review of the labels and the profile text.
 - Whether the iPod should also appear on the home page later, as a small preview.
