@@ -20,7 +20,7 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 
 ## Tech stack
 - **Astro** (latest stable), TypeScript, content collections with typed frontmatter (Zod).
-- **MDX** for posts. **React islands** only where interactivity is needed. Zero JS by default.
+- **MDX** for posts. Interactivity: a small page-scoped script (custom element) first; a **React island** only when the script would exceed its budget or needs framework state (constitution v1.4.1). Zero JS by default.
 - **Shiki** with transformers (line highlights, diffs, filename tabs); copy button on every code block. Theme built from the palette.
 - Styling: plain CSS with custom properties. No UI framework. Tailwind only if asked.
 - Search: Pagefind. Comments: Giscus behind a "Show comments" button.
