@@ -138,7 +138,10 @@ for (const file of pages) {
   const l = metas(head, 'link');
   const meta = (key: string) => m.find((x) => x.name === key || x.property === key)?.content;
 
-  if (/localhost/.test(html)) fail(name, 'contains "localhost"');
+  // A development address must not leak into the head or into a link or image address. The word itself may
+  // appear in text: a post can be about localhost.
+  if (/localhost/.test(head)) fail(name, 'head contains "localhost"');
+  if (/\s(?:href|src|srcset|action)="[^"]*localhost/.test(html)) fail(name, 'a link or image address contains "localhost"');
 
   if (is404(file)) {
     if (!m.some((x) => x.name === 'robots' && x.content === 'noindex')) fail(name, 'missing noindex');
