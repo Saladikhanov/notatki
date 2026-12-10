@@ -173,7 +173,7 @@
 }
 
 .dgm-branch:first-child::before {
-  inset-block-start: 50%;
+  inset-block-start: 0; /* column layout: continue the stub from the node above */
 }
 
 .dgm-branch:last-child::before {
@@ -270,6 +270,10 @@
 
   .dgm-branch > .dgm-link {
     inline-size: 2.5rem;
+  }
+
+  .dgm-branch:first-child::before {
+    inset-block-start: 50%; /* row layout: the rail starts at the middle of the first branch */
   }
 }
 
