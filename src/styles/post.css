@@ -168,7 +168,6 @@
   margin: var(--space-8) 0;
   padding: var(--space-4) var(--space-6);
   border: 1px solid color-mix(in srgb, var(--c-link) 25%, var(--c-surface));
-  border-inline-start: var(--space-1) solid var(--c-link);
   border-radius: 4px;
   background: color-mix(in srgb, var(--c-link) 8%, var(--c-surface));
   color: var(--c-link);
@@ -760,7 +759,7 @@ h2 + .filter {
   text-decoration: none;
 }
 
-/* A source that a reference number points to (the list at the end of a post). The tint and the bar show
+/* A source that a reference number points to (the list at the end of a post). The tint shows
    where the jump landed; no motion. */
 .post__body li[id^='src-'] {
   scroll-margin-block-start: var(--space-6);
@@ -769,7 +768,7 @@ h2 + .filter {
 .post__body li[id^='src-']:target {
   margin-inline: calc(var(--space-2) * -1);
   padding-inline: var(--space-2);
-  border-inline-start: 3px solid var(--c-link);
+  border-radius: 4px;
   background: var(--c-window);
 }
 

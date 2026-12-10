@@ -83,6 +83,7 @@ These are review criteria: a slice that breaks one is not done.
 ### Layout
 - Content first. Left-aligned, 65ch reading column. No centred hero over three feature cards.
 - Post lists are rows, never a grid of identical cards.
+- No thick coloured stripe on one side of a box (callout, quote, alert, highlighted row). Mark emphasis with a full 1px border, a tint, type weight or position. Owner decision 2026-12-10; it is a mark of generated UI.
 - Home reads like a README: name, one honest bio line, five best posts with a one-line takeaway each.
 
 ### Honest content
