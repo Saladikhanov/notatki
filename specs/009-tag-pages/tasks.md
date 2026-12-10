@@ -49,8 +49,8 @@ description: "Task list for tag pages"
 
 **Independent Test**: quickstart steps 3 to 5.
 
-- [ ] T011 [US2] Create `src/components/pages/TagsPage.astro` and use it in `src/pages/tags/index.astro` and `src/pages/uk/tags/index.astro` (replace `SectionPage` for tags; then delete `SectionPage.astro` and any string left unused, such as `section.soon`, after a grep shows nothing else uses them). Rows per `contracts/tag-routes.md`: the tag word as a link, the count text on the right in muted mono, hairlines, most posts first; the written `tags.empty` sentence when there are no tags. Per FR-005, FR-006, FR-008.
-- [ ] T012 [US2] Review gate: `npm run verify`; compare every count with the rows on its tag page in both languages; build with all posts as drafts in a scratch copy and show the empty state (do not change the repo); screenshots; write `review/us2/README.md`; stop.
+- [x] T011 [US2] Create `src/components/pages/TagsPage.astro` and use it in `src/pages/tags/index.astro` and `src/pages/uk/tags/index.astro` (replace `SectionPage` for tags; then delete `SectionPage.astro` and any string left unused, such as `section.soon`, after a grep shows nothing else uses them). Rows per `contracts/tag-routes.md`: the tag word as a link, the count text on the right in muted mono, hairlines, most posts first; the written `tags.empty` sentence when there are no tags. Per FR-005, FR-006, FR-008.
+- [x] T012 [US2] Review gate: `npm run verify`; compare every count with the rows on its tag page in both languages; build with all posts as drafts in a scratch copy and show the empty state (do not change the repo); screenshots; write `review/us2/README.md`; stop.
 
 ## Phase 5: User Story 3 - Find and share tag pages (Priority: P2)
 

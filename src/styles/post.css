@@ -348,6 +348,49 @@ html.js .post__body figure.code:not(:has(> .code__title))::before {
   margin: 0;
 }
 
+/* Tags page (feature 009): the same quiet rows as the post lists, one line each. The tag is the link; the count
+   sits on the right and wraps under it on a narrow screen. */
+.taglist {
+  max-width: var(--measure);
+  margin: var(--space-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.taglist li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-4);
+  border-block-start: var(--hairline-width) solid var(--c-hairline);
+}
+
+.taglist li:last-child {
+  border-block-end: var(--hairline-width) solid var(--c-hairline);
+}
+
+.taglist a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+  padding-block: var(--space-2);
+  font-family: var(--font-mono), monospace;
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+}
+
+.taglist a:hover {
+  background: var(--c-hover);
+  text-decoration: underline;
+}
+
+.taglist__count {
+  color: var(--c-muted);
+  font-family: var(--font-mono), monospace;
+  font-size: var(--text-sm);
+}
+
 /* Heading anchors (US5): the heading text is the link. A quiet "#" hangs to the left on hover and focus. */
 .post__body h2,
 .post__body h3 {

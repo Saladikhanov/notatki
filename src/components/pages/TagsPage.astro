@@ -1,0 +1,36 @@
+---
+/*
+  UI brief (feature 009, US2): every topic in use, as quiet rows. The tag word is the link (mono, semibold),
+  the post count sits on the right in muted mono, a hairline separates rows. Most posts first, then alphabetical.
+  No tag cloud, no sizes by count, no pills. Empty: one written sentence in the 65ch column.
+*/
+import type { Locale } from '../../i18n/locales.ts';
+import { getPosts } from '../../lib/posts-data.ts';
+import { countText, tagIndex, tagPath } from '../../lib/tags.ts';
+import { t } from '../../i18n/utils.ts';
+import '../../styles/post.css';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const entries = tagIndex(await getPosts(), locale);
+---
+
+<h1>{t(locale, 'tags.title')}</h1>
+<p class="lead">{t(locale, 'tags.lead')}</p>
+{
+  entries.length === 0 ? (
+    <p class="note">{t(locale, 'tags.empty')}</p>
+  ) : (
+    <ul class="taglist">
+      {entries.map((entry) => (
+        <li>
+          <a href={tagPath(entry.tag, locale)}>{entry.tag}</a>
+          <span class="taglist__count">{countText(locale, entry.count)}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
