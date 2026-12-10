@@ -49,7 +49,7 @@
   border-radius: 4px;
   background: var(--c-surface);
   color: var(--c-text);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word; /* break between words; a word is cut only when it cannot fit at all */
 }
 
 .dgm-node__name {
@@ -59,6 +59,7 @@
 .dgm-node__note {
   color: var(--c-muted);
   font-size: 0.8125rem;
+  text-wrap: balance; /* no one-word last line */
 }
 
 .dgm-node--accent {
@@ -81,19 +82,23 @@
 
 /* ---- Pod: a group with a title, solid outline, window tint ---- */
 .dgm-pod {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
   max-inline-size: 100%;
+  margin-block: var(--space-2); /* room for the title that sits on the top edge; keeps the centre of the box true */
   padding: var(--space-3);
   border: 1px solid var(--dgm-line);
   border-radius: 8px;
   background: var(--c-window);
 }
 
+/* Narrow: the title is the first line inside the pod, so a long Ukrainian title can wrap. */
 .dgm-pod__title {
   color: var(--c-muted);
   font-size: 0.8125rem;
+  line-height: 1.4;
 }
 
 /* ---- Link: a line with an arrowhead and an optional label ---- */
@@ -259,6 +264,17 @@
 
   .dgm-branches {
     margin-inline-start: var(--space-6);
+  }
+
+  /* Wide: the title sits on the top edge, like a fieldset legend, so the arrows meet the middle of the boxes. */
+  .dgm-pod__title {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: var(--space-3);
+    transform: translateY(-50%);
+    padding-inline: var(--space-2);
+    background: var(--c-surface);
+    white-space: nowrap;
   }
 
   .dgm-branches::before {

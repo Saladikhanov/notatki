@@ -20,11 +20,7 @@ A public address also adds a long path. The call leaves the pod, goes through th
 
 The browser calls only the BFF, on the BFF's own address. The BFF calls the backend inside the pod.
 
-```text
-one pod, in any environment
-
-  browser ──HTTPS──> BFF container ──localhost──> backend container
-```
+<Diagram name="pod-calls" />
 
 The BFF does not use the public address of the backend.
 

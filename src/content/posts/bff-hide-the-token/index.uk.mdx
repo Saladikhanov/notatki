@@ -16,9 +16,7 @@ featured: false
 
 JavaScript у браузері ніколи не тримає JWT. BFF тримає його замість браузера.
 
-```text
-браузер ──cookie──> BFF ──JWT──> бекенд
-```
+<Diagram name="token-cookies" />
 
 Браузер надсилає cookie з кожним запитом. BFF читає JWT із cookie і додає його до запиту до бекенду. Бекенд не знає, що BFF існує.
 

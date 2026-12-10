@@ -1,0 +1,44 @@
+---
+import DText from './DText.astro';
+
+interface Props {
+  labels: Record<string, string>;
+}
+const { labels } = Astro.props;
+---
+<div class="dgm-lane">
+  <div class="dgm-flow">
+    <div class="dgm-node"><span class="dgm-node__name"><DText text={labels.browser!} /></span></div>
+    <span class="dgm-link">
+      <span class="dgm-link__text"><DText text={labels.https!} /></span>
+      <span class="dgm-link__line"></span>
+    </span>
+    <div class="dgm-pod">
+      <span class="dgm-pod__title"><DText text={labels.pod!} /></span>
+      <div class="dgm-flow">
+        <div class="dgm-node dgm-node--accent"><span class="dgm-node__name"><DText text={labels.bff!} /></span></div>
+        <span class="dgm-link">
+          <span class="dgm-link__text"><DText text={labels.local!} /></span>
+          <span class="dgm-link__line"></span>
+        </span>
+        <div class="dgm-node"><span class="dgm-node__name"><DText text={labels.backend!} /></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="dgm-lane">
+  <p class="dgm-lane__title"><DText text={labels.lanePublic!} /></p>
+  <div class="dgm-flow">
+    <div class="dgm-node dgm-node--accent"><span class="dgm-node__name"><DText text={labels.bff!} /></span></div>
+    <span class="dgm-link dgm-link--dashed">
+      <span class="dgm-link__text"><DText text={labels.out!} /></span>
+      <span class="dgm-link__line"></span>
+    </span>
+    <div class="dgm-node"><span class="dgm-node__name"><DText text={labels.edge!} /></span></div>
+    <span class="dgm-link dgm-link--dashed">
+      <span class="dgm-link__text"><DText text={labels.back!} /></span>
+      <span class="dgm-link__line"></span>
+    </span>
+    <div class="dgm-node"><span class="dgm-node__name"><DText text={labels.backend!} /></span></div>
+  </div>
+</div>

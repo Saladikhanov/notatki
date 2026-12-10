@@ -1,0 +1,53 @@
+---
+import DText from './DText.astro';
+
+interface Props {
+  labels: Record<string, string>;
+}
+const { labels } = Astro.props;
+---
+<div class="dgm-lane">
+  <p class="dgm-lane__title"><DText text={labels.laneRequest!} /></p>
+  <div class="dgm-flow">
+    <div class="dgm-node dgm-node--group">
+      <span class="dgm-node__name"><DText text={labels.browser!} /></span>
+      <div class="dgm-node dgm-node--hidden">
+        <span class="dgm-node__name"><DText text={labels.token!} /></span>
+        <span class="dgm-node__note"><DText text={labels.tokenNote!} /></span>
+      </div>
+      <div class="dgm-node">
+        <span class="dgm-node__name"><DText text={labels.flag!} /></span>
+        <span class="dgm-node__note"><DText text={labels.flagNote!} /></span>
+      </div>
+    </div>
+    <span class="dgm-link">
+      <span class="dgm-link__text"><DText text={labels.cookies!} /></span>
+      <span class="dgm-link__line"></span>
+    </span>
+    <div class="dgm-node dgm-node--accent"><span class="dgm-node__name"><DText text={labels.bff!} /></span></div>
+    <span class="dgm-link">
+      <span class="dgm-link__text"><DText text={labels.jwt!} /></span>
+      <span class="dgm-link__line"></span>
+    </span>
+    <div class="dgm-node"><span class="dgm-node__name"><DText text={labels.backend!} /></span></div>
+  </div>
+</div>
+<div class="dgm-lane">
+  <p class="dgm-lane__title"><DText text={labels.laneExpired!} /></p>
+  <div class="dgm-flow">
+    <div class="dgm-node"><span class="dgm-node__name"><DText text={labels.backend!} /></span></div>
+    <span class="dgm-link">
+      <span class="dgm-link__text"><DText text={labels.expired!} /></span>
+      <span class="dgm-link__line"></span>
+    </span>
+    <div class="dgm-node dgm-node--accent">
+      <span class="dgm-node__name"><DText text={labels.bff!} /></span>
+      <span class="dgm-node__note"><DText text={labels.cleanup!} /></span>
+    </div>
+    <span class="dgm-link">
+      <span class="dgm-link__text"><DText text={labels.expired!} /></span>
+      <span class="dgm-link__line"></span>
+    </span>
+    <div class="dgm-node"><span class="dgm-node__name"><DText text={labels.browser!} /></span></div>
+  </div>
+</div>

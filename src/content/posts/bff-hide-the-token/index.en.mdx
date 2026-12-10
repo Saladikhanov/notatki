@@ -16,9 +16,7 @@ Many browser apps store the JWT in `localStorage` or in a JavaScript variable. A
 
 The JavaScript in the browser never holds the JWT. The BFF holds it for the browser.
 
-```text
-browser ──cookie──> BFF ──JWT──> backend
-```
+<Diagram name="token-cookies" />
 
 The browser sends the cookie with each request. The BFF reads the JWT from the cookie and adds it to the call to the backend. The backend does not know that a BFF exists.
 

@@ -145,7 +145,7 @@ export const diagrams = {
         lanePublic: 'The public route, which the BFF does not use',
         edge: 'network edge',
         out: 'leaves the pod',
-        back: 'comes back to the pod',
+        back: 'comes back',
       },
     },
     uk: {
@@ -166,7 +166,7 @@ export const diagrams = {
         lanePublic: 'Публічний маршрут, яким BFF не користується',
         edge: 'межа мережі',
         out: 'виходить з pod',
-        back: 'повертається в pod',
+        back: 'повертається',
       },
     },
   },

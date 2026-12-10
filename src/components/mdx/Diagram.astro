@@ -8,6 +8,8 @@ import { localeFromPath, t } from '../../i18n/utils.ts';
 import DText from '../diagrams/DText.astro';
 import BffWithout from '../diagrams/BffWithout.astro';
 import BffWith from '../diagrams/BffWith.astro';
+import TokenCookies from '../diagrams/TokenCookies.astro';
+import PodCalls from '../diagrams/PodCalls.astro';
 import '../../styles/diagram.css';
 
 interface Props {
@@ -22,6 +24,8 @@ const content = diagramLabels(diagrams as unknown as DiagramRegistry, name, loca
 const drawings: Partial<Record<DiagramName, unknown>> = {
   'bff-without': BffWithout,
   'bff-with': BffWith,
+  'token-cookies': TokenCookies,
+  'pod-calls': PodCalls,
 };
 const Drawing = drawings[name as DiagramName] as any;
 if (!Drawing) throw new Error(`Diagrams: "${name}" has no drawing`);
