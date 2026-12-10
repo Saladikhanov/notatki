@@ -1,0 +1,66 @@
+---
+title: 'Backend for frontend, part 3: calls inside the pod'
+summary: The BFF calls the backend inside the pod, not over a public route. One image runs in every environment. Only runtime variables change.
+date: 2026-12-10
+tags: [architecture, bff, infrastructure]
+type: guide
+draft: false
+featured: false
+---
+
+## The problem
+
+Without a BFF, the browser calls the API directly. The API address is different in each environment. For example, dev-2 uses `api.dev-2.example`.
+
+The browser code must hold this address, so the frontend build holds it. The build is then correct for one environment only. You need one image for each environment.
+
+A public address also adds a long path. The call leaves the pod, goes through the network edge, and comes back to the same pod.
+
+## The rule
+
+The browser calls only the BFF, on the BFF's own address. The BFF calls the backend inside the pod.
+
+```text
+one pod, in any environment
+
+  browser ──HTTPS──> BFF container ──localhost──> backend container
+```
+
+The BFF does not use the public address of the backend.
+
+## One image for every environment
+
+The BFF and the backend each have one image. The same image runs in dev-1, dev-2, staging and production. You build it once.
+
+This works because the browser needs no backend address. The frontend build has no values that depend on the environment.
+
+Values that must differ come from variables at runtime. The server reads them when it starts, not when you build the image.
+
+```ts
+// read when the server starts, not when the image is built
+const logLevel = process.env.LOG_LEVEL ?? 'info';
+```
+
+The example is generic.
+
+## Calls inside the pod
+
+Containers in one pod share a network. The BFF reaches the backend at `localhost`. The call does not leave the pod.
+
+The address is the same in every environment. A pod always has its backend on `localhost`. No variable is needed for it.
+
+## Security
+
+The BFF does not use a public route to reach the backend. The traffic between them never leaves the pod.
+
+If no other client needs the public route, close it. Then the backend is reachable only from inside.
+
+## The cost
+
+A BFF is more to maintain. You must keep the BFF, its runtime variables and the layout of the pod.
+
+The BFF also adds one hop between the browser and the data. The hop is local, so it is cheap. A public call would add a trip out of the pod and back to the same pod. In this setup, the local call saves more than the hop costs.
+
+Measure this in your own system. Do not assume it.
+
+This is the last part of the series.
