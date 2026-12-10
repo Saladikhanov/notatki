@@ -165,9 +165,25 @@
 }
 
 .post__body blockquote {
-  margin: var(--space-6) 0;
-  padding-inline-start: var(--space-4);
-  border-inline-start: var(--space-1) solid var(--c-chrome-border);
+  margin: var(--space-8) 0;
+  padding: var(--space-4) var(--space-6);
+  border: 1px solid color-mix(in srgb, var(--c-link) 25%, var(--c-surface));
+  border-inline-start: var(--space-1) solid var(--c-link);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--c-link) 8%, var(--c-surface));
+  color: var(--c-link);
+  font-size: 1.1875rem;
+  font-weight: var(--weight-semibold);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+@media (forced-colors: active) {
+  .post__body blockquote {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+  }
 }
 
 .post__body blockquote > :last-child {

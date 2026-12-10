@@ -12,7 +12,9 @@ discipline: qa
 
 AI agents can analyse requirements, write code and tests, fix defects and prepare documentation. How reliably they do it depends on the task and the environment. [[8]](#src-8)[[14]](#src-14)
 
-But we built our engineering systems for a different worker: a person. So quality in the age of AI is not only a property of the product. It is the ability of the engineering system to delegate changes safely.
+But we built our engineering systems for a different worker: a person.
+
+> Quality in the age of AI is not only a property of the product. It is the ability of the engineering system to delegate changes safely.
 
 This note covers three changes: the economics of development, trust in agent results, and the demands on architecture. From them I derive a model, Agent-Ready Architecture.
 
@@ -31,9 +33,11 @@ The data is mixed:
 
 The estimates are uncertain. For METR, the 95% confidence interval runs from +2% to +39% in time. For Cui et al., the standard error is 10.3 percentage points. The samples, tools and measures differ. [[2]](#src-2)[[4]](#src-4)
 
-Now suppose a company writes code five times faster. Did its ability to check architecture, business logic, security, dependencies and technical debt grow five times too? If not, the bottleneck moved from development to validation. "Five times" is a scenario, not a measurement.
+Now suppose a company writes code five times faster. Did its ability to check architecture, business logic, security, dependencies and technical debt grow five times too? If not, **the bottleneck moved from development to validation**. "Five times" is a scenario, not a measurement.
 
-The biggest problem may not be bad code. It may be too much code that is good enough, and that nobody fully understands. This is a hypothesis about engineering economics, not a law of productivity.
+> The biggest problem may not be bad code. It may be too much code that is good enough, and that nobody fully understands.
+
+This is a hypothesis about engineering economics, not a law of productivity.
 
 ## When AI writes and tests the code, who checks the system?
 
@@ -41,11 +45,13 @@ Take a common setup. One agent builds a feature. A second agent writes the autom
 
 Here is a business requirement: a user can cancel an order before shipping starts. The first agent reads it as "before the shipping label is created". The second agent reads the code, writes tests and confirms that it works. But the label may be created hours before the parcel ships. The code works and the tests pass, yet the feature does not meet the business expectation.
 
-This is the test oracle problem: how to decide the correct expected result of a test, and whether the actual behaviour is right. [[5]](#src-5) AI can scale this problem when the tests inherit the assumptions of the implementation.
+This is the **test oracle problem**: how to decide the correct expected result of a test, and whether the actual behaviour is right. [[5]](#src-5) AI can scale this problem when the tests inherit the assumptions of the implementation.
 
 <Diagram name="shared-assumption" />
 
-Two independent AI agents are not necessarily two independent engineering opinions. You must design independence: separate sources of criteria, permissions, evidence and ways to evaluate. Deterministic checks help where requirements are formal. They do not replace clarifying an ambiguous business rule. Anthropic describes combining code-based, model-based and human grading. [[7]](#src-7)
+> Two independent AI agents are not necessarily two independent engineering opinions.
+
+You must design independence: **separate sources of criteria, permissions, evidence and ways to evaluate**. Deterministic checks help where requirements are formal. They do not replace clarifying an ambiguous business rule. Anthropic describes combining code-based, model-based and human grading. [[7]](#src-7)
 
 Different models do not guarantee independence either:
 
@@ -61,9 +67,11 @@ We judge architecture by scalability, performance, security, maintainability and
 
 An experienced engineer can read the docs, ask colleagues, learn why a decision was made, and notice that a correct-looking change contradicts the logic of the product. An agent works differently. What it understands depends on the context, instructions, tools and feedback that the environment gives it. [[9]](#src-9)[[14]](#src-14)
 
-An agent can offer a fix that is right locally and wrong globally. It can duplicate logic to fix a defect, bypass an architectural limit, or change a test instead of fixing the root cause. These are possible failure modes, not a claim about what agents always do.
+An agent can offer a fix that is **right locally and wrong globally**. It can duplicate logic to fix a defect, bypass an architectural limit, or change a test instead of fixing the root cause. These are possible failure modes, not a claim about what agents always do.
 
-So the engineering environment becomes part of the control mechanism: repository, documentation, tools, CI/CD and permissions. In 2026 Anthropic described one such harness with three roles: planner, generator and evaluator. It is one vendor's experience. It does not prove that three agents beat one. [[8]](#src-8)
+> Is a system well designed if people understand it, but an AI agent cannot change it safely and predictably?
+
+So **the engineering environment becomes part of the control mechanism**: repository, documentation, tools, CI/CD and permissions. In 2026 Anthropic described one such harness with three roles: planner, generator and evaluator. It is one vendor's experience. It does not prove that three agents beat one. [[8]](#src-8)
 
 <Diagram name="review-bottleneck" />
 
@@ -77,27 +85,27 @@ I propose five characteristics that show how ready an architecture is for AI age
 
 ### Contextability: understand
 
-Can the agent get the knowledge it needs about the system? Architecture decisions, business rules, dependencies and change history must be reachable. If critical knowledge lives only in the architect's head, AI makes that problem more visible. [[9]](#src-9)
+**Can the agent get the knowledge it needs about the system?** Architecture decisions, business rules, dependencies and change history must be reachable. If critical knowledge lives only in the architect's head, AI makes that problem more visible. [[9]](#src-9)
 
 ### Agentability: delegate
 
-Can the agent do one task without understanding the whole system? Clear component boundaries, controlled dependencies and clean interfaces keep the risk local.
+**Can the agent do one task without understanding the whole system?** Clear component boundaries, controlled dependencies and clean interfaces keep the risk local.
 
 ### Verifiability: verify
 
-Can you confirm that the result meets the functional, architectural, security and business requirements, without trusting the agent's word? Evidence matters more than the model's confidence. [[7]](#src-7)
+**Can you confirm that the result meets the functional, architectural, security and business requirements, without trusting the agent's word?** Evidence matters more than the model's confidence. [[7]](#src-7)
 
 ### Controllability: limit
 
-Can you define exactly what the agent may do? A prompt must not be the only protection. Access rights, tools and the environment must enforce the limits. [[12]](#src-12)
+**Can you define exactly what the agent may do?** A prompt must not be the only protection. Access rights, tools and the environment must enforce the limits. [[12]](#src-12)
 
 ### Reversibility: recover
 
-Can you undo the effects of a wrong decision? Isolated environments, small changes, version control, safe migrations and recovery shrink the blast radius. Not every action can be undone.
+**Can you undo the effects of a wrong decision?** Isolated environments, small changes, version control, safe migrations and recovery shrink the blast radius. Not every action can be undone.
 
 ## From recommendations to enforced limits
 
-Many companies have architecture docs, coding standards and style rules. Between having a rule and following it is a large gap. A person can follow a principle on purpose. An agent can read the same document and break it during a hard task.
+Many companies have architecture docs, coding standards and style rules. **Between having a rule and following it is a large gap.** A person can follow a principle on purpose. An agent can read the same document and break it during a hard task.
 
 So, where possible, architecture rules should become limits that a tool enforces. The practices already exist:
 
@@ -117,13 +125,17 @@ So, where possible, architecture rules should become limits that a tool enforces
 
 The practices are not new. Their role is. They used to help engineers follow the rules. Now they also set the limits of AI autonomy.
 
+> Architecture becomes not only the structure of the software, but a system for governing those who change it.
+
 ## From managing people to managing hybrid teams
 
 AI changes the organisation too. Part of an engineering manager's job may become managing a team where people work with specialised AI agents.
 
-Copying the old structure is not enough. Creating an AI Developer, an AI QA Engineer, an AI Architect and an AI Project Manager just because human teams have these roles may only automate the old model.
+**Copying the old structure is not enough.** Creating an AI Developer, an AI QA Engineer, an AI Architect and an AI Project Manager just because human teams have these roles may only automate the old model.
 
 It may be better to organise agents around functions, authority and independent decisions. One agent creates a solution. Another looks for counterexamples. A third assesses the architectural effects. Deterministic checks enforce the formal limits. A person decides where uncertainty or unacceptable risk remains. Not every task needs several agents: the cost of orchestration must be justified by the result. [[14]](#src-14)[[8]](#src-8)
+
+> The goal of engineering management is not to maximise agent productivity. It is to maximise the value that the whole engineering system creates.
 
 ### What to measure instead of output
 
@@ -143,7 +155,7 @@ Shift left says to start work on quality earlier. That still holds, but it does 
 
 In traditional development we built a process that helps people write good software. With AI we must also build an environment that lets us delegate engineering work without losing control. Quality engineering then covers the quality of the mechanism that creates the product, not only the product. It checks the code and also the reliability of the process that generates it. It finds defects and also sets the limits of acceptable autonomy. It checks conformance to requirements and also helps build mechanisms that stop AI from quietly reinterpreting them.
 
-We judge architecture by how well a system works today and how easily we can change it tomorrow. We can add one more criterion: how safely we can delegate its evolution. A mature engineering organisation may not be the one that automates the most tasks. It may be the one that knows how much autonomy it can allow without losing control.
+We judge architecture by how well a system works today and how easily we can change it tomorrow. We can add one more criterion: **how safely we can delegate its evolution**. A mature engineering organisation may not be the one that automates the most tasks. It may be the one that knows how much autonomy it can allow without losing control.
 
 The five dimensions are a synthesised model that still needs testing in practice. The studies above measure different outcomes, and none of them defines the effect of every current agent. Vendor and OWASP guidance shows that the practices exist. It does not prove that one architecture works everywhere.
 
