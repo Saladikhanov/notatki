@@ -93,6 +93,7 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 - Order: (1) scaffold + tokens + layout + i18n routing, (2) post pipeline with Shiki and 3 sample posts, (3) home, about, tags, (4) search and palette, (5) comments, RSS, OG, SEO, (6) CI and deploy.
 - Commits follow Conventional Commits. Report real command output; never claim a check passed if it was not run.
 - Prefer boring, maintainable solutions; explain trade-offs briefly.
+- Keep token use low: verify UI with scripts and numbers (overflow, contrast, tests). Look at a screenshot only for a new page type or a layout change, and never commit screenshots (owner decision 2026-12-10).
 - Do not deploy or connect Vercel or a domain without my approval.
 
 ## Open questions
