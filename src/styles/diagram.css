@@ -220,12 +220,14 @@
     min-inline-size: 4.5rem;
     gap: 0;
     padding-inline-start: 0;
+    margin-inline: calc(var(--dgm-gap) * -1); /* the line runs from box edge to box edge, over the flow gap */
     text-align: center;
   }
 
   .dgm-link__text {
     grid-row: 1;
     padding-block-end: 2px;
+    padding-inline: var(--space-3); /* keeps the text off the boxes at both ends */
   }
 
   .dgm-link__line {
@@ -262,7 +264,7 @@
   .dgm-branches::before {
     inset-block: 50% auto;
     inset-inline: auto 100%;
-    inline-size: var(--space-6);
+    inline-size: calc(var(--space-6) + var(--dgm-gap)); /* starts at the edge of the node before it */
     block-size: 0;
     border-inline-start: 0;
     border-block-start: var(--dgm-w) solid var(--dgm-line);
@@ -270,6 +272,7 @@
 
   .dgm-branch > .dgm-link {
     inline-size: 2.5rem;
+    margin-inline: 0;
   }
 
   .dgm-branch:first-child::before {
