@@ -40,8 +40,8 @@ description: "Task list for 006 CI and Vercel deploy"
 
 ## Phase 2: Foundational (blocks US1)
 
-- [ ] T003 [P] Write `src/lib/links.ts`, the pure rules of the link check: collect `href` and `src` values from HTML text; classify internal, external and ignored (`mailto:`, `tel:`, `data:`, `javascript:`); resolve an internal URL to a file in `dist/` (directory index, `.xml`, assets, trailing slash, `/uk/` prefix); collect element ids; match a `#fragment` against the target page. Add `tests/links.test.ts` (broken link, valid directory link, asset, fragment that exists and one that does not, external ignored, query string, case). Per R-02 and FR-002.
-- [ ] T004 [P] Write `src/lib/page-types.ts` (list the page types present and missing from the file paths in `dist/`: home, posts list, guides, life, tags, About, post, in `en` and `uk`) and `tests/page-types.test.ts` (no posts gives "post" missing in both languages). Per FR-003 and R-03.
+- [x] T003 [P] Write `src/lib/links.ts`, the pure rules of the link check: collect `href` and `src` values from HTML text; classify internal, external and ignored (`mailto:`, `tel:`, `data:`, `javascript:`); resolve an internal URL to a file in `dist/` (directory index, `.xml`, assets, trailing slash, `/uk/` prefix); collect element ids; match a `#fragment` against the target page. Add `tests/links.test.ts` (broken link, valid directory link, asset, fragment that exists and one that does not, external ignored, query string, case). Per R-02 and FR-002.
+- [x] T004 [P] Write `src/lib/page-types.ts` (list the page types present and missing from the file paths in `dist/`: home, posts list, guides, life, tags, About, post, in `en` and `uk`) and `tests/page-types.test.ts` (no posts gives "post" missing in both languages). Per FR-003 and R-03.
 
 ---
 
