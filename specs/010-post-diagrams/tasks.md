@@ -67,8 +67,8 @@ description: "Task list for post diagrams"
 
 ## Phase 6: Polish and cross-cutting
 
-- [ ] T019 Audit the new UI with `web-design-guidelines` (figure, caption, details, drawings): focus, contrast, `translate="no"`, curly quotes, non-breaking spaces, reduced motion (none used). Fix findings in the new files only.
-- [ ] T020 Write `review/quickstart-results.md` for all 12 steps of `quickstart.md` with real results and open gaps (include: Ukrainian labels have no native review).
+- [x] T019 Audit the new UI with `web-design-guidelines` (figure, caption, details, drawings): focus, contrast, `translate="no"`, curly quotes, non-breaking spaces, reduced motion (none used). Fix findings in the new files only.
+- [x] T020 Write `review/quickstart-results.md` for all 12 steps of `quickstart.md` with real results and open gaps (include: Ukrainian labels have no native review).
 - [ ] T021 Ask the owner before editing `CLAUDE.md`, then add one status line for feature 010. Update the memory note `later-ideas.md` (remove "post diagrams", keep the others). Assess the code against the spec by hand (or run `/speckit-converge`) and report. Set `.specify/feature.json` back to `specs/006-ci-and-deploy`.
 
 ## Dependencies and order

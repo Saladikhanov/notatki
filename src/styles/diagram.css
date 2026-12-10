@@ -316,6 +316,7 @@
   font-family: var(--font-mono), monospace;
   font-size: var(--text-sm);
   line-height: 1.5;
+  text-wrap: pretty;
 }
 
 .dgm__desc summary {
@@ -327,6 +328,11 @@
   color: var(--c-link);
   cursor: pointer;
   font-size: var(--text-sm);
+  touch-action: manipulation;
+}
+
+.dgm__desc summary:hover {
+  text-decoration: underline;
 }
 
 /* A chevron shows that the line opens; it turns when the text is open. No transition. */
