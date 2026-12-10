@@ -361,6 +361,7 @@ export class IpodPlayer extends HTMLElement {
       this.failedTrack = false;
       this.loaded = track;
       audio.src = src;
+      this.publishMetadata(this.tracks()[track]);
     } else if (Math.abs(audio.currentTime - elapsed) > 0.75) {
       audio.currentTime = elapsed;
     }
@@ -371,6 +372,22 @@ export class IpodPlayer extends HTMLElement {
     } else {
       audio.pause();
     }
+  }
+
+  // The system Now Playing widget otherwise shows the page title and favicon. The artwork is a
+  // full-bleed square: the system applies its own rounded mask.
+  private publishMetadata(item: Item | undefined): void {
+    if (!item || !('mediaSession' in navigator)) return;
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: item.title,
+      artist: item.meta,
+      album: document.title,
+      artwork: [
+        { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+        { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+        { src: '/icon-1024.png', sizes: '1024x1024', type: 'image/png' },
+      ],
+    });
   }
 
   private fail(): void {
