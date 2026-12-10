@@ -46,6 +46,8 @@ export interface PostEntryLike {
     type: PostType;
     draft: boolean;
     featured: boolean;
+    author: string;
+    discipline?: string | undefined;
     cover?: CoverImage | undefined;
   };
   body?: string | undefined;
@@ -63,6 +65,11 @@ export interface Post {
   type: PostType;
   draft: boolean;
   featured: boolean;
+  author: string; // an author id
+  authorName?: string | undefined; // filled from the author profile of the post's language (posts-data.ts)
+  authorRole?: string | undefined;
+  disciplineLabel?: string | undefined; // the label in the post's language (posts-data.ts)
+  discipline: string | undefined; // a discipline id; a post tagged life may have none
   cover?: CoverImage | undefined;
   section: PostSection;
   readingMinutes: number;
@@ -106,8 +113,16 @@ export function readingMinutes(body: string): number {
 
 const isLife = (tags: string[]) => normaliseTags(tags).includes(LIFE_TAG);
 
+// The ids that authors and disciplines define (feature 011). A post may only name an id from these sets.
+export interface PostRefs {
+  authorIds: ReadonlySet<string>;
+  disciplineIds: ReadonlySet<string>;
+}
+
+const list = (ids: ReadonlySet<string>) => ([...ids].sort().join(', ') || 'none');
+
 // Checks every file and every pair. Throws on the first problem; the message names the file(s).
-export function validatePosts(entries: PostEntryLike[]): void {
+export function validatePosts(entries: PostEntryLike[], refs: PostRefs): void {
   const bySlug = new Map<string, Partial<Record<Locale, PostEntryLike>>>();
 
   for (const entry of entries) {
@@ -132,6 +147,23 @@ export function validatePosts(entries: PostEntryLike[]): void {
         );
       }
     }
+    if (!refs.authorIds.has(entry.data.author)) {
+      throw new Error(
+        `Posts: ${entry.id}: author "${entry.data.author}" does not exist. Defined authors: ${list(refs.authorIds)}.`,
+      );
+    }
+    const { discipline } = entry.data;
+    if (discipline === undefined) {
+      if (!isLife(entry.data.tags)) {
+        throw new Error(
+          `Posts: ${entry.id}: discipline is missing. Defined disciplines: ${list(refs.disciplineIds)}. Only a post tagged life may leave it out.`,
+        );
+      }
+    } else if (!refs.disciplineIds.has(discipline)) {
+      throw new Error(
+        `Posts: ${entry.id}: discipline "${discipline}" does not exist. Defined disciplines: ${list(refs.disciplineIds)}.`,
+      );
+    }
     if (entry.data.cover) checkCover(entry.id, entry.data.cover);
     if (/!\[\s*\]\(/.test(entry.body ?? '')) {
       throw new Error(`Posts: image without alt text in ${entry.id}`);
@@ -150,6 +182,8 @@ export function validatePosts(entries: PostEntryLike[]): void {
       if (a.data.draft !== b.data.draft) throw new Error(`Posts: "${slug}" differs in draft: ${files}`);
       if (a.data.type !== b.data.type) throw new Error(`Posts: "${slug}" differs in type: ${files}`);
       if (isLife(a.data.tags) !== isLife(b.data.tags)) throw new Error(`Posts: "${slug}" differs in life: ${files}`);
+      if (a.data.author !== b.data.author) throw new Error(`Posts: "${slug}" differs in author: ${files}`);
+      if (a.data.discipline !== b.data.discipline) throw new Error(`Posts: "${slug}" differs in discipline: ${files}`);
     }
   }
 }
@@ -172,6 +206,8 @@ export function publishedPosts(entries: PostEntryLike[], options: { includeDraft
         type: e.data.type,
         draft: e.data.draft,
         featured: e.data.featured,
+        author: e.data.author,
+        discipline: e.data.discipline,
         cover: e.data.cover,
         section: tags.includes(LIFE_TAG) ? 'life' : 'posts',
         readingMinutes: readingMinutes(e.body ?? ''),

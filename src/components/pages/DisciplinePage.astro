@@ -1,0 +1,27 @@
+---
+/*
+  UI brief (feature 011, US3): one discipline. The label as the H1, the description as the lead, one muted mono count
+  line, the filter row with this discipline current, then the standard post rows. Flat, no cards, no gloss.
+*/
+import type { Locale } from '../../i18n/locales.ts';
+import type { DisciplineSummary } from '../../lib/disciplines.ts';
+import { routes } from '../../i18n/routes.ts';
+import { countText } from '../../lib/tags.ts';
+import DisciplineFilter from '../DisciplineFilter.astro';
+import PostList from '../PostList.astro';
+import '../../styles/post.css';
+
+interface Props {
+  locale: Locale;
+  discipline: DisciplineSummary;
+  all: DisciplineSummary[];
+}
+
+const { locale, discipline, all } = Astro.props;
+---
+
+<h1>{discipline.label}</h1>
+<p class="lead">{discipline.description}</p>
+<p class="tagcount">{countText(locale, discipline.count)}</p>
+<DisciplineFilter locale={locale} items={all} allHref={routes.posts[locale] as string} current={discipline.id} />
+<PostList posts={discipline.posts} locale={locale} kind="posts" />

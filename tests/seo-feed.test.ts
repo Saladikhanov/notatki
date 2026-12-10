@@ -15,6 +15,7 @@ const item = (slug: string, date: string, extra = {}) => ({
   date: new Date(date),
   summary: 'Summary.',
   tags: ['performance'],
+  author: 'A Person',
   ...extra,
 });
 
@@ -51,4 +52,13 @@ test('no posts gives a valid channel with no item and no lastBuildDate', () => {
   assert.ok(!xml.includes('<item>'));
   assert.ok(!xml.includes('lastBuildDate'));
   assert.match(xml, /<\/channel>\s*<\/rss>/);
+});
+
+test('the channel declares the dc namespace and each item names its author', () => {
+  const xml = buildFeed(channel, [item('a', '2026-12-09'), item('b', '2026-12-08', { author: 'Б & В' })]);
+  assert.match(xml, /xmlns:dc="http:\/\/purl\.org\/dc\/elements\/1\.1\/"/);
+  assert.equal((xml.match(/<dc:creator>/g) ?? []).length, 2);
+  assert.match(xml, /<dc:creator>A Person<\/dc:creator>/);
+  assert.match(xml, /<dc:creator>Б &amp; В<\/dc:creator>/);
+  assert.doesNotMatch(xml, /@[a-z0-9-]+\.[a-z]/i);
 });

@@ -19,6 +19,7 @@ export async function cardResponse(post: Post, locale: Locale, siteUrl: URL | st
     title: post.title,
     typeLabel: t(locale, `post.type.${post.type}`),
     date: formatDate(post.date, locale),
+    authorName: post.authorName,
     glyph: glyphs[topic],
     glyphOffset: glyphOffsets[topic],
     siteName: site.name,

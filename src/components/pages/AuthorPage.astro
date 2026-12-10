@@ -1,0 +1,53 @@
+---
+/*
+  UI brief (feature 011, US2): one author. A small muted link back to all authors, then the avatar beside the name (H1)
+  and the role, one muted mono count line, the bio in the 65ch column, the author's own links as plain underlined text
+  (only those given, each opens as given), then the standard post rows. Flat, no cards, no gloss.
+  States: with or without photo, with or without links and email, long names wrap (anywhere) at 320 px and 200% text size.
+*/
+import type { Locale } from '../../i18n/locales.ts';
+import type { AuthorProfile } from '../../lib/authors.ts';
+import { routes } from '../../i18n/routes.ts';
+import { t } from '../../i18n/utils.ts';
+import { countText } from '../../lib/tags.ts';
+import AuthorAvatar from '../AuthorAvatar.astro';
+import PostList from '../PostList.astro';
+import '../../styles/post.css';
+
+interface Props {
+  locale: Locale;
+  author: AuthorProfile;
+  Content: any;
+}
+
+const { locale, author, Content } = Astro.props;
+---
+
+<p class="crumb"><a href={routes.authors[locale]}>{t(locale, 'authors.title')}</a></p>
+<header class="author__head">
+  <AuthorAvatar name={author.name} size="lg" photo={author.photo as unknown as ImageMetadata | undefined} alt={author.photoAlt} />
+  <div class="author__who">
+    <h1 translate="no">{author.name}</h1>
+    <p class="author__role">{author.role}</p>
+    <p class="tagcount">{countText(locale, author.count)}</p>
+  </div>
+</header>
+<div class="post__body author__bio"><Content /></div>
+{
+  (author.links.length > 0 || author.email) && (
+    <ul class="author__links">
+      {author.links.map((link) => (
+        <li>
+          <a href={link.href} rel="me noopener">{link.label}</a>
+        </li>
+      ))}
+      {author.email && (
+        <li>
+          <a href={`mailto:${author.email}`}>{t(locale, 'footer.email')}</a>
+        </li>
+      )}
+    </ul>
+  )
+}
+<h2 class="author__posts">{t(locale, 'author.posts').replace('{name}', author.name)}</h2>
+<PostList posts={author.posts} locale={locale} kind="posts" headingLevel={3} linkAuthor={false} />

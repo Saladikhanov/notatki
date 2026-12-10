@@ -1,0 +1,33 @@
+---
+/*
+  UI brief (feature 011, US1): "By <name>, <role>" in the body font, muted, under the metadata line of a post.
+  The name is the only link and goes to the author page of the post's language. No avatar, no icon. Wraps at
+  320 px and at 200% text size. States: link (underlined), hover (flat tint), focus (3px ring), 44px target
+  by block size with a negative margin, so the header does not grow.
+*/
+import type { Locale } from '../i18n/locales.ts';
+import { authorPath } from '../lib/authors.ts';
+import { t } from '../i18n/utils.ts';
+
+interface Props {
+  author: string; // the author id
+  name: string | undefined;
+  role: string | undefined;
+  locale: Locale;
+}
+
+const { author, name, role, locale } = Astro.props;
+// "By {name}" and "Автор: {name}": the name sits where the placeholder is.
+const [before = '', after = ''] = t(locale, 'author.by').split('{name}');
+---
+
+{
+  name && (
+    <p class="byline">
+      {before}
+      <a href={authorPath(author, locale)} translate="no">{name}</a>
+      {after}
+      {role && <span translate="no">, {role}</span>}
+    </p>
+  )
+}

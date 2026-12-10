@@ -2,18 +2,23 @@
 // Pure: callers pass the relative paths of dist/ with "/" separators.
 
 export type Locale = 'en' | 'uk';
-export type PageType = 'home' | 'posts' | 'guides' | 'life' | 'tags' | 'about' | 'post' | 'tag';
+export type PageType = 'home' | 'posts' | 'guides' | 'life' | 'tags' | 'about' | 'post' | 'tag' | 'authors' | 'author' | 'discipline' | 'contribute';
 
-export const pageTypes: readonly PageType[] = ['home', 'posts', 'guides', 'life', 'tags', 'about', 'post', 'tag'];
+export const pageTypes: readonly PageType[] = ['home', 'posts', 'guides', 'life', 'tags', 'about', 'post', 'tag', 'authors', 'author', 'discipline', 'contribute'];
 export const locales: readonly Locale[] = ['en', 'uk'];
 
-const listFolders: Record<Exclude<PageType, 'home' | 'post' | 'tag'>, string> = {
+const listFolders: Record<Exclude<PageType, 'home' | 'post' | 'tag' | 'author' | 'discipline'>, string> = {
   posts: 'posts',
   guides: 'guides',
   life: 'life',
   tags: 'tags',
   about: 'about',
+  authors: 'authors',
+  contribute: 'contribute',
 };
+
+// Detail pages: a folder directly below a parent folder.
+const childFolders = { post: 'posts', tag: 'tags', author: 'authors', discipline: 'disciplines' } as const;
 
 export interface PageTypeEntry {
   type: PageType;
@@ -36,13 +41,9 @@ export function listPageTypes(files: readonly string[]): PageTypeEntry[] {
       let file: string | undefined;
       if (type === 'home') {
         file = indexes.find((f) => f === `${prefix}index.html`);
-      } else if (type === 'post') {
-        // A folder directly below the posts list: /posts/<slug>/ or /uk/posts/<slug>/.
-        const base = `${prefix}posts/`;
-        file = indexes.find((f) => f.startsWith(base) && /^[^/]+\/index\.html$/.test(f.slice(base.length)));
-      } else if (type === 'tag') {
-        // A folder directly below the tags page: /tags/<tag>/ or /uk/tags/<tag>/.
-        const base = `${prefix}tags/`;
+      } else if (type === 'post' || type === 'tag' || type === 'author' || type === 'discipline') {
+        // A folder directly below the parent: /posts/<slug>/, /tags/<tag>/, /authors/<id>/, /disciplines/<id>/ (and /uk/...).
+        const base = `${prefix}${childFolders[type]}/`;
         file = indexes.find((f) => f.startsWith(base) && /^[^/]+\/index\.html$/.test(f.slice(base.length)));
       } else {
         file = indexes.find((f) => f === `${prefix}${listFolders[type]}/index.html`);

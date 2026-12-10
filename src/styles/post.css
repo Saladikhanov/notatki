@@ -58,6 +58,46 @@
   color: var(--c-text);
 }
 
+/* Byline (feature 011): "By <name>, <role>", muted, the name is the one link. The 44px target is kept by the block
+   size; the negative margin keeps the header from growing, as the tags do. */
+.byline {
+  margin: 0 0 var(--space-2);
+  color: var(--c-muted);
+  font-size: var(--text-sm);
+}
+
+.byline a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+  margin-block: calc(-1 * var(--space-3));
+  color: var(--c-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+.byline a:hover {
+  background: var(--c-hover);
+}
+
+/* The author link in a post row's meta line: same look as the metadata, underlined, 44px target. */
+.meta a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+  margin-block: calc(-1 * var(--space-3));
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+.meta a:hover {
+  background: var(--c-hover);
+  color: var(--c-text);
+}
+
 /* Tag page header (feature 009): a quiet way back, the tag in mono, one count line. */
 .crumb {
   margin: 0 0 var(--space-2);
@@ -326,14 +366,14 @@ html.js .post__body figure.code:not(:has(> .code__title))::before {
   border-block-end: var(--hairline-width) solid var(--c-hairline);
 }
 
-.rows h2 {
+.rows :is(h2, h3) {
   margin: 0 0 var(--space-2);
   font-size: var(--text-xl);
   font-weight: var(--weight-semibold);
 }
 
 /* The whole title is the target; hover is a flat tint, never movement */
-.rows h2 a {
+.rows :is(h2, h3) a {
   display: inline-flex;
   align-items: center;
   min-block-size: var(--target-min);
@@ -341,7 +381,7 @@ html.js .post__body figure.code:not(:has(> .code__title))::before {
   text-decoration: none;
 }
 
-.rows h2 a:hover {
+.rows :is(h2, h3) a:hover {
   background: var(--c-hover);
   text-decoration: underline;
 }
@@ -516,4 +556,190 @@ html.js .post__body figure.code:not(:has(> .code__title))::before {
     border-inline-start: var(--hairline-width) solid var(--c-hairline);
     padding: 0 0 0 var(--space-4);
   }
+}
+
+/* Authors (feature 011). The avatar is a drawn tile: mono initials on a flat tint with a hairline border,
+   or the author's own photo. No gloss. The tile is decorative: the name is always real text next to it. */
+.avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--c-hover);
+  border: var(--hairline-width) solid var(--c-chrome-border);
+  border-radius: var(--space-2);
+  color: var(--c-text);
+  font-family: var(--font-mono), monospace;
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  user-select: none;
+}
+
+.avatar--sm {
+  inline-size: 48px;
+  block-size: 48px;
+  font-size: 1.125rem;
+}
+
+.avatar--lg {
+  inline-size: 96px;
+  block-size: 96px;
+  font-size: 2rem;
+}
+
+.avatar img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* Authors index: quiet rows like the tag list. The name is the link; the role sits under it. */
+.authorlist {
+  max-width: var(--measure);
+  margin: var(--space-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.authorlist li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+  border-block-start: var(--hairline-width) solid var(--c-hairline);
+}
+
+.authorlist li:last-child {
+  border-block-end: var(--hairline-width) solid var(--c-hairline);
+}
+
+.authorlist__who {
+  display: flex;
+  flex: 1 1 12rem;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.authorlist__name {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-block-size: var(--target-min);
+  margin-block: calc(-1 * var(--space-2));
+  font-weight: var(--weight-semibold);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.authorlist__name:hover {
+  background: var(--c-hover);
+  text-decoration: underline;
+}
+
+.authorlist__role {
+  color: var(--c-muted);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.authorlist__count {
+  flex: none;
+  white-space: nowrap;
+  color: var(--c-muted);
+  font-family: var(--font-mono), monospace;
+  font-size: var(--text-sm);
+}
+
+/* Author page: avatar beside the name, the bio in the reading column, links as plain underlined text. */
+.author__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  margin-block-end: var(--space-6);
+}
+
+.author__who {
+  min-inline-size: 0;
+}
+
+.author__who h1 {
+  margin-block-end: var(--space-1);
+  overflow-wrap: anywhere;
+}
+
+.author__role {
+  margin: 0 0 var(--space-1);
+  color: var(--c-muted);
+  overflow-wrap: anywhere;
+}
+
+.author__bio {
+  max-width: var(--measure);
+}
+
+.author__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-6);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.author__links a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+  margin-block: calc(-1 * var(--space-2));
+}
+
+.author__posts {
+  margin-block: var(--space-12) var(--space-4);
+}
+
+/* Discipline filter (feature 011): flat text links in a wrapping row. The current item is semibold with a bar. */
+.filter {
+  max-width: var(--measure);
+  margin-block: var(--space-6) 0;
+}
+
+/* Directly under a heading (home page) the row needs no extra space above. */
+h2 + .filter {
+  margin-block-start: 0;
+}
+
+.filter + h2 {
+  margin-block-start: var(--space-8);
+}
+
+.filter ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.filter a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+  border-block-end: 2px solid transparent;
+  color: var(--c-link);
+  overflow-wrap: anywhere;
+}
+
+.filter a:hover {
+  background: var(--c-hover);
+}
+
+.filter a[aria-current='page'] {
+  border-block-end-color: currentColor;
+  color: var(--c-text);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
 }

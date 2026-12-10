@@ -29,6 +29,10 @@ export const MONO = ['JetBrains Mono', 'JetBrains Mono Cyrillic'];
 // on a line, so 66 characters (including the ellipsis) fill three lines at the worst case.
 export const TITLE_MAX_CHARS = 56;
 
+// The header row holds the type, the author and the date. About 26 characters of the author name fit between
+// the type and the date in Cyrillic at 24 px (the longest type label is short).
+export const AUTHOR_MAX_CHARS = 26;
+
 // Cuts at a word boundary and adds an ellipsis. One very long word is cut inside the word.
 export function fitTitle(text: string, max: number = TITLE_MAX_CHARS): string {
   const clean = text.replace(/\s+/g, ' ').trim();
@@ -44,6 +48,7 @@ export interface CardData {
   title: string;
   typeLabel: string; // "Note", "Гайд"
   date: string; // already formatted in the post language
+  authorName?: string | undefined; // shown after the date; cut by fitTitle
   glyph: Shape[];
   glyphOffset?: readonly [number, number]; // from glyphOffsets
   siteName: string;
@@ -96,6 +101,9 @@ export function cardTree(data: CardData): Node {
     },
     [
       box({ fontFamily: SANS, fontWeight: 600, fontSize: 28, color: cardColors.text }, data.typeLabel),
+      ...(data.authorName
+        ? [box({ flex: 1, minWidth: 0, justifyContent: 'center', padding: '0 24px', fontFamily: SANS, fontWeight: 600, fontSize: 24, color: cardColors.text }, fitTitle(data.authorName, AUTHOR_MAX_CHARS))]
+        : []),
       box({ fontFamily: MONO, fontWeight: 400, fontSize: 24, color: cardColors.text }, data.date),
     ],
   );

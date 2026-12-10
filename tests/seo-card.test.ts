@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cardTree, fitTitle, TITLE_MAX_CHARS, CARD_WIDTH, CARD_HEIGHT } from '../src/lib/seo/card.ts';
+import { cardTree, fitTitle, AUTHOR_MAX_CHARS, TITLE_MAX_CHARS, CARD_WIDTH, CARD_HEIGHT } from '../src/lib/seo/card.ts';
 import { glyphs } from '../src/lib/seo/glyphs.ts';
 
 test('a short title stays as it is, with spaces cleaned', () => {
@@ -52,4 +52,20 @@ test('the card tree has the card size and keeps text out of the safe area', () =
   assert.equal(style.height, CARD_HEIGHT);
   // Panel inset 48 plus header, body and footer padding of at least 36 puts text 84 px or more from every edge.
   assert.ok(style.padding + 36 >= 64);
+});
+
+const textsOf = (node: unknown): string[] => {
+  const n = node as { props?: { children?: unknown } };
+  const c = n?.props?.children;
+  if (typeof c === 'string') return [c];
+  if (Array.isArray(c)) return c.flatMap(textsOf);
+  return c ? textsOf(c) : [];
+};
+
+test('the header shows the author name between the type and the date, cut to fit', () => {
+  const data = { title: 'T', typeLabel: 'Note', date: '9 December 2026', glyph: glyphs.performance, siteName: 'Notatki', domain: 'notatki.dev', locale: 'en' as const };
+  assert.deepEqual(textsOf(cardTree({ ...data, authorName: 'Arsen Saladikhanov' })).slice(0, 3), ['Note', 'Arsen Saladikhanov', '9 December 2026']);
+  assert.ok(!textsOf(cardTree(data)).includes('undefined'));
+  const long = textsOf(cardTree({ ...data, authorName: 'Олександра-Марія Прізвище-Дуже-Довге-Подвійне' })).find((t) => t.startsWith('Олександра'));
+  assert.ok(long && long.length <= AUTHOR_MAX_CHARS && long.endsWith('…'));
 });

@@ -54,3 +54,16 @@ test('serializeJsonLd escapes "<" so a title cannot close the script block', () 
   assert.doesNotMatch(text, /</);
   assert.deepEqual(JSON.parse(text), { headline: 'x </script><script>alert(1)</script>' });
 });
+
+test('website adds a publisher with name and url only', () => {
+  const data = website({ name: 'Notatki', url: 'https://notatki.dev/', inLanguage: 'en', publisher: { name: 'Notatki', url: 'https://notatki.dev/' } });
+  assert.deepEqual(data.publisher, { '@type': 'Organization', name: 'Notatki', url: 'https://notatki.dev/' });
+});
+
+test('person sets @id and image when given and leaves the address out without a city', () => {
+  const data = person({ name: 'A', jobTitle: 'Designer', url: 'https://notatki.dev/authors/a/', sameAs: [], id: 'https://notatki.dev/authors/a/', image: 'https://notatki.dev/a.jpg' });
+  assert.equal(data['@id'], 'https://notatki.dev/authors/a/');
+  assert.equal(data.image, 'https://notatki.dev/a.jpg');
+  assert.equal('address' in data, false);
+  assert.doesNotMatch(JSON.stringify(data), /mailto:|telephone/i);
+});

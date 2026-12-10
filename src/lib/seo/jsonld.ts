@@ -13,18 +13,28 @@ export interface WebsiteInput {
   name: string;
   url: string; // the home page of this language
   inLanguage: string; // "en" or "uk"
+  publisher?: { name: string; url: string } | undefined; // the publication; name and url only (no logo, no address)
 }
 
 export function website(input: WebsiteInput): JsonLd {
-  return { '@context': CONTEXT, '@type': 'WebSite', name: input.name, url: input.url, inLanguage: input.inLanguage };
+  return {
+    '@context': CONTEXT,
+    '@type': 'WebSite',
+    name: input.name,
+    url: input.url,
+    inLanguage: input.inLanguage,
+    ...(input.publisher ? { publisher: { '@type': 'Organization', name: input.publisher.name, url: input.publisher.url } } : {}),
+  };
 }
 
 export interface PersonInput {
   name: string;
   jobTitle: string;
-  city: string;
-  url: string; // the About page of this language
+  city?: string | undefined; // omitted from the output when empty
+  url: string; // the About page or the author page of this language
   sameAs: string[]; // profile and project URLs; no email
+  id?: string | undefined; // "@id": the author page URL, so the About and author blocks merge
+  image?: string | undefined; // absolute
 }
 
 // No email, phone or street address, on purpose.
@@ -32,11 +42,13 @@ export function person(input: PersonInput): JsonLd {
   return {
     '@context': CONTEXT,
     '@type': 'Person',
+    ...(input.id ? { '@id': input.id } : {}),
     name: input.name,
     jobTitle: input.jobTitle,
-    address: { '@type': 'PostalAddress', addressLocality: input.city },
+    ...(input.city ? { address: { '@type': 'PostalAddress', addressLocality: input.city } } : {}),
     url: input.url,
     sameAs: input.sameAs,
+    ...(input.image ? { image: input.image } : {}),
   };
 }
 
