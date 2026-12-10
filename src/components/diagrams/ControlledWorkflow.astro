@@ -1,0 +1,41 @@
+---
+import DText from './DText.astro';
+
+interface Props {
+  labels: Record<string, string>;
+}
+const { labels } = Astro.props;
+---
+<div class="dgm-lane">
+  <p class="dgm-lane__title"><DText text={labels.laneBuild!} /></p>
+  <div class="dgm-flow">
+    <div class="dgm-node">
+      <span class="dgm-node__name"><DText text={labels.intent!} /></span>
+      <span class="dgm-node__note"><DText text={labels.intentNote!} /></span>
+    </div>
+    <span class="dgm-link"><span class="dgm-link__line"></span></span>
+    <div class="dgm-node">
+      <span class="dgm-node__name"><DText text={labels.generator!} /></span>
+      <span class="dgm-node__note"><DText text={labels.generatorNote!} /></span>
+    </div>
+    <span class="dgm-link"><span class="dgm-link__line"></span></span>
+    <div class="dgm-node">
+      <span class="dgm-node__name"><DText text={labels.evaluator!} /></span>
+      <span class="dgm-node__note"><DText text={labels.evaluatorNote!} /></span>
+    </div>
+  </div>
+</div>
+<div class="dgm-lane">
+  <p class="dgm-lane__title"><DText text={labels.laneGate!} /></p>
+  <div class="dgm-flow">
+    <div class="dgm-node">
+      <span class="dgm-node__name"><DText text={labels.policy!} /></span>
+      <span class="dgm-node__note"><DText text={labels.policyNote!} /></span>
+    </div>
+    <span class="dgm-link"><span class="dgm-link__line"></span></span>
+    <div class="dgm-node dgm-node--accent">
+      <span class="dgm-node__name"><DText text={labels.release!} /></span>
+      <span class="dgm-node__note"><DText text={labels.releaseNote!} /></span>
+    </div>
+  </div>
+</div>

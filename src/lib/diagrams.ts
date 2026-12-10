@@ -59,7 +59,7 @@ export function assertDiagrams(registry: DiagramRegistry): void {
 
 // Names that are the same in both languages. A drawing wraps them in translate="no" so browser
 // translation leaves them alone (spec FR-007).
-const KEEP = /(?<![\p{L}\p{N}])(BFF|JWT|HTTPS|localhost|sessionActive|httpOnly|401|pod)(?![\p{L}\p{N}])/gu;
+const KEEP = /(?<![\p{L}\p{N}])(BFF|JWT|HTTPS|localhost|sessionActive|httpOnly|401|pod|AI|ADR|METR|Cui et al\.)(?![\p{L}\p{N}])/gu;
 
 export interface LabelPart {
   text: string;

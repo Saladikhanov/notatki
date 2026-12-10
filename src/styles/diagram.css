@@ -309,6 +309,41 @@
   }
 }
 
+/* ---- Bars: one pair per experiment. Lengths share one scale; the numbers are printed, so colour is not the only cue. ---- */
+.dgm-bars {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.dgm-bars__label {
+  color: var(--c-muted);
+}
+
+.dgm-bars__track {
+  display: block;
+  block-size: 12px;
+}
+
+.dgm-bars__bar {
+  display: block;
+  block-size: 100%;
+  border: var(--dgm-w) solid var(--dgm-line);
+  border-radius: 2px;
+  background: transparent;
+}
+
+.dgm-bars__bar--accent {
+  border-color: var(--c-link);
+  background: var(--c-link);
+}
+
+.dgm-bars__value {
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
 /* ---- Caption and text description ---- */
 .dgm figcaption {
   margin-block-start: var(--space-2);
@@ -371,6 +406,10 @@
 
   .dgm-node--accent {
     border-width: 3px;
+  }
+
+  .dgm-bars__bar--accent {
+    background: CanvasText;
   }
 
   .dgm-link,

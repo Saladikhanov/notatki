@@ -1,0 +1,169 @@
+---
+title: 'Beyond shift left: architecting quality in the age of AI agents'
+summary: AI agents write code faster than people can check it. Quality now depends on how safely you can delegate changes to a system.
+date: 2026-12-10
+tags: [ai, agents, architecture, quality-engineering]
+type: guide
+draft: false
+featured: false
+author: oleksandr-korniev
+discipline: qa
+---
+
+AI agents can analyse requirements, write code and tests, fix defects and prepare documentation. How reliably they do it depends on the task and the environment. [8][14]
+
+But we built our engineering systems for a different worker: a person. So quality in the age of AI is not only a property of the product. It is the ability of the engineering system to delegate changes safely.
+
+This note covers three changes: the economics of development, trust in agent results, and the demands on architecture. From them I derive a model, Agent-Ready Architecture.
+
+## AI changes the economics of development
+
+Code used to be expensive. Each feature took engineer time, and growth meant bigger teams. AI makes code cheaper to write. It does not necessarily make code cheaper to understand, check, integrate and maintain.
+
+The data is mixed:
+
+- DORA 2025 describes AI as an amplifier of an organisation's strengths and weaknesses. [1]
+- In the METR experiment, experienced open-source developers needed 19% more time per task with AI. [2]
+- In February 2026, METR said that newer tools probably speed work up more, but sample bias prevents a reliable estimate. [3]
+- Cui et al. ran three experiments with a code-completion assistant. Developers completed 26.08% more tasks. [4]
+
+<Diagram name="ai-productivity" />
+
+The estimates are uncertain. For METR, the 95% confidence interval runs from +2% to +39% in time. For Cui et al., the standard error is 10.3 percentage points. The samples, tools and measures differ. [2][4]
+
+Now suppose a company writes code five times faster. Did its ability to check architecture, business logic, security, dependencies and technical debt grow five times too? If not, the bottleneck moved from development to validation. "Five times" is a scenario, not a measurement.
+
+The biggest problem may not be bad code. It may be too much code that is good enough, and that nobody fully understands. This is a hypothesis about engineering economics, not a law of productivity.
+
+## When AI writes and tests the code, who checks the system?
+
+Take a common setup. One agent builds a feature. A second agent writes the automated tests. A third does the code review. All checks pass and coverage is high. Can you trust the result?
+
+Here is a business requirement: a user can cancel an order before shipping starts. The first agent reads it as "before the shipping label is created". The second agent reads the code, writes tests and confirms that it works. But the label may be created hours before the parcel ships. The code works and the tests pass, yet the feature does not meet the business expectation.
+
+This is the test oracle problem: how to decide the correct expected result of a test, and whether the actual behaviour is right. [5] AI can scale this problem when the tests inherit the assumptions of the implementation.
+
+<Diagram name="shared-assumption" />
+
+Two independent AI agents are not necessarily two independent engineering opinions. You must design independence: separate sources of criteria, permissions, evidence and ways to evaluate. Deterministic checks help where requirements are formal. They do not replace clarifying an ambiguous business rule. Anthropic describes combining code-based, model-based and human grading. [7]
+
+Different models do not guarantee independence either:
+
+- Kim et al. (ICML 2025) found correlated errors across more than 350 LLMs. [15]
+- Mancoridis and Hitzig (ICML 2026) showed the risks of self-checking in clinical tasks. [16]
+- The historical parallel is dependent failures in N-version programming. [6]
+
+None of these studies measures how often coding agents fail.
+
+## Architecture is no longer only for people
+
+We judge architecture by scalability, performance, security, maintainability and testability. Most engineering practice assumes that people build and change the software.
+
+An experienced engineer can read the docs, ask colleagues, learn why a decision was made, and notice that a correct-looking change contradicts the logic of the product. An agent works differently. What it understands depends on the context, instructions, tools and feedback that the environment gives it. [9][14]
+
+An agent can offer a fix that is right locally and wrong globally. It can duplicate logic to fix a defect, bypass an architectural limit, or change a test instead of fixing the root cause. These are possible failure modes, not a claim about what agents always do.
+
+So the engineering environment becomes part of the control mechanism: repository, documentation, tools, CI/CD and permissions. In 2026 Anthropic described one such harness with three roles: planner, generator and evaluator. It is one vendor's experience. It does not prove that three agents beat one. [8]
+
+<Diagram name="review-bottleneck" />
+
+How the code is designed matters. How changes to it are designed matters too. The architecture must let you delegate work at a controlled risk.
+
+## Agent-Ready Architecture
+
+I propose five characteristics that show how ready an architecture is for AI agents. This is my own conceptual model, built on known engineering practice. It is not a standard, a validated maturity model or a claim to have coined the terms.
+
+<Diagram name="five-dimensions" />
+
+### Contextability: understand
+
+Can the agent get the knowledge it needs about the system? Architecture decisions, business rules, dependencies and change history must be reachable. If critical knowledge lives only in the architect's head, AI makes that problem more visible. [9]
+
+### Agentability: delegate
+
+Can the agent do one task without understanding the whole system? Clear component boundaries, controlled dependencies and clean interfaces keep the risk local.
+
+### Verifiability: verify
+
+Can you confirm that the result meets the functional, architectural, security and business requirements, without trusting the agent's word? Evidence matters more than the model's confidence. [7]
+
+### Controllability: limit
+
+Can you define exactly what the agent may do? A prompt must not be the only protection. Access rights, tools and the environment must enforce the limits. [12]
+
+### Reversibility: recover
+
+Can you undo the effects of a wrong decision? Isolated environments, small changes, version control, safe migrations and recovery shrink the blast radius. Not every action can be undone.
+
+## From recommendations to enforced limits
+
+Many companies have architecture docs, coding standards and style rules. Between having a rule and following it is a large gap. A person can follow a principle on purpose. An agent can read the same document and break it during a hard task.
+
+So, where possible, architecture rules should become limits that a tool enforces. The practices already exist:
+
+- An architectural fitness function is an automatic check that the code still meets an architecture goal. [10]
+- Policy as Code means writing rules as code, so a tool enforces them. [11]
+- OWASP recommends least privilege for tools and confirmation of critical operations. [12]
+
+| Rule | Control |
+|---|---|
+| Component boundaries | Automatic check for forbidden dependencies |
+| APIs and business rules | Versioned contracts and separate invariant checks |
+| Protected components | Branch protection, independent approval |
+| Acceptance criteria | The agent cannot weaken its own gates |
+| Production and external actions | Least privilege, audit, approval by risk |
+
+<Diagram name="controlled-workflow" />
+
+The practices are not new. Their role is. They used to help engineers follow the rules. Now they also set the limits of AI autonomy.
+
+## From managing people to managing hybrid teams
+
+AI changes the organisation too. Part of an engineering manager's job may become managing a team where people work with specialised AI agents.
+
+Copying the old structure is not enough. Creating an AI Developer, an AI QA Engineer, an AI Architect and an AI Project Manager just because human teams have these roles may only automate the old model.
+
+It may be better to organise agents around functions, authority and independent decisions. One agent creates a solution. Another looks for counterexamples. A third assesses the architectural effects. Deterministic checks enforce the formal limits. A person decides where uncertainty or unacceptable risk remains. Not every task needs several agents: the cost of orchestration must be justified by the result. [14][8]
+
+### What to measure instead of output
+
+The number of pull requests, lines of code, tests or finished tasks can grow without any growth in business value. I propose to add these measures to the delivery metrics you already have:
+
+- Time from a business need to a verified result.
+- Share of AI changes that need rework after review.
+- Architecture violations per 100 changes.
+- Human validation time per accepted change.
+- Stability after releases and time to recover from a failure.
+
+These are proposed diagnostic measures, not standard AI KPIs. Use them together with the DORA delivery metrics (change lead time, change fail rate and deployment rework rate), and never as personal targets for agents or engineers. [13]
+
+## Conclusion
+
+Shift left says to start work on quality earlier. That still holds, but it does not answer the questions that autonomous agents raise. The question is no longer only when to check. It is who creates the result, who may change it, what it is checked against, and how independent that check is.
+
+In traditional development we built a process that helps people write good software. With AI we must also build an environment that lets us delegate engineering work without losing control. Quality engineering then covers the quality of the mechanism that creates the product, not only the product. It checks the code and also the reliability of the process that generates it. It finds defects and also sets the limits of acceptable autonomy. It checks conformance to requirements and also helps build mechanisms that stop AI from quietly reinterpreting them.
+
+We judge architecture by how well a system works today and how easily we can change it tomorrow. We can add one more criterion: how safely we can delegate its evolution. A mature engineering organisation may not be the one that automates the most tasks. It may be the one that knows how much autonomy it can allow without losing control.
+
+The five dimensions are a synthesised model that still needs testing in practice. The studies above measure different outcomes, and none of them defines the effect of every current agent. Vendor and OWASP guidance shows that the practices exist. It does not prove that one architecture works everywhere.
+
+## Sources
+
+Sources were rechecked on 10 December 2026. For [5] an open copy from UCL was used. For [6] the DOI was confirmed from bibliographic records, and the conclusion from an open description of the study.
+
+1. DORA (2025). State of AI-assisted Software Development.
+2. Becker et al. (2025). Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity. 16 developers, 246 tasks.
+3. METR (24 February 2026). We are Changing our Developer Productivity Experiment Design.
+4. Cui et al. (2026). The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers. Management Science.
+5. Barr, Harman, McMinn, Shahbaz and Yoo (2015). The Oracle Problem in Software Testing: A Survey. IEEE TSE, 41(5).
+6. Knight and Leveson (1986). An Experimental Evaluation of the Assumption of Independence in Multiversion Programming. IEEE TSE. A historical parallel, not a study of LLMs.
+7. Anthropic (9 January 2026). Demystifying evals for AI agents.
+8. Anthropic (24 March 2026). Harness design for long-running application development.
+9. Anthropic (29 September 2025). Effective context engineering for AI agents.
+10. MartinFowler.com (2024). Governing data products using fitness functions.
+11. Open Policy Agent. Documentation.
+12. OWASP GenAI Security Project (2026). ASI02: Tool Misuse and Exploitation.
+13. DORA. DORA's software delivery performance metrics. The metrics proposed here are not DORA standards.
+14. Anthropic (19 December 2024). Building effective agents.
+15. Kim, Garg, Peng and Garg (2025). Correlated Errors in Large Language Models. ICML, PMLR 267:30038–30066.
+16. Mancoridis and Hitzig (2026). The Consistency Dilemma in LLMs: Generator-Evaluator Agreement and Vulnerability to Mistakes. ICML, PMLR 306:86097–86142. Ten models, 491 concepts. A clinical example, not code testing.

@@ -1,0 +1,25 @@
+---
+import DText from './DText.astro';
+
+interface Props {
+  labels: Record<string, string>;
+}
+const { labels } = Astro.props;
+const keys = ['context', 'agent', 'verify', 'control', 'reverse'];
+---
+<div class="dgm-flow">
+  <div class="dgm-node dgm-node--accent">
+    <span class="dgm-node__name"><DText text={labels.centre!} /></span>
+  </div>
+  <div class="dgm-branches">
+    {keys.map((key) => (
+      <div class="dgm-branch">
+        <span class="dgm-link"><span class="dgm-link__line"></span></span>
+        <div class="dgm-node">
+          <span class="dgm-node__name"><DText text={labels[key]!} /></span>
+          <span class="dgm-node__note"><DText text={labels[`${key}Note`]!} /></span>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
