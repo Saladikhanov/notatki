@@ -1,0 +1,10 @@
+---
+// Text inside a drawing. Names that are the same in both languages stay untranslated by the browser.
+import { splitNames } from '../../lib/diagrams.ts';
+
+interface Props {
+  text: string;
+}
+const parts = splitNames(Astro.props.text);
+---
+{parts.map((part) => (part.keep ? <span translate="no">{part.text}</span> : part.text))}

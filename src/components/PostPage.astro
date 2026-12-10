@@ -12,6 +12,7 @@ import { tagPath } from '../lib/tags.ts';
 import PostImage from './mdx/PostImage.astro';
 import H2 from './mdx/H2.astro';
 import H3 from './mdx/H3.astro';
+import Diagram from './mdx/Diagram.astro';
 import PostToc from './PostToc.astro';
 import PostNav from './PostNav.astro';
 import '../styles/post.css';
@@ -58,7 +59,7 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
   </header>
   <PostToc headings={headings} locale={locale} />
   <div class="prose post__body">
-    <Content components={{ img: PostImage, h2: H2, h3: H3 }} />
+    <Content components={{ img: PostImage, h2: H2, h3: H3, Diagram }} />
   </div>
   <PostNav previous={neighbours.previous} next={neighbours.next} locale={locale} />
 </article>

@@ -1,0 +1,333 @@
+/* Post diagrams (feature 010). Boxes and arrows drawn with HTML and CSS: text wraps, zooms with the page and
+   follows the theme tokens. A figure is a container; its drawing switches from a row to a column below 36em of
+   the figure's own width, so the same diagram works in any column. Solid line: a local or normal call.
+   Dashed line: the public route. Dashed box: a value the browser cannot read. No gradient, no shadow, no motion. */
+
+.dgm {
+  container: dgm / inline-size;
+  --dgm-line: var(--c-muted);
+  --dgm-w: 1.5px;
+  --dgm-gap: var(--space-2);
+  --dgm-rail: 1.5rem; /* x position of the vertical lines in the column layout */
+  margin: 0 0 var(--space-4);
+}
+
+.dgm__picture {
+  padding-block: var(--space-3);
+  font-family: var(--font-mono), monospace;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  color: var(--c-text);
+}
+
+/* ---- Flow: a column on a narrow figure, a row on a wide one ---- */
+.dgm-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--dgm-gap);
+}
+
+.dgm-lane + .dgm-lane {
+  margin-block-start: var(--space-6);
+}
+
+.dgm-lane__title {
+  margin: 0 0 var(--space-2);
+  color: var(--c-muted);
+  font-size: 0.8125rem;
+}
+
+/* ---- Node ---- */
+.dgm-node {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-inline-size: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: var(--dgm-w) solid var(--dgm-line);
+  border-radius: 4px;
+  background: var(--c-surface);
+  color: var(--c-text);
+  overflow-wrap: anywhere;
+}
+
+.dgm-node__name {
+  font-weight: var(--weight-semibold);
+}
+
+.dgm-node__note {
+  color: var(--c-muted);
+  font-size: 0.8125rem;
+}
+
+.dgm-node--accent {
+  border-color: var(--c-link);
+  color: var(--c-link);
+}
+
+.dgm-node--hidden {
+  border-style: dashed;
+}
+
+/* A node that holds other nodes (the browser with its two cookies). */
+.dgm-node--group {
+  gap: var(--space-2);
+}
+
+.dgm-node--group > .dgm-node {
+  align-self: stretch;
+}
+
+/* ---- Pod: a group with a title, solid outline, window tint ---- */
+.dgm-pod {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-inline-size: 100%;
+  padding: var(--space-3);
+  border: 1px solid var(--dgm-line);
+  border-radius: 8px;
+  background: var(--c-window);
+}
+
+.dgm-pod__title {
+  color: var(--c-muted);
+  font-size: 0.8125rem;
+}
+
+/* ---- Link: a line with an arrowhead and an optional label ---- */
+.dgm-link {
+  display: flex;
+  flex-direction: row-reverse; /* markup is text, then line; the line sits first on the rail */
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline-start: var(--dgm-rail);
+  color: var(--c-muted);
+  font-size: 0.8125rem;
+}
+
+.dgm-link__text {
+  max-inline-size: 22ch;
+  text-wrap: balance;
+}
+
+.dgm-link__line {
+  position: relative;
+  display: block;
+  flex: none;
+  inline-size: 0;
+  block-size: 2rem;
+  border-inline-start: var(--dgm-w) solid var(--dgm-line);
+}
+
+.dgm-link__line::after {
+  content: '';
+  position: absolute;
+  inset-block-end: 1px;
+  inset-inline-start: -4.25px;
+  inline-size: 7px;
+  block-size: 7px;
+  border-block-end: var(--dgm-w) solid var(--dgm-line);
+  border-inline-end: var(--dgm-w) solid var(--dgm-line);
+  transform: rotate(45deg);
+}
+
+.dgm-link--dashed .dgm-link__line {
+  border-inline-start-style: dashed;
+}
+
+/* ---- Branches: one source, several targets, drawn as a tree ---- */
+.dgm-branches {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dgm-gap);
+  margin-inline-start: var(--dgm-rail);
+}
+
+.dgm-branches::before {
+  /* the stub that joins the node above to the rail */
+  content: '';
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-start: 0;
+  block-size: var(--dgm-gap);
+  border-inline-start: var(--dgm-w) solid var(--dgm-line);
+}
+
+.dgm-branch {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.dgm-branch::before {
+  /* the rail: from the middle of the first branch to the middle of the last */
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: calc(var(--dgm-gap) / -2);
+  border-inline-start: var(--dgm-w) solid var(--dgm-line);
+}
+
+.dgm-branch:first-child::before {
+  inset-block-start: 50%;
+}
+
+.dgm-branch:last-child::before {
+  inset-block-end: 50%;
+}
+
+.dgm-branch > .dgm-link {
+  flex: none;
+  inline-size: 2rem;
+  min-inline-size: 0;
+  padding: 0;
+}
+
+.dgm-branch > .dgm-link .dgm-link__line {
+  inline-size: 100%;
+  block-size: 0;
+  border-inline-start: 0;
+  border-block-start: var(--dgm-w) solid var(--dgm-line);
+}
+
+.dgm-branch > .dgm-link .dgm-link__line::after {
+  inset-block: -4.25px auto;
+  inset-inline: auto 1px;
+  border-block: var(--dgm-w) solid var(--dgm-line);
+  border-block-end: 0;
+  border-inline-end: var(--dgm-w) solid var(--dgm-line);
+}
+
+/* ---- Wide figure: a row ---- */
+@container dgm (min-width: 36em) {
+  .dgm-flow {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .dgm-link {
+    flex-direction: column-reverse; /* text above the line */
+    justify-content: center;
+    align-items: stretch;
+    flex: 1 1 4.5rem;
+    min-inline-size: 4.5rem;
+    gap: 2px;
+    padding-inline-start: 0;
+    text-align: center;
+  }
+
+  .dgm-link__text {
+    max-inline-size: none;
+  }
+
+  .dgm-link__line {
+    inline-size: auto;
+    block-size: 0;
+    border-inline-start: 0;
+    border-block-start: var(--dgm-w) solid var(--dgm-line);
+  }
+
+  .dgm-link--dashed .dgm-link__line {
+    border-block-start-style: dashed;
+  }
+
+  .dgm-link__line::after {
+    inset-block: -4.25px auto;
+    inset-inline: auto 1px;
+    border-block: var(--dgm-w) solid var(--dgm-line);
+    border-block-end: 0;
+    border-inline-end: var(--dgm-w) solid var(--dgm-line);
+  }
+
+  .dgm-branches {
+    margin-inline-start: var(--space-6);
+  }
+
+  .dgm-branches::before {
+    inset-block: 50% auto;
+    inset-inline: auto 100%;
+    inline-size: var(--space-6);
+    block-size: 0;
+    border-inline-start: 0;
+    border-block-start: var(--dgm-w) solid var(--dgm-line);
+  }
+
+  .dgm-branch > .dgm-link {
+    inline-size: 2.5rem;
+  }
+}
+
+/* ---- Caption and text description ---- */
+.dgm figcaption {
+  margin-block-start: var(--space-2);
+  color: var(--c-muted);
+  font-family: var(--font-mono), monospace;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.dgm__desc summary {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+  color: var(--c-link);
+  cursor: pointer;
+  font-size: var(--text-sm);
+}
+
+.dgm__desc ol {
+  max-inline-size: var(--measure);
+  margin: 0 0 var(--space-2);
+  padding-inline-start: var(--space-6);
+  font-size: var(--text-sm);
+}
+
+/* ---- Forced colours and print ---- */
+@media (forced-colors: active) {
+  .dgm {
+    --dgm-line: CanvasText;
+  }
+
+  .dgm-node,
+  .dgm-pod {
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .dgm-node--accent {
+    border-width: 3px;
+  }
+
+  .dgm-link,
+  .dgm-node__note,
+  .dgm-pod__title,
+  .dgm-lane__title,
+  .dgm figcaption {
+    color: CanvasText;
+  }
+}
+
+@media print {
+  .dgm {
+    --dgm-line: #000;
+    break-inside: avoid;
+  }
+
+  .dgm-node,
+  .dgm-pod {
+    background: #fff;
+    color: #000;
+  }
+
+  .dgm-link,
+  .dgm-node__note,
+  .dgm-pod__title,
+  .dgm-lane__title,
+  .dgm figcaption {
+    color: #000;
+  }
+}

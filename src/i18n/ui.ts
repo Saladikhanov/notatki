@@ -97,6 +97,7 @@ const en = {
   'code.copy': 'Copy',
   'code.copied': 'Copied',
   'code.manual': 'Press Ctrl+C to copy',
+  'diagram.description': 'Text description',
 } as const;
 
 export type UiKey = keyof typeof en;
@@ -198,6 +199,7 @@ const uk: Record<UiKey, string> = {
   'code.copy': 'Копіювати',
   'code.copied': 'Скопійовано',
   'code.manual': 'Натисніть Ctrl+C, щоб скопіювати',
+  'diagram.description': 'Текстовий опис',
 };
 
 export const ui: Record<Locale, Record<UiKey, string>> = { en, uk };

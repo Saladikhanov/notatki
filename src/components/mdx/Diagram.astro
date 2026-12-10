@@ -1,0 +1,37 @@
+---
+// <Diagram name="bff-with" /> in a post. The figure: a drawing (hidden from screen readers), a visible caption
+// and a text description that anyone can open. Labels come from src/components/diagrams/labels.ts, in the
+// language of the page. The drawing is HTML and CSS: no script, no request. See specs/010-post-diagrams.
+import { diagrams, type DiagramName } from '../diagrams/labels.ts';
+import { diagramLabels, type DiagramRegistry } from '../../lib/diagrams.ts';
+import { localeFromPath, t } from '../../i18n/utils.ts';
+import DText from '../diagrams/DText.astro';
+import '../../styles/diagram.css';
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const content = diagramLabels(diagrams as unknown as DiagramRegistry, name, locale);
+
+// One drawing component per diagram name; they are added with the drawings (tasks T007 to T010).
+const drawings: Partial<Record<DiagramName, (_props: { labels: Record<string, string> }) => unknown>> = {};
+const Drawing = drawings[name as DiagramName] as any;
+if (!Drawing) throw new Error(`Diagrams: "${name}" has no drawing`);
+
+const captionId = `dgm-${name}-cap`;
+---
+<figure class="dgm" aria-labelledby={captionId}>
+  <div class="dgm__picture" aria-hidden="true">
+    <Drawing labels={content.labels} />
+  </div>
+  <figcaption id={captionId}><DText text={content.caption} /></figcaption>
+  <details class="dgm__desc">
+    <summary>{t(locale, 'diagram.description')}</summary>
+    <ol>
+      {content.description.map((sentence) => <li><DText text={sentence} /></li>)}
+    </ol>
+  </details>
+</figure>
