@@ -101,7 +101,7 @@ These are review criteria: a slice that breaks one is not done.
 
 ### Review gate for every UI slice
 1. Before building: a short brief with the one memorable thing, the hierarchy and every state (empty, loading, error, focus).
-2. After building: screenshots at 375, 768 and 1280px, in light and dark, in en and uk.
+2. After building: check overflow at 320, 768 and 1280px, in light and dark, in en and uk, with a script that prints numbers (no images to read). Look at one or two screenshots only for a new page type or a layout change, and do not commit them. (Changed 2026-12-10: the full screenshot matrix cost many tokens and 11 MB for little extra proof.)
 3. Audit with `web-design-guidelines`, run Lighthouse, and check contrast of every colour pair.
 4. Walk this section as a checklist; report any rule that is broken and why.
 

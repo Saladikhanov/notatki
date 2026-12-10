@@ -27,7 +27,8 @@ const coverUrl = existsSync('public/audio/cover.jpg') ? '/audio/cover.jpg' : und
 ---
 
 <h1>{t(locale, 'about.title')}</h1>
-<p class="lead">{t(locale, 'about.lead')} <a href={localizedPath('authors', locale)}>{t(locale, 'about.authorsLink')}</a>. <a href={localizedPath('contribute', locale)}>{t(locale, 'about.contributeLink')}</a>.</p>
+<p class="lead">{t(locale, 'about.lead')}</p>
+<p><a href={localizedPath('authors', locale)}>{t(locale, 'about.authorsLink')}</a>. <a href={localizedPath('contribute', locale)}>{t(locale, 'about.contributeLink')}</a>.</p>
 <div class="about">
   {
     sections.length === 0 ? (

@@ -1,13 +1,14 @@
 ---
 /*
   UI brief (feature 011, US6): the contributor guide as an ordinary article in the post stylesheet: H1, lead line, the
-  guide body in the 65ch column, code blocks with the copy button. No cards, no extra chrome. The repository link
+  guide body in the 65ch column with the sticky "On this page" list beside it from 1100px (like a post), code blocks with the copy button. No cards, no extra chrome. The repository link
   shows only when site.repoUrl is set.
 */
 import { getEntry, render } from 'astro:content';
 import type { Locale } from '../../i18n/locales.ts';
 import { site } from '../../config/site.ts';
 import { t } from '../../i18n/utils.ts';
+import PostToc from '../PostToc.astro';
 import '../../styles/post.css';
 
 interface Props {
@@ -17,7 +18,7 @@ interface Props {
 const { locale } = Astro.props;
 const entry = await getEntry('docs', `contribute.${locale}`);
 if (!entry) throw new Error(`Docs: src/content/docs/contribute.${locale}.md is missing. The guide needs en and uk.`);
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
 ---
 
 <article class="post" data-code-strings data-copy={t(locale, 'code.copy')} data-copied={t(locale, 'code.copied')} data-manual={t(locale, 'code.manual')}>
@@ -25,6 +26,7 @@ const { Content } = await render(entry);
     <h1>{entry.data.title}</h1>
     <p class="lead">{entry.data.description}</p>
   </header>
+  <PostToc headings={headings} locale={locale} />
   <div class="prose post__body">
     <Content />
     {

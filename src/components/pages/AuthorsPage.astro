@@ -21,7 +21,6 @@ const authors = await liveAuthors(locale);
 ---
 
 <h1>{t(locale, 'authors.title')}</h1>
-<p class="lead">{t(locale, 'authors.lead')}</p>
 {
   authors.length === 0 ? (
     <p class="note">{t(locale, 'authors.empty')}</p>
