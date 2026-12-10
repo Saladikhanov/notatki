@@ -78,6 +78,20 @@ description: "Product and interface design: research, UX, UI and design systems.
 
 The `label` has up to 40 characters. The `description` has up to 160 characters.
 
+## Write with Claude Code
+
+If you use Claude Code, it can guide you through this whole flow. Clone the repository (or your fork), open the folder in Claude Code and say: "I want to write a post." Claude follows a skill called `write-post`.
+
+1. It asks about your topic and the real work behind it.
+2. It writes the English text in a plain style: short sentences, active voice, no filler.
+3. It suggests diagrams and builds the ones you choose.
+4. It writes the Ukrainian version.
+5. It runs the checks and opens the pull request.
+
+If you are new, Claude also helps you write your author profile: your name, role, a short bio, links and, if you want, a photo. Claude asks before it adds anything, and you approve the exact words. The profile and the photo are public.
+
+You do not need to read Ukrainian. Claude writes the Ukrainian version, and the site owner validates it before the post is published. You confirm the facts and the English. Claude does not invent facts: if something is missing, it asks you.
+
 ## Both languages
 
 Every author and every post needs English and Ukrainian before it is published. This is a rule, and the build enforces it.

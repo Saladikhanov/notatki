@@ -2,6 +2,9 @@
 
 Notatki is a community engineering blog: notes from everyone who builds software (engineers, designers, QA, engineering managers, mobile developers and more). A writing hub, not a template portfolio. Repo: `notatki`, public. Started and owned by one software engineer, who also builds the platform. Many authors write here (multi-author decision, 2026-12-10, feature 011).
 
+## Guest authors
+If someone asks to write, add or submit a post, use the `write-post` skill (`.claude/skills/write-post/SKILL.md`) and the contributor guide (`src/content/docs/contribute.en.md`). That flow replaces the spec-driven flow below for posts. Never push to `main` and never merge: the owner approves every post and validates the Ukrainian.
+
 ## Intention
 1. Publish notes, guides and stories from real work by many authors (decisions, leadership, performance, accessibility, design, QA, hiring).
 2. Make it easy for a new author to contribute: a bilingual contributor guide and a pull request.
