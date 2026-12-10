@@ -6,6 +6,8 @@ import { join, relative, sep } from 'node:path';
 
 const dist = process.argv[2] ?? 'dist';
 const failures: string[] = [];
+// Tag pages seen in the page loop: own language, the other language's address (if any), post rows (feature 009).
+const tagPages = new Map<string, { own: 'en' | 'uk'; otherHref: string | undefined; rows: number }>();
 const fail = (file: string, message: string) => failures.push(`${file}: ${message}`);
 
 function walk(dir: string, out: string[] = []): string[] {
@@ -157,15 +159,35 @@ for (const file of pages) {
   if (canonical) canonicals.add(canonical);
 
   const alternates = l.filter((x) => x.rel === 'alternate' && x.hreflang);
-  for (const lang of ['en', 'uk', 'x-default']) {
-    const a = alternates.find((x) => x.hreflang === lang);
-    if (!a || !SITE.test(a.href ?? '')) fail(name, `hreflang ${lang} missing or not absolute`);
+  const posixName = name.split(sep).join('/');
+  const own = posixName.startsWith('uk/') ? 'uk' : 'en';
+  const other = own === 'uk' ? 'en' : 'uk';
+  // A tag page can exist in one language only (feature 009). Every other page has both.
+  const isTagPage = /^(uk\/)?tags\/[^/]+\/index\.html$/.test(posixName);
+  const hreflangOf = (lang: string) => alternates.find((x) => x.hreflang === lang)?.href;
+  for (const lang of [own, 'x-default', ...(isTagPage ? [] : [other])]) {
+    const href = hreflangOf(lang);
+    if (!href || !SITE.test(href)) fail(name, `hreflang ${lang} missing or not absolute`);
   }
-  const xDefault = alternates.find((x) => x.hreflang === 'x-default')?.href;
-  const english = alternates.find((x) => x.hreflang === 'en')?.href;
-  if (xDefault !== english) fail(name, 'x-default must point to the English page');
+  if (isTagPage) {
+    if (hreflangOf(own) !== canonical) fail(name, `hreflang ${own} must be the page itself`);
+    const expectedDefault = hreflangOf('en') ?? canonical;
+    if (hreflangOf('x-default') !== expectedDefault) fail(name, 'x-default must point to the English page, or to the page itself when only this language exists');
+    tagPages.set(posixName, {
+      own,
+      otherHref: hreflangOf(other),
+      rows: (html.match(/<li><article>/g) ?? []).length,
+    });
+  } else if (hreflangOf('x-default') !== hreflangOf('en')) {
+    fail(name, 'x-default must point to the English page');
+  }
+  // The alternate locale is named only when that page exists.
+  const hasOther = Boolean(hreflangOf(other));
+  if (hasOther !== Boolean(meta('og:locale:alternate'))) {
+    fail(name, hasOther ? 'missing og:locale:alternate' : 'og:locale:alternate names a language that has no page');
+  }
 
-  for (const key of ['og:title', 'og:description', 'og:url', 'og:site_name', 'og:type', 'og:locale', 'og:locale:alternate']) {
+  for (const key of ['og:title', 'og:description', 'og:url', 'og:site_name', 'og:type', 'og:locale']) {
     if (!meta(key)) fail(name, `missing ${key}`);
   }
   for (const key of ['twitter:card', 'twitter:title', 'twitter:description']) {
@@ -228,6 +250,39 @@ for (const [lang, path, prefix] of [['en', 'rss.xml', 'posts/'], ['uk', join('uk
 for (const file of files) {
   const path = '/' + rel(file).split(sep).join('/');
   if (/^\/(uk\/)?og\/[^/]+\.png$/.test(path) && !usedImages.has(path)) fail(rel(file), 'card belongs to no published post page');
+}
+
+// Tag pages (feature 009): the tags page lists each built tag page once, the count equals the post rows, and a
+// language alternate exists exactly when the same tag has a page in the other language.
+for (const [prefix, lang] of [['', 'en'], ['uk/', 'uk']] as const) {
+  const indexFile = join(dist, `${prefix}tags`, 'index.html');
+  if (!existsSync(indexFile)) {
+    fail(`${prefix}tags/index.html`, 'tags page missing');
+    continue;
+  }
+  const html = readFileSync(indexFile, 'utf8');
+  const listed = new Map<string, number>(); // tag page path -> count shown
+  for (const m of html.matchAll(/<li><a href="(\/(?:uk\/)?tags\/[^"/]+\/)">[^<]*<\/a><span class="taglist__count">(\d+)[^<]*<\/span><\/li>/g)) {
+    if (listed.has(m[1] as string)) fail(`${prefix}tags/index.html`, `lists ${m[1]} twice`);
+    listed.set(m[1] as string, Number(m[2]));
+  }
+  const built = [...tagPages].filter(([, v]) => v.own === lang);
+  for (const [path, count] of listed) {
+    const page = tagPages.get(path.replace(/^\//, '') + 'index.html');
+    if (!page) fail(`${prefix}tags/index.html`, `links ${path}, which is not a built tag page`);
+    else if (page.rows !== count) fail(`${prefix}tags/index.html`, `${path} shows ${count} posts but the tag page has ${page.rows} rows`);
+  }
+  for (const [file] of built) {
+    if (!listed.has('/' + file.replace(/index\.html$/, ''))) fail(file, `not linked from ${prefix}tags/index.html`);
+  }
+  if (listed.size === 0 && !/class="note"/.test(html)) fail(`${prefix}tags/index.html`, 'no tags and no written empty message');
+}
+for (const [file, page] of tagPages) {
+  const tag = file.split('/').slice(-2)[0] as string;
+  const twin = `${page.own === 'en' ? 'uk/' : ''}tags/${tag}/index.html`;
+  const twinExists = tagPages.has(twin);
+  if (twinExists && !page.otherHref) fail(file, 'the same tag exists in the other language but there is no hreflang for it');
+  if (!twinExists && page.otherHref) fail(file, 'hreflang names a page that was not built');
 }
 
 // Sitemap: lists exactly the indexable pages (every canonical), so no draft and no 404 page is in it.

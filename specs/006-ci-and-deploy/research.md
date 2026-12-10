@@ -59,3 +59,7 @@ On 2026-12-09 the owner approved, for CI use only and never as `package.json` de
 
 - **Decision**: a short guide `specs/006-ci-and-deploy/quickstart.md` lists the live checks. The owner (or Claude with approval) runs: Google's Rich Results Test or the Schema.org validator on the home, About and one post; the W3C feed validator on `/rss.xml` and `/uk/rss.xml`; Lighthouse performance on the live pages; share previews in the Facebook Sharing Debugger, the LinkedIn Post Inspector and Telegram (@WebpageBot refreshes the cache); and the sitemap submitted in Google Search Console. Only public URLs are sent. Results go to `review/us4/`. The post-specific checks wait for the first real post.
 - **Search console**: ownership of the domain must be proven (a DNS TXT record on Cloudflare, or a file). That is a DNS change, so it needs approval like the other DNS steps.
+
+## Update 2026-12-10: tag pages (feature 009)
+
+Feature 009 adds a `tag` page type to `src/lib/page-types.ts`. The Lighthouse URL list gains one tag page per language (two pages), so the list is 16 pages when a post and a tag page exist, not 12. Check the run time in T009 and T010 with that list.

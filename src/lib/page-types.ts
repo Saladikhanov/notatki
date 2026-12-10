@@ -2,12 +2,12 @@
 // Pure: callers pass the relative paths of dist/ with "/" separators.
 
 export type Locale = 'en' | 'uk';
-export type PageType = 'home' | 'posts' | 'guides' | 'life' | 'tags' | 'about' | 'post';
+export type PageType = 'home' | 'posts' | 'guides' | 'life' | 'tags' | 'about' | 'post' | 'tag';
 
-export const pageTypes: readonly PageType[] = ['home', 'posts', 'guides', 'life', 'tags', 'about', 'post'];
+export const pageTypes: readonly PageType[] = ['home', 'posts', 'guides', 'life', 'tags', 'about', 'post', 'tag'];
 export const locales: readonly Locale[] = ['en', 'uk'];
 
-const listFolders: Record<Exclude<PageType, 'home' | 'post'>, string> = {
+const listFolders: Record<Exclude<PageType, 'home' | 'post' | 'tag'>, string> = {
   posts: 'posts',
   guides: 'guides',
   life: 'life',
@@ -39,6 +39,10 @@ export function listPageTypes(files: readonly string[]): PageTypeEntry[] {
       } else if (type === 'post') {
         // A folder directly below the posts list: /posts/<slug>/ or /uk/posts/<slug>/.
         const base = `${prefix}posts/`;
+        file = indexes.find((f) => f.startsWith(base) && /^[^/]+\/index\.html$/.test(f.slice(base.length)));
+      } else if (type === 'tag') {
+        // A folder directly below the tags page: /tags/<tag>/ or /uk/tags/<tag>/.
+        const base = `${prefix}tags/`;
         file = indexes.find((f) => f.startsWith(base) && /^[^/]+\/index\.html$/.test(f.slice(base.length)));
       } else {
         file = indexes.find((f) => f === `${prefix}${listFolders[type]}/index.html`);

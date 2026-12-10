@@ -20,11 +20,11 @@ const noPosts = [
   'rss.xml',
 ];
 
-test('with no posts, "post" is missing in both languages and the rest is present', () => {
+test('with no posts or tag pages, "post" and "tag" are missing in both languages and the rest is present', () => {
   const entries = listPageTypes(noPosts);
   const missing = entries.filter((e) => e.url === null).map((e) => `${e.locale}:${e.type}`);
-  assert.deepEqual(missing, ['en:post', 'uk:post']);
-  assert.equal(entries.length, 14);
+  assert.deepEqual(missing, ['en:post', 'en:tag', 'uk:post', 'uk:tag']);
+  assert.equal(entries.length, 16);
 });
 
 test('a post page is found in each language and the list page is not mistaken for it', () => {
@@ -33,14 +33,21 @@ test('a post page is found in each language and the list page is not mistaken fo
   assert.deepEqual(post.map((e) => e.url), ['/posts/first/', '/uk/posts/first/']);
 });
 
-test('a tag page below /tags/ is not a post', () => {
-  const files = [...noPosts, 'tags/leadership/index.html'];
-  assert.equal(listPageTypes(files).find((e) => e.type === 'post' && e.locale === 'en')?.url, null);
+test('a tag page below /tags/ is a tag, not a post', () => {
+  const files = [...noPosts, 'tags/leadership/index.html', 'uk/tags/leadership/index.html'];
+  const entries = listPageTypes(files);
+  assert.equal(entries.find((e) => e.type === 'post' && e.locale === 'en')?.url, null);
+  assert.deepEqual(entries.filter((e) => e.type === 'tag').map((e) => e.url), ['/tags/leadership/', '/uk/tags/leadership/']);
+});
+
+test('the tags page itself is not a tag page', () => {
+  assert.equal(listPageTypes(noPosts).find((e) => e.type === 'tag' && e.locale === 'en')?.url, null);
 });
 
 test('auditUrls lists present types once and leaves out both 404 pages', () => {
   const urls = auditUrls(noPosts);
   assert.equal(urls.length, 12);
+  assert.equal(auditUrls([...noPosts, 'tags/a/index.html', 'uk/tags/a/index.html']).length, 14);
   assert.ok(urls.includes('/') && urls.includes('/uk/about/'));
   assert.ok(!urls.some((u) => u.includes('404')));
 });
