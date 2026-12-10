@@ -6,6 +6,8 @@ links:
     href: "https://www.linkedin.com/in/saladikhanov"
   - label: "GitHub"
     href: "https://github.com/Saladikhanov"
+photo: ./photo.jpeg
+photoAlt: "Arsen Saladikhanov: a bearded man in a black cap and hoodie, in front of a yellow wall."
 ---
 
 Software engineer based in Lisbon. I work across the whole stack and lead teams when needed.

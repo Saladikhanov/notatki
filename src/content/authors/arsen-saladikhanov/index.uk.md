@@ -6,6 +6,8 @@ links:
     href: "https://www.linkedin.com/in/saladikhanov"
   - label: "GitHub"
     href: "https://github.com/Saladikhanov"
+photo: ./photo.jpeg
+photoAlt: "Арсен Саладіханов: бородатий чоловік у чорній кепці й худі на тлі жовтої стіни."
 ---
 
 Software engineer, живу в Лісабоні. Працюю на всьому стеку й за потреби веду команди.
