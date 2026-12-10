@@ -177,7 +177,7 @@
 }
 
 .dgm-branch:last-child::before {
-  inset-block-end: 50%;
+  inset-block-end: calc(50% - 0.5px);
 }
 
 .dgm-branch > .dgm-link {
@@ -263,6 +263,7 @@
 
   .dgm-branches::before {
     inset-block: 50% auto;
+    transform: translateY(-50%); /* centred on the line, like the arrows, at any border width */
     inset-inline: auto 100%;
     inline-size: calc(var(--space-6) + var(--dgm-gap)); /* starts at the edge of the node before it */
     block-size: 0;
@@ -276,7 +277,7 @@
   }
 
   .dgm-branch:first-child::before {
-    inset-block-start: 50%; /* row layout: the rail starts at the middle of the first branch */
+    inset-block-start: calc(50% - 0.5px); /* row layout: the rail starts on the first arrow */
   }
 }
 
