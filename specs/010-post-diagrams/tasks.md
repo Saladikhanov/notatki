@@ -50,9 +50,9 @@ description: "Task list for post diagrams"
 
 **Independent Test**: quickstart steps 4, 5 and 11.
 
-- [ ] T012 [US2] Check the accessibility tree of each diagram page with the browser tool (a snapshot): the figure is named by its caption, the picture is hidden, the "Text description" opens by keyboard and lists the flow in order. For each diagram compare the description with the drawing and the post text, item by item, and fix gaps in `labels.ts`. Per FR-003, SC-007.
-- [ ] T013 [US2] Scratch checks (never in the repo): empty one caption, remove one language, and use an unknown name in a post copy; show that the build or the tests fail with the messages of `data-model.md` (errors name the diagram). Per FR-002.
-- [ ] T014 [US2] Review gate: write `review/us2/README.md` (T012 and T013 results, gaps); stop.
+- [x] T012 [US2] Check the accessibility tree of each diagram page with the browser tool (a snapshot): the figure is named by its caption, the picture is hidden, the "Text description" opens by keyboard and lists the flow in order. For each diagram compare the description with the drawing and the post text, item by item, and fix gaps in `labels.ts`. Per FR-003, SC-007.
+- [x] T013 [US2] Scratch checks (never in the repo): empty one caption, remove one language, and use an unknown name in a post copy; show that the build or the tests fail with the messages of `data-model.md` (errors name the diagram). Per FR-002.
+- [x] T014 [US2] Review gate: write `review/us2/README.md` (T012 and T013 results, gaps); stop.
 
 ## Phase 5: User Story 3 - Fit any theme and screen (Priority: P2)
 

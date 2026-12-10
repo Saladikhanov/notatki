@@ -308,10 +308,27 @@
 .dgm__desc summary {
   display: flex;
   align-items: center;
+  inline-size: fit-content; /* the focus ring wraps the label, not the whole line */
+  padding-inline: var(--space-1);
   min-block-size: var(--target-min);
   color: var(--c-link);
   cursor: pointer;
   font-size: var(--text-sm);
+}
+
+/* A chevron shows that the line opens; it turns when the text is open. No transition. */
+.dgm__desc summary::before {
+  content: '';
+  inline-size: 6px;
+  block-size: 6px;
+  margin-inline-end: var(--space-2);
+  border-block-end: 1.5px solid currentcolor;
+  border-inline-end: 1.5px solid currentcolor;
+  transform: rotate(-45deg);
+}
+
+.dgm__desc[open] > summary::before {
+  transform: rotate(45deg);
 }
 
 .dgm__desc ol {
