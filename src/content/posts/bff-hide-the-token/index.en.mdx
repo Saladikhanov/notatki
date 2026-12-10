@@ -1,0 +1,97 @@
+---
+title: 'Backend for frontend, part 2: hide the token'
+summary: The JWT lives in an httpOnly cookie that JavaScript cannot read. The BFF adds it to backend calls. A second cookie tells the app that a session exists.
+date: 2026-12-10
+tags: [architecture, bff, security]
+type: guide
+draft: false
+featured: false
+---
+
+## The problem
+
+Many browser apps store the JWT in `localStorage` or in a JavaScript variable. Any script on the page can read it. One XSS bug lets an attacker copy the token and use it from another machine.
+
+## The rule
+
+The JavaScript in the browser never holds the JWT. The BFF holds it for the browser.
+
+```text
+browser ──cookie──> BFF ──JWT──> backend
+```
+
+The browser sends the cookie with each request. The BFF reads the JWT from the cookie and adds it to the call to the backend. The backend does not know that a BFF exists.
+
+## Two cookies
+
+The server sets two cookies when the user signs in.
+
+| Cookie | Holds | httpOnly | Who reads it |
+|---|---|---|---|
+| `token` | The JWT | Yes | The BFF only |
+| `sessionActive` | The value `true`, which means that a session exists | No | The JavaScript app |
+
+`httpOnly` means that JavaScript cannot read the cookie. `Secure` means that the browser sends it only over HTTPS.
+
+```ts
+// after the backend accepts the sign-in
+cookies.set('token', jwt, {
+  httpOnly: true,
+  secure: true,
+  sameSite: 'lax',
+  path: '/',
+});
+cookies.set('sessionActive', 'true', {
+  httpOnly: false,
+  secure: true,
+  sameSite: 'lax',
+  path: '/',
+});
+```
+
+The example is generic.
+
+The app reads only the `sessionActive` cookie:
+
+```ts
+const hasSession = document.cookie
+  .split('; ')
+  .includes('sessionActive=true');
+```
+
+The app uses the flag to decide what to show. It never sees the token.
+
+## The lifetime
+
+The JWT lives for 15 minutes. Each API call renews it. While the user is active, the session stays alive.
+
+If the user is idle for 15 minutes, the JWT expires. The next call to the backend returns 401. The BFF sees the 401 and does three things:
+
+1. It removes the cookies.
+2. It returns 401 to the browser.
+3. The app shows the sign-in page.
+
+The BFF handles this in one place. The frontend code does not need to know how the token works.
+
+## The flag is not a security control
+
+The user can change the `sessionActive` cookie. So the flag decides only what the interface shows.
+
+The BFF decides access. It checks the JWT on each request. If the flag says "signed in" but the token is gone, the BFF returns 401 and the app updates.
+
+## What this does not stop
+
+`httpOnly` stops token theft. It does not stop an XSS script from sending requests as the user. The browser adds the cookie to those requests.
+
+Two more rules apply:
+
+- Keep XSS out. Escape output and set a Content Security Policy.
+- Protect requests that change data from CSRF. Use `SameSite` cookies and check the `Origin` header.
+
+## The cost
+
+The BFF must handle all sign-in and cookie logic.
+
+The flag can be wrong for a short time. The token can expire while the flag still exists. The next call returns 401, and the BFF removes both cookies.
+
+The last part covers the network path between the BFF and the backend.
