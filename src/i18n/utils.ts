@@ -25,8 +25,15 @@ export type SwitcherState =
   | { kind: 'none'; message: string };
 
 // Either a link to the same page in the other language, or a plain message.
-export function switcherState(key: PageKey, locale: Locale, table: RouteTable = routes): SwitcherState {
-  const href = alternateFor(key, locale, table);
+// A page can name a fallback (a tag in one language points to the tags page of the other); the fallback is only
+// for the switcher, never for hreflang or the sitemap.
+export function switcherState(
+  key: PageKey,
+  locale: Locale,
+  table: RouteTable = routes,
+  fallback?: string,
+): SwitcherState {
+  const href = alternateFor(key, locale, table) ?? fallback;
   if (!href) return { kind: 'none', message: t(locale, 'lang.missing') };
   const target = otherLocale(locale);
   return { kind: 'link', href, lang: localeInfo[target].tag, label: localeInfo[target].label };

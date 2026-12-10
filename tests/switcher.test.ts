@@ -39,3 +39,15 @@ test('a locale missing from the paths gives the not translated state', async () 
   assert.equal(switcherState('posts', 'en', table).kind, 'none');
   assert.equal(switcherState('posts', 'uk', table).kind, 'link');
 });
+
+test('a missing pair gives a link to the fallback when the page names one', () => {
+  const table: RouteTable = { ...routes, tags: { en: '/tags/only-en/' } };
+  const state = switcherState('tags', 'en', table, '/uk/tags/');
+  assert.deepEqual(state, { kind: 'link', href: '/uk/tags/', lang: 'uk', label: 'Українська' });
+  assert.equal(switcherState('tags', 'en', table).kind, 'none');
+});
+
+test('a pair that exists wins over the fallback', () => {
+  const state = switcherState('about', 'en', routes, '/uk/tags/');
+  assert.equal(state.kind === 'link' && state.href, '/uk/about/');
+});

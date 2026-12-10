@@ -1,6 +1,7 @@
 import type { Locale } from '../i18n/locales.ts';
 import { locales } from '../i18n/locales.ts';
 import { postPath } from '../i18n/routes.ts';
+import { isValidTag } from './tags.ts';
 
 // Post rules. Pure functions: tests import this file without Astro.
 // Files live at src/content/posts/<slug>/index.<locale>.mdx (see specs/002-post-pipeline/data-model.md).
@@ -122,6 +123,14 @@ export function validatePosts(entries: PostEntryLike[]): void {
     const { date, updated } = entry.data;
     if (updated && updated.getTime() < date.getTime()) {
       throw new Error(`Posts: ${entry.id}: updated is before date.`);
+    }
+    for (const raw of entry.data.tags) {
+      const tag = normaliseTag(raw);
+      if (tag && !isValidTag(tag)) {
+        throw new Error(
+          `Posts: ${entry.id}: tag "${raw}" is not a valid address (use letters a-z, digits and hyphens).`,
+        );
+      }
     }
     if (entry.data.cover) checkCover(entry.id, entry.data.cover);
     if (/!\[\s*\]\(/.test(entry.body ?? '')) {

@@ -4,7 +4,7 @@ import type { Locale } from '../i18n/locales.ts';
 import { localeInfo, locales, otherLocale } from '../i18n/locales.ts';
 import { site } from '../config/site.ts';
 import type { PageKey, PagePaths } from '../i18n/routes.ts';
-import { pathFor, routes, tableWith } from '../i18n/routes.ts';
+import { pathFor, routes, tableWith, xDefaultPath } from '../i18n/routes.ts';
 import { serializeJsonLd } from '../lib/seo/jsonld.ts';
 import type { JsonLd } from '../lib/seo/jsonld.ts';
 import themeInit from '../scripts/theme-init.js?raw';
@@ -73,7 +73,9 @@ const ipodFaces =
       <meta property="og:description" content={description} />
       <meta property="og:url" content={absolute(ownPath)} />
       <meta property="og:locale" content={ogLocale[locale]} />
-      <meta property="og:locale:alternate" content={ogLocale[otherLocale(locale)]} />
+      {pathFor(pageKey, otherLocale(locale), table) && (
+        <meta property="og:locale:alternate" content={ogLocale[otherLocale(locale)]} />
+      )}
       <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
@@ -100,7 +102,7 @@ const ipodFaces =
       return path ? <link rel="alternate" hreflang={localeInfo[code].tag} href={absolute(path)} /> : null;
     })
 }
-{!isNotFound && <link rel="alternate" hreflang="x-default" href={absolute(table[pageKey].en ?? paths?.en ?? '/')} />}
+{!isNotFound && <link rel="alternate" hreflang="x-default" href={absolute(xDefaultPath(table, pageKey) ?? '/')} />}
 {!isNotFound && feed && <link rel="alternate" type="application/rss+xml" title={feed.title} href={absolute(feed.href)} />}
 {!isNotFound && jsonLd.map((block) => <script type="application/ld+json" set:html={serializeJsonLd(block)} />)}
 {shellFaces.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}

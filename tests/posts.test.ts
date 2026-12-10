@@ -222,3 +222,15 @@ test('a bad cover fails validation and names the file', () => {
   const good = entry('p/index.en', { cover: { src: '/c.jpg', width: 1200, height: 630 } });
   assert.doesNotThrow(() => validatePosts([good, entry('p/index.uk')]));
 });
+
+test('a tag that is not a valid address fails and names the file and the tag (FR-015)', () => {
+  assert.throws(
+    () => validatePosts(pair('t', { tags: ['Привіт'] })),
+    /Posts: t\/index\.en: tag "Привіт" is not a valid address/,
+  );
+  assert.throws(() => validatePosts(pair('t', { tags: ['a_b c!'] })), /tag "a_b c!" is not a valid address/);
+});
+
+test('current style tags pass; a tag that normalises to nothing is dropped, not an error', () => {
+  assert.doesNotThrow(() => validatePosts(pair('t', { tags: ['architecture', 'BFF ', 'ci cd', '  ', '--'] })));
+});

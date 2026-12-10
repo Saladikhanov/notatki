@@ -32,3 +32,15 @@ test('reading time and code strings exist in both languages', () => {
     }
   }
 });
+
+test('tag strings exist in both languages and carry their slots', () => {
+  for (const locale of ['en', 'uk'] as const) {
+    for (const form of ['one', 'few', 'many', 'other'] as const) {
+      assert.ok(ui[locale][`tags.count.${form}`].includes('{n}'), `${locale} tags.count.${form} slot`);
+    }
+    assert.ok(ui[locale]['tags.pageDescription'].includes('{tag}'), `${locale} description slot tag`);
+    assert.ok(ui[locale]['tags.pageDescription'].includes('{count}'), `${locale} description slot count`);
+    for (const key of ['tags.all', 'tags.empty', 'tags.lead'] as const) assert.ok(ui[locale][key], `${locale}.${key}`);
+  }
+  assert.doesNotMatch(ui.en['tags.lead'], /will list/);
+});

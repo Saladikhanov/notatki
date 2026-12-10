@@ -20,9 +20,10 @@ interface Props {
   pageKey: PageKey;
   showBio?: boolean;
   paths?: PagePaths;
+  switchFallback?: string;
 }
 
-const { locale, pageKey, showBio = true, paths } = Astro.props;
+const { locale, pageKey, showBio = true, paths, switchFallback } = Astro.props;
 const links = contactLinks();
 const labels = { linkedin: 'footer.linkedin', github: 'footer.github', email: 'footer.email' } as const;
 const score = site.quality.lighthouse;
@@ -57,7 +58,7 @@ const score = site.quality.lighthouse;
   }
   </div>
   <div class="prefs">
-    <LangSwitch locale={locale} pageKey={pageKey} paths={paths} />
+    <LangSwitch locale={locale} pageKey={pageKey} paths={paths} fallback={switchFallback} />
     <ThemeToggle locale={locale} />
   </div>
   <p>

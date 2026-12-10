@@ -4,6 +4,7 @@ import { COVER_HEIGHT, COVER_WIDTH } from './posts.ts';
 import type { Locale } from '../i18n/locales.ts';
 import type { Post, PostEntryLike } from './posts.ts';
 import { neighbours, publishedPosts, validatePosts } from './posts.ts';
+import { tagIndex, tagPath } from './tags.ts';
 
 // Astro wrapper around the pure rules in posts.ts. Reads the collection once per build, checks it
 // (the build fails on a bad file name, a missing language, a mismatched pair or an image without alt text),
@@ -34,6 +35,20 @@ export async function postStaticPaths(locale: Locale) {
       for (const other of all.filter((p) => p.slug === post.slug)) paths[other.locale] = other.href;
       return { params: { slug: post.slug }, props: { post, paths, neighbours: neighbours(all, post) } };
     });
+}
+
+// getStaticPaths for /tags/<tag>/ and /uk/tags/<tag>/. A tag has a page in a language only when a published post
+// of that language uses it. Each page also gets the paths of the tag in both languages (a missing one is left out),
+// so hreflang and the sitemap list only pages that exist.
+export async function tagStaticPaths(locale: Locale) {
+  const all = await getPosts();
+  const other = locale === 'en' ? 'uk' : 'en';
+  const otherTags = new Set(tagIndex(all, other).map((e) => e.tag));
+  return tagIndex(all, locale).map(({ tag, count, posts }) => {
+    const paths: PostPaths = { [locale]: tagPath(tag, locale) };
+    if (otherTags.has(tag)) paths[other] = tagPath(tag, other);
+    return { params: { tag }, props: { tag, count, posts, paths } };
+  });
 }
 
 // The rendered body of one post.

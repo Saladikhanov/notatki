@@ -21,6 +21,8 @@ interface Props {
   wide?: boolean;
   // Pages with no entry in the route table (posts) give their own path per language.
   paths?: PagePaths;
+  // Where the language switcher goes when the other language has no copy of this page.
+  switchFallback?: string;
   // Share data for the head (feature 005); see PageHead.astro.
   image?: { url: string; width: number; height: number; alt: string };
   ogType?: 'website' | 'article';
@@ -30,7 +32,7 @@ interface Props {
   feed?: { href: string; title: string };
 }
 
-const { title, description, pageKey, locale, wide = false, paths, image, ogType, published, modified, jsonLd } = Astro.props;
+const { title, description, pageKey, locale, wide = false, paths, switchFallback, image, ogType, published, modified, jsonLd } = Astro.props;
 // Every page links the feed of its own language (the 404 page leaves it out in PageHead).
 const feed = Astro.props.feed ?? { href: feedPath(locale), title: t(locale, 'site.name') };
 ---
@@ -54,7 +56,7 @@ const feed = Astro.props.feed ?? { href: feedPath(locale), title: t(locale, 'sit
           <slot />
         </div>
       </main>
-      <SiteFooter locale={locale} pageKey={pageKey} paths={paths} showBio={pageKey !== 'home'} />
+      <SiteFooter locale={locale} pageKey={pageKey} paths={paths} switchFallback={switchFallback} showBio={pageKey !== 'home'} />
     </div>
   </body>
 </html>

@@ -47,3 +47,14 @@ test('life has a path in both languages and postPath builds post URLs', async ()
   assert.equal(postPath('my-post', 'en'), '/posts/my-post/');
   assert.equal(postPath('my-post', 'uk'), '/uk/posts/my-post/');
 });
+
+test('xDefaultPath is English when it exists, else the page that exists', async () => {
+  const { xDefaultPath } = await import('../src/i18n/routes.ts');
+  const both = { ...routes, tags: { en: '/tags/x/', uk: '/uk/tags/x/' } };
+  const onlyUk = { ...routes, tags: { uk: '/uk/tags/x/' } };
+  const onlyEn = { ...routes, tags: { en: '/tags/x/' } };
+  assert.equal(xDefaultPath(both, 'tags'), '/tags/x/');
+  assert.equal(xDefaultPath(onlyUk, 'tags'), '/uk/tags/x/');
+  assert.equal(xDefaultPath(onlyEn, 'tags'), '/tags/x/');
+  assert.equal(xDefaultPath(routes, 'home'), '/');
+});

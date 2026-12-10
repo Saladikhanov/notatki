@@ -34,6 +34,11 @@ export function alternateFor(key: PageKey, locale: Locale, table: RouteTable = r
   return pathFor(key, otherLocale(locale), table);
 }
 
+// The x-default page: English when it exists, otherwise the page that does exist (a one-language page).
+export function xDefaultPath(table: RouteTable, key: PageKey): string | undefined {
+  return table[key].en ?? table[key].uk;
+}
+
 // Path of one post page: /posts/<slug>/ or /uk/posts/<slug>/.
 export function postPath(slug: string, locale: Locale): string {
   return `${routes.posts[locale]}${slug}/`;

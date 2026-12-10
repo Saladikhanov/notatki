@@ -17,10 +17,12 @@ interface Props {
   locale: Locale;
   pageKey: PageKey;
   paths?: PagePaths;
+  // Where the switcher goes when the other language has no copy of this page (the tags page, for a tag).
+  fallback?: string;
 }
 
-const { locale, pageKey, paths } = Astro.props;
-const state = switcherState(pageKey, locale, paths ? tableWith(pageKey, paths) : routes);
+const { locale, pageKey, paths, fallback } = Astro.props;
+const state = switcherState(pageKey, locale, paths ? tableWith(pageKey, paths) : routes, fallback);
 ---
 
 <div class="prefs__group">
