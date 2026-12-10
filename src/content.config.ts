@@ -43,9 +43,59 @@ const posts = defineCollection({
     type: z.enum(['note', 'guide', 'story']),
     draft: z.boolean().default(false),
     featured: z.boolean().default(false),
+    // An author id (src/content/authors) and a discipline id (src/content/disciplines).
+    // src/lib/posts.ts checks both. A post tagged life needs no discipline.
+    author: z.string().min(1),
+    discipline: z.string().min(1).optional(),
     // Optional share image. Replaces the generated card. Size rules are in src/lib/posts.ts.
     cover: image().optional(),
   }),
 });
 
-export const collections = { about, posts };
+// Authors: src/content/authors/<id>/index.<locale>.md. Name, role and the bio (the text) are per language;
+// links, email and photo must match in both files. src/lib/authors.ts checks this at build time.
+const authors = defineCollection({
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/authors',
+    // Keep the whole path as the id, for example "jane/index.uk.md".
+    generateId: ({ entry }) => entry,
+  }),
+  schema: ({ image }) => z.object({
+    name: z.string().min(1).max(80),
+    role: z.string().min(1).max(80),
+    links: z.array(z.object({ label: z.string().min(1), href: z.string() })).default([]),
+    email: z.string().optional(),
+    photo: image().optional(),
+    photoAlt: z.string().max(120).optional(),
+  }),
+});
+
+// Disciplines: src/content/disciplines/<id>.<locale>.md. Open list: a new file pair adds one, with no code change.
+const disciplines = defineCollection({
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/disciplines',
+    generateId: ({ entry }) => entry,
+  }),
+  schema: z.object({
+    label: z.string().min(1).max(40),
+    description: z.string().min(1).max(160),
+  }),
+});
+
+// Guides: src/content/docs/<name>.<locale>.md. Today only the contributor guide (feature 011), in both languages.
+const docs = defineCollection({
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/docs',
+    // Keep the whole file name without .md, for example "contribute.uk".
+    generateId: ({ entry }) => entry.replace(/\.md$/, ''),
+  }),
+  schema: z.object({
+    title: z.string().min(1).max(80),
+    description: z.string().min(1).max(200),
+  }),
+});
+
+export const collections = { about, posts, authors, disciplines, docs };

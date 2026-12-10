@@ -1,0 +1,23 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AuthorPage from '../../../components/pages/AuthorPage.astro';
+import { authorStaticPaths } from '../../../lib/posts-data.ts';
+import { authorJsonLd } from '../../../lib/seo/data.ts';
+import { firstSentence } from '../../../lib/authors.ts';
+import { routes } from '../../../i18n/routes.ts';
+import { t } from '../../../i18n/utils.ts';
+
+export async function getStaticPaths() {
+  return authorStaticPaths('uk');
+}
+
+const { author, Content, paths } = Astro.props;
+const title = `${author.name}, ${author.role} | ${t('uk', 'site.name')}`;
+const description = firstSentence(author.bio, 160);
+const photo = author.photo ? new URL(author.photo.src, Astro.site!).href : undefined;
+const jsonLd = [authorJsonLd(author, 'uk', Astro.site!, photo)];
+---
+
+<Base title={title} description={description} pageKey="authors" locale="uk" paths={paths} jsonLd={jsonLd} switchFallback={routes.authors.en}>
+  <AuthorPage locale="uk" author={author} Content={Content} />
+</Base>

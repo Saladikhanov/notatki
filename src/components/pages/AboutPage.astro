@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import { getImage } from 'astro:assets';
 import photo from '../../assets/about-me.jpg';
 import type { Locale } from '../../i18n/locales.ts';
-import { t } from '../../i18n/utils.ts';
+import { localizedPath, t } from '../../i18n/utils.ts';
 import { contactLinks } from '../../config/site.ts';
 import { loadAbout } from '../../lib/about.ts';
 import AboutArticle from '../ipod/AboutArticle.astro';
@@ -27,6 +27,7 @@ const coverUrl = existsSync('public/audio/cover.jpg') ? '/audio/cover.jpg' : und
 ---
 
 <h1>{t(locale, 'about.title')}</h1>
+<p class="lead">{t(locale, 'about.lead')} <a href={localizedPath('authors', locale)}>{t(locale, 'about.authorsLink')}</a>. <a href={localizedPath('contribute', locale)}>{t(locale, 'about.contributeLink')}</a>.</p>
 <div class="about">
   {
     sections.length === 0 ? (

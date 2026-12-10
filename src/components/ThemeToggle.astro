@@ -1,13 +1,13 @@
 ---
 /*
-  UI brief (US3): the theme toggle is two pills, Light and Dark, in the footer preferences row (moved from the nav bar, owner decision 2026-12-09).
-  The active one is jelly (aria-pressed), the other is flat. It has no icons and no third
-  "system" option: the page follows the system until the visitor chooses.
+  UI brief (owner decision 2026-12-10, option C; replaces the two pills of 2026-12-09): the theme control is one text
+  button in the footer preferences line, after a quiet dot. Its text names the theme a click switches to
+  ("Dark theme" on a light page, "Light theme" on a dark one), and its accessible name starts with the same words
+  ("Switch to dark theme"). No icon, no third "system" option: the page follows the system until the visitor chooses.
   States:
   - Hidden without JavaScript (the hidden attribute stays; the theme follows the system).
-  - Pressed (jelly), not pressed (flat), hover (flat tint), focus (3px ring, US4).
+  - Rest (underlined link look), hover (flat tint), focus (3px ring), 44px target.
   - A saved choice wins over the system setting; an invalid saved value counts as none.
-  Hierarchy: quiet. It sits in the footer next to the language switcher and wraps on phones.
 */
 import type { Locale } from '../i18n/locales.ts';
 import { t } from '../i18n/utils.ts';
@@ -19,17 +19,22 @@ interface Props {
 const { locale } = Astro.props;
 ---
 
-<div class="prefs__group" data-theme-toggle hidden>
-  <span class="prefs__label" aria-hidden="true">{t(locale, 'theme.label')}</span>
-  <div class="theme" role="group" aria-label={t(locale, 'theme.label')}>
-    <button type="button" class="pill" data-theme-choice="light" aria-pressed="false">{t(locale, 'theme.light')}</button>
-    <button type="button" class="pill" data-theme-choice="dark" aria-pressed="false">{t(locale, 'theme.dark')}</button>
-  </div>
-</div>
+<span class="prefs__group" data-theme-toggle hidden>
+  <span class="prefs__sep" aria-hidden="true">·</span>
+  <button
+    type="button"
+    class="prefs__link"
+    data-label-dark={t(locale, 'theme.toDark')}
+    data-label-light={t(locale, 'theme.toLight')}
+    data-aria-dark={t(locale, 'theme.switchToDark')}
+    data-aria-light={t(locale, 'theme.switchToLight')}
+  ></button>
+</span>
 
 <script>
   const root = document.documentElement;
   const group = document.querySelector<HTMLElement>('[data-theme-toggle]');
+  const button = group?.querySelector<HTMLButtonElement>('button');
   const dark = matchMedia('(prefers-color-scheme: dark)');
 
   // Browser chrome colour: a saved choice wins over the system, like the page does.
@@ -41,17 +46,20 @@ const { locale } = Astro.props;
   };
 
   const effective = () => root.dataset.theme || (dark.matches ? 'dark' : 'light');
+  // The button names the theme a click switches to.
   const sync = () => {
-    group?.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeChoice === effective())));
+    if (!button) return;
+    const target = effective() === 'dark' ? 'light' : 'dark';
+    button.textContent = button.dataset[target === 'dark' ? 'labelDark' : 'labelLight'] ?? '';
+    button.setAttribute('aria-label', button.dataset[target === 'dark' ? 'ariaDark' : 'ariaLight'] ?? '');
   };
 
-  if (group) {
+  if (group && button) {
     group.hidden = false;
     paint(root.dataset.theme);
     sync();
-    group.addEventListener('click', (e) => {
-      const choice = (e.target as HTMLElement).closest('button')?.dataset.themeChoice;
-      if (choice !== 'light' && choice !== 'dark') return;
+    button.addEventListener('click', () => {
+      const choice = effective() === 'dark' ? 'light' : 'dark';
       root.dataset.theme = choice;
       paint(choice);
       try {

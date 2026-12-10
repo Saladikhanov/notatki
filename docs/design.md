@@ -94,7 +94,7 @@ These are review criteria: a slice that breaks one is not done.
 ### UX baseline
 - Skip link; focus ring 3px with offset, visible on both themes; targets at least 44px; nothing depends on hover.
 - Theme follows the system, can be toggled, persists, and does not flash on load.
-- The language switcher lives in the footer preferences row, next to the theme toggle (owner decision 2026-12-09). It shows both languages as pills, the current one active, and goes to the same page in the other language; if the translation is missing it says so.
+- The language switcher and the theme control live in the footer preferences line as plain text (owner decision 2026-12-10, replacing the two pill groups of 2026-12-09): one link to the other language, named in its own language, and one button that names the theme a click switches to. The link goes to the same page in the other language; if the translation is missing it says so.
 - Tag filters are plain links. Code blocks have copy buttons, filename tabs and keyboard-focusable scroll.
 - Motion: state changes only, at most 150ms, none under `prefers-reduced-motion`.
 - Long Ukrainian strings, 200% zoom and 320px width must not break any layout.

@@ -1,0 +1,42 @@
+---
+/*
+  UI brief (feature 011, US2): everyone who has published, as quiet rows like the tag list. Avatar tile, the name as
+  the link (semibold), the role under it in muted text, the post count on the right in muted mono, a hairline between
+  rows. Most posts first, then by name. No cards, no grid. Empty: one written sentence in the 65ch column.
+*/
+import type { Locale } from '../../i18n/locales.ts';
+import { liveAuthors } from '../../lib/posts-data.ts';
+import { authorPath } from '../../lib/authors.ts';
+import { countText } from '../../lib/tags.ts';
+import { t } from '../../i18n/utils.ts';
+import AuthorAvatar from '../AuthorAvatar.astro';
+import '../../styles/post.css';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const authors = await liveAuthors(locale);
+---
+
+<h1>{t(locale, 'authors.title')}</h1>
+<p class="lead">{t(locale, 'authors.lead')}</p>
+{
+  authors.length === 0 ? (
+    <p class="note">{t(locale, 'authors.empty')}</p>
+  ) : (
+    <ul class="authorlist">
+      {authors.map((author) => (
+        <li>
+          <AuthorAvatar name={author.name} photo={author.photo as unknown as ImageMetadata | undefined} alt={author.photoAlt} />
+          <div class="authorlist__who">
+            <a class="authorlist__name" href={authorPath(author.id, locale)} translate="no">{author.name}</a>
+            <span class="authorlist__role">{author.role}</span>
+          </div>
+          <span class="authorlist__count">{countText(locale, author.count)}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}

@@ -1,0 +1,31 @@
+---
+/*
+  UI brief (feature 011, US2): the one memorable thing on the author pages. A drawn tile: mono initials on a flat
+  tint with a hairline border and the window radius. With a photo, the same tile holds the photo (AVIF/WebP, width and
+  height set, so nothing shifts). No gloss, no gradient, no stock image. Decorative: the name is always real text
+  next to it, so the tile is hidden from assistive technology when it has no photo. Sizes: 48 (rows) and 96 (page).
+  States: initials, photo. It is not interactive and has no hover or focus state.
+*/
+import { Picture } from 'astro:assets';
+import { initials } from '../lib/authors.ts';
+
+interface Props {
+  name: string;
+  size?: 'sm' | 'lg';
+  photo?: ImageMetadata | undefined;
+  alt?: string | undefined;
+}
+
+const { name, size = 'sm', photo, alt } = Astro.props;
+const px = size === 'lg' ? 96 : 48;
+---
+
+{
+  photo ? (
+    <span class={`avatar avatar--${size}`}>
+      <Picture src={photo} alt={alt ?? ''} width={px} height={px} densities={[1, 2]} formats={['avif', 'webp']} fit="cover" loading={size === 'lg' ? 'eager' : 'lazy'} />
+    </span>
+  ) : (
+    <span class={`avatar avatar--${size}`} aria-hidden="true">{initials(name)}</span>
+  )
+}

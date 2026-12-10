@@ -1,7 +1,7 @@
 ---
-title: This blog
+title: This site
 ---
 
-I write this blog to share what I learn. It covers leadership and hiring, performance, accessibility, and decisions that went right or wrong.
+I built Notatki and I edit it. It is a place for people who build software: engineers, designers, QA and managers.
 
-Every post exists in English and Ukrainian.
+I started it to share what I learn, and I still write here. Other authors are welcome. I review each post before it goes live.
