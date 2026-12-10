@@ -94,9 +94,14 @@
   background: var(--c-window);
 }
 
+/* Text that sits on the pod's own tint uses the page text colour: muted on that tint is below 4.5:1 (scripts/check-contrast.ts). */
+.dgm-pod .dgm-link {
+  color: var(--c-text);
+}
+
 /* Narrow: the title is the first line inside the pod, so a long Ukrainian title can wrap. */
 .dgm-pod__title {
-  color: var(--c-muted);
+  color: var(--c-text);
   font-size: 0.8125rem;
   line-height: 1.4;
 }
@@ -149,6 +154,8 @@
   display: flex;
   flex-direction: column;
   gap: var(--dgm-gap);
+  min-inline-size: 0;
+  max-inline-size: calc(100% - var(--dgm-rail));
   margin-inline-start: var(--dgm-rail);
 }
 
@@ -183,6 +190,12 @@
 
 .dgm-branch:last-child::before {
   inset-block-end: calc(50% - var(--dgm-w) / 2);
+}
+
+/* In a tree the boxes may shrink, and then a word that cannot fit is broken (large text on a 320 px screen). */
+.dgm-branch > .dgm-node {
+  min-inline-size: 0;
+  hyphens: auto;
 }
 
 .dgm-branch > .dgm-link {
@@ -355,6 +368,7 @@
   }
 
   .dgm-link,
+  .dgm-pod .dgm-link,
   .dgm-node__note,
   .dgm-pod__title,
   .dgm-lane__title,
@@ -376,6 +390,7 @@
   }
 
   .dgm-link,
+  .dgm-pod .dgm-link,
   .dgm-node__note,
   .dgm-pod__title,
   .dgm-lane__title,

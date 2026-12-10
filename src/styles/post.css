@@ -1,3 +1,5 @@
+@import './diagram.css'; /* post diagrams (feature 010): in this file so a post page loads no extra stylesheet */
+
 /* Post article (feature 002, US1). Imported by PostPage.astro only. Tokens come from tokens.css. */
 .post {
   max-width: var(--measure);

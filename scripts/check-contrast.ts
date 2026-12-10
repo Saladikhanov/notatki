@@ -76,6 +76,13 @@ const pairs: Pair[] = [
   { fg: '--c-focus', bg: '--c-pinstripe-a', min: ui, label: 'focus ring on pinstripe a' },
   { fg: '--c-focus', bg: '--c-pinstripe-b', min: ui, label: 'focus ring on pinstripe b' },
   { fg: '--c-focus', bg: '--c-chrome', min: ui, label: 'focus ring on title bar' },
+  // Post diagrams (feature 010). Lines and box borders are graphics (3:1); their text pairs are the rows above.
+  // Inside a pod, the link labels and the title use the page text colour (text on window, above), because
+  // muted on the window colour is below 4.5:1 (4.49 light, 4.06 dark); the stylesheet does this on purpose.
+  { fg: '--c-muted', bg: '--c-surface', min: ui, label: 'diagram line and box border on the page' },
+  { fg: '--c-muted', bg: '--c-window', min: ui, label: 'diagram line and box border inside a pod' },
+  { fg: '--c-link', bg: '--c-surface', min: ui, label: 'diagram accent border on the page' },
+  { fg: '--c-link', bg: '--c-window', min: ui, label: 'diagram accent border inside a pod' },
   // iPod screens (feature 007). Gradients are checked at their lightest and darkest stops.
   { fg: '--ipod-header-text', bg: '--ipod-header-hi', min: text, label: 'iPod header text on light stop' },
   { fg: '--ipod-header-text', bg: '--ipod-header-lo', min: text, label: 'iPod header text on dark stop' },

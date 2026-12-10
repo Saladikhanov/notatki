@@ -60,10 +60,10 @@ description: "Task list for post diagrams"
 
 **Independent Test**: quickstart steps 6 to 10 and 12.
 
-- [ ] T015 [US3] Add the diagram colour pairs to `scripts/check-contrast.ts` (text on surface at 4.5:1; node border and connector line against the page background and the surface at 3:1; accent text), light and dark; run it. Per FR-008, SC-003, R-05.
-- [ ] T016 [US3] Check by hand with the browser tool: 200% zoom, forced colours (`emulate` forcedColors), and print styles (emulate print media with the browser tool and take a screenshot; if it cannot, read the print rules and say so); no sideways scroll at 320 px; smallest label at least 12 px (measure with a script). Per FR-005, SC-004.
-- [ ] T017 [US3] Lighthouse (accessibility, best practices, SEO) and a performance trace (LCP, layout shift) on the three post pages, mobile and desktop, on a production preview; confirm 0 added scripts and 0 added requests against the same page without the diagram (compare network lists). The browser tool's Lighthouse run has no performance score: record LCP and layout shift from the trace and mark the 95+ performance score as an open gap for feature 006's CI. Per FR-006, SC-005, SC-006.
-- [ ] T018 [US3] Review gate: write `review/us3/README.md` (T015 to T017 results, gaps); stop.
+- [x] T015 [US3] Add the diagram colour pairs to `scripts/check-contrast.ts` (text on surface at 4.5:1; node border and connector line against the page background and the surface at 3:1; accent text), light and dark; run it. Per FR-008, SC-003, R-05.
+- [x] T016 [US3] Check by hand with the browser tool: 200% zoom, forced colours (`emulate` forcedColors), and print styles (emulate print media with the browser tool and take a screenshot; if it cannot, read the print rules and say so); no sideways scroll at 320 px; smallest label at least 12 px (measure with a script). Per FR-005, SC-004.
+- [x] T017 [US3] Lighthouse (accessibility, best practices, SEO) and a performance trace (LCP, layout shift) on the three post pages, mobile and desktop, on a production preview; confirm 0 added scripts and 0 added requests against the same page without the diagram (compare network lists). The browser tool's Lighthouse run has no performance score: record LCP and layout shift from the trace and mark the 95+ performance score as an open gap for feature 006's CI. Per FR-006, SC-005, SC-006.
+- [x] T018 [US3] Review gate: write `review/us3/README.md` (T015 to T017 results, gaps); stop.
 
 ## Phase 6: Polish and cross-cutting
 
