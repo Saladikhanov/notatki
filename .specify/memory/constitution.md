@@ -18,19 +18,21 @@ element, and the labels MUST stay semibold at 16px or larger with the dark text 
 Rationale: the site is part of the proof of craft; a slow or inaccessible site contradicts it.
 
 ### II. Bilingual from Day One
-English and Ukrainian are first-class. A post MUST exist in both languages before it is
-published. Every page MUST carry localized metadata, a canonical URL and hreflang links.
+English and Ukrainian are first-class. A post and its author profile MUST exist in both
+languages before the post is published. Every page MUST carry localized metadata, a canonical URL and hreflang links.
 Ukrainian copy MUST be natural, not machine-pasted. Any font MUST cover і, ї, є, ґ, and that
 MUST be checked before adoption. The site URL lives in exactly one config value.
 Rationale: bilingual publishing was decided up front; retrofitting it costs more than building it in.
 
 ### III. Honest Content and Facts
 Unknown facts (LinkedIn, GitHub, email, domain, metrics, personal details) MUST NOT be invented;
-they become open questions in the spec. Footer quality claims MUST match measured results.
+they become open questions in the spec. This covers every author: no author's fact, link, photo
+or quote is invented, and each author's profile shows only what that author provided. Footer quality claims MUST match measured results.
 The site MUST keep "0 trackers" true: no analytics without an approved amendment. Availability
 copy MUST NOT say "Open to roles". Fonts are self-hosted. Original art only: no Apple logo,
 icons, wallpapers or Lucida Grande, and no borrowed covers.
-Rationale: a recruiter-facing site loses all value the first time a claim is false.
+Rationale: a publication that many people write for loses all value the first time a claim about
+the site or an author is false.
 
 ### IV. Crafted, Not Generated, Design
 The Aqua look and the three approved iPod classic 7G screens in `docs/design.md` are the
@@ -47,17 +49,20 @@ plain CSS. Adding any dependency beyond that list MUST be approved by the owner 
 Prefer maintainable solutions over clever ones, and state trade-offs briefly. Astro code MUST be
 written against the current API from the `astro-docs` MCP server, not from memory, and only
 documentation queries may be sent to it.
-Rationale: a personal blog must stay cheap to maintain for years.
+Rationale: a small publication must stay cheap to maintain for years.
 
 ## Engineering Standards
 
 - Every page has title, description, canonical, hreflang, Open Graph, Twitter cards and, for
   posts, JSON-LD `BlogPosting`.
 - Post frontmatter is validated by Zod: title, summary, date, updated?, tags, type
-  (note|guide|story), draft, featured. Language is part of the entry or path.
+  (note|guide|story), draft, featured, author (required, an existing author), discipline
+  (an existing discipline; optional for `life` posts). Authors and disciplines are content, each in
+  both languages. Language is part of the entry or path.
 - Every post starts with a 2-line summary and shows date, tags and reading time.
-- Bio line, LinkedIn, GitHub and email MUST be reachable in one click from every page
-  once their URLs are provided.
+- The owner's LinkedIn, GitHub and email links MUST be reachable in one click from every page
+  once their URLs are provided. Every post names its author and links to the author's page.
+- Every post and author profile is approved by the owner before it is merged.
 - Code blocks use Shiki with a palette-derived theme and a copy button.
 - CI (GitHub Actions) runs typecheck, build, Lighthouse CI and a link check.
 - Commits MUST follow Conventional Commits. Releases MUST be automated with release-please
@@ -103,4 +108,9 @@ principles, MINOR for added principles or materially expanded guidance, PATCH fo
 Every plan MUST include a constitution check, and `/speckit-analyze` treats a violation as
 critical. Violations MUST be fixed or justified in the plan's complexity section.
 
-**Version**: 1.4.1 | **Ratified**: 2026-12-07 | **Last Amended**: 2026-12-09
+**Version**: 1.5.0 | **Ratified**: 2026-12-07 | **Last Amended**: 2026-12-10
+
+**Amendment 1.5.0 (2026-12-10, MINOR)**: Notatki became a multi-author publication (feature 011). Principle III
+no longer rests on recruiters; it covers every author's facts. Principle II adds the author profile to the
+bilingual rule. The Engineering Standards add `author` and `discipline` to post frontmatter and owner approval.
+No principle was removed.
