@@ -20,7 +20,7 @@ A reader opens a post about architecture and sees a clear diagram of the flow th
 
 **Acceptance Scenarios**:
 
-1. **Given** part 1 of the series, **When** the reader reaches the problem section, **Then** a diagram shows a browser calling several endpoints, and next to it a browser calling one BFF that calls the endpoints and returns a reduced response.
+1. **Given** part 1 of the series, **When** the reader reaches the problem section, **Then** a diagram shows a browser calling several endpoints. **When** the reader reaches the section that explains the BFF, **Then** a second diagram shows the browser calling one BFF that calls the endpoints and returns a reduced response. Both use the same items in the same places, so the reader can compare them.
 2. **Given** part 2, **When** the reader reaches the section about the two cookies, **Then** a diagram shows the browser, the BFF and the backend, the token cookie that the browser cannot read, the cookie that the browser can read, and the clean-up when the backend answers 401.
 3. **Given** part 3, **When** the reader reaches the section about calls inside the pod, **Then** a diagram shows one pod with a BFF container and a backend container joined by a local call, against a public route that leaves the pod and comes back.
 4. **Given** the Ukrainian version of any part, **When** the reader opens the diagram, **Then** every label is Ukrainian, except names that are the same in both languages (BFF, JWT, localhost, pod, HTTPS).
@@ -86,7 +86,7 @@ The diagrams look like part of the site: flat, in the theme colours, with mono l
 - **FR-009**: Diagrams MUST follow the design rules of `docs/design.md`: flat, no gloss, no Apple art, original drawing, no decoration without meaning.
 - **FR-010**: The three BFF posts MUST each show their diagrams in both languages, and the ASCII sketches that they replace MUST be removed from the text.
 - **FR-011**: A diagram MUST NOT appear in lists, feeds or share cards.
-- **FR-012**: The diagram for part 1 MUST show both situations (without and with a BFF) and the reduced response. The diagram for part 2 MUST show the token cookie that the browser cannot read, the readable `sessionActive` cookie and the clean-up on 401. The diagram for part 3 MUST show the local call inside the pod and the public route that leaves the pod and comes back.
+- **FR-012**: The diagrams for part 1 MUST show both situations (without and with a BFF, in the two places where the post now has a sketch) and the reduced response. The diagram for part 2 MUST show the token cookie that the browser cannot read, the readable `sessionActive` cookie and the clean-up on 401. The diagram for part 3 MUST show the local call inside the pod and the public route that leaves the pod and comes back.
 
 ### Key Entities
 
