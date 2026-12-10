@@ -1,0 +1,121 @@
+---
+title: 'Backend for frontend, part 1: one call for one screen'
+summary: A BFF builds one response for one screen. The browser makes fewer calls and receives only the data that the screen shows.
+date: 2026-12-10
+tags: [architecture, bff, api]
+type: guide
+draft: true
+featured: false
+---
+
+## The problem
+
+One backend API serves many clients. Its responses must fit all of them. So each response has many fields, and one screen uses only a few.
+
+A screen also needs data from more than one endpoint. No single endpoint returns all of it. The frontend must make several calls and join the results.
+
+```text
+without a BFF
+
+  browser ──> /profile      many fields, few used
+          ──> /orders       many fields, few used
+          ──> /balance      many fields, few used
+```
+
+This causes three problems:
+
+- The browser downloads fields that it does not use.
+- The screen can show its data only after the last call returns.
+- The join logic lives in the browser. Each client must repeat it.
+
+## What a BFF is
+
+BFF means backend for frontend. It is a server that belongs to one frontend. It has one task: give the frontend the data in the shape that the screen needs.
+
+Next.js and NestJS can both do this. The choice does not change the idea.
+
+```text
+with a BFF
+
+  browser ──> BFF ──> /profile
+                  ──> /orders
+                  ──> /balance
+```
+
+A BFF is not a second backend. It has no business rules. The backend API keeps them. The BFF asks, joins and shapes.
+
+## Composition
+
+The BFF has one endpoint for each screen. The endpoint calls the backend and builds the response.
+
+```ts
+// GET /api/screens/account
+export async function GET() {
+  const [profile, orders, balance] = await Promise.all([
+    backend('/profile'),
+    backend('/orders?limit=3'),
+    backend('/balance'),
+  ]);
+
+  return Response.json({
+    name: profile.displayName,
+    balance: balance.available,
+    lastOrders: orders.items.map((o) => ({
+      id: o.id,
+      status: o.status,
+      total: o.total,
+    })),
+  });
+}
+```
+
+The example is generic. The names do not come from a real system.
+
+The three calls do not depend on each other, so they run at the same time. The response has only the fields that the screen shows.
+
+If a call needs the result of another call, the calls run one after the other. This is still better on the server than in the browser.
+
+## When one call fails
+
+Decide the rule for each part of the screen. Do not decide it once for the whole endpoint.
+
+- If the data is required, the endpoint returns an error.
+- If the data is optional, the endpoint returns the rest of the screen and marks that part as missing.
+
+Use `Promise.allSettled` for the optional parts.
+
+## The result
+
+| | Without a BFF | With a BFF |
+|---|---|---|
+| Calls from the browser | One for each source | One for each screen |
+| Fields in the response | All fields | Only the fields in use |
+| Join logic | In each client | In one place |
+
+## BFF and GraphQL
+
+GraphQL solves the same two problems. The client asks for the fields that it needs. The server joins data from several sources in one request.
+
+The difference is who decides the shape.
+
+| | BFF | GraphQL |
+|---|---|---|
+| Who sets the shape | The server, one fixed shape for each screen | The client, in each query |
+| What the client can ask | Only what the endpoint returns | Anything that the schema allows |
+| Security | Small surface: the endpoints are fixed | Larger surface: limit query depth and check access for each field |
+| Caching | Plain HTTP caching | Harder, because queries usually go to one URL |
+| Cost | A service and its endpoints | A schema, resolvers and tooling |
+
+Choose GraphQL when many clients have different needs and the screens change often. Choose a BFF when one frontend has known screens. It is simpler.
+
+You can also use both. The BFF can call a GraphQL API behind it.
+
+## The cost
+
+A BFF is one more service. You must build it, deploy it and maintain it.
+
+Its response shape is a contract with the frontend. When the screen changes, the BFF changes too. The same team must own both.
+
+Do not add a BFF if one endpoint already returns what the screen needs. Change the API instead.
+
+The next parts cover security and the network path between the BFF and the backend.
