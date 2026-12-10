@@ -1,10 +1,22 @@
 ---
+/*
+  UI brief (feature 011, US4): the home page reads like a README for a publication, not a person. The name is the H1,
+  the tagline is the lead, two short paragraphs say what Notatki is. Then the disciplines as one quiet row of links,
+  the latest posts as the usual rows, and the authors as the same quiet rows as the authors page (without counts).
+  Content first, left aligned, 65ch. No hero, no cards, no gloss. Empty states: no disciplines means no row;
+  no posts means the written empty sentence; no authors means no section.
+*/
 import type { Locale } from '../../i18n/locales.ts';
 import { site } from '../../config/site.ts';
+import { routes } from '../../i18n/routes.ts';
 import { t, localizedPath } from '../../i18n/utils.ts';
+import { authorPath } from '../../lib/authors.ts';
 import { listFor } from '../../lib/posts.ts';
-import { getPosts } from '../../lib/posts-data.ts';
+import { getPosts, liveAuthors, liveDisciplines } from '../../lib/posts-data.ts';
+import AuthorAvatar from '../AuthorAvatar.astro';
+import DisciplineFilter from '../DisciplineFilter.astro';
 import PostList from '../PostList.astro';
+import '../../styles/post.css';
 
 interface Props {
   locale: Locale;
@@ -12,12 +24,35 @@ interface Props {
 
 const { locale } = Astro.props;
 const latest = listFor(await getPosts(), locale, 'posts').slice(0, 5);
+const disciplines = await liveDisciplines(locale);
+const authors = await liveAuthors(locale);
 ---
 
 <h1 translate="no">{site.name}</h1>
-<p class="lead">{site.bio[locale]}</p>
+<p class="lead">{site.tagline[locale]}</p>
 <p>{t(locale, 'home.intro1')}</p>
 <p>{t(locale, 'home.intro2')}</p>
+{disciplines.length > 0 && <h2>{t(locale, 'disciplines.label')}</h2>}
+<DisciplineFilter locale={locale} items={disciplines} allHref={routes.posts[locale] as string} all={false} />
 <h2>{t(locale, 'home.latest')}</h2>
-<PostList posts={latest} locale={locale} kind="posts" />
+<PostList posts={latest} locale={locale} kind="posts" headingLevel={3} />
 <p><a href={localizedPath('posts', locale)}>{t(locale, 'home.all')}</a></p>
+{
+  authors.length > 0 && (
+    <>
+      <h2>{t(locale, 'home.authors')}</h2>
+      <ul class="authorlist">
+        {authors.map((author) => (
+          <li>
+            <AuthorAvatar name={author.name} photo={author.photo as unknown as ImageMetadata | undefined} alt={author.photoAlt} />
+            <div class="authorlist__who">
+              <a class="authorlist__name" href={authorPath(author.id, locale)} translate="no">{author.name}</a>
+              <span class="authorlist__role">{author.role}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p><a href={localizedPath('authors', locale)}>{t(locale, 'about.authorsLink')}</a></p>
+    </>
+  )
+}

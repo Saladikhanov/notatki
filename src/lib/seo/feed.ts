@@ -20,6 +20,7 @@ export interface FeedItem {
   date: Date;
   summary: string;
   tags: string[];
+  author: string; // the author's name (dc:creator); never an email
 }
 
 // Items are sorted newest first here, so the caller does not have to. With no items, a valid channel and no lastBuildDate.
@@ -27,7 +28,7 @@ export function buildFeed(channel: FeedChannel, items: FeedItem[]): string {
   const sorted = [...items].sort((a, b) => b.date.getTime() - a.date.getTime());
   const lines: string[] = [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">',
     '  <channel>',
     `    <title>${escapeXml(channel.title)}</title>`,
     `    <link>${escapeXml(channel.link)}</link>`,
@@ -44,6 +45,7 @@ export function buildFeed(channel: FeedChannel, items: FeedItem[]): string {
       `      <guid isPermaLink="true">${escapeXml(item.link)}</guid>`,
       `      <pubDate>${rfc822(item.date)}</pubDate>`,
       `      <description>${escapeXml(item.summary)}</description>`,
+      `      <dc:creator>${escapeXml(item.author)}</dc:creator>`,
       ...item.tags.map((tag) => `      <category>${escapeXml(tag)}</category>`),
       '    </item>',
     );

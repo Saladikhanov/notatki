@@ -17,7 +17,7 @@ export async function feedResponse(locale: Locale, site: URL): Promise<Response>
       language: localeInfo[locale].tag,
       selfUrl: abs(feedPath(locale)),
     },
-    posts.map((p) => ({ title: p.title, link: abs(p.href), date: p.date, summary: p.summary, tags: p.tags })),
+    posts.map((p) => ({ title: p.title, link: abs(p.href), date: p.date, summary: p.summary, tags: p.tags, author: p.authorName ?? p.author })),
   );
   return new Response(xml, { headers: { 'Content-Type': 'application/rss+xml; charset=utf-8' } });
 }

@@ -33,3 +33,12 @@ test('the bio line is set in both languages and does not claim openness to roles
   }
   assert.equal(site.bio.en, 'Software engineer, Lisbon (remote-friendly)');
 });
+
+test('the tagline is set in both languages and is the owner decision of 2026-12-10', () => {
+  assert.equal(site.tagline.en, 'Notes from everyone who builds software');
+  assert.equal(site.tagline.uk, 'Нотатки тих, хто створює софт');
+});
+
+test('the repository address is the one the owner confirmed on 2026-12-10, and is https', () => {
+  assert.equal(site.repoUrl, 'https://github.com/Saladikhanov/notatki');
+});

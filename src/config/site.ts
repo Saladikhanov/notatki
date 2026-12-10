@@ -3,11 +3,20 @@ import type { Locale } from '../i18n/locales.ts';
 // Site settings. Absolute URLs come from Astro.site (set in astro.config.mjs).
 export const site = {
   name: 'Notatki',
+  // The tagline of the publication (owner decision 2026-12-10). It is the lead on the home page and in the footer.
+  tagline: {
+    en: 'Notes from everyone who builds software',
+    // uk: needs native review
+    uk: 'Нотатки тих, хто створює софт',
+  } satisfies Record<Locale, string>,
+  // The owner's line. It describes the owner, not the site: it stays on the About page and the owner's author profile.
   bio: {
     en: 'Software engineer, Lisbon (remote-friendly)',
     // uk: needs native review
     uk: 'Software engineer, Лісабон (можлива віддалена робота)',
   } satisfies Record<Locale, string>,
+  // The id of the owner's author profile (src/content/authors). The About page shares its identity with that profile.
+  ownerAuthorId: 'arsen-saladikhanov',
   // The author, for structured data (feature 005). The name was given by the owner on 2026-12-09.
   author: {
     name: 'Arsen Saladikhanov',
@@ -20,6 +29,9 @@ export const site = {
     github: 'https://github.com/Saladikhanov' as string | null,
     email: 'saladikhanov@gmail.com' as string | null,
   },
+  // The public repository, for the pull request steps of the contributor guide (confirmed by the owner 2026-12-10).
+  // The guide shows the link only when it is set.
+  repoUrl: 'https://github.com/Saladikhanov/notatki' as string | null,
   // Stays null until a real measurement exists (CI, feature 006).
   quality: {
     lighthouse: null as number | null,

@@ -9,10 +9,12 @@ import type { Locale } from '../i18n/locales.ts';
 import type { Post } from '../lib/posts.ts';
 import { formatDate, t } from '../i18n/utils.ts';
 import { tagPath } from '../lib/tags.ts';
+import { disciplinePath } from '../lib/disciplines.ts';
 import PostImage from './mdx/PostImage.astro';
 import H2 from './mdx/H2.astro';
 import H3 from './mdx/H3.astro';
 import Diagram from './mdx/Diagram.astro';
+import Byline from './Byline.astro';
 import PostToc from './PostToc.astro';
 import PostNav from './PostNav.astro';
 import '../styles/post.css';
@@ -43,8 +45,10 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
         )
       }
       <span>{t(locale, `post.type.${post.type}`)}</span>
+      {post.discipline && post.disciplineLabel && <a href={disciplinePath(post.discipline, locale)}>{post.disciplineLabel}</a>}
       <span>{t(locale, 'post.readingTime').replace('{n}', String(post.readingMinutes))}</span>
     </p>
+    <Byline author={post.author} name={post.authorName} role={post.authorRole} locale={locale} />
     {
       post.tags.length > 0 && (
         <ul class="tags">
