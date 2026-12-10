@@ -2,12 +2,13 @@
 /*
   UI brief (US1): an article in an Aqua window, not a card. Header: H1, the summary as the lead,
   one metadata line in JetBrains Mono (date, "Updated" date when present, type, reading time),
-  tags as plain text. Then the body at 17px / 1.6 in a 65ch column. No cover, no share bar,
+  tags as links to their tag pages. Then the body at 17px / 1.6 in a 65ch column. No cover, no share bar,
   no reading progress. States: links only (rest, hover tint, 3px focus ring). The dark theme uses the same tokens.
 */
 import type { Locale } from '../i18n/locales.ts';
 import type { Post } from '../lib/posts.ts';
 import { formatDate, t } from '../i18n/utils.ts';
+import { tagPath } from '../lib/tags.ts';
 import PostImage from './mdx/PostImage.astro';
 import H2 from './mdx/H2.astro';
 import H3 from './mdx/H3.astro';
@@ -47,7 +48,9 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
       post.tags.length > 0 && (
         <ul class="tags">
           {post.tags.map((tag) => (
-            <li>{tag}</li>
+            <li>
+              <a href={tagPath(tag, locale)}>{tag}</a>
+            </li>
           ))}
         </ul>
       )

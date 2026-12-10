@@ -39,9 +39,9 @@ description: "Task list for tag pages"
 
 **Independent Test**: quickstart steps 1 and 2 in both languages.
 
-- [ ] T008 [US1] Create `src/components/pages/TagPage.astro` and the routes `src/pages/tags/[tag].astro` and `src/pages/uk/tags/[tag].astro`. Page content per `contracts/tag-routes.md`: the "All tags" link, H1 with the tag word (mono), the count text, then `PostList` rows. Use `Base` with `pageKey="tags"`, `paths`, `switchFallback`, the title and description of `contracts/tag-metadata.md`. No script. Follow the UI brief in `plan.md` and use the `frontend-design` skill for the plan first. Per FR-003, FR-004, FR-009, FR-011, FR-012.
-- [ ] T009 [US1] Make tags links in `src/components/PostPage.astro` (`ul.tags > li > a` to `tagPath(tag, locale)`) and style them in `src/styles/post.css`: muted mono, underline on hover and focus, the existing 3px focus ring, no pills. Per FR-001.
-- [ ] T010 [US1] Review gate: `npm run verify`; build; open a tag page and a post in both languages; screenshots at 1280 px and 320 px in both themes; keyboard Tab and Enter from a post tag; write `review/us1/README.md` with real results and gaps, then stop.
+- [x] T008 [US1] Create `src/components/pages/TagPage.astro` and the routes `src/pages/tags/[tag].astro` and `src/pages/uk/tags/[tag].astro`. Page content per `contracts/tag-routes.md`: the "All tags" link, H1 with the tag word (mono), the count text, then `PostList` rows. Use `Base` with `pageKey="tags"`, `paths`, `switchFallback`, the title and description of `contracts/tag-metadata.md`. No script. Follow the UI brief in `plan.md` and use the `frontend-design` skill for the plan first. Per FR-003, FR-004, FR-009, FR-011, FR-012.
+- [x] T009 [US1] Make tags links in `src/components/PostPage.astro` (`ul.tags > li > a` to `tagPath(tag, locale)`) and style them in `src/styles/post.css`: muted mono, underline on hover and focus, the existing 3px focus ring, no pills. Per FR-001.
+- [x] T010 [US1] Review gate: `npm run verify`; build; open a tag page and a post in both languages; screenshots at 1280 px and 320 px in both themes; keyboard Tab and Enter from a post tag; write `review/us1/README.md` with real results and gaps, then stop.
 
 ## Phase 4: User Story 2 - See every topic (Priority: P1)
 
@@ -58,7 +58,7 @@ description: "Task list for tag pages"
 
 **Independent Test**: quickstart steps 6 to 9 and 13.
 
-- [ ] T013 [US3] Add tag pages and the tags page entries to `src/pages/sitemap.xml.ts`: one entry per tag with the languages in which it exists, no `lastmod` (the tags page itself is already listed through the route table). Per FR-010.
+- [x] T013 [US3] Add tag pages and the tags page entries to `src/pages/sitemap.xml.ts`: one entry per tag with the languages in which it exists, no `lastmod` (the tags page itself is already listed through the route table). Per FR-010.
 - [ ] T014 [US3] Update `scripts/check-seo.ts`: require an `hreflang` link only for languages that have the page, a self link, `og:locale:alternate` only when the other language has the page, and `x-default` equal to the English page when it exists, else the page itself; add the tag checks of `contracts/tag-metadata.md` (every tag link on a tags page points to a built tag page; the count equals the post rows of that tag page, read as the leading integer of the count text, in either language, against the post rows counted from the markup; every built tag page is linked from its tags page). Keep every existing rule for other pages. Per FR-009, FR-010, SC-003, SC-006.
 - [ ] T015 [US3] Add the `tag` page type to `src/lib/page-types.ts` (first built page below `/tags/<x>/`, in both languages), update `scripts/list-page-types.ts` if it needs it, and extend `tests/page-types.test.ts` (a tag page is found; no tag pages means `tag` is missing). Note in `specs/006-ci-and-deploy/research.md` that the Lighthouse URL list gains two pages. Per R-06.
 - [ ] T016 [US3] Scratch checks (never in the repo): in a scratch copy add a tag to one language file only and build; show one tag page, no hreflang for the other language, the switcher fallback, one sitemap URL, and that `check-seo` passes. Then break a tag page's description and show `check-seo` fails and names the page. Then add the tag `Привіт` and show the build fails naming file and tag. Write `review/us3/README.md`; stop.

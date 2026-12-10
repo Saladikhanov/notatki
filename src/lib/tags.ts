@@ -54,3 +54,12 @@ export function countForm(locale: Locale, n: number): CountForm {
 export function countText(locale: Locale, n: number): string {
   return ui[locale][`tags.count.${countForm(locale, n)}`].replace('{n}', String(n));
 }
+
+// Title and description of one tag page, in the page language.
+export function tagMeta(tag: string, count: number, locale: Locale): { title: string; description: string } {
+  const text = ui[locale];
+  return {
+    title: `${tag} | ${text['tags.title']} | ${text['site.name']}`,
+    description: text['tags.pageDescription'].replace('{tag}', tag).replace('{count}', countText(locale, count)),
+  };
+}

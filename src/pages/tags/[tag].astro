@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import TagPage from '../../components/pages/TagPage.astro';
+import { tagStaticPaths } from '../../lib/posts-data.ts';
+import { tagMeta } from '../../lib/tags.ts';
+import { routes } from '../../i18n/routes.ts';
+
+export async function getStaticPaths() {
+  return tagStaticPaths('en');
+}
+
+const { tag, count, posts, paths } = Astro.props;
+const meta = tagMeta(tag, count, 'en');
+---
+
+<Base title={meta.title} description={meta.description} pageKey="tags" locale="en" paths={paths} switchFallback={routes.tags.uk}>
+  <TagPage locale="en" tag={tag} count={count} posts={posts} />
+</Base>

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { isValidTag, tagIndex, tagPath, countForm, countText } from '../src/lib/tags.ts';
+import { isValidTag, tagIndex, tagPath, countForm, countText, tagMeta } from '../src/lib/tags.ts';
 import type { Post } from '../src/lib/posts.ts';
 
 function post(slug: string, locale: 'en' | 'uk', tags: string[], date = '2026-01-10', title = slug): Post {
@@ -77,4 +77,16 @@ test('plural forms: Ukrainian', () => {
   assert.equal(countText('uk', 2), '2 дописи');
   assert.equal(countText('uk', 5), '5 дописів');
   assert.equal(countText('uk', 21), '21 допис');
+});
+
+test('tagMeta names the tag and the count in each language', () => {
+  assert.deepEqual(tagMeta('bff', 2, 'en'), {
+    title: 'bff | Tags | Notatki',
+    description: 'Posts tagged "bff": 2 posts.',
+  });
+  assert.deepEqual(tagMeta('bff', 5, 'uk'), {
+    title: 'bff | Теги | Notatki',
+    description: 'Дописи з тегом «bff»: 5 дописів.',
+  });
+  assert.notEqual(tagMeta('a', 1, 'en').title, tagMeta('b', 1, 'en').title);
 });

@@ -1,0 +1,27 @@
+---
+/*
+  UI brief (feature 009, US1): one tag. A small muted link back to all tags, then the tag as the H1 in mono,
+  one muted mono line with the count, then the standard post rows. No cards, no pills, no gloss.
+*/
+import type { Locale } from '../../i18n/locales.ts';
+import type { Post } from '../../lib/posts.ts';
+import { routes } from '../../i18n/routes.ts';
+import { t } from '../../i18n/utils.ts';
+import { countText } from '../../lib/tags.ts';
+import PostList from '../PostList.astro';
+import '../../styles/post.css';
+
+interface Props {
+  locale: Locale;
+  tag: string;
+  count: number;
+  posts: Post[];
+}
+
+const { locale, tag, count, posts } = Astro.props;
+---
+
+<p class="crumb"><a href={routes.tags[locale]}>{t(locale, 'tags.all')}</a></p>
+<h1 class="tagname">{tag}</h1>
+<p class="tagcount">{countText(locale, count)}</p>
+<PostList posts={posts} locale={locale} kind="posts" />

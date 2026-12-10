@@ -38,6 +38,47 @@
   font-size: var(--text-sm);
 }
 
+/* A tag is a link to its tag page: muted, underlined, the 3px focus ring from base.css. The 44px target is
+   kept by the block size; the negative margin keeps the header from growing, as the list titles do. */
+.tags a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+  margin-block: calc(-1 * var(--space-3));
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+.tags a:hover {
+  background: var(--c-hover);
+  color: var(--c-text);
+}
+
+/* Tag page header (feature 009): a quiet way back, the tag in mono, one count line. */
+.crumb {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.crumb a {
+  color: var(--c-muted);
+}
+
+.tagname {
+  margin-block-end: var(--space-1);
+  font-family: var(--font-mono), monospace;
+  font-weight: var(--weight-semibold);
+}
+
+.tagcount {
+  margin: 0;
+  color: var(--c-muted);
+  font-family: var(--font-mono), monospace;
+  font-size: var(--text-sm);
+}
+
 /* Body */
 .post__body {
   font-size: 1.0625rem;
