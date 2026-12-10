@@ -67,7 +67,7 @@ The diagrams look like part of the site: flat, in the theme colours, with mono l
 - A diagram with many items on a 320 px screen: the layout reflows or scales so that the text stays readable, and does not shrink below the readable size.
 - Browser translation: names such as `sessionActive` or `localhost` are not translated.
 - A post that has no diagram: nothing changes.
-- A diagram whose description is missing: the build must stop and name the post file.
+- A diagram whose description is missing: the build must stop and name the diagram.
 - The diagram appears in a post list, a feed or a share card: it must not, because it is body content only. The RSS item shows the text of the post as before.
 - Printing: the diagram prints in dark lines on a light background.
 
@@ -76,7 +76,7 @@ The diagrams look like part of the site: flat, in the theme colours, with mono l
 ### Functional Requirements
 
 - **FR-001**: A post MUST be able to place a diagram inside its text, as part of the body, in either language.
-- **FR-002**: Every diagram MUST have a short title, a visible caption and a long text description, and the build MUST fail and name the post file when one of them is missing.
+- **FR-002**: Every diagram MUST have a short title, a visible caption and a long text description, and the build MUST fail and name the diagram when one of them is missing.
 - **FR-003**: The long description MUST name every actor, every connection and every marked fact that the picture shows, so it can replace the picture.
 - **FR-004**: A diagram MUST use the site's theme colours and the site's mono typeface for labels, and MUST look correct in the light theme, the dark theme and under forced colours.
 - **FR-005**: A diagram MUST scale from a 320 px screen to the reading column with no sideways scroll, and its text MUST stay readable at every size and at 200% text zoom.
