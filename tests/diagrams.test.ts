@@ -81,6 +81,16 @@ test('splitNames does not cut a longer word', () => {
 
 test('the registered diagrams pass the rules', async () => {
   const { diagrams } = await import('../src/components/diagrams/labels.ts');
-  assert.deepEqual(Object.keys(diagrams).sort(), ['bff-with', 'bff-without', 'pod-calls', 'token-cookies']);
+  assert.deepEqual(Object.keys(diagrams).sort(), [
+    'ai-productivity',
+    'bff-with',
+    'bff-without',
+    'controlled-workflow',
+    'five-dimensions',
+    'pod-calls',
+    'review-bottleneck',
+    'shared-assumption',
+    'token-cookies',
+  ]);
   assert.doesNotThrow(() => assertDiagrams(diagrams as unknown as DiagramRegistry));
 });

@@ -1,0 +1,28 @@
+---
+// Two experiments as bars, no AI = 100 in each. One scale for both, so bar length is comparable only within a pair.
+import DText from './DText.astro';
+
+interface Props {
+  labels: Record<string, string>;
+}
+const { labels } = Astro.props;
+const SCALE = 130;
+const pct = (value: number) => `${((value / SCALE) * 100).toFixed(1)}%`;
+const lanes = [
+  { title: labels.metrTitle!, meta: labels.metrMeta!, value: labels.metrValue!, number: 119 },
+  { title: labels.cuiTitle!, meta: labels.cuiMeta!, value: labels.cuiValue!, number: 126.08 },
+];
+---
+{lanes.map((lane) => (
+  <div class="dgm-lane">
+    <p class="dgm-lane__title"><strong><DText text={lane.title} /></strong> · <DText text={lane.meta} /></p>
+    <div class="dgm-bars">
+      <span class="dgm-bars__label"><DText text={labels.without!} /></span>
+      <span class="dgm-bars__track"><span class="dgm-bars__bar" style={`inline-size:${pct(100)}`}></span></span>
+      <span class="dgm-bars__value">100</span>
+      <span class="dgm-bars__label"><DText text={labels.with!} /></span>
+      <span class="dgm-bars__track"><span class="dgm-bars__bar dgm-bars__bar--accent" style={`inline-size:${pct(lane.number)}`}></span></span>
+      <span class="dgm-bars__value">{lane.value}</span>
+    </div>
+  </div>
+))}
