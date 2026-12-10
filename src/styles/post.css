@@ -210,6 +210,8 @@
 html.js .post__body figure.code {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
+  /* The strip is the button (44px) plus a gap above the code, reserved from the first paint. */
+  grid-template-rows: minmax(calc(var(--target-min) + var(--space-2)), auto) auto;
   align-items: end;
 }
 
@@ -226,14 +228,17 @@ html.js .code__title {
 html.js .post__body figure.code:not(:has(> .code__title))::before {
   content: '';
   grid-column: 1;
-  block-size: var(--target-min);
+  block-size: calc(var(--target-min) + var(--space-2));
 }
 
 .code__copy {
   grid-column: 2;
-  align-self: center;
-  min-inline-size: var(--target-min);
-  padding: 0 var(--space-3);
+  align-self: start;
+  display: grid;
+  place-items: center;
+  inline-size: var(--target-min);
+  block-size: var(--target-min);
+  padding: 0;
   border: var(--hairline-width) solid var(--c-chrome-border);
   border-radius: var(--radius-pill);
   background: var(--c-surface);
