@@ -6,7 +6,7 @@
 .dgm {
   container: dgm / inline-size;
   --dgm-line: var(--c-muted);
-  --dgm-w: 1.5px;
+  --dgm-w: 1px; /* whole pixel: browsers draw 1.5px as 1px anyway, and half pixels make lines miss each other */
   --dgm-gap: var(--space-2);
   --dgm-rail: 1.5rem; /* x position of the vertical lines in the column layout */
   margin: 0 0 var(--space-4);
@@ -126,7 +126,7 @@
   content: '';
   position: absolute;
   inset-block-end: 1px;
-  inset-inline-start: -4.25px;
+  inset-inline-start: -4px;
   inline-size: 7px;
   block-size: 7px;
   border-block-end: var(--dgm-w) solid var(--dgm-line);
@@ -177,7 +177,7 @@
 }
 
 .dgm-branch:last-child::before {
-  inset-block-end: calc(50% - 0.5px);
+  inset-block-end: calc(50% - var(--dgm-w) / 2);
 }
 
 .dgm-branch > .dgm-link {
@@ -195,7 +195,7 @@
 }
 
 .dgm-branch > .dgm-link .dgm-link__line::after {
-  inset-block: -4.25px auto;
+  inset-block: -4px auto;
   inset-inline: auto 1px;
   border-block: var(--dgm-w) solid var(--dgm-line);
   border-block-end: 0;
@@ -250,7 +250,7 @@
   }
 
   .dgm-link__line::after {
-    inset-block: -4.25px auto;
+    inset-block: -4px auto;
     inset-inline: auto 1px;
     border-block: var(--dgm-w) solid var(--dgm-line);
     border-block-end: 0;
@@ -262,8 +262,7 @@
   }
 
   .dgm-branches::before {
-    inset-block: 50% auto;
-    transform: translateY(-50%); /* centred on the line, like the arrows, at any border width */
+    inset-block: calc(50% - var(--dgm-w) / 2) auto; /* centred on the middle arrow; no transform, so both snap to the same pixel */
     inset-inline: auto 100%;
     inline-size: calc(var(--space-6) + var(--dgm-gap)); /* starts at the edge of the node before it */
     block-size: 0;
@@ -277,7 +276,7 @@
   }
 
   .dgm-branch:first-child::before {
-    inset-block-start: calc(50% - 0.5px); /* row layout: the rail starts on the first arrow */
+    inset-block-start: calc(50% - var(--dgm-w) / 2); /* row layout: the rail starts on the first arrow */
   }
 }
 
