@@ -1,11 +1,11 @@
 # Notatki
 
-Personal dev blog of a software engineer. A writing hub, not a template portfolio. Repo: `notatki`, public.
+Notatki is a community engineering blog: notes from everyone who builds software (engineers, designers, QA, engineering managers, mobile developers and more). A writing hub, not a template portfolio. Repo: `notatki`, public. Started and owned by one software engineer, who also builds the platform. Many authors write here (multi-author decision, 2026-12-10, feature 011).
 
 ## Intention
-1. Publish notes, guides and stories from real work (decisions, leadership, performance, accessibility, hiring).
-2. Show recruiters how I think in a 60-second skim.
-3. Be useful to other developers.
+1. Publish notes, guides and stories from real work by many authors (decisions, leadership, performance, accessibility, design, QA, hiring).
+2. Make it easy for a new author to contribute: a bilingual contributor guide and a pull request.
+3. Be useful to other people who build software.
 
 The site is part of the proof: fast, accessible, carefully crafted, not a generic template.
 
@@ -13,7 +13,7 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 - Site name: **Notatki**. Domain: **notatki.dev** (bought 2026-12-09, DNS on Cloudflare, DNS only, hosted on Vercel; the apex is canonical and `www` redirects to it). Keep the site URL in one config value (`src/config/site-url.ts`).
 - **Bilingual from day one: English and Ukrainian.** Every post must exist in both languages before it is published. Localized metadata, canonical and hreflang are required. This replaces the earlier "i18n-ready only" idea.
 - Hosting: **Vercel**, deploy on git push.
-- Bio line: "Software engineer, Lisbon (remote-friendly)" (changed 2026-12-09; no years count). Availability: **not looking for a job**; the blog exists to share. Do not write "Open to roles".
+- Owner bio line (About page and the owner's author page): "Software engineer, Lisbon (remote-friendly)" (changed 2026-12-09; no years count). Availability: **not looking for a job**; the blog exists to share. Do not write "Open to roles".
 - Public links: LinkedIn, GitHub, contact email. **Provided 2026-12-07** and set in `src/config/site.ts`. Never invent or change them without asking. No CV for now.
 - First post topics: leadership and hiring, performance, accessibility, postmortems and decisions.
 - Design: Mac OS X Aqua as the main look, with three approved iPod classic 7G screens (main menu, list, Now Playing) for pages to be designed. Approved screens, tokens and craft rules in `docs/design.md`; mock in `docs/design-reference/`. Replaced the earlier Hotline Miami pixel direction.
@@ -35,7 +35,7 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 - Fonts: Open Sans (shell and articles), Source Sans 3 (iPod screens), JetBrains Mono (code and metadata). Weights 400, 600, 700; self-hosted; Cyrillic verified. Not Lucida Grande, SF or Myriad.
 - Original art only. Covers in the iPod screens are typographic or drawn, never borrowed.
 - The site must not look generated. Follow "Craft rules" in `docs/design.md`. A UI slice that breaks them is not done.
-- Home reads like a README: name as H1, short bio, "Start here" list.
+- Home reads like a README: the site name as H1, the tagline ("Notes from everyone who builds software" / "Нотатки тих, хто створює софт"), disciplines, authors and the latest posts.
 - 65ch reading width, generous whitespace, high contrast.
 - Avoid: parallax, particles, heavy hero animation, cluttered sidebars, fake controls.
 
@@ -43,11 +43,11 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 - `/` Home: intro, availability line, "Start here" (5 best posts), latest posts.
 - `/posts`, `/guides`: lists with tag filtering (no heavy JS).
 - `/posts/[slug]`: sticky TOC on desktop, reading time, previous/next, comments.
-- `/tags/[tag]`, `/about`, optional `/now` and `/uses`.
+- `/tags/[tag]`, `/authors`, `/authors/[id]`, `/disciplines/[id]`, `/contribute`, `/about` (the owner's page as builder of the platform; the iPod stays), optional `/now` and `/uses`.
 - Ukrainian under `/uk/...` (final routing decided in the plan).
 
-## Recruiter signals
-- Bio line, LinkedIn, GitHub and email reachable in one click from every page.
+## Trust signals
+- The owner's LinkedIn, GitHub and email are reachable in one click from every page (footer, kept by owner decision 2026-12-10). Each post shows its author, linked to the author page.
 - "Start here" with 5 best posts and a one-line takeaway each.
 - Footer line with real quality metrics (Lighthouse score, no trackers, built with Astro).
 
@@ -63,7 +63,9 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 - Plain, direct English; real Ukrainian, not machine-pasted.
 - Types: Notes (short), Guides (evergreen), Stories (postmortems).
 - Every post starts with a 2-line summary and shows date, tags, reading time.
-- Frontmatter: title, summary, date, updated?, tags, type (note|guide|story), draft, featured. The language is part of the entry or path.
+- Frontmatter: title, summary, date, updated?, tags, type (note|guide|story), draft, featured, author (required, an author id), discipline (a discipline id; not needed for `life` posts). The language is part of the entry or path.
+- Authors are content: `src/content/authors/<id>/index.{en,uk}.md`. Disciplines are content: `src/content/disciplines/<id>.{en,uk}.md`, an open list (a new file pair adds one, no code change). Both languages are required for every author and discipline. The contributor guide is `src/content/docs/contribute.{en,uk}.md`.
+- Decisions 2026-12-10: submission by pull request; the owner approves every post and author profile (merge rule of feature 006); guest text and code samples are published under CC BY 4.0 (wording confirmed by the owner, in the contributor guide); About stays the owner's page; the Life tab is hidden while no life post exists; the footer has the tagline, Tags, Contribute, the owner's contact links, one language link and one theme button, and "© 2026 Notatki" (replaced the "no trackers" line; the site still has no trackers).
 
 ## Spec-driven development (Spec Kit 1.2.5)
 - Principles live in `.specify/memory/constitution.md`; read it and the active spec before planning or coding.
@@ -75,6 +77,8 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 - Status (2026-12-09): 001 and 007 are built. 002 is built (posts live as `src/content/posts/<slug>/index.{en,uk}.mdx`; rules in `src/lib/posts.ts`; lists at `/posts/`, `/guides/`, `/life/`; the three sample posts were deleted on 2026-12-09; the first real posts are the BFF series, parts 1 and 2, published in the repo on 2026-12-10 and not yet deployed; part 3 is not written); open gaps are in `specs/002-post-pipeline/review/quickstart-results.md`. Never publish posts unasked: the first real post must be good and valid (owner decision 2026-12-09).
 - Feature 005 (SEO and sharing, `specs/005-seo-and-sharing/`) is built (2026-12-09): head tags, sitemap, robots, JSON-LD (`WebSite`, `Person`, `BlogPosting`), a generated 1200x630 share card per post (satori and resvg, original topic glyphs; a post `cover` replaces it), RSS at `/rss.xml` and `/uk/rss.xml`. Pure builders live in `src/lib/seo/`; `node scripts/check-seo.ts [dist]` checks a build; `scripts/with-sample-posts.sh` builds a scratch copy with draft posts published (it needs a post with `draft: true` to be useful; none exist now). The author name for structured data is "Arsen Saladikhanov" (`site.author`). Comments stay open (Giscus, decided later). Open gaps (external validators, Lighthouse performance, sitemap submission) are in `specs/005-seo-and-sharing/review/quickstart-results.md`.
 - Feature 009 (tag pages, `specs/009-tag-pages/`) is built (2026-12-10): tags on a post are links; `/tags/` and `/uk/tags/` list every tag with its post count; `/tags/<tag>/` and `/uk/tags/<tag>/` list the posts of a tag (a tag has a page in a language only when a published post of that language uses it). Rules live in `src/lib/tags.ts`; a tag must be a-z, digits and hyphens or the build fails. `scripts/check-seo.ts` checks tag pages and allows one-language tag pages. Open gaps are in `specs/009-tag-pages/review/quickstart-results.md`. The home page stays in feature 003.
+
+- Feature 011 (multi-author, `specs/011-multi-author/`) is built through phase 8 (2026-12-10), not deployed: authors and disciplines as content, bylines, `/authors/`, discipline filter and pages, identity rewrite, JSON-LD, RSS `dc:creator` and share card credit the post's author, contributor guide at `/contribute/`. Open: native review of the Ukrainian copy, Lighthouse, timing the guide (`specs/011-multi-author/review/quickstart-results.md`).
 
 ## Skills and docs
 - Project skills in `.claude/skills/`: the `speckit-*` set, `frontend-design`, `web-design-guidelines`.
