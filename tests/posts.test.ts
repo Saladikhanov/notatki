@@ -12,6 +12,9 @@ import {
 } from '../src/lib/posts.ts';
 import type { PostEntryLike } from '../src/lib/posts.ts';
 
+// The ids that authors and disciplines define in these tests.
+const refs = { authorIds: new Set(['jane', 'omar']), disciplineIds: new Set(['engineering', 'design']) };
+
 function entry(id: string, data: Partial<PostEntryLike['data']> = {}, body = 'Some words here.'): PostEntryLike {
   return {
     id,
@@ -23,6 +26,8 @@ function entry(id: string, data: Partial<PostEntryLike['data']> = {}, body = 'So
       type: 'note',
       draft: false,
       featured: false,
+      author: 'jane',
+      discipline: 'engineering',
       ...data,
     },
     body,
@@ -74,30 +79,30 @@ test('readingMinutes: words / 200 rounded up, minimum 1, counts Cyrillic', () =>
 
 test('validatePosts accepts a good pair and a one-language draft', () => {
   const draftOnly = entry('wip/index.en', { draft: true });
-  assert.doesNotThrow(() => validatePosts([...pair('good'), draftOnly]));
+  assert.doesNotThrow(() => validatePosts([...pair('good'), draftOnly], refs));
 });
 
 test('a published post missing a language fails and names the language', () => {
   assert.throws(
-    () => validatePosts([entry('solo/index.en')]),
+    () => validatePosts([entry('solo/index.en')], refs),
     /Posts: "solo" has no uk version/,
   );
   assert.throws(
-    () => validatePosts([entry('solo/index.uk')]),
+    () => validatePosts([entry('solo/index.uk')], refs),
     /Posts: "solo" has no en version/,
   );
 });
 
 test('the same slug twice in one language fails and names both files', () => {
   assert.throws(
-    () => validatePosts([entry('dup/index.en'), entry('dup/index.en'), entry('dup/index.uk')]),
+    () => validatePosts([entry('dup/index.en'), entry('dup/index.en'), entry('dup/index.uk')], refs),
     /Posts: duplicate slug "dup" \(en\): dup\/index\.en, dup\/index\.en/,
   );
 });
 
 test('index.en.md and index.en.mdx for one slug count as a duplicate and name both files', () => {
   assert.throws(
-    () => validatePosts([entry('dup/index.en.md'), entry('dup/index.en.mdx'), entry('dup/index.uk.mdx')]),
+    () => validatePosts([entry('dup/index.en.md'), entry('dup/index.en.mdx'), entry('dup/index.uk.mdx')], refs),
     /Posts: duplicate slug "dup" \(en\): dup\/index\.en\.md, dup\/index\.en\.mdx/,
   );
   assert.deepEqual(parsePostId('a/index.uk.mdx'), { slug: 'a', locale: 'uk' });
@@ -106,15 +111,15 @@ test('index.en.md and index.en.mdx for one slug count as a duplicate and name bo
 
 test('a pair that differs in draft, type or life fails and names both files', () => {
   assert.throws(
-    () => validatePosts([entry('p/index.en', { draft: true }), entry('p/index.uk')]),
+    () => validatePosts([entry('p/index.en', { draft: true }), entry('p/index.uk')], refs),
     /Posts: "p" differs in draft: p\/index\.en, p\/index\.uk/,
   );
   assert.throws(
-    () => validatePosts([entry('p/index.en', { type: 'guide' }), entry('p/index.uk')]),
+    () => validatePosts([entry('p/index.en', { type: 'guide' }), entry('p/index.uk')], refs),
     /Posts: "p" differs in type/,
   );
   assert.throws(
-    () => validatePosts([entry('p/index.en', { tags: ['Life'] }), entry('p/index.uk')]),
+    () => validatePosts([entry('p/index.en', { tags: ['Life'] }), entry('p/index.uk')], refs),
     /Posts: "p" differs in life/,
   );
 });
@@ -124,13 +129,13 @@ test('a pair may differ in date, tags and featured', () => {
     validatePosts([
       entry('p/index.en', { date: new Date('2026-01-01'), tags: ['a'], featured: true }),
       entry('p/index.uk', { date: new Date('2026-02-01'), tags: ['b'], featured: false }),
-    ]),
+    ], refs),
   );
 });
 
 test('updated before date fails', () => {
   assert.throws(
-    () => validatePosts(pair('p', { updated: new Date('2025-01-01') })),
+    () => validatePosts(pair('p', { updated: new Date('2025-01-01') }), refs),
     /Posts: p\/index\.(en|uk): updated is before date/,
   );
 });
@@ -138,10 +143,10 @@ test('updated before date fails', () => {
 test('an image without alt text fails and names the file', () => {
   const bad = entry('p/index.en', {}, 'Text ![](/x.png) more');
   assert.throws(
-    () => validatePosts([bad, entry('p/index.uk')]),
+    () => validatePosts([bad, entry('p/index.uk')], refs),
     /Posts: image without alt text in p\/index\.en/,
   );
-  assert.doesNotThrow(() => validatePosts([entry('p/index.en', {}, '![ok](/x.png)'), entry('p/index.uk')]));
+  assert.doesNotThrow(() => validatePosts([entry('p/index.en', {}, '![ok](/x.png)'), entry('p/index.uk')], refs));
 });
 
 test('publishedPosts adds section, reading time, normalised tags and href', () => {
@@ -218,19 +223,57 @@ test('a cover must be at least 1200 by 630 with the ratio 1.91 to 1', () => {
 
 test('a bad cover fails validation and names the file', () => {
   const bad = entry('p/index.en', { cover: { src: '/c.jpg', width: 800, height: 400 } });
-  assert.throws(() => validatePosts([bad, entry('p/index.uk')]), /Posts: cover of p\/index\.en/);
+  assert.throws(() => validatePosts([bad, entry('p/index.uk')], refs), /Posts: cover of p\/index\.en/);
   const good = entry('p/index.en', { cover: { src: '/c.jpg', width: 1200, height: 630 } });
-  assert.doesNotThrow(() => validatePosts([good, entry('p/index.uk')]));
+  assert.doesNotThrow(() => validatePosts([good, entry('p/index.uk')], refs));
 });
 
 test('a tag that is not a valid address fails and names the file and the tag (FR-015)', () => {
   assert.throws(
-    () => validatePosts(pair('t', { tags: ['Привіт'] })),
+    () => validatePosts(pair('t', { tags: ['Привіт'] }), refs),
     /Posts: t\/index\.en: tag "Привіт" is not a valid address/,
   );
-  assert.throws(() => validatePosts(pair('t', { tags: ['a_b c!'] })), /tag "a_b c!" is not a valid address/);
+  assert.throws(() => validatePosts(pair('t', { tags: ['a_b c!'] }), refs), /tag "a_b c!" is not a valid address/);
 });
 
 test('current style tags pass; a tag that normalises to nothing is dropped, not an error', () => {
-  assert.doesNotThrow(() => validatePosts(pair('t', { tags: ['architecture', 'BFF ', 'ci cd', '  ', '--'] })));
+  assert.doesNotThrow(() => validatePosts(pair('t', { tags: ['architecture', 'BFF ', 'ci cd', '  ', '--'] }), refs));
+});
+
+test('validatePosts: author must exist and the message lists the defined authors', () => {
+  assert.throws(
+    () => validatePosts(pair('a', { author: 'nobody' }), refs),
+    /Posts: a\/index\.en: author "nobody" does not exist\. Defined authors: jane, omar\./,
+  );
+});
+
+test('validatePosts: discipline must exist and the message lists the defined disciplines', () => {
+  assert.throws(
+    () => validatePosts(pair('a', { discipline: 'ops' }), refs),
+    /discipline "ops" does not exist\. Defined disciplines: design, engineering\./,
+  );
+});
+
+test('validatePosts: a post without a discipline fails unless it is tagged life', () => {
+  assert.throws(() => validatePosts(pair('a', { discipline: undefined }), refs), /discipline is missing/);
+  assert.doesNotThrow(() => validatePosts(pair('a', { discipline: undefined, tags: ['life'] }), refs));
+  // A life post that names a discipline still needs a defined one.
+  assert.throws(() => validatePosts(pair('a', { discipline: 'ops', tags: ['life'] }), refs), /discipline "ops"/);
+});
+
+test('validatePosts: the two languages of a post name the same author and discipline', () => {
+  assert.throws(
+    () => validatePosts([entry('p/index.en', { author: 'omar' }), entry('p/index.uk')], refs),
+    /"p" differs in author: p\/index\.en, p\/index\.uk/,
+  );
+  assert.throws(
+    () => validatePosts([entry('p/index.en', { discipline: 'design' }), entry('p/index.uk')], refs),
+    /"p" differs in discipline/,
+  );
+});
+
+test('publishedPosts carries author and discipline', () => {
+  const [post] = publishedPosts([entry('p/index.en', { author: 'omar', discipline: 'design' })], { includeDrafts: false });
+  assert.equal(post?.author, 'omar');
+  assert.equal(post?.discipline, 'design');
 });

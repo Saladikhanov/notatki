@@ -1,0 +1,18 @@
+---
+import Base from '../../../layouts/Base.astro';
+import DisciplinePage from '../../../components/pages/DisciplinePage.astro';
+import { disciplineStaticPaths } from '../../../lib/posts-data.ts';
+import { routes } from '../../../i18n/routes.ts';
+import { t } from '../../../i18n/utils.ts';
+
+export async function getStaticPaths() {
+  return disciplineStaticPaths('uk');
+}
+
+const { discipline, all, paths } = Astro.props;
+const title = `${discipline.label} | ${t('uk', 'site.name')}`;
+---
+
+<Base title={title} description={discipline.description} pageKey="posts" locale="uk" paths={paths} switchFallback={routes.posts.en}>
+  <DisciplinePage locale="uk" discipline={discipline} all={all} />
+</Base>

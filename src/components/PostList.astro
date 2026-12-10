@@ -15,9 +15,11 @@ interface Props {
   posts: Post[];
   locale: Locale;
   kind: PostListKind;
+  headingLevel?: 2 | 3;
+  linkAuthor?: boolean;
 }
 
-const { posts, locale, kind } = Astro.props;
+const { posts, locale, kind, headingLevel = 2, linkAuthor = true } = Astro.props;
 ---
 
 {
@@ -28,7 +30,7 @@ const { posts, locale, kind } = Astro.props;
       {
         posts.map((post) => (
           <li>
-            <PostRow post={post} locale={locale} />
+            <PostRow post={post} locale={locale} headingLevel={headingLevel} linkAuthor={linkAuthor} />
           </li>
         ))
       }

@@ -1,0 +1,12 @@
+contribute-en light 320: scrollWidth 320 / viewport 320
+contribute-en dark 320: scrollWidth 320 / viewport 320
+contribute-en light 768: scrollWidth 753 / viewport 768
+contribute-en dark 768: scrollWidth 753 / viewport 768
+contribute-en light 1280: scrollWidth 1265 / viewport 1280
+contribute-en dark 1280: scrollWidth 1265 / viewport 1280
+contribute-uk light 320: scrollWidth 320 / viewport 320
+contribute-uk dark 320: scrollWidth 320 / viewport 320
+contribute-uk light 768: scrollWidth 753 / viewport 768
+contribute-uk dark 768: scrollWidth 753 / viewport 768
+contribute-uk light 1280: scrollWidth 1265 / viewport 1280
+contribute-uk dark 1280: scrollWidth 1265 / viewport 1280

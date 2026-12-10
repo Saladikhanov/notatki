@@ -54,20 +54,37 @@ function checkJsonLd(name: string, head: string): void {
   const isHome = path === '';
   const isAbout = path === 'about/';
   const isPost = /^posts\/[^/]+\/$/.test(path);
-  const expected = isHome ? 'WebSite' : isAbout ? 'Person' : isPost ? 'BlogPosting' : undefined;
+  const isAuthor = /^authors\/[^/]+\/$/.test(path);
+  const expected = isHome ? 'WebSite' : isAbout || isAuthor ? 'Person' : isPost ? 'BlogPosting' : undefined;
   if (expected && !types.includes(expected)) fail(name, `missing ${expected} structured data`);
   if (!expected && blocks.length) fail(name, `unexpected structured data: ${types.join(', ')}`);
   for (const b of blocks) {
     const text = JSON.stringify(b);
     if (b['@context'] !== 'https://schema.org') fail(name, 'JSON-LD @context must be https://schema.org');
     if (/mailto:|@[a-z0-9-]+\.[a-z]{2,}/i.test(text)) fail(name, 'JSON-LD must not contain an email address');
+    if (b['@type'] === 'WebSite') {
+      const pub = b.publisher as { '@type'?: string; name?: string; url?: string } | undefined;
+      if (!pub || pub['@type'] !== 'Organization' || !pub.name || !pub.url) fail(name, 'WebSite is missing its publisher (Organization with name and url)');
+    }
     if (b['@type'] === 'Person') {
-      for (const key of ['name', 'jobTitle', 'address', 'sameAs']) if (!b[key]) fail(name, `Person is missing ${key}`);
+      // The About block keeps the address; an author block has name, role and the author page as @id.
+      for (const key of isAuthor ? ['name', 'jobTitle', '@id'] : ['name', 'jobTitle', 'address', 'sameAs']) if (!b[key]) fail(name, `Person is missing ${key}`);
+      if (isAuthor && b['@id'] !== b.url) fail(name, 'author Person @id must equal its url');
     }
     if (b['@type'] === 'BlogPosting') {
       for (const key of ['headline', 'description', 'datePublished', 'dateModified', 'inLanguage', 'author', 'mainEntityOfPage']) {
         if (!b[key]) fail(name, `BlogPosting is missing ${key}`);
       }
+      // The credited author is the byline author, and the link leads to a built author page.
+      const author = b.author as { name?: string; url?: string } | undefined;
+      const byline = /<p class="byline">[\s\S]*?<a href="([^"]+)"[^>]*>([^<]+)<\/a>/.exec(readFileSync(join(dist, name), 'utf8'));
+      if (!byline) fail(name, 'post has no byline link');
+      else if (author?.name !== byline[2]?.trim()) fail(name, `BlogPosting author "${author?.name}" differs from the byline "${byline[2]}"`);
+      if (author?.url) {
+        const target = join(dist, new URL(author.url).pathname, 'index.html');
+        if (!existsSync(target)) fail(name, `BlogPosting author link ${author.url} has no built page`);
+        if (byline && new URL(author.url).pathname !== byline[1]) fail(name, 'BlogPosting author link differs from the byline link');
+      } else fail(name, 'BlogPosting author has no url');
     }
   }
 }
@@ -207,19 +224,21 @@ for (const file of pages) {
   if (!feedHref || !SITE.test(feedHref) || new URL(feedHref).pathname !== ownFeed) fail(name, `feed link missing or wrong: ${feedHref}`);
   else if (!existsSync(join(dist, ownFeed))) fail(name, `feed file not in dist: ${ownFeed}`);
 
-  // Home: the blog is software engineering, not frontend only (FR-003).
+  // Home: the publication of everyone who builds software (feature 011, FR-008). The words "frontend only" stay out (FR-003 of 005).
   if (name === 'index.html' || name === join('uk', 'index.html')) {
     const d = (description ?? '').toLowerCase();
-    for (const word of ['software engineering', 'system design', 'ai']) {
-      if (!d.includes(word)) fail(name, `home description should name "${word}"`);
-    }
-    if (!/(architecture|архітектур)/.test(d)) fail(name, 'home description should name architecture');
+    if (!/(software|софт)/.test(d)) fail(name, 'home description should name software');
+    if (!/(designers|дизайнер)/.test(d)) fail(name, 'home description should name designers');
+    if (!/(qa)/.test(d)) fail(name, 'home description should name QA');
     if (/frontend|фронтенд/.test(d)) fail(name, 'home description must not use the word "frontend" (FR-003)');
   }
-  // About: says who the author is (FR-004).
+  // No page may call the site a personal blog (feature 011, SC-002).
+  if (/personal blog|особист\S*\s+блог/i.test(description ?? '')) fail(name, 'description calls the site a personal blog');
+  // About: the owner as the builder of the platform (feature 011, FR-012).
   if (name === join('about', 'index.html') || name === join('uk', 'about', 'index.html')) {
     if (/Who writes Notatki|Хто пише Notatki/.test(description ?? '')) fail(name, 'About description is still the generic text');
-    if (!/Software engineer/.test(description ?? '')) fail(name, 'About description should say who the author is');
+    if (!/(Arsen Saladikhanov|Арсен\S* Саладіханов\S*)/.test(description ?? '')) fail(name, 'About description should name the owner');
+    if (!/Notatki/.test(description ?? '')) fail(name, 'About description should name Notatki');
   }
 }
 
@@ -238,6 +257,9 @@ for (const [lang, path, prefix] of [['en', 'rss.xml', 'posts/'], ['uk', join('uk
   for (const tag of ['channel', 'item', 'title', 'link', 'guid', 'pubDate', 'description']) {
     if (open(tag) !== close(tag)) fail(path, `unbalanced <${tag}>`);
   }
+  const itemCount = open('item');
+  if ((xml.match(/<dc:creator>[^<]+<\/dc:creator>/g) ?? []).length !== itemCount) fail(path, 'every item needs a <dc:creator> with the author name');
+  if (itemCount > 0 && !xml.includes('xmlns:dc="http://purl.org/dc/elements/1.1/"')) fail(path, 'the dc namespace is not declared');
   if (!new RegExp(`<language>${lang}</language>`).test(xml)) fail(path, `language must be ${lang}`);
   if (!xml.includes(`<atom:link href="${new URL('/' + path.split(sep).join('/'), [...canonicals][0]).href}" rel="self"`)) fail(path, 'atom:link rel=self missing or wrong');
   const links = [...xml.matchAll(/<item>[\s\S]*?<link>([^<]*)<\/link>/g)].map((m) => m[1] as string);
@@ -311,6 +333,20 @@ if (!existsSync(robotsPath)) {
 
 for (const file of files.filter((f) => /\.(xml|txt)$/.test(f))) {
   if (/localhost/.test(readFileSync(file, 'utf8'))) fail(rel(file), 'contains "localhost"');
+}
+
+// The site is a publication: the phrase "personal blog" appears nowhere in built HTML (feature 011, SC-001).
+for (const file of pages) {
+  if (/personal blog|особист\S*\s+блог/i.test(readFileSync(file, 'utf8').replace(/<script[\s\S]*?<\/script>/g, ''))) {
+    fail(rel(file), 'the text calls the site a personal blog');
+  }
+}
+
+// Release builds only: the contributor guide must not still carry the licence placeholder.
+if (process.env.RELEASE_BUILD === '1') {
+  for (const file of pages.filter((f) => /(^|\/)contribute\/index\.html$/.test(rel(f)))) {
+    if (readFileSync(file, 'utf8').includes('LICENCE-WORDING-PENDING')) fail(rel(file), 'the guide still has the LICENCE-WORDING-PENDING marker');
+  }
 }
 
 if (failures.length) {

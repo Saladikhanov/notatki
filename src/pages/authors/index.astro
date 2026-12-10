@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import AuthorsPage from '../../components/pages/AuthorsPage.astro';
+import { pageMeta } from '../../i18n/utils.ts';
+
+const meta = pageMeta('authors', 'en');
+---
+
+<Base title={meta.title} description={meta.description} pageKey="authors" locale="en">
+  <AuthorsPage locale="en" />
+</Base>

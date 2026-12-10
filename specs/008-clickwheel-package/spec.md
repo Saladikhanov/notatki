@@ -18,6 +18,10 @@ Scope: a reusable, documented package that gives any web page the click wheel pl
 - Q: Which licence? → A: MIT.
 - Q: When does it publish? → A: Not before feature 007 is finished and the owner approves. Until then it lives in this repo as a workspace package.
 - Q: Can the name or text use Apple's marks? → A: No. No "iPod", "Click Wheel" as a brand, Apple logo, icon, or copied artwork. The README says "inspired by" the portable players of the 2000s, and carries a short non-affiliation note.
+- Q: How does a developer give the player its content: HTML, JSON, or both? → A: HTML only. Sections, items and tracks are child elements inside the player element, and labels are attributes. There is no JSON data property in v1.
+- Q: Where does the package live: this repo or its own? → A: In this repo as a workspace folder (`packages/clickwheel`) until it is stable (1.0). A split into its own repository is decided later.
+- Q: First published version? → A: 0.x (starting at 0.1.0). 1.0.0 comes when the API is stable and the demo and docs are done. While 0.x, a breaking change raises the minor version and the changelog says so.
+- Q: Where does the demo live? → A: A standalone plain-HTML demo in `packages/clickwheel/demo`, with no blog page. Public hosting (for example GitHub Pages) is decided later.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -118,7 +122,7 @@ A developer sees a licence, a changelog, versioned releases, typed exports and a
 - **FR-001**: The package MUST be named `clickwheel`, MIT licensed, with a LICENSE file and a README.
 - **FR-002**: It MUST work in a plain HTML page with one script and one stylesheet, without any framework.
 - **FR-003**: It MUST give the same behaviour as the About page player: wheel (turn, centre, Menu, Previous, Next, Play/Pause), menu, list, reading and Now Playing screens.
-- **FR-004**: All content (sections, items, labels, tracks, covers) MUST come from the host page. The package MUST NOT contain this site's text, audio, covers or personal data.
+- **FR-004**: All content (sections, items, labels, tracks, covers) MUST come from the host page as HTML child elements and attributes inside the player element. The package MUST NOT require a JSON data property in v1. The package MUST NOT contain this site's text, audio, covers or personal data.
 - **FR-005**: Visible and spoken labels MUST be replaceable, including right-to-left or other scripts, with English as the default.
 - **FR-006**: Colours, fonts, size and finish (silver, black) MUST be set with documented CSS custom properties. Fonts MUST NOT be bundled. A system fallback MUST be defined.
 - **FR-007**: It MUST keep accessibility parity with the About page: keyboard access, visible focus, screen reader names and states, `prefers-reduced-motion`, and WCAG AA contrast with default tokens.
@@ -131,10 +135,10 @@ A developer sees a licence, a changelog, versioned releases, typed exports and a
 - **FR-014**: Multiple players on one page MUST work independently, and importing the package on a server MUST NOT fail.
 - **FR-015**: It MUST NOT require inline scripts or styles, and MUST send no network requests of its own except loading audio the host supplies.
 - **FR-016**: Package size MUST stay small: script under 15 kB gzip and stylesheet under 10 kB gzip, excluding host audio and fonts. (Starting budget; the plan confirms it against the current code.)
-- **FR-017**: A demo page MUST show the player with sample content and test tones or clearly licensed audio, and MUST build from a clean checkout.
+- **FR-017**: A standalone demo page in `packages/clickwheel/demo` (no blog page) MUST show the player with sample content and test tones or clearly licensed audio, and MUST build from a clean checkout.
 - **FR-018**: Nothing MUST be published to npm, and no tag or release MUST be created for the package, without the owner's explicit approval, and not before feature 007 is finished.
 - **FR-019**: Build and publish tooling, and any new dependency, MUST be proposed and approved by the owner before use (CLAUDE.md, constitution principle V).
-- **FR-020**: Versioning MUST follow semver, with a changelog generated from Conventional Commits. Publishing with provenance MUST be decided in the plan, building on release-please from feature 006.
+- **FR-020**: Versioning MUST follow semver, starting at 0.1.0 (breaking changes raise the minor version until 1.0.0), with a changelog generated from Conventional Commits. Publishing with provenance MUST be decided in the plan, building on release-please from feature 006.
 
 ### Key Entities
 
@@ -161,14 +165,11 @@ A developer sees a licence, a changelog, versioned releases, typed exports and a
 - The element, state machine, wheel maths and audio player are already separated (`machine.ts`, `wheel.ts`, `player.ts`, `element.ts`), so extraction is mostly a move plus an API pass.
 - The artwork can be published under MIT. The tracks and cover used on the About page (CC BY 4.0) stay in this repo and are not part of the package.
 - Fonts are loaded by the host. Source Sans 3 is OFL, so the README may recommend it.
-- The package lives in a workspace folder in this repo. A separate repository is a later option, not decided.
+- The package lives in `packages/clickwheel` in this repo until 1.0. A split into its own repository is decided later.
 - The package is for browsers that support custom elements. Older browsers are not supported.
 
 ## Open Questions
 
 - **Tooling**: which bundler and publish flow (for example `tsup` or Vite library mode, npm provenance) are acceptable as new dependencies? Needs the owner's approval before the plan.
-- **API shape**: how is content passed in: child markup, a JSON property, or both? Proposed in the plan.
-- **Demo site**: a page in this blog, GitHub Pages, or a separate small site?
-- **Repository**: stay as a workspace here, or move to its own repository at publish time?
+- **Demo hosting**: GitHub Pages or none? Decided later.
 - **Provenance and releases**: one release-please config for the blog and the package, or separate?
-- **Versioning**: start at 0.x until the API settles, or 1.0.0 at first publish?

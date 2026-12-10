@@ -1,11 +1,11 @@
 ---
 /*
-  UI brief (US5): the footer is flat. It carries the bio line (not on home, where the page shows it),
-  the contact links that exist, and only true statements: no trackers, self-hosted fonts, Astro.
+  UI brief (US5): the footer is flat. It carries the tagline (not on home, where the page shows it),
+  the owner's contact links that exist (kept by owner decision 2026-12-10), and the copyright line (owner decision 2026-12-10, replacing the no-trackers line).
   The Lighthouse score appears only when a real measurement is set in site.ts.
   Contact links: LinkedIn, GitHub, email, each only when the owner has given a value. With none,
   the contact list does not render at all (no empty heading, no dead link).
-  Preferences row (owner decision 2026-12-09): the language switcher and the theme toggle live here, not in the header.
+  Preferences line (owner decision 2026-12-10, option C): one link to the other language and one theme button, as plain text.
   States: link (underlined), hover (flat), focus (3px ring), 44px targets.
 */
 import type { Locale } from '../i18n/locales.ts';
@@ -30,13 +30,18 @@ const score = site.quality.lighthouse;
 ---
 
 <footer class="footer">
-  {showBio && <p>{site.bio[locale]}</p>}
+  {showBio && <p>{site.tagline[locale]}</p>}
   <div class="footer__navs">
   <nav aria-label={t(locale, 'footer.explore')}>
     <ul class="footer__links">
       <li>
         <a class="footer__link" href={localizedPath('tags', locale)} aria-current={pageKey === 'tags' ? 'page' : undefined}>
           {t(locale, 'nav.tags')}
+        </a>
+      </li>
+      <li>
+        <a class="footer__link" href={localizedPath('contribute', locale)} aria-current={pageKey === 'contribute' ? 'page' : undefined}>
+          {t(locale, 'footer.contribute')}
         </a>
       </li>
     </ul>
@@ -62,7 +67,7 @@ const score = site.quality.lighthouse;
     <ThemeToggle locale={locale} />
   </div>
   <p>
-    {t(locale, 'footer.noTrackers')} {t(locale, 'footer.fontsSelfHosted')} {t(locale, 'footer.builtWith')}
+    {t(locale, 'footer.copyright')}
     {score !== null && ` ${t(locale, 'footer.lighthouse').replace('{score}', String(score))}`}
   </p>
 </footer>

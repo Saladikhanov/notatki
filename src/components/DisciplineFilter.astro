@@ -1,0 +1,41 @@
+---
+/*
+  UI brief (feature 011, US3): a quiet row of links to the discipline pages, above a list. "All" first, then one link
+  per live discipline, in the order of the index (most posts first). Flat text, not pills (the pill is budgeted for the
+  header). The current item is semibold with a 2px underline bar and aria-current="page"; the others are plain links.
+  It wraps on narrow screens. No script. Hidden when no discipline is live, so there is no empty control.
+  States: rest, hover (flat tint), focus (3px ring), current. Targets are 44px high.
+*/
+import type { Locale } from '../i18n/locales.ts';
+import { disciplinePath } from '../lib/disciplines.ts';
+import { t } from '../i18n/utils.ts';
+
+interface Props {
+  locale: Locale;
+  items: { id: string; label: string }[];
+  allHref: string; // the list page this row sits on, or /posts/ from a discipline page
+  current?: string; // a discipline id; omitted when "All" is current
+  all?: boolean; // false on the home page, where there is no list to be "All" of
+}
+
+const { locale, items, allHref, current, all = true } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <nav class="filter" aria-label={t(locale, 'disciplines.label')}>
+      <ul>
+        {all && (
+          <li>
+            <a href={allHref} aria-current={current === undefined ? 'page' : undefined}>{t(locale, 'disciplines.all')}</a>
+          </li>
+        )}
+        {items.map((item) => (
+          <li>
+            <a href={disciplinePath(item.id, locale)} aria-current={item.id === current ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}

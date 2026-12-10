@@ -167,45 +167,51 @@ button.pill {
   text-shadow: 0 -1px var(--jelly-text-shadow);
 }
 
-.theme {
+/* Footer preferences line (owner decision 2026-12-10, option C): one language link and one theme button as plain text
+   on one line, separated by a quiet dot. No pills. 44px targets. The line wraps on a very narrow screen. */
+.prefs {
   display: flex;
-  gap: var(--space-1);
+  flex-wrap: wrap;
+  align-items: center;
+  /* The links carry 8px of padding for their tint; pull the line back so its text aligns with the footer text above. */
+  margin: 0 0 var(--space-1) calc(-1 * var(--space-2));
 }
 
 .prefs__group[hidden] {
   display: none;
 }
 
-/* Footer preferences row: language and theme, each with a short label */
-.prefs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-6);
-  margin: 0 0 var(--space-1);
-}
-
 .prefs__group {
-  display: flex;
-  flex-wrap: wrap;
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
 }
 
-.prefs__label {
-  color: var(--c-text);
+.prefs__sep {
+  color: var(--c-muted);
 }
 
-.lang {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
+.prefs__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  padding: 0 var(--space-2);
+  background: none;
+  border: 0;
+  color: var(--c-link);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.prefs__link:hover {
+  background: var(--c-hover);
 }
 
 .lang__missing {
   display: inline-flex;
   align-items: center;
   min-height: var(--target-min);
-  padding: 0 var(--space-3);
+  padding: 0 var(--space-2);
 }
 
 .pill {
