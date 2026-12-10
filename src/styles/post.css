@@ -743,3 +743,22 @@ h2 + .filter {
   font-weight: var(--weight-semibold);
   text-decoration: none;
 }
+
+/* A source that a reference number points to (the list at the end of a post). The tint and the bar show
+   where the jump landed; no motion. */
+.post__body li[id^='src-'] {
+  scroll-margin-block-start: var(--space-6);
+}
+
+.post__body li[id^='src-']:target {
+  margin-inline: calc(var(--space-2) * -1);
+  padding-inline: var(--space-2);
+  border-inline-start: 3px solid var(--c-link);
+  background: var(--c-window);
+}
+
+@media (forced-colors: active) {
+  .post__body li[id^='src-']:target {
+    outline: 2px solid Highlight;
+  }
+}
