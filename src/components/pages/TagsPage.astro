@@ -27,7 +27,7 @@ const entries = tagIndex(await getPosts(), locale);
     <ul class="taglist">
       {entries.map((entry) => (
         <li>
-          <a href={tagPath(entry.tag, locale)}>{entry.tag}</a>
+          <a href={tagPath(entry.tag, locale)} translate="no">{entry.tag}</a>
           <span class="taglist__count">{countText(locale, entry.count)}</span>
         </li>
       ))}

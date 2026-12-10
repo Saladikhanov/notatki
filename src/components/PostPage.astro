@@ -49,7 +49,7 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
         <ul class="tags">
           {post.tags.map((tag) => (
             <li>
-              <a href={tagPath(tag, locale)}>{tag}</a>
+              <a href={tagPath(tag, locale)} translate="no">{tag}</a>
             </li>
           ))}
         </ul>

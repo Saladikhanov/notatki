@@ -63,9 +63,9 @@ test('tagPath gives the address in each language', () => {
 
 test('plural forms: English', () => {
   assert.deepEqual([0, 1, 2, 5].map((n) => countForm('en', n)), ['other', 'one', 'other', 'other']);
-  assert.equal(countText('en', 1), '1 post');
-  assert.equal(countText('en', 2), '2 posts');
-  assert.equal(countText('en', 0), '0 posts');
+  assert.equal(countText('en', 1), '1\u00a0post');
+  assert.equal(countText('en', 2), '2\u00a0posts');
+  assert.equal(countText('en', 0), '0\u00a0posts');
 });
 
 test('plural forms: Ukrainian', () => {
@@ -73,16 +73,16 @@ test('plural forms: Ukrainian', () => {
     [0, 1, 2, 5, 11, 21, 22].map((n) => countForm('uk', n)),
     ['many', 'one', 'few', 'many', 'many', 'one', 'few'],
   );
-  assert.equal(countText('uk', 1), '1 допис');
-  assert.equal(countText('uk', 2), '2 дописи');
-  assert.equal(countText('uk', 5), '5 дописів');
-  assert.equal(countText('uk', 21), '21 допис');
+  assert.equal(countText('uk', 1), '1\u00a0допис');
+  assert.equal(countText('uk', 2), '2\u00a0дописи');
+  assert.equal(countText('uk', 5), '5\u00a0дописів');
+  assert.equal(countText('uk', 21), '21\u00a0допис');
 });
 
 test('tagMeta names the tag and the count in each language', () => {
   assert.deepEqual(tagMeta('bff', 2, 'en'), {
     title: 'bff | Tags | Notatki',
-    description: 'Posts tagged "bff": 2 posts.',
+    description: 'Posts tagged “bff”: 2 posts.',
   });
   assert.deepEqual(tagMeta('bff', 5, 'uk'), {
     title: 'bff | Теги | Notatki',

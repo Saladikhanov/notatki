@@ -65,10 +65,10 @@ description: "Task list for tag pages"
 
 ## Phase 6: Polish and cross-cutting
 
-- [ ] T017 Audit the new UI with `web-design-guidelines` (tags page, tag page, post tag links): focus, contrast in both themes, targets, wrapping at 320 px and 200% text. Fix findings in the new files only. Per FR-013, SC-007.
-- [ ] T018 Run Lighthouse (mobile and desktop) on `/tags/`, one tag page, and their Ukrainian twins, using the chrome-devtools tool and, if possible, the Lighthouse CI configs of feature 006 once they exist. Report real scores; anything under 95 becomes a fix or a written gap. Per SC-004, SC-005.
-- [ ] T019 Write `review/quickstart-results.md` for all 13 steps of `quickstart.md` with real results and open gaps. List as an open gap: the new Ukrainian strings have not had a native review (constitution II).
-- [ ] T020 Ask the owner before editing `CLAUDE.md`, then add one status line for feature 009 (built, tag pages). Save the "later" ideas (row glyph tiles, post diagrams as inline SVG, tag filter in `/posts`) to the memory folder as a project note. Run `/speckit-converge` and report. Set `.specify/feature.json` back to `specs/006-ci-and-deploy`, because feature 006 continues at T009.
+- [x] T017 Audit the new UI with `web-design-guidelines` (tags page, tag page, post tag links): focus, contrast in both themes, targets, wrapping at 320 px and 200% text. Fix findings in the new files only. Per FR-013, SC-007.
+- [x] T018 Run Lighthouse (mobile and desktop) on `/tags/`, one tag page, and their Ukrainian twins, using the chrome-devtools tool and, if possible, the Lighthouse CI configs of feature 006 once they exist. Report real scores; anything under 95 becomes a fix or a written gap. Per SC-004, SC-005.
+- [x] T019 Write `review/quickstart-results.md` for all 13 steps of `quickstart.md` with real results and open gaps. List as an open gap: the new Ukrainian strings have not had a native review (constitution II).
+- [x] T020 Ask the owner before editing `CLAUDE.md`, then add one status line for feature 009 (built, tag pages). Save the "later" ideas (row glyph tiles, post diagrams as inline SVG, tag filter in `/posts`) to the memory folder as a project note. Run `/speckit-converge` and report. Set `.specify/feature.json` back to `specs/006-ci-and-deploy`, because feature 006 continues at T009.
 
 ## Dependencies and order
 

@@ -60,6 +60,7 @@ export function tagMeta(tag: string, count: number, locale: Locale): { title: st
   const text = ui[locale];
   return {
     title: `${tag} | ${text['tags.title']} | ${text['site.name']}`,
-    description: text['tags.pageDescription'].replace('{tag}', tag).replace('{count}', countText(locale, count)),
+    // A normal space in the description: the count text keeps a non-breaking space for the page layout only.
+    description: text['tags.pageDescription'].replace('{tag}', tag).replace('{count}', countText(locale, count).replace('\u00a0', ' ')),
   };
 }

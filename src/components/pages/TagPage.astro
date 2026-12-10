@@ -22,6 +22,6 @@ const { locale, tag, count, posts } = Astro.props;
 ---
 
 <p class="crumb"><a href={routes.tags[locale]}>{t(locale, 'tags.all')}</a></p>
-<h1 class="tagname">{tag}</h1>
+<h1 class="tagname" translate="no">{tag}</h1>
 <p class="tagcount">{countText(locale, count)}</p>
 <PostList posts={posts} locale={locale} kind="posts" />

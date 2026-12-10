@@ -262,7 +262,7 @@ for (const [prefix, lang] of [['', 'en'], ['uk/', 'uk']] as const) {
   }
   const html = readFileSync(indexFile, 'utf8');
   const listed = new Map<string, number>(); // tag page path -> count shown
-  for (const m of html.matchAll(/<li><a href="(\/(?:uk\/)?tags\/[^"/]+\/)">[^<]*<\/a><span class="taglist__count">(\d+)[^<]*<\/span><\/li>/g)) {
+  for (const m of html.matchAll(/<li><a href="(\/(?:uk\/)?tags\/[^"/]+\/)"[^>]*>[^<]*<\/a><span class="taglist__count">(\d+)[^<]*<\/span><\/li>/g)) {
     if (listed.has(m[1] as string)) fail(`${prefix}tags/index.html`, `lists ${m[1]} twice`);
     listed.set(m[1] as string, Number(m[2]));
   }
