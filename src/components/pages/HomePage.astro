@@ -1,17 +1,23 @@
 ---
 import type { Locale } from '../../i18n/locales.ts';
 import { site } from '../../config/site.ts';
-import { t } from '../../i18n/utils.ts';
+import { t, localizedPath } from '../../i18n/utils.ts';
+import { listFor } from '../../lib/posts.ts';
+import { getPosts } from '../../lib/posts-data.ts';
+import PostList from '../PostList.astro';
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
+const latest = listFor(await getPosts(), locale, 'posts').slice(0, 5);
 ---
 
 <h1 translate="no">{site.name}</h1>
 <p class="lead">{site.bio[locale]}</p>
 <p>{t(locale, 'home.intro1')}</p>
 <p>{t(locale, 'home.intro2')}</p>
-<p class="note">{t(locale, 'home.soon')}</p>
+<h2>{t(locale, 'home.latest')}</h2>
+<PostList posts={latest} locale={locale} kind="posts" />
+<p><a href={localizedPath('posts', locale)}>{t(locale, 'home.all')}</a></p>
