@@ -14,13 +14,7 @@ One backend API serves many clients. Its responses must fit all of them. So each
 
 A screen also needs data from more than one endpoint. No single endpoint returns all of it. The frontend must make several calls and join the results.
 
-```text
-without a BFF
-
-  browser ──> /profile      many fields, few used
-          ──> /orders       many fields, few used
-          ──> /balance      many fields, few used
-```
+<Diagram name="bff-without" />
 
 This causes three problems:
 
@@ -34,13 +28,7 @@ BFF means backend for frontend. It is a server that belongs to one frontend. It 
 
 Next.js and NestJS can both do this. The choice does not change the idea.
 
-```text
-with a BFF
-
-  browser ──> BFF ──> /profile
-                  ──> /orders
-                  ──> /balance
-```
+<Diagram name="bff-with" />
 
 A BFF is not a second backend. It has no business rules. The backend API keeps them. The BFF asks, joins and shapes.
 

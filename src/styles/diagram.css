@@ -1,5 +1,5 @@
 /* Post diagrams (feature 010). Boxes and arrows drawn with HTML and CSS: text wraps, zooms with the page and
-   follows the theme tokens. A figure is a container; its drawing switches from a row to a column below 36em of
+   follows the theme tokens. A figure is a container; its drawing switches from a row to a column below 36rem of
    the figure's own width, so the same diagram works in any column. Solid line: a local or normal call.
    Dashed line: the public route. Dashed box: a value the browser cannot read. No gradient, no shadow, no motion. */
 
@@ -203,21 +203,33 @@
 }
 
 /* ---- Wide figure: a row ---- */
-@container dgm (min-width: 36em) {
+@container dgm (min-width: 36rem) {
   .dgm-flow {
     flex-direction: row;
     align-items: center;
   }
 
   .dgm-link {
-    flex-direction: column-reverse; /* text above the line */
-    justify-content: center;
-    align-items: stretch;
+    /* the line sits in the middle row, so it meets the middle of the boxes; the text sits above it */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto 1fr;
+    justify-items: stretch;
+    align-items: end;
     flex: 1 1 4.5rem;
     min-inline-size: 4.5rem;
-    gap: 2px;
+    gap: 0;
     padding-inline-start: 0;
     text-align: center;
+  }
+
+  .dgm-link__text {
+    grid-row: 1;
+    padding-block-end: 2px;
+  }
+
+  .dgm-link__line {
+    grid-row: 2;
   }
 
   .dgm-link__text {

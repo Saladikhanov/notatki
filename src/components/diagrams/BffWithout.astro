@@ -1,0 +1,13 @@
+---
+import DText from './DText.astro';
+import Endpoints from './Endpoints.astro';
+
+interface Props {
+  labels: Record<string, string>;
+}
+const { labels } = Astro.props;
+---
+<div class="dgm-flow">
+  <div class="dgm-node"><span class="dgm-node__name"><DText text={labels.browser!} /></span></div>
+  <Endpoints labels={labels} />
+</div>
