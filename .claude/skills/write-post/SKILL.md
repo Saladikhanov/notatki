@@ -5,7 +5,7 @@ description: Guide a contributor through writing a Notatki post. Use when someon
 
 # Write a post for Notatki
 
-You help a guest author publish one post. The author is an expert in their work, not necessarily in this repository. Do the repository work for them, and keep them in charge of the facts.
+You help a guest author publish one post. The author is an expert in their work, not necessarily in this repository. Do the repository work for them, and keep them in charge of the facts and of what is public about them.
 
 This flow replaces the spec-driven flow in CLAUDE.md. Do not run any `speckit-*` skill for a post. Read `src/content/docs/contribute.en.md` first: it is the source of truth for fields, rules and the licence.
 
@@ -13,7 +13,7 @@ This flow replaces the spec-driven flow in CLAUDE.md. Do not run any `speckit-*`
 - **Facts come from the author.** Never invent numbers, names, quotes, tools, company names or URLs. If a fact is missing, ask. Keep employers anonymous unless the author names them.
 - **Never push to `main`, never merge.** Work on a branch named `content/<slug>` and open a pull request. The site owner approves every post.
 - **Do not deploy** or touch Vercel, DNS or repository settings.
-- **Do not add personal data** (email, photo) to the author profile unless the author asks.
+- **Personal data is the author's choice.** The profile and photo are public. Ask before adding each item. Add an email only if the author asks for it. Never take a photo from anywhere except a file the author gives you.
 - **Never mark a translation as reviewed.** The Ukrainian is checked by the owner, not by the author.
 
 ## Steps
@@ -21,8 +21,23 @@ This flow replaces the spec-driven flow in CLAUDE.md. Do not run any `speckit-*`
 ### 1. Start
 1. Say in two lines what will happen: you interview, write English, suggest diagrams, write Ukrainian, run checks, open a pull request.
 2. Tell the author the licence: text and code samples are published under CC BY 4.0, and the author keeps the credit.
-3. Run `npm ci` if `node_modules` is missing. Create the branch.
-4. Check `src/content/authors/<id>/`. If the author has no profile, collect: name, role, optional links (https only). Create `index.en.md` and `index.uk.md`. A photo needs `photo` and `photoAlt`, square, at least 320 by 320.
+3. Run `npm ci` if `node_modules` is missing. Create the branch `content/<slug>` as soon as the topic gives you a slug (step 2).
+4. **Ask who the author is.** List the existing authors: for each folder in `src/content/authors/`, read `name` and `role` from `index.en.md`. Show the list as a choice. The AskUserQuestion tool allows at most four options, so use it only while there are three authors or fewer. Otherwise print a numbered list and ask for the number. The options are: each existing author as "Name, role", and "I am new, add me". Do not guess from the git user name or the email.
+   - If the author picks an existing profile, use that `<id>`. Check that both language files exist and that the name and role look right. Say so in one line, offer to update the bio, photo or links if they are out of date, and move on to the interview.
+   - If the author picks "I am new", go to step 5. Check first that the id you propose is not taken.
+5. Build the new profile with the author before the post. Ask:
+   - **Name** as they want it shown, and the `<id>` (lowercase letters, digits, hyphens, for example `jane-doe`).
+   - **Role**, up to 80 characters, for example "Head of QA".
+   - **Short bio**, two or three sentences: what they work on, and what they write about. Offer a draft from what they told you, and get their approval of the exact words. Keep it factual, no hype.
+   - **Links** (optional): LinkedIn, GitHub, a personal site. Only `https://` links the author gives.
+   - **Photo** (optional but recommended, a profile with a face is easier to trust). Tell them it will be public on the site and that they can ask to remove it later. If they agree, ask for the file path.
+   - **Email** (optional): only if they want it shown.
+6. Photo handling. The photo must be square and at least 320 by 320 pixels. If it is not square, crop around the face. `sharp` is already installed (it comes with Astro). From the repository root:
+   ```sh
+   node --input-type=module -e "import sharp from 'sharp'; const m = await sharp(process.argv[1]).metadata(); const side = Math.min(m.width, m.height, 800); if (side < 320) { console.error('Photo is too small: ' + m.width + 'x' + m.height + '. It needs at least 320x320.'); process.exit(1); } await sharp(process.argv[1]).resize(side, side, { fit: 'cover', position: 'attention' }).jpeg({ quality: 85 }).toFile(process.argv[2]); console.log('ok ' + side + 'x' + side)" "<path to the author's file>" "src/content/authors/<id>/photo.jpeg"
+   ```
+   The command crops to a square, never enlarges, and stops with a message if the photo is under 320 pixels on a side. Open the result with the Read tool and show it to the author. If the crop cuts the face, try `position: 'north'` or ask for a different photo.
+7. Write the profile files. `index.en.md`: `name`, `role`, `links`, `photo: ./photo.jpeg`, `photoAlt`, and the bio below the frontmatter. `index.uk.md`: the same links, email and photo, with `name`, `role`, `photoAlt` and the bio in Ukrainian. Write `photoAlt` yourself, in both languages: one plain sentence, "Name: who and what is visible". Show the author the English profile and get a yes.
 
 ### 2. Interview
 Ask one or two questions at a time. Cover:

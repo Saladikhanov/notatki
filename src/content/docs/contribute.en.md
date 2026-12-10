@@ -88,6 +88,8 @@ If you use Claude Code, it can guide you through this whole flow. Clone the repo
 4. It writes the Ukrainian version.
 5. It runs the checks and opens the pull request.
 
+If you are new, Claude also helps you write your author profile: your name, role, a short bio, links and, if you want, a photo. Claude asks before it adds anything, and you approve the exact words. The profile and the photo are public.
+
 You do not need to read Ukrainian. Claude writes the Ukrainian version, and the site owner validates it before the post is published. You confirm the facts and the English. Claude does not invent facts: if something is missing, it asks you.
 
 ## Both languages
