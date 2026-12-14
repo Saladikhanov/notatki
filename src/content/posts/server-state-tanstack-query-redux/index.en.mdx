@@ -109,7 +109,7 @@ const updateProfile = useMutation({
 });
 ```
 
-After `invalidateQueries`, the query with the key `['profile']` counts as stale and loads again. Components that read the profile get fresh data. You do not update the store by hand. The old name on the screen goes away, because the copy no longer depends on you remembering to update it. In Redux, you would need a separate action that loads the profile again, or one that writes the new value to the store by hand.
+After `invalidateQueries`, the query with the key `['profile']` counts as stale and loads again. Components that read the profile get fresh data. You do not update the store by hand. The old name no longer stays on the screen, because the copy does not depend on you remembering to update it. In Redux, you would need a separate action that loads the profile again, or one that writes the new value to the store by hand.
 
 <Diagram name="profile-refresh" />
 
@@ -117,7 +117,7 @@ One line in `onSuccess` replaces manual synchronisation.
 
 ## Next.js: prefetch on the server
 
-In Next.js with the App Router, it is better to send the first screen with its data already in it. TanStack Query has a ready way to do this. The server loads the data into the cache. The cache is serialised (`dehydrate`) and sent to the client. On the client, `HydrationBoundary` picks it up.
+In Next.js with the App Router, it is better to send the first screen with its data already in it. TanStack Query has a built-in way to do this. The server loads the data into the cache. `dehydrate` serialises the cache, and the server sends it to the client. On the client, `HydrationBoundary` reads it.
 
 ```tsx title="app/services/page.tsx"
 import { dehydrate, HydrationBoundary, QueryClient } from '@tanstack/react-query';
@@ -142,10 +142,10 @@ The query key must be the same on the server and on the client. Then the client 
 
 ## Why TanStack Query and not RTK Query
 
-RTK Query is not worse. For a team that works deeply with Redux Toolkit, it is a sound choice. I chose TanStack Query for three reasons:
+RTK Query is not worse. For a team that works deeply with Redux Toolkit, it is a valid choice. I chose TanStack Query for three reasons:
 
 - It is not tied to Redux, so the server cache does not mix with the store of client state.
-- Next.js needs prefetch and hydration on the server, and TanStack Query has a ready way to do this.
+- Next.js needs prefetch and hydration on the server, and TanStack Query has a built-in way to do this.
 - The query key depends on the filter parameters, so a filter change starts a new request and the old result stays in the cache.
 
 ## When you do not need the split
