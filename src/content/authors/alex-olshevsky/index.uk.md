@@ -1,6 +1,9 @@
 ---
 name: "Алекс Ольшевський"
 role: "Senior Frontend Developer"
+links:
+  - label: "LinkedIn"
+    href: "https://www.linkedin.com/in/alex-o-webdev/"
 photo: ./photo.jpeg
 photoAlt: "Алекс Ольшевський: чоловік із сонцезахисними окулярами на голові, у сірій футболці, просто неба."
 ---

@@ -1,6 +1,9 @@
 ---
 name: "Alex Olshevsky"
 role: "Senior Frontend Developer"
+links:
+  - label: "LinkedIn"
+    href: "https://www.linkedin.com/in/alex-o-webdev/"
 photo: ./photo.jpeg
 photoAlt: "Alex Olshevsky: a man with sunglasses on the head, in a grey T-shirt, outdoors."
 ---
