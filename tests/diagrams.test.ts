@@ -88,8 +88,11 @@ test('the registered diagrams pass the rules', async () => {
     'controlled-workflow',
     'five-dimensions',
     'pod-calls',
+    'profile-refresh',
+    'query-key-flow',
     'review-bottleneck',
     'shared-assumption',
+    'state-split',
     'token-cookies',
   ]);
   assert.doesNotThrow(() => assertDiagrams(diagrams as unknown as DiagramRegistry));
