@@ -1,0 +1,37 @@
+---
+import DText from './DText.astro';
+
+interface Props {
+  labels: Record<string, string>;
+}
+const { labels } = Astro.props;
+---
+<div class="dgm-lane">
+  <div class="dgm-flow">
+    <div class="dgm-node dgm-node--group">
+      <span class="dgm-node__name"><DText text={labels.clientTitle!} /></span>
+      <div class="dgm-node"><span class="dgm-node__name"><DText text={labels.client1!} /></span></div>
+      <div class="dgm-node"><span class="dgm-node__name"><DText text={labels.client2!} /></span></div>
+      <div class="dgm-node"><span class="dgm-node__name"><DText text={labels.client3!} /></span></div>
+      <span class="dgm-node__note"><DText text={labels.clientNote!} /></span>
+    </div>
+  </div>
+</div>
+<div class="dgm-lane">
+  <div class="dgm-flow">
+    <div class="dgm-node dgm-node--group dgm-node--accent">
+      <span class="dgm-node__name"><DText text={labels.serverTitle!} /></span>
+      <div class="dgm-node"><span class="dgm-node__name"><DText text={labels.server1!} /></span></div>
+      <div class="dgm-node"><span class="dgm-node__name"><DText text={labels.server2!} /></span></div>
+      <div class="dgm-node"><span class="dgm-node__name"><DText text={labels.server3!} /></span></div>
+    </div>
+    <span class="dgm-link">
+      <span class="dgm-link__text"><DText text={labels.copy!} /></span>
+      <span class="dgm-link__line"></span>
+    </span>
+    <div class="dgm-node">
+      <span class="dgm-node__name"><DText text={labels.server!} /></span>
+      <span class="dgm-node__note"><DText text={labels.serverNote!} /></span>
+    </div>
+  </div>
+</div>

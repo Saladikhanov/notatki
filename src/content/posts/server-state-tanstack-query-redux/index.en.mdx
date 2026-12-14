@@ -1,0 +1,162 @@
+---
+title: 'Server state and client state: TanStack Query with Redux in Next.js'
+summary: Keep UI state in Redux and copies of server data in TanStack Query. A filtered search, a profile update and a Next.js prefetch show how.
+date: 2026-12-14
+tags: [react, nextjs, redux, tanstack-query, state-management]
+type: guide
+draft: false
+featured: false
+author: alex-olshevsky
+discipline: engineering
+---
+
+## The problem: all state in one store
+
+When you start a new Next.js app, it is easy to put all state in Redux. You get one approach, one place and one set of rules for the team. The choice is logical.
+
+The problem starts when the store holds data that does not belong there. A user profile, a list of services and search results are not your state. They are copies of data that lives on the server. You must keep these copies current. You write actions to load them, flags for loading and error, and logic to retry and reset.
+
+You see this most after a change. A user updates the profile and the request succeeds. The screen still shows the old name, because the copy in the store does not know that the original changed. This is not a Redux bug. Redux stores the values that you give it. We asked it to do a job that is not its job.
+
+This guide shows how to split the two kinds of state and what the split gives you in practice.
+
+## Two kinds of state, two tools
+
+**Client state** belongs to the interface: an open modal, a choice that is not saved yet, a step in a multi-step flow. The server does not know about it. Redux fits here.
+
+**Server state** is a copy of data whose original lives on the server: a profile, a list of services, search results. A copy can go out of date, so you must be able to refresh it. Requests can fail or repeat. TanStack Query fits here. It caches the responses, knows when data is stale, and manages the loading and error states.
+
+<Diagram name="state-split" />
+
+You create and change client state yourself. Server state is a copy that you must keep in sync. These are different jobs. The earlier you separate them, the less code you maintain.
+
+## Example: search with filters
+
+In a service search, the filters change all the time, and each combination is a separate request. The two examples below are simplified. They show the idea. They are not production code.
+
+### In Redux
+
+You need a thunk, status flags and a slice with three cases: pending, fulfilled and rejected. You also need a `useEffect` that sends the request when the filters change.
+
+```ts
+const fetchServices = createAsyncThunk(
+  'services/fetch',
+  (filters: Filters) => api.getServices(filters)
+);
+
+const servicesSlice = createSlice({
+  name: 'services',
+  initialState: { items: [], status: 'idle', error: null },
+  reducers: {},
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchServices.pending, (state) => {
+        state.status = 'loading';
+      })
+      .addCase(fetchServices.fulfilled, (state, action) => {
+        state.status = 'succeeded';
+        state.items = action.payload;
+      })
+      .addCase(fetchServices.rejected, (state, action) => {
+        state.status = 'failed';
+        state.error = action.error.message ?? null;
+      });
+  },
+});
+
+// in the component
+useEffect(() => {
+  dispatch(fetchServices(filters));
+}, [filters]);
+```
+
+This works, but the store holds one list. When a filter changes, the new result overwrites the previous one. When you return to earlier filters, the app asks the server again. If a slow response to an old request arrives after a new one, you must handle that case separately.
+
+### In TanStack Query
+
+```ts
+function useServices(filters: Filters) {
+  return useQuery({
+    queryKey: ['services', filters],
+    queryFn: () => api.getServices(filters),
+  });
+}
+
+// in the component
+const { data, isLoading, error } = useServices(filters);
+```
+
+The query key depends on the filter parameters. A new filter gives a new key and starts a new request. The cache stores the result of each key separately. If the cache already has data for a key, TanStack Query shows it at once and refreshes it in the background when needed.
+
+<Diagram name="query-key-flow" />
+
+You write less code for loading and caching, and you do not manage loading and error flags by hand.
+
+## Example: update a profile
+
+Stale copies are most visible when data changes. This is what happens when a user saves a profile.
+
+In TanStack Query, a change goes through a mutation. When the server answers with success, you tell the cache that the profile is no longer current:
+
+```ts
+const queryClient = useQueryClient();
+
+const updateProfile = useMutation({
+  mutationFn: (data: ProfileForm) => api.updateProfile(data),
+  onSuccess: () => {
+    queryClient.invalidateQueries({ queryKey: ['profile'] });
+  },
+});
+```
+
+After `invalidateQueries`, the query with the key `['profile']` counts as stale and loads again. Components that read the profile get fresh data. You do not update the store by hand. The old name on the screen goes away, because the copy no longer depends on you remembering to update it. In Redux, you would need a separate action that loads the profile again, or one that writes the new value to the store by hand.
+
+<Diagram name="profile-refresh" />
+
+One line in `onSuccess` replaces manual synchronisation.
+
+## Next.js: prefetch on the server
+
+In Next.js with the App Router, it is better to send the first screen with its data already in it. TanStack Query has a ready way to do this. The server loads the data into the cache. The cache is serialised (`dehydrate`) and sent to the client. On the client, `HydrationBoundary` picks it up.
+
+```tsx title="app/services/page.tsx"
+import { dehydrate, HydrationBoundary, QueryClient } from '@tanstack/react-query';
+
+export default async function ServicesPage() {
+  const queryClient = new QueryClient();
+
+  await queryClient.prefetchQuery({
+    queryKey: ['services', defaultFilters],
+    queryFn: () => api.getServices(defaultFilters),
+  });
+
+  return (
+    <HydrationBoundary state={dehydrate(queryClient)}>
+      <ServicesList />
+    </HydrationBoundary>
+  );
+}
+```
+
+The query key must be the same on the server and on the client. Then the client `useQuery` takes the data from the hydrated cache, and the screen does not start in an empty loading state. To stop the client from loading the same data a second time at once, set `staleTime`.
+
+## Why TanStack Query and not RTK Query
+
+RTK Query is not worse. For a team that works deeply with Redux Toolkit, it is a sound choice. I chose TanStack Query for three reasons:
+
+- It is not tied to Redux, so the server cache does not mix with the store of client state.
+- Next.js needs prefetch and hydration on the server, and TanStack Query has a ready way to do this.
+- The query key depends on the filter parameters, so a filter change starts a new request and the old result stays in the cache.
+
+## When you do not need the split
+
+If you have almost no server data, Redux alone is enough. A separate cache library is an extra dependency. The same holds if you need the data only once, while the server renders the page, and it never changes. A plain request in a Server Component is enough. If your team already works well with RTK Query, do not switch without a reason.
+
+## Summary
+
+- Client state and server state are different jobs. Redux fits the first. TanStack Query fits the second.
+- A query key that depends on the filter gives each combination its own cache entry, with no extra code.
+- After a mutation, mark the cache as stale, and the data updates itself.
+- In Next.js, prefetch and hydration on the server give you the first screen with its data.
+
+In practice, this meant less code for loading and caching server data. The stale-data problem after a profile update went away. We did not collect exact metrics, so there are no numbers here.
