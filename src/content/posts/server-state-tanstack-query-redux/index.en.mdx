@@ -109,7 +109,7 @@ const updateProfile = useMutation({
 });
 ```
 
-After `invalidateQueries`, the query with the key `['profile']` counts as stale and loads again. Components that read the profile get fresh data. You do not update the store by hand. The old name no longer stays on the screen, because the copy does not depend on you remembering to update it. In Redux, you would need a separate action that loads the profile again, or one that writes the new value to the store by hand.
+After `invalidateQueries`, the query with the key `['profile']` counts as stale and, if it is on the screen, loads again. Components that read the profile get fresh data. You do not update the store by hand. The old name no longer stays on the screen, because the copy does not depend on you remembering to update it. In Redux, you would need a separate action that loads the profile again, or one that writes the new value to the store by hand.
 
 <Diagram name="profile-refresh" />
 

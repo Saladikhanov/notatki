@@ -479,7 +479,7 @@ export const diagrams = {
       description: [
         'The user saves the form. The mutation goes to the server, and the server answers OK.',
         'In onSuccess, the code calls invalidateQueries with the key profile. The profile cache is now stale.',
-        'The query loads again, and the fresh profile shows on the screen.',
+        'If the profile is on the screen, the query loads again, and the fresh profile shows.',
       ],
       labels: {
         laneSave: 'Save',
@@ -498,7 +498,7 @@ export const diagrams = {
       description: [
         'Користувач зберігає форму. Мутація йде на сервер, і сервер відповідає ОК.',
         'В onSuccess код викликає invalidateQueries з ключем profile. Кеш профілю тепер застарілий.',
-        'Запит завантажується заново, і на екрані зʼявляється свіжий профіль.',
+        'Якщо профіль на екрані, запит завантажується заново, і зʼявляється свіжий профіль.',
       ],
       labels: {
         laneSave: 'Збереження',
