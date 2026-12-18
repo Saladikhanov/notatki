@@ -3,10 +3,10 @@ import type { Locale } from '../../i18n/locales.ts';
 import type { UiKey } from '../../i18n/ui.ts';
 import type { PostListKind } from '../../lib/posts.ts';
 import { listFor } from '../../lib/posts.ts';
-import { getPosts, liveDisciplines } from '../../lib/posts-data.ts';
+import { getPosts, liveTopics } from '../../lib/posts-data.ts';
 import { routes } from '../../i18n/routes.ts';
 import { t } from '../../i18n/utils.ts';
-import DisciplineFilter from '../DisciplineFilter.astro';
+import TopicFilter from '../TopicFilter.astro';
 import PostList from '../PostList.astro';
 
 interface Props {
@@ -16,11 +16,11 @@ interface Props {
 
 const { locale, kind } = Astro.props;
 const posts = listFor(await getPosts(), locale, kind);
-// Posts and guides get the discipline row; the Life section is outside the disciplines.
-const disciplines = kind === 'life' ? [] : await liveDisciplines(locale);
+// Posts and guides get the topic row; the Life section is outside the topics.
+const topics = kind === 'life' ? [] : await liveTopics(locale);
 ---
 
 <h1>{t(locale, `${kind}.title` as UiKey)}</h1>
 <p class="lead">{t(locale, `${kind}.lead` as UiKey)}</p>
-<DisciplineFilter locale={locale} items={disciplines} allHref={routes[kind][locale] as string} />
+<TopicFilter locale={locale} items={topics} allHref={routes[kind][locale] as string} />
 <PostList posts={posts} locale={locale} kind={kind} />

@@ -9,6 +9,8 @@ const failures: string[] = [];
 // Tag pages seen in the page loop: own language, the other language's address (if any), post rows (feature 009).
 const tagPages = new Map<string, { own: 'en' | 'uk'; otherHref: string | undefined; rows: number }>();
 const fail = (file: string, message: string) => failures.push(`${file}: ${message}`);
+// Redirect pages (feature 012): the former discipline addresses, written by Astro's `redirects` config.
+const redirectPages: string[] = [];
 
 function walk(dir: string, out: string[] = []): string[] {
   for (const name of readdirSync(dir)) {
@@ -98,6 +100,18 @@ function checkJsonLd(name: string, head: string): void {
         if (!existsSync(target)) fail(name, `BlogPosting author link ${author.url} has no built page`);
         if (byline && new URL(author.url).pathname !== byline[1]) fail(name, 'BlogPosting author link differs from the byline link');
       } else fail(name, 'BlogPosting author has no url');
+      // Topics (feature 012): articleSection names the topic links of the page, in the same order.
+      const html = readFileSync(join(dist, name), 'utf8');
+      const group = /<span class="meta__topics">([\s\S]*?)<\/span><span>/.exec(html)?.[1] ?? '';
+      const links = [...group.matchAll(/<a href="(\/(?:uk\/)?topics\/[^"/]+\/)"[^>]*>([^<]+)<\/a>/g)];
+      const section = b.articleSection;
+      const sections = section === undefined ? [] : Array.isArray(section) ? section : [section];
+      if (sections.length === 0) fail(name, 'BlogPosting is missing articleSection');
+      if (sections.join('|') !== links.map((l) => (l[2] as string).trim()).join('|')) {
+        fail(name, `BlogPosting articleSection (${sections.join(', ')}) differs from the topic links (${links.map((l) => l[2]).join(', ')})`);
+      }
+      if (sections.length === 1 && Array.isArray(section)) fail(name, 'articleSection with one topic must be a string');
+      for (const l of links) if (!existsSync(join(dist, l[1] as string, 'index.html'))) fail(name, `topic link ${l[1]} has no built page`);
     }
   }
 }
@@ -182,7 +196,16 @@ for (const file of pages) {
     continue;
   }
 
-  // Redirect pages are not indexable pages (none exist yet).
+  // Redirect pages (feature 012) are not indexable pages: a meta refresh to a built page, noindex, nothing else checked.
+  const refresh = /<meta http-equiv="refresh" content="\d+;url=([^"]+)"/.exec(head);
+  if (refresh) {
+    redirectPages.push(name);
+    const target = refresh[1] as string;
+    if (!target.startsWith('/') || !existsSync(join(dist, target, 'index.html'))) fail(name, `redirect target ${target} is not a built page`);
+    if (!m.some((x) => x.name === 'robots' && x.content === 'noindex')) fail(name, 'redirect page is missing noindex');
+    continue;
+  }
+
   if (!/<title>[^<]+<\/title>/.test(head)) fail(name, 'missing title');
   const description = meta('description');
   if (!description) fail(name, 'missing description');
@@ -195,23 +218,27 @@ for (const file of pages) {
   const posixName = name.split(sep).join('/');
   const own = posixName.startsWith('uk/') ? 'uk' : 'en';
   const other = own === 'uk' ? 'en' : 'uk';
-  // A tag page can exist in one language only (feature 009). Every other page has both.
+  // A tag page (feature 009) and a topic page (feature 012) can exist in one language only. Every other page has both.
   const isTagPage = /^(uk\/)?tags\/[^/]+\/index\.html$/.test(posixName);
+  const isTopicPage = /^(uk\/)?topics\/[^/]+\/index\.html$/.test(posixName);
+  const oneLanguageOk = isTagPage || isTopicPage;
   const hreflangOf = (lang: string) => alternates.find((x) => x.hreflang === lang)?.href;
-  for (const lang of [own, 'x-default', ...(isTagPage ? [] : [other])]) {
+  for (const lang of [own, 'x-default', ...(oneLanguageOk ? [] : [other])]) {
     const href = hreflangOf(lang);
     if (!href || !SITE.test(href)) fail(name, `hreflang ${lang} missing or not absolute`);
   }
-  if (isTagPage) {
+  if (oneLanguageOk) {
     if (hreflangOf(own) !== canonical) fail(name, `hreflang ${own} must be the page itself`);
     const expectedDefault = hreflangOf('en') ?? canonical;
     if (hreflangOf('x-default') !== expectedDefault) fail(name, 'x-default must point to the English page, or to the page itself when only this language exists');
+  }
+  if (isTagPage) {
     tagPages.set(posixName, {
       own,
       otherHref: hreflangOf(other),
       rows: (html.match(/<li><article>/g) ?? []).length,
     });
-  } else if (hreflangOf('x-default') !== hreflangOf('en')) {
+  } else if (!isTopicPage && hreflangOf('x-default') !== hreflangOf('en')) {
     fail(name, 'x-default must point to the English page');
   }
   // The alternate locale is named only when that page exists.
@@ -333,6 +360,7 @@ if (!existsSync(sitemapPath)) {
   for (const url of canonicals) if (!listed.has(url)) fail('sitemap.xml', `does not list ${url}`);
   for (const url of listed) if (!canonicals.has(url)) fail('sitemap.xml', `lists ${url}, which is not a built page`);
   if (/\/404/.test(xml)) fail('sitemap.xml', 'lists a 404 page');
+  if (/\/disciplines\//.test(xml)) fail('sitemap.xml', 'lists a former /disciplines/ address (feature 012)');
 }
 
 const robotsPath = join(dist, 'robots.txt');
@@ -367,4 +395,6 @@ if (failures.length) {
   for (const f of failures) console.error(`  ${f}`);
   process.exit(1);
 }
-console.log(`SEO check passed: ${pages.length} HTML pages (${pages.filter(is404).length} of them 404 pages).`);
+console.log(
+  `SEO check passed: ${pages.length} HTML pages (${pages.filter(is404).length} of them 404 pages, ${redirectPages.length} redirect pages).`,
+);

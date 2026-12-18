@@ -11,7 +11,7 @@ You send a pull request to the public repository. It has three kinds of files. E
 
 1. An author profile, once, in both languages.
 2. A post, in both languages.
-3. A new discipline, only if none of the existing ones fits.
+3. A new topic, only if none of the existing ones fits.
 
 If you do not use Git, see "No Git? Start here" below.
 
@@ -50,7 +50,7 @@ date: 2026-12-10
 tags: [accessibility]
 type: note
 author: jane-doe
-discipline: design
+topics: [design, frontend]
 ---
 ```
 
@@ -60,19 +60,19 @@ discipline: design
 - `tags`: lowercase letters, digits and hyphens.
 - `type`: `note` (short), `guide` (lasting) or `story` (a postmortem or a decision).
 - `author`: your author `<id>`. It must be the same in both files.
-- `discipline`: the id of one discipline. It must be the same in both files. A post tagged `life` does not need one.
+- `topics`: 1 to 3 topic ids, for example `[ai, qa]`. Both files list the same topics in the same order. A post tagged `life` does not need any. The old `discipline` field is not accepted.
 - Optional: `updated`, `draft`, `featured` and `cover` (your own share image).
 
 If a field is missing or wrong, the build stops and names the file and the problem.
 
-### Discipline
+### Topic
 
-Disciplines are open. Add one only when no existing one fits. Create `src/content/disciplines/<id>.en.md` and `src/content/disciplines/<id>.uk.md`:
+Topics are open. Add one only when no existing one fits. Create `src/content/topics/<id>.en.md` and `src/content/topics/<id>.uk.md`:
 
 ```md
 ---
-label: "Design"
-description: "Product and interface design: research, UX, UI and design systems."
+label: "Frontend"
+description: "Web interfaces: React, state, components and design systems."
 ---
 ```
 

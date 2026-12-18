@@ -2,8 +2,8 @@ import type { APIRoute } from 'astro';
 import { locales } from '../i18n/locales.ts';
 import type { Locale } from '../i18n/locales.ts';
 import { pageKeys, routes } from '../i18n/routes.ts';
-import { getPosts, liveAuthors, liveDisciplines } from '../lib/posts-data.ts';
-import { disciplinePath } from '../lib/disciplines.ts';
+import { getPosts, liveAuthors, liveTopics } from '../lib/posts-data.ts';
+import { topicPath } from '../lib/topics.ts';
 import { authorPath } from '../lib/authors.ts';
 import { buildSitemap } from '../lib/seo/sitemap.ts';
 import { tagIndex, tagPath } from '../lib/tags.ts';
@@ -54,13 +54,13 @@ export const GET: APIRoute = async ({ site }) => {
     pages.push({ urls });
   }
 
-  // One entry per discipline, in the languages where a published non-life post uses it.
-  const liveD = { en: await liveDisciplines('en'), uk: await liveDisciplines('uk') };
-  const disciplineIds = new Set(locales.flatMap((l) => liveD[l].map((d) => d.id)));
-  for (const id of [...disciplineIds].sort()) {
+  // One entry per topic, in the languages where a published non-life post lists it (feature 012).
+  const liveT = { en: await liveTopics('en'), uk: await liveTopics('uk') };
+  const topicIds = new Set(locales.flatMap((l) => liveT[l].map((d) => d.id)));
+  for (const id of [...topicIds].sort()) {
     const urls: Partial<Record<Locale, string>> = {};
     for (const locale of locales) {
-      if (liveD[locale].some((d) => d.id === id)) urls[locale] = absolute(disciplinePath(id, locale));
+      if (liveT[locale].some((d) => d.id === id)) urls[locale] = absolute(topicPath(id, locale));
     }
     pages.push({ urls });
   }

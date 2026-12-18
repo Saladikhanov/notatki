@@ -47,7 +47,9 @@ export interface PostEntryLike {
     draft: boolean;
     featured: boolean;
     author: string;
-    discipline?: string | undefined;
+    topics?: string[] | undefined;
+    // Replaced by topics (feature 012). Only read to reject a leftover field.
+    discipline?: unknown;
     cover?: CoverImage | undefined;
   };
   body?: string | undefined;
@@ -68,8 +70,8 @@ export interface Post {
   author: string; // an author id
   authorName?: string | undefined; // filled from the author profile of the post's language (posts-data.ts)
   authorRole?: string | undefined;
-  disciplineLabel?: string | undefined; // the label in the post's language (posts-data.ts)
-  discipline: string | undefined; // a discipline id; a post tagged life may have none
+  topicLabels?: string[] | undefined; // the labels in the post's language and order (posts-data.ts)
+  topics: string[]; // topic ids, 1 to 3; a post tagged life may have none
   cover?: CoverImage | undefined;
   section: PostSection;
   readingMinutes: number;
@@ -112,11 +114,12 @@ export function readingMinutes(body: string): number {
 }
 
 const isLife = (tags: string[]) => normaliseTags(tags).includes(LIFE_TAG);
+const MAX_TOPICS = 3;
 
-// The ids that authors and disciplines define (feature 011). A post may only name an id from these sets.
+// The ids that authors (feature 011) and topics (feature 012) define. A post may only name an id from these sets.
 export interface PostRefs {
   authorIds: ReadonlySet<string>;
-  disciplineIds: ReadonlySet<string>;
+  topicIds: ReadonlySet<string>;
 }
 
 const list = (ids: ReadonlySet<string>) => ([...ids].sort().join(', ') || 'none');
@@ -152,18 +155,7 @@ export function validatePosts(entries: PostEntryLike[], refs: PostRefs): void {
         `Posts: ${entry.id}: author "${entry.data.author}" does not exist. Defined authors: ${list(refs.authorIds)}.`,
       );
     }
-    const { discipline } = entry.data;
-    if (discipline === undefined) {
-      if (!isLife(entry.data.tags)) {
-        throw new Error(
-          `Posts: ${entry.id}: discipline is missing. Defined disciplines: ${list(refs.disciplineIds)}. Only a post tagged life may leave it out.`,
-        );
-      }
-    } else if (!refs.disciplineIds.has(discipline)) {
-      throw new Error(
-        `Posts: ${entry.id}: discipline "${discipline}" does not exist. Defined disciplines: ${list(refs.disciplineIds)}.`,
-      );
-    }
+    checkTopics(entry, refs);
     if (entry.data.cover) checkCover(entry.id, entry.data.cover);
     if (/!\[\s*\]\(/.test(entry.body ?? '')) {
       throw new Error(`Posts: image without alt text in ${entry.id}`);
@@ -183,8 +175,36 @@ export function validatePosts(entries: PostEntryLike[], refs: PostRefs): void {
       if (a.data.type !== b.data.type) throw new Error(`Posts: "${slug}" differs in type: ${files}`);
       if (isLife(a.data.tags) !== isLife(b.data.tags)) throw new Error(`Posts: "${slug}" differs in life: ${files}`);
       if (a.data.author !== b.data.author) throw new Error(`Posts: "${slug}" differs in author: ${files}`);
-      if (a.data.discipline !== b.data.discipline) throw new Error(`Posts: "${slug}" differs in discipline: ${files}`);
+      if ((a.data.topics ?? []).join(',') !== (b.data.topics ?? []).join(',')) {
+        throw new Error(`Posts: "${slug}" differs in topics: ${files}. Use the same topics in the same order.`);
+      }
     }
+  }
+}
+
+// Topics (feature 012): 1 to 3 defined ids, no repeats. Only a post tagged life may leave them out.
+function checkTopics(entry: PostEntryLike, refs: PostRefs): void {
+  if (entry.data.discipline !== undefined) {
+    const suggestion = typeof entry.data.discipline === 'string' ? entry.data.discipline : '<ids>';
+    throw new Error(`Posts: ${entry.id}: "discipline" is replaced by "topics". Use topics: [${suggestion}].`);
+  }
+  const topics = entry.data.topics ?? [];
+  if (topics.length === 0) {
+    if (isLife(entry.data.tags)) return;
+    throw new Error(
+      `Posts: ${entry.id}: topics are missing. Defined topics: ${list(refs.topicIds)}. Only a post tagged life may leave them out.`,
+    );
+  }
+  if (topics.length > MAX_TOPICS) {
+    throw new Error(`Posts: ${entry.id}: ${topics.length} topics. Use 1 to ${MAX_TOPICS}.`);
+  }
+  const seen = new Set<string>();
+  for (const id of topics) {
+    if (!refs.topicIds.has(id)) {
+      throw new Error(`Posts: ${entry.id}: topic "${id}" does not exist. Defined topics: ${list(refs.topicIds)}.`);
+    }
+    if (seen.has(id)) throw new Error(`Posts: ${entry.id}: topic "${id}" is listed twice.`);
+    seen.add(id);
   }
 }
 
@@ -207,7 +227,7 @@ export function publishedPosts(entries: PostEntryLike[], options: { includeDraft
         draft: e.data.draft,
         featured: e.data.featured,
         author: e.data.author,
-        discipline: e.data.discipline,
+        topics: e.data.topics ?? [],
         cover: e.data.cover,
         section: tags.includes(LIFE_TAG) ? 'life' : 'posts',
         readingMinutes: readingMinutes(e.body ?? ''),

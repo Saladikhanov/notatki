@@ -43,10 +43,12 @@ const posts = defineCollection({
     type: z.enum(['note', 'guide', 'story']),
     draft: z.boolean().default(false),
     featured: z.boolean().default(false),
-    // An author id (src/content/authors) and a discipline id (src/content/disciplines).
-    // src/lib/posts.ts checks both. A post tagged life needs no discipline.
+    // An author id (src/content/authors) and 1 to 3 topic ids (src/content/topics).
+    // src/lib/posts.ts checks both. A post tagged life needs no topics.
     author: z.string().min(1),
-    discipline: z.string().min(1).optional(),
+    topics: z.array(z.string().min(1)).optional(),
+    // Replaced by topics (feature 012). Accepted here only so src/lib/posts.ts can reject it with a clear message.
+    discipline: z.unknown().optional(),
     // Optional share image. Replaces the generated card. Size rules are in src/lib/posts.ts.
     cover: image().optional(),
   }),
@@ -71,11 +73,12 @@ const authors = defineCollection({
   }),
 });
 
-// Disciplines: src/content/disciplines/<id>.<locale>.md. Open list: a new file pair adds one, with no code change.
-const disciplines = defineCollection({
+// Topics: src/content/topics/<id>.<locale>.md (feature 012, replaced disciplines). Open list: a new file pair
+// adds one, with no code change. src/lib/topics.ts checks the files.
+const topics = defineCollection({
   loader: glob({
     pattern: '**/*.md',
-    base: './src/content/disciplines',
+    base: './src/content/topics',
     generateId: ({ entry }) => entry,
   }),
   schema: z.object({
@@ -98,4 +101,4 @@ const docs = defineCollection({
   }),
 });
 
-export const collections = { about, posts, authors, disciplines, docs };
+export const collections = { about, posts, authors, topics, docs };

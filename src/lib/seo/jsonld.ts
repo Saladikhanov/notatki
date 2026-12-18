@@ -109,6 +109,8 @@ export interface BlogPostingInput {
   author: { name: string; url: string; id?: string | undefined };
   publisher?: { name: string; url: string; id?: string | undefined } | undefined;
   image?: string | undefined; // absolute
+  // Topic labels in the page language and the post's order (feature 012). One is a string, two or three a list.
+  sections?: string[] | undefined;
 }
 
 export function blogPosting(input: BlogPostingInput): JsonLd {
@@ -125,5 +127,8 @@ export function blogPosting(input: BlogPostingInput): JsonLd {
     mainEntityOfPage: input.url,
     url: input.url,
     ...(input.image ? { image: input.image } : {}),
+    ...(input.sections && input.sections.length > 0
+      ? { articleSection: input.sections.length === 1 ? input.sections[0] : [...input.sections] }
+      : {}),
   };
 }

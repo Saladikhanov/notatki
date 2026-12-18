@@ -12,8 +12,8 @@ import {
 } from '../src/lib/posts.ts';
 import type { PostEntryLike } from '../src/lib/posts.ts';
 
-// The ids that authors and disciplines define in these tests.
-const refs = { authorIds: new Set(['jane', 'omar']), disciplineIds: new Set(['engineering', 'design']) };
+// The ids that authors and topics define in these tests.
+const refs = { authorIds: new Set(['jane', 'omar']), topicIds: new Set(['frontend', 'design', 'ai', 'qa']) };
 
 function entry(id: string, data: Partial<PostEntryLike['data']> = {}, body = 'Some words here.'): PostEntryLike {
   return {
@@ -27,7 +27,7 @@ function entry(id: string, data: Partial<PostEntryLike['data']> = {}, body = 'So
       draft: false,
       featured: false,
       author: 'jane',
-      discipline: 'engineering',
+      topics: ['frontend'],
       ...data,
     },
     body,
@@ -247,33 +247,60 @@ test('validatePosts: author must exist and the message lists the defined authors
   );
 });
 
-test('validatePosts: discipline must exist and the message lists the defined disciplines', () => {
+test('validatePosts: a topic must exist and the message lists the defined topics', () => {
   assert.throws(
-    () => validatePosts(pair('a', { discipline: 'ops' }), refs),
-    /discipline "ops" does not exist\. Defined disciplines: design, engineering\./,
+    () => validatePosts(pair('a', { topics: ['frontend', 'ops'] }), refs),
+    /Posts: a\/index\.en: topic "ops" does not exist\. Defined topics: ai, design, frontend, qa\./,
   );
 });
 
-test('validatePosts: a post without a discipline fails unless it is tagged life', () => {
-  assert.throws(() => validatePosts(pair('a', { discipline: undefined }), refs), /discipline is missing/);
-  assert.doesNotThrow(() => validatePosts(pair('a', { discipline: undefined, tags: ['life'] }), refs));
-  // A life post that names a discipline still needs a defined one.
-  assert.throws(() => validatePosts(pair('a', { discipline: 'ops', tags: ['life'] }), refs), /discipline "ops"/);
+test('validatePosts: a post without topics fails unless it is tagged life', () => {
+  assert.throws(() => validatePosts(pair('a', { topics: undefined }), refs), /topics are missing/);
+  assert.throws(() => validatePosts(pair('a', { topics: [] }), refs), /topics are missing/);
+  assert.doesNotThrow(() => validatePosts(pair('a', { topics: undefined, tags: ['life'] }), refs));
+  // A life post that lists a topic still needs a defined one.
+  assert.throws(() => validatePosts(pair('a', { topics: ['ops'], tags: ['life'] }), refs), /topic "ops"/);
 });
 
-test('validatePosts: the two languages of a post name the same author and discipline', () => {
+test('validatePosts: a topic may not repeat', () => {
+  assert.throws(() => validatePosts(pair('a', { topics: ['ai', 'ai'] }), refs), /topic "ai" is listed twice/);
+});
+
+test('validatePosts: 1 to 3 topics', () => {
+  assert.doesNotThrow(() => validatePosts(pair('a', { topics: ['ai', 'qa', 'design'] }), refs));
+  assert.throws(
+    () => validatePosts(pair('a', { topics: ['ai', 'qa', 'design', 'frontend'] }), refs),
+    /a\/index\.en: 4 topics\. Use 1 to 3\./,
+  );
+});
+
+test('validatePosts: a leftover discipline fails with a message that names topics', () => {
+  assert.throws(
+    () => validatePosts(pair('a', { discipline: 'qa' }), refs),
+    /a\/index\.en: "discipline" is replaced by "topics"\. Use topics: \[qa\]\./,
+  );
+});
+
+test('validatePosts: the two languages of a post name the same author and topics', () => {
   assert.throws(
     () => validatePosts([entry('p/index.en', { author: 'omar' }), entry('p/index.uk')], refs),
     /"p" differs in author: p\/index\.en, p\/index\.uk/,
   );
   assert.throws(
-    () => validatePosts([entry('p/index.en', { discipline: 'design' }), entry('p/index.uk')], refs),
-    /"p" differs in discipline/,
+    () => validatePosts([entry('p/index.en', { topics: ['design'] }), entry('p/index.uk')], refs),
+    /"p" differs in topics: p\/index\.en, p\/index\.uk/,
+  );
+  // Same topics, different order.
+  assert.throws(
+    () => validatePosts([entry('p/index.en', { topics: ['ai', 'qa'] }), entry('p/index.uk', { topics: ['qa', 'ai'] })], refs),
+    /"p" differs in topics/,
   );
 });
 
-test('publishedPosts carries author and discipline', () => {
-  const [post] = publishedPosts([entry('p/index.en', { author: 'omar', discipline: 'design' })], { includeDrafts: false });
+test('publishedPosts carries author and topics', () => {
+  const [post] = publishedPosts([entry('p/index.en', { author: 'omar', topics: ['ai', 'qa'] })], { includeDrafts: false });
   assert.equal(post?.author, 'omar');
-  assert.equal(post?.discipline, 'design');
+  assert.deepEqual(post?.topics, ['ai', 'qa']);
+  const [life] = publishedPosts([entry('l/index.en', { topics: undefined, tags: ['life'] })], { includeDrafts: false });
+  assert.deepEqual(life?.topics, []);
 });

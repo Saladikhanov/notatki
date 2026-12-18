@@ -38,7 +38,7 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 - Fonts: Open Sans (shell and articles), Source Sans 3 (iPod screens), JetBrains Mono (code and metadata). Weights 400, 600, 700; self-hosted; Cyrillic verified. Not Lucida Grande, SF or Myriad.
 - Original art only. Covers in the iPod screens are typographic or drawn, never borrowed.
 - The site must not look generated. Follow "Craft rules" in `docs/design.md`. A UI slice that breaks them is not done.
-- Home reads like a README: the site name as H1, the tagline ("Notes from everyone who builds software" / "Нотатки тих, хто створює софт"), disciplines, authors and the latest posts.
+- Home reads like a README: the site name as H1, the tagline ("Notes from everyone who builds software" / "Нотатки тих, хто створює софт"), topics, authors and the latest posts.
 - 65ch reading width, generous whitespace, high contrast.
 - Avoid: parallax, particles, heavy hero animation, cluttered sidebars, fake controls.
 
@@ -46,7 +46,7 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 - `/` Home: intro, availability line, "Start here" (5 best posts), latest posts.
 - `/posts`, `/guides`: lists with tag filtering (no heavy JS).
 - `/posts/[slug]`: sticky TOC on desktop, reading time, previous/next, comments.
-- `/tags/[tag]`, `/authors`, `/authors/[id]`, `/disciplines/[id]`, `/contribute`, `/about` (the owner's page as builder of the platform; the iPod stays), optional `/now` and `/uses`.
+- `/tags/[tag]`, `/authors`, `/authors/[id]`, `/topics/[id]`, `/contribute`, `/about` (the owner's page as builder of the platform; the iPod stays), optional `/now` and `/uses`.
 - Ukrainian under `/uk/...` (final routing decided in the plan).
 
 ## Trust signals
@@ -66,8 +66,8 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 - Plain, direct English; real Ukrainian, not machine-pasted.
 - Types: Notes (short), Guides (evergreen), Stories (postmortems).
 - Every post starts with a 2-line summary and shows date, tags, reading time.
-- Frontmatter: title, summary, date, updated?, tags, type (note|guide|story), draft, featured, author (required, an author id), discipline (a discipline id; not needed for `life` posts). The language is part of the entry or path.
-- Authors are content: `src/content/authors/<id>/index.{en,uk}.md`. Disciplines are content: `src/content/disciplines/<id>.{en,uk}.md`, an open list (a new file pair adds one, no code change). Both languages are required for every author and discipline. The contributor guide is `src/content/docs/contribute.{en,uk}.md`.
+- Frontmatter: title, summary, date, updated?, tags, type (note|guide|story), draft, featured, author (required, an author id), topics (1 to 3 topic ids, the same list and order in en and uk; not needed for `life` posts). The language is part of the entry or path.
+- Authors are content: `src/content/authors/<id>/index.{en,uk}.md`. Topics are content: `src/content/topics/<id>.{en,uk}.md`, an open list (a new file pair adds one, no code change). Both languages are required for every author and topic. The contributor guide is `src/content/docs/contribute.{en,uk}.md`.
 - Decisions 2026-12-10: submission by pull request; the owner approves every post and author profile (merge rule of feature 006); guest text and code samples are published under CC BY 4.0 (wording confirmed by the owner, in the contributor guide); About stays the owner's page; the Life tab is hidden while no life post exists; the footer has the tagline, Tags, Contribute, the owner's contact links, one language link and one theme button, and "© 2026 Notatki" (replaced the "no trackers" line; the site still has no trackers).
 
 ## Spec-driven development (Spec Kit 1.2.5)
@@ -82,6 +82,8 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 - Feature 009 (tag pages, `specs/009-tag-pages/`) is built (2026-12-10): tags on a post are links; `/tags/` and `/uk/tags/` list every tag with its post count; `/tags/<tag>/` and `/uk/tags/<tag>/` list the posts of a tag (a tag has a page in a language only when a published post of that language uses it). Rules live in `src/lib/tags.ts`; a tag must be a-z, digits and hyphens or the build fails. `scripts/check-seo.ts` checks tag pages and allows one-language tag pages. Open gaps are in `specs/009-tag-pages/review/quickstart-results.md`. The home page stays in feature 003.
 
 - Feature 011 (multi-author, `specs/011-multi-author/`) is built through phase 8 (2026-12-10), not deployed: authors and disciplines as content, bylines, `/authors/`, discipline filter and pages, identity rewrite, JSON-LD, RSS `dc:creator` and share card credit the post's author, contributor guide at `/contribute/`. Open: native review of the Ukrainian copy, Lighthouse, timing the guide (`specs/011-multi-author/review/quickstart-results.md`).
+- Decision 2026-12-18 (owner request): topics replace disciplines. A visitor browses by subject (AI, Frontend), and a post has 1 to 3 topics. This replaces the 011 choice of one role-based discipline per post. The former `/disciplines/engineering/` and `/disciplines/qa/` addresses (both languages) forward to `/posts/` and `/topics/qa/`.
+- Feature 012 (post topics, `specs/012-post-topics/`) is built (2026-12-18), not deployed: topics collection, `src/lib/topics.ts`, `/topics/<id>/` pages, topic row on lists and home, topic links on the post page, `articleSection` in JSON-LD, four redirect pages, `check-seo.ts` rules. Constitution 1.6.0. Open gaps in `specs/012-post-topics/review/quickstart-results.md`.
 
 ## Skills and docs
 - Project skills in `.claude/skills/`: the `speckit-*` set, `frontend-design`, `web-design-guidelines`.
