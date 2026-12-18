@@ -1,0 +1,45 @@
+---
+// Before: three apps, each with its own copy of the Button, and the copies look different.
+// After: one package, three apps with the same Button (atomic design post).
+import DText from './DText.astro';
+
+interface Props {
+  labels: Record<string, string>;
+}
+const { labels } = Astro.props;
+const before = [
+  { app: labels.appA!, note: labels.noteA!, chip: 'dgm-chip' },
+  { app: labels.appB!, note: labels.noteB!, chip: 'dgm-chip dgm-chip--pill dgm-chip--bold' },
+  { app: labels.appC!, note: labels.noteC!, chip: 'dgm-chip dgm-chip--square dgm-chip--accent' },
+];
+const apps = [labels.appA!, labels.appB!, labels.appC!];
+---
+<div class="dgm-panel">
+  <p class="dgm-panel__title"><DText text={labels.laneBefore!} /></p>
+  <div class="dgm-apps">
+    {before.map((item) => (
+      <div class="dgm-node">
+        <span class="dgm-node__name"><DText text={item.app} /></span>
+        <span class={item.chip}><DText text={labels.button!} /></span>
+        <span class="dgm-node__note"><DText text={item.note} /></span>
+      </div>
+    ))}
+  </div>
+</div>
+<div class="dgm-panel dgm-panel--accent">
+  <p class="dgm-panel__title"><DText text={labels.laneAfter!} /></p>
+  <div class="dgm-node dgm-node--accent dgm-panel__lead">
+    <span class="dgm-node__name"><DText text={labels.package!} /></span>
+    <span class="dgm-node__note"><DText text={labels.packageNote!} /></span>
+  </div>
+  <p class="dgm-fan">↓ <DText text={labels.install!} /></p>
+  <div class="dgm-apps">
+    {apps.map((app) => (
+      <div class="dgm-node">
+        <span class="dgm-node__name"><DText text={app} /></span>
+        <span class="dgm-chip dgm-chip--pill dgm-chip--accent"><DText text={labels.button!} /></span>
+        <span class="dgm-node__note"><DText text={labels.sameNote!} /></span>
+      </div>
+    ))}
+  </div>
+</div>
