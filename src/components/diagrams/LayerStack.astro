@@ -1,0 +1,39 @@
+---
+import DText from './DText.astro';
+
+interface Props {
+  labels: Record<string, string>;
+}
+const { labels } = Astro.props;
+const layers = [
+  { name: labels.component!, note: labels.componentNote!, test: labels.componentTest!, accent: false },
+  { name: labels.hook!, note: labels.hookNote!, test: labels.hookTest!, accent: false },
+  { name: labels.pure!, note: labels.pureNote!, test: labels.pureTest!, accent: true },
+];
+---
+{layers.map((layer, i) => (
+  <>
+    {i > 0 && (
+      <div class="dgm-lane">
+        <div class="dgm-flow">
+          <span class="dgm-node__note">↓ <DText text={labels.calls!} /></span>
+        </div>
+      </div>
+    )}
+    <div class="dgm-lane">
+      <div class="dgm-flow">
+        <div class={layer.accent ? 'dgm-node dgm-node--accent' : 'dgm-node'}>
+          <span class="dgm-node__name"><DText text={layer.name} /></span>
+          <span class="dgm-node__note"><DText text={layer.note} /></span>
+        </div>
+        <span class="dgm-link">
+          <span class="dgm-link__text"><DText text={labels.test!} /></span>
+          <span class="dgm-link__line"></span>
+        </span>
+        <div class={layer.accent ? 'dgm-node dgm-node--accent' : 'dgm-node'}>
+          <span class="dgm-node__name"><DText text={layer.test} /></span>
+        </div>
+      </div>
+    </div>
+  </>
+))}
