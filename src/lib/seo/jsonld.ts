@@ -13,7 +13,31 @@ export interface WebsiteInput {
   name: string;
   url: string; // the home page of this language
   inLanguage: string; // "en" or "uk"
-  publisher?: { name: string; url: string } | undefined; // the publication; name and url only (no logo, no address)
+  // The publication: name and url (no logo, no address). With `id`, other blocks can point to it.
+  // `founder` is the owner: the publication has a person behind it.
+  publisher?: { name: string; url: string; id?: string | undefined; founder?: PersonRef | undefined } | undefined;
+  creator?: PersonRef | undefined; // who made the site: the same owner
+}
+
+// A short Person reference: the @id merges it with the full Person block of the About page.
+export interface PersonRef {
+  id: string;
+  name: string;
+  url: string;
+}
+
+function personRef(ref: PersonRef): JsonLd {
+  return { '@type': 'Person', '@id': ref.id, name: ref.name, url: ref.url };
+}
+
+function organization(pub: { name: string; url: string; id?: string | undefined; founder?: PersonRef | undefined }): JsonLd {
+  return {
+    '@type': 'Organization',
+    ...(pub.id ? { '@id': pub.id } : {}),
+    name: pub.name,
+    url: pub.url,
+    ...(pub.founder ? { founder: personRef(pub.founder) } : {}),
+  };
 }
 
 export function website(input: WebsiteInput): JsonLd {
@@ -23,7 +47,8 @@ export function website(input: WebsiteInput): JsonLd {
     name: input.name,
     url: input.url,
     inLanguage: input.inLanguage,
-    ...(input.publisher ? { publisher: { '@type': 'Organization', name: input.publisher.name, url: input.publisher.url } } : {}),
+    ...(input.creator ? { creator: personRef(input.creator) } : {}),
+    ...(input.publisher ? { publisher: organization(input.publisher) } : {}),
   };
 }
 
@@ -35,6 +60,7 @@ export interface PersonInput {
   sameAs: string[]; // profile and project URLs; no email
   id?: string | undefined; // "@id": the author page URL, so the About and author blocks merge
   image?: string | undefined; // absolute
+  description?: string | undefined;
 }
 
 // No email, phone or street address, on purpose.
@@ -49,6 +75,27 @@ export function person(input: PersonInput): JsonLd {
     url: input.url,
     sameAs: input.sameAs,
     ...(input.image ? { image: input.image } : {}),
+    ...(input.description ? { description: input.description } : {}),
+  };
+}
+
+// The About page: it is about the owner, who is the main entity of the page.
+export interface AboutPageInput {
+  name: string;
+  url: string;
+  inLanguage: string;
+  mainEntity: JsonLd; // a Person block
+}
+
+export function aboutPage(input: AboutPageInput): JsonLd {
+  const { '@context': _context, ...entity } = input.mainEntity;
+  return {
+    '@context': CONTEXT,
+    '@type': 'AboutPage',
+    name: input.name,
+    url: input.url,
+    inLanguage: input.inLanguage,
+    mainEntity: entity,
   };
 }
 
@@ -59,7 +106,8 @@ export interface BlogPostingInput {
   modified: Date; // `updated`, or the publish date when the post was never updated
   inLanguage: string;
   url: string; // canonical
-  author: { name: string; url: string };
+  author: { name: string; url: string; id?: string | undefined };
+  publisher?: { name: string; url: string; id?: string | undefined } | undefined;
   image?: string | undefined; // absolute
 }
 
@@ -72,7 +120,8 @@ export function blogPosting(input: BlogPostingInput): JsonLd {
     datePublished: input.published.toISOString(),
     dateModified: input.modified.toISOString(),
     inLanguage: input.inLanguage,
-    author: { '@type': 'Person', name: input.author.name, url: input.author.url },
+    author: { '@type': 'Person', ...(input.author.id ? { '@id': input.author.id } : {}), name: input.author.name, url: input.author.url },
+    ...(input.publisher ? { publisher: organization(input.publisher) } : {}),
     mainEntityOfPage: input.url,
     url: input.url,
     ...(input.image ? { image: input.image } : {}),

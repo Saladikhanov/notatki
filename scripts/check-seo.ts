@@ -55,7 +55,7 @@ function checkJsonLd(name: string, head: string): void {
   const isAbout = path === 'about/';
   const isPost = /^posts\/[^/]+\/$/.test(path);
   const isAuthor = /^authors\/[^/]+\/$/.test(path);
-  const expected = isHome ? 'WebSite' : isAbout || isAuthor ? 'Person' : isPost ? 'BlogPosting' : undefined;
+  const expected = isHome ? 'WebSite' : isAbout ? 'AboutPage' : isAuthor ? 'Person' : isPost ? 'BlogPosting' : undefined;
   if (expected && !types.includes(expected)) fail(name, `missing ${expected} structured data`);
   if (!expected && blocks.length) fail(name, `unexpected structured data: ${types.join(', ')}`);
   for (const b of blocks) {
@@ -65,11 +65,24 @@ function checkJsonLd(name: string, head: string): void {
     if (b['@type'] === 'WebSite') {
       const pub = b.publisher as { '@type'?: string; name?: string; url?: string } | undefined;
       if (!pub || pub['@type'] !== 'Organization' || !pub.name || !pub.url) fail(name, 'WebSite is missing its publisher (Organization with name and url)');
+      // The owner is named as creator and as founder, by the same @id as the About page.
+      const founder = (pub as { founder?: { '@id'?: string } } | undefined)?.founder;
+      const creator = b.creator as { '@id'?: string } | undefined;
+      if (!creator?.['@id'] || creator['@id'] !== founder?.['@id']) fail(name, 'WebSite creator and publisher founder must be the same Person @id');
+    }
+    if (b['@type'] === 'AboutPage') {
+      const main = b.mainEntity as { '@type'?: string; '@id'?: string; sameAs?: unknown; address?: unknown } | undefined;
+      if (main?.['@type'] !== 'Person' || !main['@id'] || !main.sameAs || !main.address) fail(name, 'AboutPage mainEntity must be a Person with @id, address and sameAs');
     }
     if (b['@type'] === 'Person') {
       // The About block keeps the address; an author block has name, role and the author page as @id.
       for (const key of isAuthor ? ['name', 'jobTitle', '@id'] : ['name', 'jobTitle', 'address', 'sameAs']) if (!b[key]) fail(name, `Person is missing ${key}`);
       if (isAuthor && b['@id'] !== b.url) fail(name, 'author Person @id must equal its url');
+    }
+    if (b['@type'] === 'BlogPosting') {
+      const pub = b.publisher as { '@type'?: string; '@id'?: string } | undefined;
+      if (pub?.['@type'] !== 'Organization' || !pub['@id']) fail(name, 'BlogPosting is missing its publisher (Organization with @id)');
+      if (!(b.author as { '@id'?: string } | undefined)?.['@id']) fail(name, 'BlogPosting author has no @id');
     }
     if (b['@type'] === 'BlogPosting') {
       for (const key of ['headline', 'description', 'datePublished', 'dateModified', 'inLanguage', 'author', 'mainEntityOfPage']) {

@@ -15,6 +15,12 @@ export const site = {
     // uk: needs native review
     uk: 'Software engineer, Лісабон (можлива віддалена робота)',
   } satisfies Record<Locale, string>,
+  // What the owner is to the publication, for structured data. Both lines come from the About page ("I built Notatki and I edit it").
+  founderLine: {
+    en: 'Founder and editor of Notatki. Software engineer in Lisbon.',
+    // uk: needs native review
+    uk: 'Засновник і редактор Notatki. Software engineer, Лісабон.',
+  } satisfies Record<Locale, string>,
   // The id of the owner's author profile (src/content/authors). The About page shares its identity with that profile.
   ownerAuthorId: 'arsen-saladikhanov',
   // The author, for structured data (feature 005). The name was given by the owner on 2026-12-09.
