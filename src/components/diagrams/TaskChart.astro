@@ -1,0 +1,42 @@
+---
+// Score bars with price, time and length columns, for one task. The three task diagrams share it.
+import ModelBars, { type BarRow } from './ModelBars.astro';
+import { num, type TaskRow } from './ironlane-data.ts';
+import { localeFromPath } from '../../i18n/utils.ts';
+
+interface Props {
+  rows: TaskRow[];
+  limit: { min: number; max: number };
+  labels: Record<string, string>;
+}
+const { rows, limit, labels } = Astro.props;
+const loc = localeFromPath(Astro.url.pathname);
+const barRows: BarRow[] = rows.map((r) =>
+  r.score === null
+    ? {
+        name: r.name,
+        value: labels.failed!,
+        failed: true,
+        cells: [{ text: `$${num(r.usd, loc)}` }, { text: num(r.seconds, loc) }, { text: '—' }],
+      }
+    : {
+        name: r.name,
+        bar: r.score,
+        value: num(r.score.toFixed(1), loc),
+        cells: [
+          { text: `$${num(r.usd, loc)}` },
+          { text: num(r.seconds, loc) },
+          { text: String(r.words), out: r.words! < limit.min || r.words! > limit.max },
+        ],
+      },
+);
+---
+<ModelBars
+  rows={barRows}
+  max={10}
+  ticks={[0, 5, 10]}
+  axis={labels.scoreAxis!}
+  head={[labels.usd!, labels.seconds!, labels.words!]}
+  tickText={(n) => String(n)}
+/>
+<p class="dgm-mc__note">{labels.limitNote}</p>

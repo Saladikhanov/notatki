@@ -1,0 +1,9 @@
+---
+import TaskChart from './TaskChart.astro';
+import { longScene, longSceneLimit } from './ironlane-data.ts';
+
+interface Props {
+  labels: Record<string, string>;
+}
+---
+<TaskChart rows={longScene} limit={longSceneLimit} labels={Astro.props.labels} />

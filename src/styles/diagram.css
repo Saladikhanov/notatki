@@ -344,6 +344,216 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* ---- Model charts (Ironlane post): bars with printed columns, and one scatter. Flat, theme tokens only.
+   One layout for every width: name and numbers (each with its label) on the first line, the bar under it.
+   A failed request has a hollow dashed bar and says so in words; a length outside its limit is bold. ---- */
+.dgm-mc {
+  --mc-value: 3.75rem; /* room for the value printed after the longest bar */
+  display: grid;
+  gap: var(--space-3);
+}
+
+.dgm-mc__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+}
+
+.dgm-mc__name {
+  flex: 1 1 auto;
+}
+
+.dgm-mc__bar {
+  flex: 0 0 100%;
+  order: 1;
+}
+
+.dgm-mc__axis-name {
+  margin: 0;
+  color: var(--c-muted);
+}
+
+.dgm-mc__name {
+  font-weight: var(--weight-semibold);
+}
+
+.dgm-mc__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 16px;
+}
+
+.dgm-mc__fill {
+  flex: none;
+  block-size: 12px;
+  border: var(--dgm-w) solid var(--c-link);
+  border-radius: 2px;
+  background: var(--c-link);
+}
+
+.dgm-mc__fill--failed {
+  border-style: dashed;
+  border-color: var(--dgm-line);
+  background: transparent;
+}
+
+.dgm-mc__value {
+  flex: none;
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.dgm-mc__cell {
+  color: var(--c-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.dgm-mc__cell::before {
+  content: attr(data-label) ' ';
+}
+
+.dgm-mc__cell--out {
+  color: var(--c-text);
+  font-weight: var(--weight-bold);
+}
+
+.dgm-mc__note {
+  margin: var(--space-2) 0 0;
+  color: var(--c-muted);
+  font-size: var(--text-sm);
+}
+
+.dgm-mc__ticks {
+  position: relative;
+  display: block;
+  flex: 0 0 100%;
+  block-size: 1.25rem;
+  border-block-start: var(--dgm-w) solid var(--dgm-line);
+  color: var(--c-muted);
+}
+
+.dgm-mc__tick {
+  position: absolute;
+  inset-block-start: var(--space-1);
+  translate: -50% 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.dgm-mc__tick:first-child {
+  translate: 0 0;
+}
+
+/* ---- Scatter: price against mean score ---- */
+.dgm-sc__axis-name {
+  margin: 0 0 var(--space-2);
+  color: var(--c-muted);
+}
+
+.dgm-sc__axis-name--x {
+  margin: var(--space-6) 0 0;
+  text-align: end;
+}
+
+.dgm-sc__frame {
+  padding-inline: 2rem 1.75rem;
+  padding-block-end: 1.25rem;
+}
+
+.dgm-sc__plot {
+  position: relative;
+  block-size: 20rem;
+  border-inline-start: var(--dgm-w) solid var(--dgm-line);
+  border-block-end: var(--dgm-w) solid var(--dgm-line);
+}
+
+.dgm-sc__grid {
+  position: absolute;
+  inset-inline: 0;
+  border-block-start: var(--dgm-w) solid var(--c-hairline);
+}
+
+.dgm-sc__vgrid {
+  position: absolute;
+  inset-block: 0;
+  border-inline-start: var(--dgm-w) solid var(--c-hairline);
+}
+
+.dgm-sc__ytick {
+  position: absolute;
+  inset-inline-end: calc(100% + var(--space-2));
+  translate: 0 -50%;
+  color: var(--c-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.dgm-sc__xtick {
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-1));
+  inset-inline-start: 0;
+  translate: -50% 0;
+  white-space: nowrap;
+  color: var(--c-muted);
+  font-size: var(--text-sm);
+}
+
+/* The plot is 20rem high, so the x labels sit under the bottom border of the plot. */
+.dgm-sc__vgrid { block-size: 100%; }
+.dgm-sc__xtick { inset-block-start: calc(100% + var(--space-2)); }
+.dgm-sc__xtick--last { translate: -100% 0; }
+
+.dgm-sc__point {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+}
+
+.dgm-sc__dot {
+  position: absolute;
+  inline-size: 12px;
+  block-size: 12px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--c-link);
+}
+
+.dgm-sc__label {
+  position: absolute;
+  display: grid;
+  gap: 0;
+  inline-size: max-content;
+  line-height: 1.3;
+  font-size: var(--text-sm);
+  color: var(--c-muted);
+}
+
+.dgm-sc__label strong {
+  color: var(--c-text);
+  font-weight: var(--weight-semibold);
+}
+
+.dgm-sc__point--right .dgm-sc__label {
+  inset-inline-start: 12px;
+  translate: 0 -50%;
+}
+
+.dgm-sc__point--right-below .dgm-sc__label {
+  inset-inline-start: 12px;
+  translate: 0 -12px;
+}
+
+.dgm-sc__point--left-above .dgm-sc__label {
+  inset-inline-end: 0;
+  translate: 6px calc(-100% - 10px);
+  text-align: end;
+}
+
+.dgm-sc__point--left .dgm-sc__label {
+  inset-inline-end: 12px;
+  translate: 0 -50%;
+  text-align: end;
+}
+
 /* ---- Caption and text description ---- */
 .dgm figcaption {
   margin-block-start: var(--space-2);
@@ -408,7 +618,9 @@
     border-width: 3px;
   }
 
-  .dgm-bars__bar--accent {
+  .dgm-bars__bar--accent,
+  .dgm-mc__fill,
+  .dgm-sc__dot {
     background: CanvasText;
   }
 

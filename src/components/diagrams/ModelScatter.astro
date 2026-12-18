@@ -1,0 +1,51 @@
+---
+// Price against mean score, one dot per model. The price axis is logarithmic. Names and numbers are printed
+// next to each dot, so the position is never the only cue.
+import { priceScore } from './ironlane-data.ts';
+import { localeFromPath } from '../../i18n/utils.ts';
+
+interface Props {
+  labels: Record<string, string>;
+}
+const { labels } = Astro.props;
+const loc = localeFromPath(Astro.url.pathname);
+const num = (s: string) => (loc === 'uk' ? s.replace('.', ',') : s);
+
+const X_MIN = 0.003;
+const X_MAX = 1;
+const Y_MIN = 6;
+const Y_MAX = 10;
+const x = (usd: number) => ((Math.log(usd) - Math.log(X_MIN)) / (Math.log(X_MAX) - Math.log(X_MIN))) * 100;
+const y = (score: number) => ((Y_MAX - score) / (Y_MAX - Y_MIN)) * 100;
+const xTicks = [
+  { v: 0.003, text: '$0.003' },
+  { v: 0.01, text: '$0.01' },
+  { v: 0.03, text: '$0.03' },
+  { v: 0.1, text: '$0.10' },
+  { v: 0.3, text: '$0.30' },
+  { v: 1, text: '$1.00' },
+];
+const yTicks = [6, 7, 8, 9, 10];
+---
+<div class="dgm-sc">
+  <p class="dgm-sc__axis-name">{labels.yAxis}</p>
+  <div class="dgm-sc__frame">
+    <div class="dgm-sc__plot">
+      {yTicks.map((v) => (
+        <span class="dgm-sc__grid" style={`inset-block-start:${y(v)}%`}><span class="dgm-sc__ytick">{v}</span></span>
+      ))}
+      {xTicks.map((t) => (
+        <span class="dgm-sc__vgrid" style={`inset-inline-start:${x(t.v).toFixed(2)}%`}>
+          <span class:list={['dgm-sc__xtick', { 'dgm-sc__xtick--last': t.v === 1 }]}>{num(t.text)}</span>
+        </span>
+      ))}
+      {priceScore.map((p) => (
+        <span class={`dgm-sc__point dgm-sc__point--${p.side}`} style={`inset-inline-start:${x(p.usd).toFixed(2)}%;inset-block-start:${y(p.mean).toFixed(2)}%`}>
+          <span class="dgm-sc__dot"></span>
+          <span class="dgm-sc__label"><strong translate="no">{p.name}</strong><span>{num(p.mean.toFixed(1))} · ${num(p.usdText)}</span></span>
+        </span>
+      ))}
+    </div>
+  </div>
+  <p class="dgm-sc__axis-name dgm-sc__axis-name--x">{labels.xAxis}</p>
+</div>

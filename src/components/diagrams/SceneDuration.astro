@@ -1,0 +1,20 @@
+---
+// Time of each long-scene request. A failed request has a hollow dashed bar and says so in words.
+import ModelBars, { type BarRow } from './ModelBars.astro';
+import { sceneDuration, num } from './ironlane-data.ts';
+import { localeFromPath } from '../../i18n/utils.ts';
+
+interface Props {
+  labels: Record<string, string>;
+}
+const { labels } = Astro.props;
+const loc = localeFromPath(Astro.url.pathname);
+const rows: BarRow[] = sceneDuration.map((r) => ({
+  name: r.name,
+  bar: r.seconds,
+  failed: r.failed,
+  value: `${num(r.seconds.toFixed(1), loc)} ${labels.unit}`,
+  cells: [{ text: r.failed ? labels.failed! : labels.ok! }],
+}));
+---
+<ModelBars rows={rows} max={125} ticks={[0, 25, 50, 75, 100, 125]} axis={labels.secondsAxis!} head={[labels.status!]} tickText={(n) => String(n)} />

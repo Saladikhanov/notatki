@@ -1,0 +1,9 @@
+---
+import TaskChart from './TaskChart.astro';
+import { editTask, editTaskLimit } from './ironlane-data.ts';
+
+interface Props {
+  labels: Record<string, string>;
+}
+---
+<TaskChart rows={editTask} limit={editTaskLimit} labels={Astro.props.labels} />
