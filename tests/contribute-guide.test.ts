@@ -10,7 +10,7 @@ const config = readFileSync('src/content.config.ts', 'utf8');
 
 const required = [
   'name', 'role', 'links', 'label', 'href', 'email', 'photo', 'photoAlt',
-  'description', 'author', 'discipline', 'title', 'summary', 'date', 'tags', 'type',
+  'description', 'author', 'topics', 'title', 'summary', 'date', 'tags', 'type',
 ];
 
 // Field names of one collection schema: keys at the top level of its z.object({ ... }).
@@ -43,9 +43,9 @@ for (const locale of ['en', 'uk'] as const) {
     assert.doesNotMatch(text, /LICENCE-WORDING-PENDING/);
   });
 
-  test(`guide (${locale}): every schema field of authors, posts and disciplines is mentioned`, () => {
+  test(`guide (${locale}): every schema field of authors, posts and topics is mentioned`, () => {
     const text = guide(locale);
-    for (const collection of ['authors', 'posts', 'disciplines']) {
+    for (const collection of ['authors', 'posts', 'topics']) {
       for (const field of schemaFields(collection)) {
         assert.ok(text.includes(`\`${field}\``), `${locale}: schema field "${collection}.${field}" is not in the guide`);
       }

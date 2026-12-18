@@ -56,8 +56,9 @@ Rationale: a small publication must stay cheap to maintain for years.
 - Every page has title, description, canonical, hreflang, Open Graph, Twitter cards and, for
   posts, JSON-LD `BlogPosting`.
 - Post frontmatter is validated by Zod: title, summary, date, updated?, tags, type
-  (note|guide|story), draft, featured, author (required, an existing author), discipline
-  (an existing discipline; optional for `life` posts). Authors and disciplines are content, each in
+  (note|guide|story), draft, featured, author (required, an existing author), topics
+  (1 to 3 existing topics, the same list and order in both languages; optional for `life`
+  posts). Authors and topics are content, each in
   both languages. Language is part of the entry or path.
 - Every post starts with a 2-line summary and shows date, tags and reading time.
 - The owner's LinkedIn, GitHub and email links MUST be reachable in one click from every page
@@ -108,9 +109,15 @@ principles, MINOR for added principles or materially expanded guidance, PATCH fo
 Every plan MUST include a constitution check, and `/speckit-analyze` treats a violation as
 critical. Violations MUST be fixed or justified in the plan's complexity section.
 
-**Version**: 1.5.0 | **Ratified**: 2026-12-07 | **Last Amended**: 2026-12-10
+**Version**: 1.6.0 | **Ratified**: 2026-12-07 | **Last Amended**: 2026-12-18
 
 **Amendment 1.5.0 (2026-12-10, MINOR)**: Notatki became a multi-author publication (feature 011). Principle III
 no longer rests on recruiters; it covers every author's facts. Principle II adds the author profile to the
 bilingual rule. The Engineering Standards add `author` and `discipline` to post frontmatter and owner approval.
 No principle was removed.
+
+**Amendment 1.6.0 (2026-12-18, MINOR)**: Topics replace disciplines (feature 012, owner decision). A visitor
+browses by subject (AI, Frontend), and a post can belong to several topics. The Engineering Standards replace
+`discipline` with `topics` (1 to 3 existing topics, the same in both languages; optional for `life` posts), and
+"Authors and disciplines are content" becomes "Authors and topics are content". No principle was removed or
+redefined.

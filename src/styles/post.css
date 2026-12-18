@@ -715,7 +715,7 @@ html.js .post__body figure.code:not(:has(> .code__title))::before {
   margin-block: var(--space-12) var(--space-4);
 }
 
-/* Discipline filter (feature 011): flat text links in a wrapping row. The current item is semibold with a bar. */
+/* Topic filter (feature 011, 012): flat text links in a wrapping row. The current item is semibold with a bar. */
 .filter {
   max-width: var(--measure);
   margin-block: var(--space-6) 0;

@@ -77,6 +77,7 @@ export function blogPostingJsonLd(post: Post, siteUrl: URL, image?: string): Jso
     },
     publisher: { name: site.name, url: absolute(routes.home[post.locale] as string, siteUrl), id: publisherId(siteUrl) },
     image,
+    sections: post.topicLabels,
   });
 }
 

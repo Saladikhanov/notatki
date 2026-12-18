@@ -49,6 +49,23 @@ test('blogPosting carries the post fields and the image only when given', () => 
   assert.equal('image' in blogPosting(base), false);
 });
 
+test('blogPosting names the topics as articleSection: a string for one, a list for more, absent for none', () => {
+  const base = {
+    headline: 'A title',
+    description: 'A summary.',
+    published: new Date('2026-12-09T00:00:00Z'),
+    modified: new Date('2026-12-09T00:00:00Z'),
+    inLanguage: 'en',
+    url: 'https://notatki.dev/posts/a/',
+    author: { name: 'A Person', url: 'https://notatki.dev/authors/a/' },
+  };
+  assert.equal(blogPosting({ ...base, sections: ['Frontend'] }).articleSection, 'Frontend');
+  assert.deepEqual(blogPosting({ ...base, sections: ['AI', 'QA'] }).articleSection, ['AI', 'QA']);
+  assert.deepEqual(blogPosting({ ...base, sections: ['Фронтенд', 'Архітектура', 'Дизайн'] }).articleSection, ['Фронтенд', 'Архітектура', 'Дизайн']);
+  assert.equal('articleSection' in blogPosting({ ...base, sections: [] }), false);
+  assert.equal('articleSection' in blogPosting(base), false);
+});
+
 test('serializeJsonLd escapes "<" so a title cannot close the script block', () => {
   const text = serializeJsonLd({ headline: 'x </script><script>alert(1)</script>' });
   assert.doesNotMatch(text, /</);

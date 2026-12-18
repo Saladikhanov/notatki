@@ -1,0 +1,27 @@
+---
+/*
+  UI brief (feature 011 US3, topics since feature 012): one topic. The label as the H1, the description as the lead, one muted mono count
+  line, the filter row with this topic current, then the standard post rows. Flat, no cards, no gloss.
+*/
+import type { Locale } from '../../i18n/locales.ts';
+import type { TopicSummary } from '../../lib/topics.ts';
+import { routes } from '../../i18n/routes.ts';
+import { countText } from '../../lib/tags.ts';
+import TopicFilter from '../TopicFilter.astro';
+import PostList from '../PostList.astro';
+import '../../styles/post.css';
+
+interface Props {
+  locale: Locale;
+  topic: TopicSummary;
+  all: TopicSummary[];
+}
+
+const { locale, topic, all } = Astro.props;
+---
+
+<h1>{topic.label}</h1>
+<p class="lead">{topic.description}</p>
+<p class="tagcount">{countText(locale, topic.count)}</p>
+<TopicFilter locale={locale} items={all} allHref={routes.posts[locale] as string} current={topic.id} />
+<PostList posts={topic.posts} locale={locale} kind="posts" />

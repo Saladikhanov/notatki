@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import TopicPage from '../../components/pages/TopicPage.astro';
+import { topicStaticPaths } from '../../lib/posts-data.ts';
+import { routes } from '../../i18n/routes.ts';
+import { t } from '../../i18n/utils.ts';
+
+export async function getStaticPaths() {
+  return topicStaticPaths('en');
+}
+
+const { topic, all, paths } = Astro.props;
+const title = `${topic.label} | ${t('en', 'site.name')}`;
+---
+
+<Base title={title} description={topic.description} pageKey="posts" locale="en" paths={paths} switchFallback={routes.posts.uk}>
+  <TopicPage locale="en" topic={topic} all={all} />
+</Base>

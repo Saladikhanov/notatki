@@ -16,7 +16,7 @@ function post(slug: string, locale: 'en' | 'uk', tags: string[], date = '2026-01
     draft: false,
     featured: false,
     author: 'jane',
-    discipline: 'engineering',
+    topics: ['frontend'],
     section: 'posts',
     readingMinutes: 1,
     href: `/${slug}/`,

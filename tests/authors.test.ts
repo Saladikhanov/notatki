@@ -134,7 +134,7 @@ test('authorPath gives the address in each language', () => {
 function post(slug: string, locale: 'en' | 'uk', author: string, date = '2026-01-10', title = slug): Post {
   return {
     id: `${slug}/index.${locale}`, slug, locale, title, summary: 's', date: new Date(date), tags: [], type: 'note',
-    draft: false, featured: false, author, discipline: 'engineering', section: 'posts', readingMinutes: 1, href: `/${slug}/`,
+    draft: false, featured: false, author, topics: ['frontend'], section: 'posts', readingMinutes: 1, href: `/${slug}/`,
   };
 }
 

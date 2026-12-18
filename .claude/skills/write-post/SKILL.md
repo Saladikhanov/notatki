@@ -58,7 +58,7 @@ Write in plain, direct English in the style of ASD-STE100 (Simplified Technical 
 - Keep the author's voice for stories and essays. Plain does not mean flat.
 A pull quote is allowed (use `>`) for at most one key line per section, and only the author's own words.
 
-Frontmatter (all values checked by the build, see the guide): `title` (up to 120), `summary` (up to 200, says what the reader learns), `date`, `tags` (a-z, digits, hyphens), `type` (`note`, `guide` or `story`), `draft`, `featured: false`, `author`, `discipline`. Set `draft: false` only when the author confirms the English is ready. Create `src/content/posts/<slug>/index.en.mdx`.
+Frontmatter (all values checked by the build, see the guide): `title` (up to 120), `summary` (up to 200, says what the reader learns), `date`, `tags` (a-z, digits, hyphens), `type` (`note`, `guide` or `story`), `draft`, `featured: false`, `author`, `topics`. For `topics`, read the topics in `src/content/topics/` (the `label` in each `.en.md` file), propose 1 to 3 that fit the post, and ask the author to confirm. Propose a new topic only when none fits; it needs a file pair (see the guide). Set `draft: false` only when the author confirms the English is ready. Create `src/content/posts/<slug>/index.en.mdx`.
 
 Structure: a short opening, `##` sections, a short closing. Prefer a table for comparisons and a list for steps. Give sources as a list with links the author provides.
 
@@ -72,7 +72,7 @@ Read the text and propose one to three diagrams where a flow, a comparison or an
 ### 5. Write the Ukrainian
 Translate the whole post yourself, straight from the English, into natural Ukrainian. Not word for word.
 - Keep terms that Ukrainian engineers use in English (BFF, JWT, pull request, pod). Translate the rest.
-- Same structure, same frontmatter values. Only `title` and `summary` change. Same `slug`, `author`, `discipline`, `type`, `tags`, `draft`, `date`.
+- Same structure, same frontmatter values. Only `title` and `summary` change. Same `slug`, `author`, `topics` (same order), `type`, `tags`, `draft`, `date`.
 - Translate diagram labels, captions and descriptions, and the author's bio and role.
 - Create `index.uk.mdx`.
 

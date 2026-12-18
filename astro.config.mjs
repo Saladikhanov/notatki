@@ -28,6 +28,14 @@ export default defineConfig({
   site: resolveSiteUrl(process.env.PUBLIC_SITE_URL),
   trailingSlash: 'always',
   build: { format: 'directory' },
+  // Former discipline pages (feature 012: topics replaced disciplines). Only these four were ever built.
+  // Without an adapter Astro writes a static page with a meta refresh for each one (no status code).
+  redirects: {
+    '/disciplines/engineering/': '/posts/',
+    '/uk/disciplines/engineering/': '/uk/posts/',
+    '/disciplines/qa/': '/topics/qa/',
+    '/uk/disciplines/qa/': '/uk/topics/qa/',
+  },
   i18n: {
     locales: ['en', 'uk'],
     defaultLocale: 'en',

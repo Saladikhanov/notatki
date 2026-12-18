@@ -7,8 +7,8 @@ import { neighbours, publishedPosts, validatePosts } from './posts.ts';
 import { tagIndex, tagPath } from './tags.ts';
 import type { AuthorEntryLike } from './authors.ts';
 import { attachAuthors, authorIndex, authorPath, validateAuthors, parseAuthorId } from './authors.ts';
-import type { DisciplineEntryLike } from './disciplines.ts';
-import { attachDisciplines, disciplineIndex, disciplinePath, validateDisciplines, parseDisciplineId } from './disciplines.ts';
+import type { TopicEntryLike } from './topics.ts';
+import { attachTopics, topicIndex, topicPath, validateTopics, parseTopicId } from './topics.ts';
 
 // Astro wrapper around the pure rules in posts.ts. Reads the collection once per build, checks it
 // (the build fails on a bad file name, a missing language, a mismatched pair or an image without alt text),
@@ -22,40 +22,40 @@ export function getPosts(): Promise<Post[]> {
 
 async function load(): Promise<Post[]> {
   const entries = (await getCollection('posts')) as unknown as PostEntryLike[];
-  const { authorIds, disciplineIds, authorEntries, disciplineEntries } = await loadRefs();
-  validatePosts(entries, { authorIds, disciplineIds });
+  const { authorIds, topicIds, authorEntries, topicEntries } = await loadRefs();
+  validatePosts(entries, { authorIds, topicIds });
   const published = publishedPosts(entries, { includeDrafts: import.meta.env.DEV });
-  return attachDisciplines(attachAuthors(published, authorEntries), disciplineEntries);
+  return attachTopics(attachAuthors(published, authorEntries), topicEntries);
 }
 
-// Authors and disciplines are checked once, before the posts that name them (feature 011).
-let refsCache: Promise<{ authorIds: Set<string>; disciplineIds: Set<string>; authorEntries: AuthorEntryLike[]; disciplineEntries: DisciplineEntryLike[] }> | undefined;
+// Authors (feature 011) and topics (feature 012) are checked once, before the posts that name them.
+let refsCache: Promise<{ authorIds: Set<string>; topicIds: Set<string>; authorEntries: AuthorEntryLike[]; topicEntries: TopicEntryLike[] }> | undefined;
 
 function loadRefs() {
   refsCache ??= (async () => {
     const authors = (await getCollection('authors')) as unknown as AuthorEntryLike[];
-    const disciplines = (await getCollection('disciplines')) as unknown as DisciplineEntryLike[];
+    const topics = (await getCollection('topics')) as unknown as TopicEntryLike[];
     validateAuthors(authors);
-    validateDisciplines(disciplines);
+    validateTopics(topics);
     return {
       authorEntries: authors,
-      disciplineEntries: disciplines,
+      topicEntries: topics,
       authorIds: new Set(authors.map((a) => parseAuthorId(a.id).id)),
-      disciplineIds: new Set(disciplines.map((d) => parseDisciplineId(d.id).id)),
+      topicIds: new Set(topics.map((t) => parseTopicId(t.id).id)),
     };
   })();
   return refsCache;
 }
 
-// The checked author and discipline entries, for the pages of later slices.
+// The checked author and topic entries, for the pages of later slices.
 export async function getAuthors() {
   await loadRefs();
   return getCollection('authors');
 }
 
-export async function getDisciplines() {
+export async function getTopics() {
   await loadRefs();
-  return getCollection('disciplines');
+  return getCollection('topics');
 }
 
 export type PostPaths = Partial<Record<Locale, string>>;
@@ -142,22 +142,22 @@ export async function authorStaticPaths(locale: Locale) {
   );
 }
 
-// The disciplines that are live in a language: a published non-life post of that language uses them (feature 011).
-export async function liveDisciplines(locale: Locale) {
-  const entries = (await getDisciplines()) as unknown as DisciplineEntryLike[];
-  return disciplineIndex(await getPosts(), entries, locale);
+// The topics that are live in a language: a published non-life post of that language lists them (feature 012).
+export async function liveTopics(locale: Locale) {
+  const entries = (await getTopics()) as unknown as TopicEntryLike[];
+  return topicIndex(await getPosts(), entries, locale);
 }
 
-// getStaticPaths for /disciplines/<id>/ and /uk/disciplines/<id>/. A discipline has a page in a language only when it is
-// live there. Each page also gets the paths of the discipline in both languages (a missing one is left out), the list of
-// live disciplines for the filter row, and its own posts.
-export async function disciplineStaticPaths(locale: Locale) {
+// getStaticPaths for /topics/<id>/ and /uk/topics/<id>/. A topic has a page in a language only when it is live there.
+// Each page also gets the paths of the topic in both languages (a missing one is left out), the list of live topics
+// for the filter row, and its own posts.
+export async function topicStaticPaths(locale: Locale) {
   const other = locale === 'en' ? 'uk' : 'en';
-  const live = await liveDisciplines(locale);
-  const otherIds = new Set((await liveDisciplines(other)).map((d) => d.id));
-  return live.map((discipline) => {
-    const paths: PostPaths = { [locale]: disciplinePath(discipline.id, locale) };
-    if (otherIds.has(discipline.id)) paths[other] = disciplinePath(discipline.id, other);
-    return { params: { id: discipline.id }, props: { discipline, all: live, paths } };
+  const live = await liveTopics(locale);
+  const otherIds = new Set((await liveTopics(other)).map((t) => t.id));
+  return live.map((topic) => {
+    const paths: PostPaths = { [locale]: topicPath(topic.id, locale) };
+    if (otherIds.has(topic.id)) paths[other] = topicPath(topic.id, other);
+    return { params: { id: topic.id }, props: { topic, all: live, paths } };
   });
 }

@@ -1,7 +1,8 @@
 ---
 /*
   UI brief (US1): an article in an Aqua window, not a card. Header: H1, the summary as the lead,
-  one metadata line in JetBrains Mono (date, "Updated" date when present, type, reading time),
+  one metadata line in JetBrains Mono (date, "Updated" date when present, type, topic links, reading time),
+  the topics as one item, joined by " · " (feature 012),
   tags as links to their tag pages. Then the body at 17px / 1.6 in a 65ch column. No cover, no share bar,
   no reading progress. States: links only (rest, hover tint, 3px focus ring). The dark theme uses the same tokens.
 */
@@ -9,7 +10,7 @@ import type { Locale } from '../i18n/locales.ts';
 import type { Post } from '../lib/posts.ts';
 import { formatDate, t } from '../i18n/utils.ts';
 import { tagPath } from '../lib/tags.ts';
-import { disciplinePath } from '../lib/disciplines.ts';
+import { topicPath } from '../lib/topics.ts';
 import PostImage from './mdx/PostImage.astro';
 import H2 from './mdx/H2.astro';
 import H3 from './mdx/H3.astro';
@@ -29,6 +30,8 @@ interface Props {
 
 const { post, locale, Content, headings, neighbours } = Astro.props;
 const iso = (d: Date) => d.toISOString().slice(0, 10);
+// Topic links in the post's order; labels come from posts-data.ts in the post's language.
+const topics = post.topics.map((id, i) => ({ id, label: post.topicLabels?.[i] ?? id }));
 ---
 
 <article class="post" data-code-strings data-copy={t(locale, 'code.copy')} data-copied={t(locale, 'code.copied')} data-manual={t(locale, 'code.manual')}>
@@ -45,7 +48,18 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
         )
       }
       <span>{t(locale, `post.type.${post.type}`)}</span>
-      {post.discipline && post.disciplineLabel && <a href={disciplinePath(post.discipline, locale)}>{post.disciplineLabel}</a>}
+      {
+        topics.length > 0 && (
+          <span class="meta__topics">
+            {topics.map((topic, i) => (
+              <>
+                {i > 0 && <span aria-hidden="true"> · </span>}
+                <a href={topicPath(topic.id, locale)}>{topic.label}</a>
+              </>
+            ))}
+          </span>
+        )
+      }
       <span>{t(locale, 'post.readingTime').replace('{n}', String(post.readingMinutes))}</span>
     </p>
     <Byline author={post.author} name={post.authorName} role={post.authorRole} locale={locale} />
