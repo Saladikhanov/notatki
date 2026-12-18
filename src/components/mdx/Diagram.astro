@@ -24,6 +24,7 @@ import PriceScore from '../diagrams/PriceScore.astro';
 import StateSplit from '../diagrams/StateSplit.astro';
 import QueryKeyFlow from '../diagrams/QueryKeyFlow.astro';
 import ProfileRefresh from '../diagrams/ProfileRefresh.astro';
+import LayerStack from '../diagrams/LayerStack.astro';
 
 interface Props {
   name: string;
@@ -53,6 +54,7 @@ const drawings: Partial<Record<DiagramName, unknown>> = {
   'state-split': StateSplit,
   'query-key-flow': QueryKeyFlow,
   'profile-refresh': ProfileRefresh,
+  'layer-stack': LayerStack,
 };
 const Drawing = drawings[name as DiagramName] as any;
 if (!Drawing) throw new Error(`Diagrams: "${name}" has no drawing`);

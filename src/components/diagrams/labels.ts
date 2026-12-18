@@ -514,6 +514,52 @@ export const diagrams = {
       },
     },
   },
+  'layer-stack': {
+    en: {
+      title: 'Three layers: component, hook and pure function',
+      caption: 'The rules live in pure functions. The component only shows the result. Each layer has its own kind of test.',
+      description: [
+        'There are three layers. The component is at the top, the hook is in the middle and the pure function is at the bottom.',
+        'Each layer calls only the layer below it. The component calls the hook, and the hook calls the pure function.',
+        'Each layer has its own test. The component is tested by rendering it with props, the hook with renderHook from Testing Library, and the pure function with an ordinary unit test.',
+      ],
+      labels: {
+        component: 'Component',
+        componentNote: 'Draws the interface and catches clicks. No rules.',
+        componentTest: 'Test: render with props',
+        hook: 'Hook',
+        hookNote: 'Holds state and effects, calls the rules.',
+        hookTest: 'Test: renderHook from Testing Library',
+        pure: 'Pure function',
+        pureNote: 'Calculates by the rules. Knows nothing about React.',
+        pureTest: 'Test: an ordinary unit test',
+        calls: 'calls',
+        test: 'test',
+      },
+    },
+    uk: {
+      title: 'Три шари: компонент, хук і чиста функція',
+      caption: 'Правила живуть у чистих функціях, а компонент лише показує результат. Кожен шар має свій вид тесту.',
+      description: [
+        'Є три шари. Угорі компонент, посередині хук, внизу чиста функція.',
+        'Кожен шар викликає лише той, що під ним. Компонент викликає хук, а хук викликає чисту функцію.',
+        'Кожен шар має свій тест. Компонент перевіряють рендером із пропсами, хук через renderHook з Testing Library, а чисту функцію звичайним unit-тестом.',
+      ],
+      labels: {
+        component: 'Компонент',
+        componentNote: 'Малює інтерфейс і ловить кліки. Правил у ньому немає.',
+        componentTest: 'Тест: рендер із пропсами',
+        hook: 'Хук',
+        hookNote: 'Тримає стан і ефекти, викликає правила.',
+        hookTest: 'Тест: renderHook з Testing Library',
+        pure: 'Чиста функція',
+        pureNote: 'Рахує за правилами. Про React нічого не знає.',
+        pureTest: 'Тест: звичайний unit-тест',
+        calls: 'викликає',
+        test: 'тест',
+      },
+    },
+  },
 } as const satisfies DiagramRegistry;
 
 export type DiagramName = keyof typeof diagrams;

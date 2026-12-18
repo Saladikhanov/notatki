@@ -93,6 +93,7 @@ test('the registered diagrams pass the rules', async () => {
     'ironlane-qa-summary',
     'ironlane-scene-duration',
     'ironlane-short-tasks',
+    'layer-stack',
     'pod-calls',
     'profile-refresh',
     'query-key-flow',
