@@ -1,0 +1,170 @@
+---
+title: 'Atomic design system: how to scale a front end and keep design and code in sync'
+summary: Why a growing front end needs a design system, and how atomic levels, tokens shared with Figma and one npm package keep an organization consistent, fast to start and themeable.
+date: 2026-12-18
+tags: [design-systems, architecture, react, frontend, figma]
+type: guide
+draft: false
+featured: false
+author: arsen-saladikhanov
+discipline: engineering
+---
+
+I started a React component library and led its architecture. This guide shows the problem that a growing front end has without a design system, and how an atomic design system solves it.
+
+## The problem: a front end that grows without a system
+
+A front end starts small. After a year, the same problems come back in every project:
+
+- **The same component exists several times.** A fix in one copy does not reach the others.
+- **Each new project starts with copy and paste.** The copies drift apart, and nobody tests them all.
+- **Values are hard-coded.** A brand change touches hundreds of files.
+- **Design and code use different names.** The designer says "Primary/600", and the code says `#1f74e0`.
+- **AI tools copy the chaos.** Claude generates a screen from a design with raw hex values and new one-off components.
+
+<Diagram name="before-after" />
+
+Each new screen costs more than the one before it, and the products look and behave a little differently.
+
+## The solution: build with bricks, like LEGO
+
+LEGO does not make a new brick for each model. It makes a small set of standard bricks with the same studs. Any brick fits any other brick, and the same bricks build a house, a car or a ship.
+
+Atomic design, a method by [Brad Frost](https://atomicdesign.bradfrost.com/table-of-contents/), builds an interface the same way. Small parts make larger parts, and each part has one job:
+
+<Diagram name="atomic-levels" />
+
+The library holds tokens, atoms, molecules and organisms. Screens change with each product decision, so the apps build them.
+
+A brick does not know which model it is part of. A component does not know which screen it is part of. This is why both can be used again and again.
+
+## One package, one look across the organization
+
+The library is a private npm package. A new project does not copy components. It installs them:
+
+```bash
+npm install @your-scope/ui
+```
+
+On the first day, the new project looks like every other project of the organization. Every component in it is already tested and approved. The team starts with the screens of the product, not with buttons and modals.
+
+The package keeps every team consistent:
+
+- **Look.** The same colours, type styles and spacing.
+- **Behaviour.** The same states for hover, focus, loading, error and disabled.
+- **Accessibility.** A fix in one component reaches every screen in every product.
+
+A fix goes into the library once, and each project gets it with a version update. A developer who moves to another team already knows the components.
+
+## Tokens: one language for design, code and AI
+
+A token is a named value for a colour, a type style, a spacing step or an effect. Components use tokens, never raw values. There are two kinds:
+
+- **Primitive tokens** are the raw palette, for example `blue-600`.
+- **Semantic tokens** give a value a role, for example `color-action-primary`. Components use only these.
+
+Each token has the same name in Figma and in the code:
+
+| Figma variable | CSS token |
+|---|---|
+| `color/action/primary` | `--color-action-primary` |
+| `text/heading/l` | `--text-heading-l` |
+| `radius/control` | `--radius-control` |
+
+<Diagram name="one-name" />
+
+Designers and developers now speak the same language. "Use action primary" means the same thing in a review, in Figma and in the code.
+
+AI tools use this language too. Claude reads a design through the Figma MCP server and sees the variable and component names. When they match the library, Claude writes code with the library `Button` and the token, not with hex values and new `<div>` elements.
+
+## White label: one library, many brands
+
+The library has no brand of its own. A theme maps the semantic tokens to other values, and the same components show a different brand:
+
+```css
+:root {
+  --color-action-primary: var(--blue-600);
+  --radius-control: 8px;
+}
+
+[data-theme='brand-b'] {
+  --color-action-primary: var(--green-600);
+  --radius-control: 999px;
+}
+```
+
+The theme values are the Figma variables, with the same names in Figma and in the code. A new brand is a new theme, not a fork of the library.
+
+## From problem to solution
+
+| Problem | What solves it |
+|---|---|
+| The same component exists several times | Atomic levels in one library |
+| Each new project starts with copy and paste | One private npm package with tested components |
+| Products look and behave differently | One component and one token for each thing |
+| Values are hard-coded | Semantic tokens |
+| Design and code use different names | Token names that match Figma |
+| AI tools copy the chaos | Shared names that Claude reads through the Figma MCP server |
+| Each brand needs its own components | White-label themes |
+
+Atomic design gives the bricks. Tokens shared with Figma give one language to designers, developers and AI tools. So each new screen costs less than the one before it, and the whole organization stays consistent.
+
+## For developers: how to build it
+
+The rest of this guide is for developers who build such a library.
+
+### Import only downward, one folder for each level
+
+A level imports only from the levels below it. An atom uses tokens. A molecule uses atoms. An organism uses molecules and atoms. Each level has its own folder:
+
+```text
+src/
+├── tokens/
+├── atoms/
+├── molecules/
+└── organisms/
+```
+
+The public import paths stay flat, for example `@your-scope/ui/button`. So a component can move to another level without a breaking change. Each component has its own path, and a page loads only the components it uses.
+
+### Visuals only, no business logic
+
+Components get data and callbacks through props. They do not fetch data, call an API or know the routes of the app:
+
+```tsx
+interface ToggleProps {
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  label: string;
+}
+```
+
+The app keeps the business logic. To move that logic out of React components, see [Business logic outside React components](/posts/business-logic-outside-react-components/).
+
+### A script creates every new component
+
+People make mistakes when they copy files by hand. So a new component starts with a script:
+
+```bash
+npm run generate-template
+```
+
+The script asks for the name and the level. It creates the component, its types, its styles, a Storybook story, a documentation page and the exports. Every component has the same files in the same places, and nobody forgets a step.
+
+### Shells for server rendering
+
+Some organisms have a shell: the structure and slots, with no state. A server can render the shell, and the main app fills it with the interactive part.
+
+<Diagram name="shell-split" />
+
+### Quality gates
+
+- Each component has a test for every variant, state and keyboard interaction.
+- The coverage gate is 99%.
+- CI renders every Storybook story in a real browser.
+- QA and the apps can install a beta version before a release.
+
+## Sources
+
+- [Atomic Design](https://atomicdesign.bradfrost.com/table-of-contents/) by Brad Frost: the full book, free to read online.
+- [Business logic outside React components](/posts/business-logic-outside-react-components/): how to move business rules out of React components.

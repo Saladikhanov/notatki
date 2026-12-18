@@ -1,0 +1,51 @@
+---
+// One token name in Figma, in CSS and in a component, and Claude reading it through the Figma MCP server (atomic design post).
+import DText from './DText.astro';
+
+interface Props {
+  labels: Record<string, string>;
+}
+const { labels } = Astro.props;
+---
+<div class="dgm-panel">
+  <p class="dgm-panel__title"><DText text={labels.lanePeople!} /></p>
+  <div class="dgm-flow">
+    <div class="dgm-node">
+      <span class="dgm-node__name"><DText text={labels.figma!} /></span>
+      <span class="dgm-node__note"><DText text={labels.figmaNote!} /></span>
+    </div>
+    <span class="dgm-link">
+      <span class="dgm-link__text"><DText text={labels.sameName!} /></span>
+      <span class="dgm-link__line"></span>
+    </span>
+    <div class="dgm-node dgm-node--accent">
+      <span class="dgm-node__name"><DText text={labels.token!} /></span>
+      <span class="dgm-node__note"><DText text={labels.tokenNote!} /></span>
+    </div>
+    <span class="dgm-link">
+      <span class="dgm-link__text"><DText text={labels.usedBy!} /></span>
+      <span class="dgm-link__line"></span>
+    </span>
+    <div class="dgm-node">
+      <span class="dgm-node__name"><DText text={labels.component!} /></span>
+      <span class="dgm-node__note"><DText text={labels.componentNote!} /></span>
+    </div>
+  </div>
+</div>
+<div class="dgm-panel">
+  <p class="dgm-panel__title"><DText text={labels.laneAi!} /></p>
+  <div class="dgm-flow">
+    <div class="dgm-node">
+      <span class="dgm-node__name"><DText text={labels.claude!} /></span>
+      <span class="dgm-node__note"><DText text={labels.claudeNote!} /></span>
+    </div>
+    <span class="dgm-link">
+      <span class="dgm-link__text"><DText text={labels.writes!} /></span>
+      <span class="dgm-link__line"></span>
+    </span>
+    <div class="dgm-node dgm-node--accent">
+      <span class="dgm-node__name"><DText text={labels.code!} /></span>
+      <span class="dgm-node__note"><DText text={labels.codeNote!} /></span>
+    </div>
+  </div>
+</div>

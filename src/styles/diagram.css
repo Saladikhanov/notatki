@@ -655,3 +655,108 @@
     color: #000;
   }
 }
+
+/* ---- Nest: boxes inside boxes, for "made of" (atomic levels). Flat: 1px border, window radius, no tint. ---- */
+.dgm-nest {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  border: var(--dgm-w) solid var(--dgm-line);
+  border-radius: 8px;
+  background: var(--c-surface);
+}
+
+.dgm-nest__title {
+  margin: 0;
+  color: var(--c-text);
+}
+
+.dgm-nest__title .dgm-node__name {
+  margin-inline-end: var(--space-2);
+}
+
+.dgm-nest__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.dgm-base {
+  margin-block-start: var(--space-2);
+}
+
+/* ---- Apps: a row of app cards that wraps; each card shows one button chip. ---- */
+.dgm-apps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-2);
+}
+
+.dgm-apps > .dgm-node {
+  gap: var(--space-2);
+}
+
+.dgm-chip {
+  align-self: flex-start;
+  padding: 2px var(--space-3);
+  border: var(--dgm-w) solid var(--dgm-line);
+  border-radius: 4px;
+  color: var(--c-text);
+  font-size: 0.8125rem;
+}
+
+.dgm-chip--square {
+  border-radius: 0;
+}
+
+.dgm-chip--pill {
+  border-radius: 999px;
+}
+
+.dgm-chip--bold {
+  border-color: var(--c-text);
+  font-weight: var(--weight-bold, 700);
+}
+
+.dgm-chip--accent {
+  border-color: var(--c-link);
+  color: var(--c-link);
+}
+
+.dgm-fan {
+  margin: var(--space-2) 0;
+  color: var(--c-muted);
+  font-size: 0.8125rem;
+}
+
+/* ---- Panel: one framed half of a comparison (before / after). The good half gets the accent border. ---- */
+.dgm-panel {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-3);
+  border: var(--dgm-w) solid var(--dgm-line);
+  border-radius: 8px;
+}
+
+.dgm-panel + .dgm-panel {
+  margin-block-start: var(--space-4);
+}
+
+.dgm-panel--accent {
+  border-color: var(--c-link);
+}
+
+.dgm-panel__title {
+  margin: 0 0 var(--space-3);
+  color: var(--c-text);
+  font-weight: var(--weight-semibold);
+}
+
+.dgm-panel--accent .dgm-panel__title {
+  color: var(--c-link);
+}
+
+.dgm-panel__lead {
+  align-self: flex-start;
+}

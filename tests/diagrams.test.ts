@@ -83,6 +83,8 @@ test('the registered diagrams pass the rules', async () => {
   const { diagrams } = await import('../src/components/diagrams/labels.ts');
   assert.deepEqual(Object.keys(diagrams).sort(), [
     'ai-productivity',
+    'atomic-levels',
+    'before-after',
     'bff-with',
     'bff-without',
     'controlled-workflow',
@@ -94,11 +96,13 @@ test('the registered diagrams pass the rules', async () => {
     'ironlane-scene-duration',
     'ironlane-short-tasks',
     'layer-stack',
+    'one-name',
     'pod-calls',
     'profile-refresh',
     'query-key-flow',
     'review-bottleneck',
     'shared-assumption',
+    'shell-split',
     'state-split',
     'token-cookies',
   ]);
