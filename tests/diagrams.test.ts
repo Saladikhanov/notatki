@@ -94,8 +94,11 @@ test('the registered diagrams pass the rules', async () => {
     'ironlane-scene-duration',
     'ironlane-short-tasks',
     'pod-calls',
+    'profile-refresh',
+    'query-key-flow',
     'review-bottleneck',
     'shared-assumption',
+    'state-split',
     'token-cookies',
   ]);
   assert.doesNotThrow(() => assertDiagrams(diagrams as unknown as DiagramRegistry));

@@ -1,0 +1,32 @@
+---
+import DText from './DText.astro';
+
+interface Props {
+  labels: Record<string, string>;
+}
+const { labels } = Astro.props;
+const branches = [
+  { name: labels.yes!, note: labels.yesNote! },
+  { name: labels.no!, note: labels.noNote! },
+];
+---
+<div class="dgm-flow">
+  <div class="dgm-node">
+    <span class="dgm-node__name"><DText text={labels.changed!} /></span>
+    <span class="dgm-node__note"><DText text={labels.changedNote!} /></span>
+  </div>
+  <span class="dgm-link"><span class="dgm-link__line"></span></span>
+  <div class="dgm-node dgm-node--accent"><span class="dgm-node__name"><DText text={labels.question!} /></span></div>
+  <div class="dgm-branches">
+    {branches.map((b) => (
+      <div class="dgm-branch">
+        <span class="dgm-link"><span class="dgm-link__line"></span></span>
+        <div class="dgm-node">
+          <span class="dgm-node__name"><DText text={b.name} /></span>
+          <span class="dgm-node__note"><DText text={b.note} /></span>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+<p class="dgm-lane__title"><DText text={labels.kept!} /></p>

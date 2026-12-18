@@ -1,0 +1,29 @@
+---
+import DText from './DText.astro';
+
+interface Props {
+  labels: Record<string, string>;
+}
+const { labels } = Astro.props;
+---
+<div class="dgm-lane">
+  <p class="dgm-lane__title"><DText text={labels.laneSave!} /></p>
+  <div class="dgm-flow">
+    <div class="dgm-node"><span class="dgm-node__name"><DText text={labels.save!} /></span></div>
+    <span class="dgm-link"><span class="dgm-link__line"></span></span>
+    <div class="dgm-node"><span class="dgm-node__name"><DText text={labels.mutation!} /></span></div>
+    <span class="dgm-link"><span class="dgm-link__line"></span></span>
+    <div class="dgm-node"><span class="dgm-node__name"><DText text={labels.ok!} /></span></div>
+  </div>
+</div>
+<div class="dgm-lane">
+  <p class="dgm-lane__title"><DText text={labels.laneRefresh!} /></p>
+  <div class="dgm-flow">
+    <div class="dgm-node dgm-node--accent">
+      <span class="dgm-node__name"><DText text={labels.stale!} /></span>
+      <span class="dgm-node__note"><DText text={labels.staleNote!} /></span>
+    </div>
+    <span class="dgm-link"><span class="dgm-link__line"></span></span>
+    <div class="dgm-node"><span class="dgm-node__name"><DText text={labels.fresh!} /></span></div>
+  </div>
+</div>
