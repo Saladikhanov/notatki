@@ -5,7 +5,7 @@ import { getImage } from 'astro:assets';
 import photo from '../../assets/about-me.jpg';
 import type { Locale } from '../../i18n/locales.ts';
 import { localizedPath, t } from '../../i18n/utils.ts';
-import { contactLinks } from '../../config/site.ts';
+import { contactLinks, site } from '../../config/site.ts';
 import { loadAbout } from '../../lib/about.ts';
 import AboutArticle from '../ipod/AboutArticle.astro';
 import IpodPlayer from '../ipod/IpodPlayer.astro';
@@ -28,6 +28,15 @@ const coverUrl = existsSync('public/audio/cover.jpg') ? '/audio/cover.jpg' : und
 
 <h1>{t(locale, 'about.title')}</h1>
 <p class="lead">{t(locale, 'about.lead')}</p>
+{
+  (site.links.linkedin || site.links.github) && (
+    <p>
+      {site.links.linkedin && <a href={site.links.linkedin} rel="me">{t(locale, 'footer.linkedin')}</a>}
+      {site.links.linkedin && site.links.github && ' · '}
+      {site.links.github && <a href={site.links.github} rel="me">{t(locale, 'footer.github')}</a>}
+    </p>
+  )
+}
 <p><a href={localizedPath('authors', locale)}>{t(locale, 'about.authorsLink')}</a>. <a href={localizedPath('contribute', locale)}>{t(locale, 'about.contributeLink')}</a>.</p>
 <div class="about">
   {

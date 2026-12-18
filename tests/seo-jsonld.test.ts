@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { blogPosting, person, serializeJsonLd, website } from '../src/lib/seo/jsonld.ts';
+import { aboutPage, blogPosting, person, serializeJsonLd, website } from '../src/lib/seo/jsonld.ts';
 
 test('website has name, url and language', () => {
   const data = website({ name: 'Notatki', url: 'https://notatki.dev/', inLanguage: 'en' });
@@ -66,4 +66,50 @@ test('person sets @id and image when given and leaves the address out without a 
   assert.equal(data.image, 'https://notatki.dev/a.jpg');
   assert.equal('address' in data, false);
   assert.doesNotMatch(JSON.stringify(data), /mailto:|telephone/i);
+});
+
+test('website names the owner as creator and as founder of the publisher, by @id', () => {
+  const owner = { id: 'https://notatki.dev/authors/o/', name: 'O', url: 'https://notatki.dev/about/' };
+  const data = website({
+    name: 'Notatki',
+    url: 'https://notatki.dev/',
+    inLanguage: 'en',
+    publisher: { name: 'Notatki', url: 'https://notatki.dev/', id: 'https://notatki.dev/#organization', founder: owner },
+    creator: owner,
+  });
+  const ref = { '@type': 'Person', '@id': owner.id, name: 'O', url: owner.url };
+  assert.deepEqual(data.creator, ref);
+  assert.deepEqual(data.publisher, {
+    '@type': 'Organization',
+    '@id': 'https://notatki.dev/#organization',
+    name: 'Notatki',
+    url: 'https://notatki.dev/',
+    founder: ref,
+  });
+});
+
+test('blogPosting adds the author @id and the publisher only when given', () => {
+  const data = blogPosting({
+    headline: 'T',
+    description: 'D',
+    published: new Date('2026-12-09T00:00:00Z'),
+    modified: new Date('2026-12-09T00:00:00Z'),
+    inLanguage: 'en',
+    url: 'https://notatki.dev/posts/a/',
+    author: { name: 'G', url: 'https://notatki.dev/authors/g/', id: 'https://notatki.dev/authors/g/' },
+    publisher: { name: 'Notatki', url: 'https://notatki.dev/', id: 'https://notatki.dev/#organization' },
+  });
+  assert.deepEqual(data.author, { '@type': 'Person', '@id': 'https://notatki.dev/authors/g/', name: 'G', url: 'https://notatki.dev/authors/g/' });
+  assert.deepEqual(data.publisher, { '@type': 'Organization', '@id': 'https://notatki.dev/#organization', name: 'Notatki', url: 'https://notatki.dev/' });
+});
+
+test('aboutPage has the person as main entity, without a second @context', () => {
+  const owner = person({ id: 'https://notatki.dev/authors/o/', name: 'O', jobTitle: 'Engineer', url: 'https://notatki.dev/about/', sameAs: [], description: 'Founder.' });
+  const data = aboutPage({ name: 'About', url: 'https://notatki.dev/about/', inLanguage: 'en', mainEntity: owner });
+  assert.equal(data['@type'], 'AboutPage');
+  const entity = data.mainEntity as Record<string, unknown>;
+  assert.equal(entity['@type'], 'Person');
+  assert.equal(entity['@id'], 'https://notatki.dev/authors/o/');
+  assert.equal(entity.description, 'Founder.');
+  assert.equal('@context' in entity, false);
 });

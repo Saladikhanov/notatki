@@ -72,7 +72,7 @@ const en = {
   'home.authors': 'Authors',
   'about.authorsLink': 'Meet the authors',
   'about.contributeLink': 'Write for Notatki',
-  'about.lead': 'This page is about the person who built Notatki. Other people write here too.',
+  'about.lead': 'Arsen Saladikhanov founded Notatki and edits it. Other people write here too.',
   'ipod.label': 'iPod: about the builder of Notatki',
   'ipod.wheel': 'Click wheel',
   'ipod.menu': 'Menu',
@@ -190,7 +190,7 @@ const uk: Record<UiKey, string> = {
   'home.authors': 'Автори',
   'about.authorsLink': 'Усі автори',
   'about.contributeLink': 'Пишіть для Notatki',
-  'about.lead': 'Ця сторінка — про людину, яка створила Notatki. Тут пишуть і інші.',
+  'about.lead': 'Арсен Саладіханов заснував Notatki і редагує його. Тут пишуть і інші.',
   'ipod.label': 'iPod: про автора платформи',
   'ipod.wheel': 'Клікове колесо',
   // The word printed on the hardware. It stays English in both languages (owner decision, 2026-12-09).

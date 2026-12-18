@@ -5,7 +5,7 @@ import { pageMeta } from '../i18n/utils.ts';
 import { websiteJsonLd } from '../lib/seo/data.ts';
 
 const meta = pageMeta('home', 'en');
-const jsonLd = [websiteJsonLd('en', Astro.site!)];
+const jsonLd = [await websiteJsonLd('en', Astro.site!)];
 ---
 
 <Base title={meta.title} description={meta.description} pageKey="home" locale="en" jsonLd={jsonLd}>
