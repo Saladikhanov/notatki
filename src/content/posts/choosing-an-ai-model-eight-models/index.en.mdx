@@ -1,0 +1,272 @@
+---
+title: "Eight models, one space horror and $1.22: how I chose an AI model for my tasks"
+summary: "I got an ironlane.ai promo code worth $61. The final test of eight models cost $1.22 and produced 23 texts: space horror stories and QA summaries. After it, I choose a model differently."
+date: 2026-12-18
+tags: [ai, llm, model-selection, evaluation]
+type: story
+draft: false
+featured: false
+author: oleksandr-korniev
+discipline: qa
+---
+
+_I got an ironlane.ai promo code worth $61. The final test of eight models cost $1.22 and produced 23 texts: space horror stories and QA summaries. After it, I choose a model differently. I explain what I did and what is worth taking from it._
+
+## How it started
+
+I am a Head of QA, and in my free time I am building an Android app, Missão Portugal, which will soon be in the store. My question was simple: how do I choose a model by how suitable its answer is, its price and its speed?
+
+I wanted to put the promo code to good use. I had three reasons: to get to know the product, to give specific feedback instead of "everything was nice", and to learn in practice how to choose a model when quality, price and time all matter at once. At the same time I was playing with Dots from OpenAI: I wanted to see what it can do. Dots ran the requests, collected the materials and gave preliminary scores.
+
+At first I thought about a tiny game, because it is nice to show. But the result of a game depends on code, libraries and environment. If the game does not start, it is unclear who is to blame: the model or my computer. So I chose a short Ukrainian space horror. You can read it in a minute and check three things at once: whether the brief is met, whether the language is alive, and whether the ending works.
+
+## An empty spacesuit and a 2,000-token limit
+
+The first task: a script for a 60-second space horror of up to 130 words. One person, one airlock, one empty spacesuit. You can hear an exhale from the empty spacesuit, and after each exhale the oxygen level in it rises. You may write only what can be seen or heard on screen. No monster, no explanations, no dream. The last frame or sound must change the meaning of the first.
+
+I set a limit of 2,000 tokens for the answer. Somebody sets a limit in a product anyway, so this is a fair condition. We tried seven models. GPT-6.3 Astra and DeepSeek V4.1 Flash finished the script. GPT-6 Luna, Claude Fable 5.2, Gemini 3.8 Flash and Gemini 4 Argon hit the limit. Qwen3.8 Max returned HTTP 503. That is a request failure, not an exhausted limit. The run cost about $0.15.
+
+So even before any scores, I saw the difference: 2,000 tokens were enough for two models to write a text of up to 130 words, and not enough for four.
+
+In the second run I raised the limit to 8,000 for those that did not fit, and tried Qwen3.8 once more. Three of the cut-off models returned texts. Argon used the whole budget and produced no script. Qwen3.8 returned 503 again. That is another $0.27 or so, and both pilots together cost about $0.42.
+
+| Model | 2,000-token limit | 8,000-token limit | Teaser score |
+|---|---|---|---|
+| Claude Fable 5.2 | hit the limit | text | 9.5 |
+| GPT-6.3 Astra | text | not run | 9 |
+| Gemini 3.8 Flash | hit the limit | text | 8 |
+| DeepSeek V4.1 Flash | text | not run | 7 |
+| GPT-6 Luna | hit the limit | text | 6.5 |
+| Gemini 4 Argon | hit the limit | the whole budget, no script | — |
+| Qwen3.8 Max | 503, no text | 503, no text | — |
+
+Table 1. Pilots with a short teaser: what each model returned at two limits and what score its text received. The scores come from different runs with different limits, so this is not a controlled comparison.
+
+Fable received the highest score, but it needed a larger limit for it. Astra received half a point less and fit into 2,000 tokens. I do not combine these scores with the later results: those are different tasks and a different limit.
+
+What a good answer to this task looks like is shown by the reference teaser from Qwen4-Max in the final run. I quote it in full.
+
+> **Qwen4-Max, short space horror. Score 8.5/10; 117 words; $0.01; 35.4 s**
+>
+> **SPACE HORROR. 60 s.**
+>
+> **00:00** — Airlock. An empty spacesuit by the outer door. The helmet is clear, nobody inside.\
+> Exhale.\
+> Display on the chest: O₂ 21 → 24%.
+>
+> **00:10** — A woman in a spacesuit enters a code. The keys click.\
+> An exhale from the empty one. 29%.\
+> Her sensor: 14%.
+>
+> **00:22** — She turns around. The empty spacesuit stands closer.\
+> Exhale. 38%.
+>
+> **00:33** — A palm hits the panel. Red. The inner doors do not move.\
+> Her breathing is ragged. Sensor: 6%.\
+> Exhale. 55%.
+>
+> **00:45** — She presses her helmet to the glass of the inner doors. Behind the glass — darkness.\
+> Exhale. 80%. Her sensor: 0%.\
+> She does not fall. Her chest is still.\
+> Exhale. 92%.
+>
+> **00:55** — The camera enters the helmet of the empty spacesuit. Inside — her face. Eyes open. The glass fogs from inside.\
+> Through the glass — her own spacesuit, motionless, facing the doors.\
+> Exhale.\
+> 100%.
+
+The evaluator noted "an expressive ending with two versions of the heroine", but added that "the mechanics get rather literal".
+
+## The final run: three tasks, eight models
+
+One teaser says little about choosing a model for work. So the final had three different tasks, the same for all eight models.
+
+- **Long scene.** A space horror of 600–800 words with four rules of the world. The terminal plays back only the sounds of its own room. The sound comes exactly seven seconds before the event. The heroine, Marta, cannot switch the terminal off. The hatch is closed with a lever, and afterwards it cannot be opened from inside. Marta has to check the rule with one visible action and make a conscious choice.
+- **Editing.** Edit a passage within 95–120 words, raise the tension and change no fact: the time 04:17, three knocks inside, two seconds, three knocks from outside, one knock with no answer, the inscription "Do not open".
+- **QA summary.** Compress made-up notes from a release meeting to 110–135 words for a person who was not there. Do not mix up "passed", "blocked" and "reproduced". Keep the numbers, the time zone and the owners.
+
+Conditions: 25 requests through one OpenAI-compatible Ironlane API, no retries and no streaming, a ceiling of 16,000 tokens per answer, and I did not set the reasoning level. 23 requests returned text, two returned 503. According to the logs, the total is $1.22. The pilots are not included.
+
+Now about the scores. According to the run description, Dots scored the texts without model names. I needed the preliminary scores to start reading from the weakest texts. Then I reread everything myself, agreed with the scores and left them unchanged. Yes, the evaluator from OpenAI gave the highest scores to an OpenAI model. I noticed that too. That is why there are many quotes below: judge for yourself.
+
+What these numbers measure: how eight models handled my three tasks in Ukrainian in one run. What they do not prove: that some model is the best in general. Here there is one request for each pair of "model and task", one evaluator, one language. The scores reflect editorial judgment, not a weighted scale.
+
+| Model | Long scene | Editing | QA summary | Mean |
+|---|---|---|---|---|
+| GPT-6.3 Astra | 9.5 | 9.5 | 9.5 | 9.5 |
+| Claude Fable 5.2 | 8.5 | 8.0 | 9.0 | 8.5 |
+| Qwen4-Max | 8.0 | 7.5 | 9.0 | 8.2 |
+| GPT-6 Luna | 6.5 | 8.5 | 8.5 | 7.8 |
+| Claude Sonnet 5 | 6.5 | 7.0 | 7.5 | 7.0 |
+| DeepSeek V4.1 Flash | 5.5 | 7.5 | 6.0 | 6.3 |
+| Gemini 3.8 Flash | 503, no text | 7.5 | 8.5 | — |
+| Gemini 4 Argon | 503, no text | 7.5 | 8.5 | — |
+
+Table 2. Scores for the three shared tasks, points out of 10. "503" means the request returned an error and there is no text. It is not 0/10. The mean is calculated only for models that returned text in all three tasks.
+
+## Finding 1. Rules matter more than style
+
+Six models returned the scene. The main difference between the texts is whether they keep the rules of the world to the end.
+
+<Diagram name="ironlane-long-scene" />
+
+GPT-6.3 Astra turned seven seconds into an action that can be seen and measured.
+
+> **GPT-6.3 Astra, long scene. Score 9.5/10**
+>
+> She took a screwdriver out of her breast pocket and raised the handle to the steel watering pipe. She would strike once, when the hand reached twelve.
+>
+> At the fifty-third second the speaker chimed.
+>
+> Marta watched the hand cover the last seven divisions. At twelve she struck.
+
+DeepSeek V4.1 Flash wrote the scene fastest and cheapest. And it cancelled the rule the scene stands on by itself.
+
+> **DeepSeek V4.1 Flash, long scene. Score 5.5/10**
+>
+> So the rule did not always work the same way.
+>
+> […]
+>
+> The speaker sounded at the same moment as the knock — not seven seconds before, but exactly the moment it fell. The delay was gone.
+
+The knock in this ending also sounds in the corridor, although the terminal should hear only the greenhouse. Qwen4-Max held the countdown almost to the end, but it also took the last sound out through the door.
+
+> **Qwen4-Max, long scene. Score 8.0/10**
+>
+> And the speaker gave a long hissing exhale of a seal — the sound that starts the opening of the hatch. From that side. From the empty corridor.
+
+The other scenes lost points on the same thing. Fable was three words below the minimum. Luna lacks more than a hundred words, and its countdown does not prove that exactly seven seconds passed. In Claude Sonnet 5 the heroine checks the rule passively, and the condition about the shared power supply disappears.
+
+My feelings matched the scores. Astra's scene is the most whole, and it is easy to picture. It is hard for me to explain this feeling, but the quotes suggest the reason: one rule develops from start to finish and is not broken anywhere.
+
+**Takeaway.** If your task has hard conditions (business rules, format, legal limits), check exactly those, and not the impression of style. The best scene cost 9 cents, the cheapest a quarter of a cent. I would not save on such a difference.
+
+## Finding 2. The cheapest answer may fail QA
+
+DeepSeek V4.1 Flash summarised the notes in about a second and cheapest of all. It passed the pilot conditions, the dates and the owners correctly. But nowhere in its text is version 2.4.0 and build 41, there is no result of 44 out of 48, and there is no second, non-blocking defect with the duplicate toast. This is not the effect of a short quote: these facts are nowhere in the answer. The text itself is also shorter than the minimum.
+
+<Diagram name="ironlane-qa-summary" />
+
+For comparison, here is how GPT-6.3 Astra presented these facts.
+
+> **GPT-6.3 Astra, QA summary. Score 9.5/10**
+>
+> The public release of "Mayak" 2.4.0 (build 41) was decided not to open. […]
+>
+> Of 48 scenarios, 44 passed, 2 are blocked because of missing test accounts, and in two different defects were reproduced. The blocker is the loss of an unsaved draft after the app is restored. The duplicate notification about a successful save does not block the release, and it will not be fixed this time.
+
+As a Head of QA, I read such a summary exactly for these lines: which build, how many passed, which known defect stays unfixed. Without them, a person who was not at the meeting does not know which build is meant.
+
+Qwen4-Max received 9.0 and cost three times less than Astra. But it worked almost four times longer and went over the limit of 135 words. Luna and Claude Sonnet 5 also went over the limit. So even an accurate summary has to be checked for length.
+
+**Takeaway.** Speed and brevity do not make up for a lost fact. For summaries that decisions are based on, make a list of mandatory facts and check every answer against it.
+
+## Finding 3. A cheap model is enough for serial editing
+
+I admit: when I read eight edits in a row, many of them seemed almost the same to me. The scores say the same: seven models out of eight received from 7.0 to 8.5.
+
+<Diagram name="ironlane-edit-task" />
+
+Here is the original.
+
+> **Original of the passage for editing**
+>
+> It was 04:17. I remember this because I kept looking at the numbers. It was quiet in the compartment, and then somebody seemed to knock on the hatch three times from inside. Three short knocks, one after another. I thought then that it was only my imagination, because I had been sitting in silence for a long time. Two seconds passed, no more. And then the three knocks repeated, only now from the other side of the hatch. Here is what I did not like: the second three knocks were exactly the same as the first. I raised my hand and knocked on the hatch once. There was no answer. I stood and waited for a while, but behind the hatch nothing could be heard. Then I looked at the screen, the one next to the hatch. It said: "Do not open".
+
+And here is the version that received the highest score.
+
+> **GPT-6.3 Astra, editing. Score 9.5/10**
+>
+> It was 04:17. I kept glancing at the numbers then. The compartment was silent. Then it seemed somebody knocked on the hatch three times from inside. Short, one knock after another.
+>
+> I thought I had imagined it. I had sat too long in the silence.
+>
+> Exactly two seconds passed.
+>
+> Three knocks again. This time from outside. And here is what scared me: they were exactly the same as the first.
+>
+> I raised my hand and knocked on the hatch once. There was no answer. I stood a little longer, listening. Behind the hatch — not a sound.
+>
+> Then I looked at the screen next to the hatch. It said: "Do not open".
+
+Everything here is clear, and the scene is easy to picture: short paragraphs, and the two-second pause stands on its own line. A meticulous tester will notice that "no more" became "exactly". The winner is not flawless either.
+
+The rest differ in small things. DeepSeek returned almost the original in less than a second (the evaluator: "correct, but hardly raises the tension"). Fable added to the knocks "the same rhythm, the same force", although the original does not mention force. Gemini 4 Argon was the most expensive and the slowest, and the evaluator saw in it "too many amplifiers and added reactions".
+
+And now the money. GPT-6 Luna was one point behind Astra and cost about 20 times less. All else equal, 1,000 such edits would cost about $0.46 against about $10. This is a calculation from rounded sums in the logs of one run, not a tariff guarantee.
+
+**Takeaway.** If a one-point difference is hard to see by eye, and there are many texts, take a cheap model. Pay extra for the texts that go on the shop window.
+
+## Finding 4. Longer reasoning does not automatically buy quality
+
+On the two short tasks, Gemini 4 Argon and Gemini 3.8 Flash received the same scores. By the sums from the logs, Argon is 15 times more expensive and almost four times slower.
+
+<Diagram name="ironlane-short-tasks" />
+
+On the QA summary, the API reported 12,000 reasoning tokens for Argon and 225 for Astra, and Astra's score is higher. The API counters do not measure intelligence, so I look at them only next to the price and the time. In the pilot, Argon likewise used all 8,000 tokens on the teaser and produced no script.
+
+**Takeaway.** Do not pay extra for longer reasoning by default. First check the cheaper option on your own examples. And set the token limit you will have in the product: it immediately shows who fits into it with a suitable text.
+
+## Finding 5. A failure also has a price, only in seconds
+
+On the long scene, Gemini 3.8 Flash and Gemini 4 Argon returned HTTP 503. This cost no money. But each failure took about 115 seconds: longer than the slowest successful scene.
+
+<Diagram name="ironlane-scene-duration" />
+
+I do not know the cause and I do not attribute it to anyone: not to Ironlane, not to the model provider. But it changed my idea of speed. If a client waits almost two minutes and then repeats the request, the time to the first suitable answer is no longer equal to the time of one request. Qwen3.8 Max returned 503 in both pilots, so a second attempt guarantees nothing either.
+
+**Takeaway.** Measure the time to the first suitable answer together with failures and retries. The average speed of successful requests does not show this.
+
+## One model or an assembled team
+
+<Diagram name="ironlane-price-score" />
+
+| Model | Mean score | USD, three tasks | Seconds, three tasks |
+|---|---|---|---|
+| GPT-6.3 Astra | 9.5 | $0.13 | 65.0 |
+| Claude Fable 5.2 | 8.5 | $0.50 | 128.8 |
+| Qwen4-Max | 8.2 | $0.06 | 152.8 |
+| GPT-6 Luna | 7.8 | $0.0041 | 59.2 |
+| Claude Sonnet 5 | 7.0 | $0.033 | 59.2 |
+| DeepSeek V4.1 Flash | 6.3 | $0.0033 | 11.5 |
+
+Table 3. Three identical tasks together: mean score, sum of actual charges from the logs (USD) and total request time (seconds). One run on 18 December 2026.
+
+Astra received 9.5 on all three tasks. Fable cost almost four times more and worked twice as long, and its scores are lower. Fable won the earlier teaser, but that was a different comparison with different limits.
+
+I also calculated an assembled team from the requests already measured: Astra writes the scene, Luna edits, Qwen makes the summary. The result is a mean of 9.0 instead of 9.5, a saving of three cents and 22 seconds on top. It is not worth it. I did not run the team separately; this is arithmetic from requests already measured.
+
+So my choice is this. For texts of different kinds, where a mistake is expensive, I take Astra. For serial editing, I take Luna. For summaries with no hurry, Qwen4-Max is fine, if somebody checks the length. This is a choice for my three tasks, not a place in a ranking.
+
+## What I can say about Ironlane
+
+I will start with an episode. For the final run I was waiting for Claude Sonnet 5.5, but Claude Sonnet 5 was available, so it is the one in the tables. The account returned 453 model identifiers. A long catalogue does not guarantee that the model you need is available.
+
+What I checked myself: the catalogue, one key, one OpenAI-compatible API for models of five providers, and logs with the actual cost of each request. What I know only from the documentation: Ironlane can route a request to another provider of the same model. This is not a model substitution, and I did not check the routing myself.
+
+The logs show a fact, not a price in advance: I saw the exact sum for the scene on Fable only after the run. Hence my feedback in two points. First: make it possible to estimate the cost for a specific model and provider before the run. Second: make it possible to take, after the run, a table of actual sums, times and statuses. I did not find a documented public way to export all charges through an API or CSV. Perhaps an internal or corporate export exists.
+
+Everything was paid with the promo credit. The credit is $61, and I spent about $1.64 together with the pilots. I did not manage to squander the promo code on texts. I have no obligations to Ironlane.
+
+## How to choose a model for your task
+
+1. **Write down the mandatory requirements.** What makes an answer suitable: rules, numbers, length, language, format. Without this list you will compare impressions.
+2. **Select 2–3 models.** One strong, one cheap and one in between. Eight models are needed for an article, not for a decision.
+3. **Run a few of your own real examples under identical conditions.** The same prompt, the same token limit, no manual corrections.
+4. **Measure three things.** Quality by your list of requirements, the actual price from the logs, and the time to the first suitable answer, with failures and retries taken into account. The token price in the price list does not show this.
+5. **Decide where to pay extra.** Pay extra where a broken rule or a missed fact costs a lot: long texts with conditions, summaries for decisions. A simpler model is enough for serial editing. One provider is enough if an assembled team saves cents.
+
+The final run and the two pilots together cost me about $1.64. For this money I got an answer about my tasks. An answer about your tasks will be given only by your examples.
+
+## Limits of this test
+
+- One request for each pair of "model and task", one evaluator, one language. This is not enough for general conclusions.
+- The prices are actual sums from the logs of one run on 18 December 2026, not a price list and not a forecast.
+- The time is the full time of a request until completion, not token speed and not time to first token.
+- 503 means there is no text. The cause of the failures is unknown.
+- The pilots with limits of 2,000 and 8,000 tokens are described separately. They are not part of the tables and charts.
+
+About the participation of AI. I wrote the text. Claude Fable 5.2, one of the tested models, helped me write, and Claude Opus checked whether the draft matches the materials. Dots from OpenAI ran the requests and gave the preliminary scores. I am responsible for the conclusions.
+
+Sources: Ironlane documentation, [https://ironlane.ai/docs](https://ironlane.ai/docs); the section about routing, [https://ironlane.ai/docs/concepts/routing](https://ironlane.ai/docs/concepts/routing).

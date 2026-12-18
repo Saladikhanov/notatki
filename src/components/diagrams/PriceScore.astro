@@ -1,0 +1,8 @@
+---
+import ModelScatter from './ModelScatter.astro';
+
+interface Props {
+  labels: Record<string, string>;
+}
+---
+<ModelScatter labels={Astro.props.labels} />

@@ -1,0 +1,19 @@
+---
+// Time bars for the edit task and the QA summary together, with the total price and both scores.
+import ModelBars, { type BarRow } from './ModelBars.astro';
+import { shortTasks, num } from './ironlane-data.ts';
+import { localeFromPath } from '../../i18n/utils.ts';
+
+interface Props {
+  labels: Record<string, string>;
+}
+const { labels } = Astro.props;
+const loc = localeFromPath(Astro.url.pathname);
+const rows: BarRow[] = shortTasks.map((r) => ({
+  name: r.name,
+  bar: r.seconds,
+  value: `${num(r.seconds.toFixed(1), loc)} ${labels.unit}`,
+  cells: [{ text: `$${num(r.usd, loc)}` }, { text: `${num(r.edit, loc)} / ${num(r.qa, loc)}` }],
+}));
+---
+<ModelBars rows={rows} max={200} ticks={[0, 50, 100, 150, 200]} axis={labels.secondsAxis!} head={[labels.usd!, labels.scores!]} tickText={(n) => String(n)} />

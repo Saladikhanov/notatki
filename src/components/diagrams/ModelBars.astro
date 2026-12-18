@@ -1,0 +1,47 @@
+---
+// Horizontal bars, one row per model, with extra columns of printed numbers (price, time, length).
+// A narrow figure stacks each row: name, bar with its value, then the numbers with their own labels.
+// Every number is printed, so colour is never the only cue; a length outside the limit is bold.
+export interface BarRow {
+  name: string;
+  /** bar length in axis units; leave out for a request that returned no text */
+  bar?: number;
+  /** printed next to the bar */
+  value: string;
+  failed?: boolean;
+  cells: { text: string; out?: boolean }[];
+}
+
+interface Props {
+  rows: BarRow[];
+  max: number;
+  ticks: number[];
+  axis: string;
+  head: string[];
+  tickText: (n: number) => string;
+}
+const { rows, max, ticks, axis, head, tickText } = Astro.props;
+const at = (v: number) => `calc((100% - var(--mc-value)) * ${(v / max).toFixed(4)})`;
+---
+<div class="dgm-mc">
+  <p class="dgm-mc__axis-name">{axis}</p>
+  {rows.map((row) => (
+    <div class="dgm-mc__row">
+      <span class="dgm-mc__name" translate="no">{row.name}</span>
+      <span class="dgm-mc__bar">
+        {row.bar !== undefined && (
+          <span class:list={['dgm-mc__fill', { 'dgm-mc__fill--failed': row.failed }]} style={`inline-size:${at(row.bar)}`}></span>
+        )}
+        <span class="dgm-mc__value">{row.value}</span>
+      </span>
+      {row.cells.map((cell, i) => (
+        <span class:list={['dgm-mc__cell', { 'dgm-mc__cell--out': cell.out }]} data-label={head[i]}>{cell.text}</span>
+      ))}
+    </div>
+  ))}
+  <div class="dgm-mc__row dgm-mc__row--ticks">
+    <span class="dgm-mc__ticks">
+      {ticks.map((t) => <span class="dgm-mc__tick" style={`inset-inline-start:${at(t)}`}>{tickText(t)}</span>)}
+    </span>
+  </div>
+</div>

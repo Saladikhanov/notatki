@@ -2,6 +2,7 @@
 // The build stops when a title, caption or description is missing (src/lib/diagrams.ts).
 // Ukrainian text: needs native review before it is final.
 import { assertDiagrams, type DiagramRegistry } from '../../lib/diagrams.ts';
+import { ironlaneDiagrams } from './labels-ironlane.ts';
 
 export const diagrams = {
   'bff-without': {
@@ -384,6 +385,7 @@ export const diagrams = {
       },
     },
   },
+  ...ironlaneDiagrams,
   'state-split': {
     en: {
       title: 'Client state lives in Redux, server state in TanStack Query',

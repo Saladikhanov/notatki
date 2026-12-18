@@ -1,0 +1,9 @@
+---
+import TaskChart from './TaskChart.astro';
+import { qaSummary, qaSummaryLimit } from './ironlane-data.ts';
+
+interface Props {
+  labels: Record<string, string>;
+}
+---
+<TaskChart rows={qaSummary} limit={qaSummaryLimit} labels={Astro.props.labels} />
