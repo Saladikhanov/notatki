@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pageKeys, routes, alternateFor } from '../src/i18n/routes.ts';
+import { pageKeys, routes, alternateFor, episodePath } from '../src/i18n/routes.ts';
 import { locales } from '../src/i18n/locales.ts';
 
 test('every page key has a path in both locales', () => {
@@ -57,4 +57,11 @@ test('xDefaultPath is English when it exists, else the page that exists', async 
   assert.equal(xDefaultPath(onlyUk, 'tags'), '/uk/tags/x/');
   assert.equal(xDefaultPath(onlyEn, 'tags'), '/tags/x/');
   assert.equal(xDefaultPath(routes, 'home'), '/');
+});
+
+test('the podcast page has a path in both languages and episodePath follows the post slug', () => {
+  assert.equal(routes.podcast.en, '/podcast/');
+  assert.equal(routes.podcast.uk, '/uk/podcast/');
+  assert.equal(episodePath('my-post', 'en'), '/podcast/my-post/');
+  assert.equal(episodePath('my-post', 'uk'), '/uk/podcast/my-post/');
 });

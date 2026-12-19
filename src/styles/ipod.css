@@ -497,6 +497,53 @@ html.js .ipod {
   font-size: max(1rem, 0.85em);
 }
 
+/* Podcast: the playback speed next to the "n of total" line. Flat, in the screen font (mono is too wide for Ukrainian). */
+/* A long episode title takes three lines at most; the full title is in the page heading above the iPod.
+   "n of total" and the speed share one row, and the cover is a little smaller, so the title gets room. */
+podcast-player .ipod__np-cover {
+  width: 32cqw;
+}
+
+/* The text column is as tall as the cover: title and author at the top edge, "n of total" and speed on the bottom edge. */
+podcast-player .ipod__np-info {
+  font-size: 1em;
+  gap: 0.15em;
+  align-self: flex-start;
+  min-height: 32cqw;
+}
+
+podcast-player .ipod__np-row {
+  margin-top: auto;
+}
+
+/* "n of total" and the speed share a row when they fit, and wrap when they do not (Ukrainian is longer). */
+.ipod__np-row {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.7em;
+  row-gap: 0.1em;
+  align-items: baseline;
+  min-width: 0;
+}
+
+/* One size and one line height for both, so they sit on the same baseline. */
+.ipod__np-row > * {
+  font-size: max(1rem, 0.85em);
+  line-height: 1.25;
+}
+
+podcast-player .ipod__np-info .ipod__item-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.ipod__np-speed {
+  color: var(--ipod-row-meta);
+}
+
 /* Real Now Playing layout: title left, play state right, one row for time, bar and time left. */
 .ipod[data-screen='playing'] .ipod__title {
   text-align: start;
@@ -832,4 +879,25 @@ html.js .ipod {
     font-size: var(--text-sm);
     font-weight: var(--weight-semibold);
   }
+}
+
+/* Podcast pages: the iPod comes first. The description and the link to the post sit below it, and the page heading is visually hidden (the title is on the iPod). */
+.podcast__more {
+  margin-top: var(--space-6);
+}
+
+/* Podcast menu: the album art fills the preview height and is anchored at the left, so the name stays whole and the
+   waveform is cut on the right; no LCD pixel grid, which turns its thin lines into dots. */
+podcast-player .ipod__cover:has(.ipod__cover-img) {
+  padding: 0;
+  background: transparent;
+}
+
+podcast-player .ipod__cover:has(.ipod__cover-img)::after {
+  display: none;
+}
+
+podcast-player .ipod__preview .ipod__cover-img {
+  object-fit: cover;
+  object-position: left center;
 }

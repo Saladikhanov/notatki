@@ -1,0 +1,24 @@
+---
+import type { Locale } from '../i18n/locales.ts';
+import { episodePath } from '../i18n/routes.ts';
+import { t } from '../i18n/utils.ts';
+import { episodeMinutes } from '../lib/podcast.ts';
+
+// "Listen · 23 min" on a post that has an episode (feature 013). A flat link: no gloss, no script, no audio element.
+// On the Ukrainian page the text also says the audio is in English.
+interface Props {
+  slug: string;
+  seconds: number;
+  locale: Locale;
+}
+
+const { slug, seconds, locale } = Astro.props;
+const text = t(locale, 'podcast.listen').replace('{n}', String(episodeMinutes(seconds)));
+---
+
+<p class="listen">
+  <a href={episodePath(slug, locale)}>
+    <svg viewBox="0 0 10 12" width="10" height="12" aria-hidden="true" focusable="false"><path d="M1 1v10l8-5z" /></svg>
+    {text}
+  </a>
+</p>

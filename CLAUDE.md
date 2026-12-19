@@ -45,6 +45,7 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 ## Pages (each in en and uk)
 - `/` Home: intro, availability line, "Start here" (5 best posts), latest posts.
 - `/posts`, `/guides`: lists with tag filtering (no heavy JS).
+- `/podcast/`, `/podcast/[slug]` (feature 013): one iPod page with all episodes, one page per episode. Built only when a post has an episode; the Podcast tab follows Guides and hides with it.
 - `/posts/[slug]`: sticky TOC on desktop, reading time, previous/next, comments.
 - `/tags/[tag]`, `/authors`, `/authors/[id]`, `/topics/[id]`, `/contribute`, `/about` (the owner's page as builder of the platform; the iPod stays), optional `/now` and `/uses`.
 - Ukrainian under `/uk/...` (final routing decided in the plan).
@@ -66,7 +67,7 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 - Plain, direct English; real Ukrainian, not machine-pasted.
 - Types: Notes (short), Guides (evergreen), Stories (postmortems).
 - Every post starts with a 2-line summary and shows date, tags, reading time.
-- Frontmatter: title, summary, date, updated?, tags, type (note|guide|story), draft, featured, author (required, an author id), topics (1 to 3 topic ids, the same list and order in en and uk; not needed for `life` posts). The language is part of the entry or path.
+- Frontmatter: title, summary, date, updated?, tags, type (note|guide|story), draft, featured, author (required, an author id), topics (1 to 3 topic ids, the same list and order in en and uk; not needed for `life` posts), podcast? (owner only: `{ audio, duration, bytes }`, identical in both files; see `docs/podcast.md`). The language is part of the entry or path.
 - Authors are content: `src/content/authors/<id>/index.{en,uk}.md`. Topics are content: `src/content/topics/<id>.{en,uk}.md`, an open list (a new file pair adds one, no code change). Both languages are required for every author and topic. The contributor guide is `src/content/docs/contribute.{en,uk}.md`.
 - Decisions 2026-12-10: submission by pull request; the owner approves every post and author profile (merge rule of feature 006); guest text and code samples are published under CC BY 4.0 (wording confirmed by the owner, in the contributor guide); About stays the owner's page; the Life tab is hidden while no life post exists; the footer has the tagline, Tags, Contribute, the owner's contact links, one language link and one theme button, and "© 2026 Notatki" (replaced the "no trackers" line; the site still has no trackers).
 
@@ -84,6 +85,8 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 - Feature 011 (multi-author, `specs/011-multi-author/`) is built through phase 8 (2026-12-10), not deployed: authors and disciplines as content, bylines, `/authors/`, discipline filter and pages, identity rewrite, JSON-LD, RSS `dc:creator` and share card credit the post's author, contributor guide at `/contribute/`. Open: native review of the Ukrainian copy, Lighthouse, timing the guide (`specs/011-multi-author/review/quickstart-results.md`).
 - Decision 2026-12-18 (owner request): topics replace disciplines. A visitor browses by subject (AI, Frontend), and a post has 1 to 3 topics. This replaces the 011 choice of one role-based discipline per post. The former `/disciplines/engineering/` and `/disciplines/qa/` addresses (both languages) forward to `/posts/` and `/topics/qa/`.
 - Feature 012 (post topics, `specs/012-post-topics/`) is built (2026-12-18), not deployed: topics collection, `src/lib/topics.ts`, `/topics/<id>/` pages, topic row on lists and home, topic links on the post page, `articleSection` in JSON-LD, four redirect pages, `check-seo.ts` rules. Constitution 1.6.0. Open gaps in `specs/012-post-topics/review/quickstart-results.md`.
+
+- Feature 013 (post podcast, `specs/013-post-podcast/`) is built (2026-12-19), not deployed, nothing committed: an English audio overview per post, played in its own click-wheel iPod at `/podcast/` and `/podcast/<slug>/` (both languages; the Ukrainian site plays the English audio and says "англійською"). Audio is on Cloudflare R2 at `https://media.notatki.dev` (not in the repo; local copies in the git-ignored `podcast-audio/`, played from there in the dev server). Speed (Select), skip (wheel: +30 s, -15 s) and resume (localStorage) are in v1. Owner decisions 2026-12-18: no transcript (constitution 1.7.0 exception to WCAG 1.2.1), no AI label and no NotebookLM mention, one album art for every episode (`src/assets/podcast-cover.png`, drawn by `scripts/make-podcast-cover.ts`). Rules in `src/lib/podcast.ts` and `src/scripts/ipod/podcast-rules.ts`; guide in `docs/podcast.md`. `scripts/check-podcast.ts [dist]` checks a build (it is in `npm run verify`); `scripts/with-sample-podcast.sh` builds a scratch copy with a sample episode. Open gaps: `specs/013-post-podcast/review/quickstart-results.md`.
 
 ## Skills and docs
 - Project skills in `.claude/skills/`: the `speckit-*` set, `frontend-design`, `web-design-guidelines`.

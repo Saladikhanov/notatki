@@ -1,0 +1,47 @@
+---
+import type { Locale } from '../../i18n/locales.ts';
+import { localizedPath, t } from '../../i18n/utils.ts';
+import { episodeMinutes } from '../../lib/podcast.ts';
+import { playableSrc } from '../../lib/podcast-data.ts';
+import { episodePath } from '../../i18n/routes.ts';
+import type { Post } from '../../lib/posts.ts';
+
+// The one copy of the podcast text. The podcast iPod reads from this markup, like the About iPod.
+interface Props {
+  locale: Locale;
+  episodes: Post[];
+}
+
+const { locale, episodes } = Astro.props;
+const inEnglish = locale === 'uk' ? ` · ${t(locale, 'podcast.inEnglish')}` : '';
+---
+
+<section id="episodes" class="about__section" data-section="episodes" aria-labelledby="h-episodes">
+  <h2 id="h-episodes">{t(locale, 'podcast.episodes')}</h2>
+  {
+    episodes.map((post) => {
+      const ep = post.podcast!;
+      const length = t(locale, 'podcast.length').replace('{n}', String(episodeMinutes(ep.duration)));
+      const src = playableSrc(ep.audio);
+      return (
+        <article class="about__item" data-item={post.slug} data-audio={src} data-duration={ep.duration} data-author={post.authorName ?? ''} data-post={post.href} data-slug={post.slug}>
+          <h3>
+            <a href={episodePath(post.slug, locale)}>{post.title}</a>
+          </h3>
+          <p class="about__meta">{length}{inEnglish}</p>
+          <p>
+            <a href={post.href}>{t(locale, 'podcast.readPost')}</a>
+          </p>
+          <audio class="about__audio" controls preload="none" src={src} aria-label={post.title}></audio>
+        </article>
+      );
+    })
+  }
+</section>
+<section id="about-podcast" class="about__section" data-section="about-podcast" aria-labelledby="h-about-podcast">
+  <h2 id="h-about-podcast">{t(locale, 'podcast.about')}</h2>
+  <article class="about__item" data-item="about-podcast">
+    <p>{t(locale, 'podcast.aboutText')}</p>
+    <p><a href={localizedPath('posts', locale)}>{t(locale, 'nav.posts')}</a></p>
+  </article>
+</section>

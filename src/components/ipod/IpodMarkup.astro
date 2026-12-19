@@ -1,0 +1,149 @@
+---
+import CoverGlyph from './CoverGlyph.astro';
+import type { Locale } from '../../i18n/locales.ts';
+import { t } from '../../i18n/utils.ts';
+
+// The iPod markup, shared by the About player and the podcast player (feature 013). It is server-rendered
+// with the main menu visible, so the page does not move when the script starts. The script reads the
+// article for all text. The element tag and the script come from the wrapper component.
+interface Row {
+  id: string;
+  title: string;
+  letter: string;
+  cover: number;
+}
+
+interface Props {
+  tag: 'ipod-player' | 'podcast-player';
+  locale: Locale;
+  rows: Row[];
+  menuTitle: string;
+  hasAudio: boolean; // the Now Playing screen and the Play button exist
+  audioRowId: string; // the menu row whose preview shows coverUrl
+  helpText: string; // the text the wheel points to with aria-describedby
+  photoUrl?: string | undefined; // the author's photo, shown on the About me cover
+  coverUrl?: string | undefined; // a real cover for the audio row
+  attrs?: Record<string, string | undefined>; // extra data attributes for the element (podcast)
+  speedText?: string | undefined; // podcast: the playback speed under the "n of total" line
+  label?: string | undefined; // the accessible name of the player (About by default)
+  audioError?: string | undefined; // the message when the audio cannot play (About by default)
+  // Episode page: the page opens on Now Playing, so the first paint has no layout shift.
+  nowPlaying?: { title: string; artist: string; of: string; remaining: string } | undefined;
+}
+
+const { tag, locale, rows, menuTitle, hasAudio, audioRowId, helpText, coverUrl, photoUrl, attrs = {}, speedText, label, audioError, nowPlaying } = Astro.props;
+const Tag = tag;
+---
+
+
+<Tag
+  class="ipod"
+  aria-label={label ?? t(locale, 'ipod.label')}
+  data-pattern={t(locale, 'ipod.live')}
+  data-selected-label={t(locale, 'ipod.selected')}
+  data-menu-title={menuTitle}
+  data-now-title={t(locale, 'ipod.now')}
+  data-audio-error={audioError ?? t(locale, 'ipod.audio-error')}
+  data-of={t(locale, 'ipod.of')}
+  data-links-title={t(locale, 'ipod.links')}
+  data-link-hint={t(locale, 'ipod.linkhint')}
+  data-cover-url={coverUrl}
+  {...attrs}
+>
+  <div class="ipod__body">
+   <div class="ipod__face">
+    <div class="ipod__screen">
+      <div class="ipod__header">
+        <span class="ipod__back" aria-hidden="true" hidden={!nowPlaying}>‹</span>
+        <span class="ipod__title" data-title>{nowPlaying ? t(locale, 'ipod.now') : menuTitle}</span>
+        <span class="ipod__count" data-count data-state={nowPlaying ? 'pause' : undefined}>{nowPlaying ? '' : `1/${rows.length}`}</span>
+      </div>
+      <div class="ipod__layer ipod__menu" data-layer="menu" hidden={Boolean(nowPlaying)}>
+        <ul class="ipod__rows" data-rows="menu">
+          {
+            rows.map((row, index) => (
+              <li class="ipod__row" data-row aria-current={index === 0 ? 'true' : undefined}>
+                <span class="ipod__label">{row.title}</span>
+                <span class="ipod__chev" aria-hidden="true">›</span>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="ipod__preview" aria-hidden="true">
+          {
+            rows.map((row) => (
+              <span class="ipod__cover" data-cover style={`--cover: var(--ipod-cover-${row.cover})`}>
+                {row.id === audioRowId && coverUrl ? (
+                  <img class="ipod__cover-img" src={coverUrl} alt="" width="700" height="700" loading="lazy" decoding="async" />
+                ) : row.id === 'about-me' && photoUrl ? (
+                  <img class="ipod__cover-img" src={photoUrl} alt="" width="300" height="428" decoding="async" />
+                ) : (
+                  <>
+                    <CoverGlyph id={row.id} />
+                    <small>{row.title}</small>
+                  </>
+                )}
+              </span>
+            ))
+          }
+        </div>
+      </div>
+      <div class="ipod__layer ipod__list" data-layer="list" hidden>
+        <ul class="ipod__rows" data-rows="list"></ul>
+      </div>
+      <div class="ipod__layer ipod__list" data-layer="links" hidden>
+        <ul class="ipod__rows" data-rows="links"></ul>
+      </div>
+      <div class="ipod__layer ipod__reading" data-layer="reading" hidden>
+        <div class="ipod__text" data-text></div>
+        <p class="ipod__hint" data-hint hidden></p>
+        <div class="ipod__progress" aria-hidden="true"><i data-fill></i></div>
+      </div>
+      {
+        hasAudio && (
+          <div class="ipod__layer ipod__playing" data-layer="playing" hidden={!nowPlaying}>
+            <div class="ipod__np">
+              <span class="ipod__np-cover" data-np-cover aria-hidden="true"><b data-np-letter hidden={Boolean(nowPlaying && coverUrl)}></b><img class="ipod__cover-img" data-np-img alt="" width="700" height="700" decoding="async" src={nowPlaying ? coverUrl : undefined} hidden={!(nowPlaying && coverUrl)} /></span>
+              <div class="ipod__np-info">
+                <div class="ipod__item-title" data-np-title>{nowPlaying?.title}</div>
+                <div class="ipod__np-artist" data-np-artist>{nowPlaying?.artist}</div>
+                <div class="ipod__np-row">
+                  <div class="ipod__np-of" data-np-of>{nowPlaying?.of}</div>
+                  {speedText && <div class="ipod__np-speed" data-np-speed>{speedText}</div>}
+                </div>
+              </div>
+            </div>
+            <p class="ipod__np-error" data-np-error hidden></p>
+            <div class="ipod__np-bar">
+              <span class="ipod__np-time" data-elapsed aria-hidden="true">0:00</span>
+              <div class="ipod__progress ipod__progress--np" aria-hidden="true"><i data-np-fill></i></div>
+              <span class="ipod__np-time" data-remaining aria-hidden="true">{nowPlaying?.remaining ?? '-0:00'}</span>
+            </div>
+          </div>
+        )
+      }
+    </div>
+    <div class="ipod__wheel" role="group" tabindex="0" aria-disabled="true" aria-label={t(locale, 'ipod.wheel')} aria-describedby="ipod-help">
+      <button type="button" class="ipod__menu-btn" data-action="back" disabled><span>{t(locale, 'ipod.menu')}</span></button>
+      <button type="button" class="ipod__step ipod__step--prev" data-action="prev" aria-label={t(locale, 'ipod.prev')} disabled>
+        <svg viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M2 1v10M18 1v10L9.5 6zM9.5 1v10L1.5 6z" /></svg>
+      </button>
+      <button type="button" class="ipod__step ipod__step--next" data-action="next" aria-label={t(locale, 'ipod.next')} disabled>
+        <svg viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M18 1v10M2 1v10L10.5 6zM10.5 1v10L18.5 6z" /></svg>
+      </button>
+      {
+        hasAudio && (
+          <button type="button" class="ipod__step ipod__play" data-action="play" aria-pressed="false" aria-label={t(locale, 'ipod.play')} disabled>
+            <svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path d="M1.5 1v10L9.5 6zM13 1v10M19 1v10" /></svg>
+          </button>
+        )
+      }
+      <button type="button" class="ipod__centre" data-action="open" aria-label={t(locale, 'ipod.select')} disabled></button>
+    </div>
+   </div>
+  </div>
+  <p class="ipod__tip" data-tip>{t(locale, 'ipod.tip')}</p>
+  <p id="ipod-help" class="visually-hidden">{helpText}</p>
+  <p class="visually-hidden" role="status" data-live></p>
+  <a class="ipod__plain" href="#plain">{t(locale, 'ipod.plain')}</a>
+</Tag>

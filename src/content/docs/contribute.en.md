@@ -62,6 +62,7 @@ topics: [design, frontend]
 - `author`: your author `<id>`. It must be the same in both files.
 - `topics`: 1 to 3 topic ids, for example `[ai, qa]`. Both files list the same topics in the same order. A post tagged `life` does not need any. The old `discipline` field is not accepted.
 - Optional: `updated`, `draft`, `featured` and `cover` (your own share image).
+- `podcast`: for the site owner only. Do not add it. The owner may add an English audio overview to your post, and asks you first.
 
 If a field is missing or wrong, the build stops and names the file and the problem.
 

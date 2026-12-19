@@ -29,10 +29,12 @@ interface Props {
   published?: Date;
   modified?: Date;
   jsonLd?: JsonLd[];
+  // Episode page: the audio file for og:audio.
+  audio?: string;
   feed?: { href: string; title: string };
 }
 
-const { title, description, pageKey, locale, wide = false, paths, switchFallback, image, ogType, published, modified, jsonLd } = Astro.props;
+const { title, description, pageKey, locale, wide = false, paths, switchFallback, image, ogType, published, modified, jsonLd, audio } = Astro.props;
 // Every page links the feed of its own language (the 404 page leaves it out in PageHead).
 const feed = Astro.props.feed ?? { href: feedPath(locale), title: t(locale, 'site.name') };
 ---
@@ -40,7 +42,7 @@ const feed = Astro.props.feed ?? { href: feedPath(locale), title: t(locale, 'sit
 <!doctype html>
 <html lang={localeInfo[locale].tag}>
   <head>
-    <PageHead title={title} description={description} pageKey={pageKey} locale={locale} paths={paths} image={image} ogType={ogType} published={published} modified={modified} jsonLd={jsonLd} feed={feed} />
+    <PageHead title={title} description={description} pageKey={pageKey} locale={locale} paths={paths} image={image} ogType={ogType} published={published} modified={modified} jsonLd={jsonLd} audio={audio} feed={feed} />
   </head>
   <body>
     <SkipLink locale={locale} />

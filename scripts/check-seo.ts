@@ -57,7 +57,9 @@ function checkJsonLd(name: string, head: string): void {
   const isAbout = path === 'about/';
   const isPost = /^posts\/[^/]+\/$/.test(path);
   const isAuthor = /^authors\/[^/]+\/$/.test(path);
-  const expected = isHome ? 'WebSite' : isAbout ? 'AboutPage' : isAuthor ? 'Person' : isPost ? 'BlogPosting' : undefined;
+  const isPodcast = /^podcast\/$/.test(path);
+  const isEpisode = /^podcast\/[^/]+\/$/.test(path) && !isPodcast;
+  const expected = isHome ? 'WebSite' : isAbout ? 'AboutPage' : isAuthor ? 'Person' : isPost ? 'BlogPosting' : isPodcast ? 'PodcastSeries' : isEpisode ? 'PodcastEpisode' : undefined;
   if (expected && !types.includes(expected)) fail(name, `missing ${expected} structured data`);
   if (!expected && blocks.length) fail(name, `unexpected structured data: ${types.join(', ')}`);
   for (const b of blocks) {
@@ -141,7 +143,8 @@ function imageSize(bytes: Buffer): { width: number; height: number } | undefined
 const usedImages = new Set<string>();
 
 function checkImage(name: string, head: string, meta: (key: string) => string | undefined): void {
-  const isPost = /^(uk\/)?posts\/[^/]+\/index\.html$/.test(name.split(sep).join('/'));
+  // An episode page (feature 013) uses the share card of its post.
+  const isPost = /^(uk\/)?(posts|podcast)\/[^/]+\/index\.html$/.test(name.split(sep).join('/'));
   const image = meta('og:image');
   if (!isPost) {
     if (image) fail(name, 'only posts have a share image');
@@ -160,7 +163,7 @@ function checkImage(name: string, head: string, meta: (key: string) => string | 
   if (meta('og:image:width') !== '1200' || meta('og:image:height') !== '630') fail(name, 'og:image size tags must be 1200 and 630');
   const ld = [...head.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)].map((m) => JSON.parse(m[1] as string));
   const posting = ld.find((b) => b['@type'] === 'BlogPosting');
-  if (posting?.image !== image) fail(name, 'BlogPosting image differs from og:image');
+  if (posting && posting.image !== image) fail(name, 'BlogPosting image differs from og:image');
   usedImages.add(new URL(image).pathname);
   const file = join(dist, new URL(image).pathname);
   if (!existsSync(file)) {
@@ -257,6 +260,23 @@ for (const file of pages) {
 
   checkJsonLd(name, head);
   checkImage(name, head, meta);
+
+  // Podcast pages (feature 013): the index names the series; an episode names the episode, its audio file and the post.
+  const isPodcastIndex = /^(uk\/)?podcast\/index\.html$/.test(posixName);
+  const isEpisodePage = /^(uk\/)?podcast\/[^/]+\/index\.html$/.test(posixName) && !isPodcastIndex;
+  if (isPodcastIndex || isEpisodePage) {
+    const blocks = [...head.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)].map((x) => JSON.parse(x[1] as string));
+    if (!blocks.some((b) => b['@type'] === 'PodcastSeries')) fail(name, 'missing PodcastSeries JSON-LD');
+    if (isEpisodePage) {
+      const episode = blocks.find((b) => b['@type'] === 'PodcastEpisode');
+      const audio = meta('og:audio');
+      if (!episode) fail(name, 'missing PodcastEpisode JSON-LD');
+      else if (!audio || episode.associatedMedia?.contentUrl !== audio) fail(name, 'og:audio must equal the AudioObject contentUrl');
+      if (audio && !/^https:\/\/[^/]+\/[a-z0-9-]+\.m4a$/.test(audio)) fail(name, `og:audio is not an https .m4a address: ${audio}`);
+      if (!/<podcast-player[^>]* data-episode="[a-z0-9-]+"/.test(html)) fail(name, 'episode page does not open the player on its episode');
+    }
+    if (/<audio[^>]*\ssrc=/.test(html) === false && isEpisodePage) fail(name, 'episode page has no audio fallback element');
+  }
 
   // Feed link (FR-019): the feed of the page's own language, and the file exists.
   const feedHref = l.find((x) => x.rel === 'alternate' && x.type === 'application/rss+xml')?.href;

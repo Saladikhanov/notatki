@@ -51,6 +51,15 @@ const posts = defineCollection({
     discipline: z.unknown().optional(),
     // Optional share image. Replaces the generated card. Size rules are in src/lib/posts.ts.
     cover: image().optional(),
+    // An English audio overview of the post (feature 013). The audio is on the audio host, never in the repo.
+    // Both language files carry the same values. src/lib/podcast.ts checks the host, the file type and the pair.
+    podcast: z
+      .object({
+        audio: z.string().startsWith('https://'),
+        duration: z.number().int().min(1), // seconds
+        bytes: z.number().int().min(1), // file size
+      })
+      .optional(),
   }),
 });
 

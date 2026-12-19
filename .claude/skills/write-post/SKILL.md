@@ -73,6 +73,7 @@ Read the text and propose one to three diagrams where a flow, a comparison or an
 Translate the whole post yourself, straight from the English, into natural Ukrainian. Not word for word.
 - Keep terms that Ukrainian engineers use in English (BFF, JWT, pull request, pod). Translate the rest.
 - Same structure, same frontmatter values. Only `title` and `summary` change. Same `slug`, `author`, `topics` (same order), `type`, `tags`, `draft`, `date`.
+- Do not add a `podcast` field. Only the owner adds an audio episode, after asking the author (`docs/podcast.md`).
 - Translate diagram labels, captions and descriptions, and the author's bio and role.
 - Create `index.uk.mdx`.
 

@@ -52,9 +52,10 @@ export function failed(p: Player): Player {
 
 const two = (n: number) => String(n).padStart(2, '0');
 
-// 0:07, 3:12 (never negative, never NaN)
+// 0:07, 3:12, 1:02:15 from one hour (never negative, never NaN)
 export function clock(seconds: number): string {
   const s = Number.isFinite(seconds) && seconds > 0 ? Math.floor(seconds) : 0;
+  if (s >= 3600) return `${Math.floor(s / 3600)}:${two(Math.floor((s % 3600) / 60))}:${two(s % 60)}`;
   return `${Math.floor(s / 60)}:${two(s % 60)}`;
 }
 
