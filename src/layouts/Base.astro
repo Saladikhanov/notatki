@@ -45,6 +45,8 @@ const feed = Astro.props.feed ?? { href: feedPath(locale), title: t(locale, 'sit
   </head>
   <body>
     <SkipLink locale={locale} />
+    {/* Right after the skip link, so a keyboard user reaches the consent choice first. */}
+    <Analytics locale={locale} />
     <div class="window">
       <header>
         <WindowChrome locale={locale} home={pageKey === 'home'} />
@@ -59,6 +61,5 @@ const feed = Astro.props.feed ?? { href: feedPath(locale), title: t(locale, 'sit
       </main>
       <SiteFooter locale={locale} pageKey={pageKey} paths={paths} switchFallback={switchFallback} showBio={pageKey !== 'home'} />
     </div>
-    <Analytics locale={locale} />
   </body>
 </html>
