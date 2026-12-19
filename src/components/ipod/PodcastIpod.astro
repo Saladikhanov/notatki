@@ -4,6 +4,7 @@ import type { Locale } from '../../i18n/locales.ts';
 import { t } from '../../i18n/utils.ts';
 import { remaining } from '../../scripts/ipod/player.ts';
 import type { Post } from '../../lib/posts.ts';
+import { episodeTitle, listedFor } from '../../lib/podcast.ts';
 
 // The podcast iPod (feature 013): two rows, Episodes and About this podcast. One album art for every episode.
 interface Props {
@@ -18,13 +19,15 @@ const rows = [
   { id: 'episodes', title: t(locale, 'podcast.episodes'), letter: 'E', cover: 1 },
   { id: 'about-podcast', title: t(locale, 'podcast.about'), letter: 'A', cover: 2 },
 ];
-const index = current ? episodes.findIndex((p) => p.slug === current.slug) : -1;
-const nowPlaying = current
+// A post that shares its episode opens the listed post's row, so the player finds it.
+const playing = current ? listedFor(current, episodes) : undefined;
+const index = playing ? episodes.findIndex((p) => p.slug === playing.slug) : -1;
+const nowPlaying = playing
   ? {
-      title: current.title,
-      artist: current.authorName ?? '',
+      title: episodeTitle(playing),
+      artist: playing.authorName ?? '',
       of: t('en', 'ipod.of').replace('{n}', String(index + 1)).replace('{total}', String(episodes.length)),
-      remaining: remaining(0, current.podcast!.duration),
+      remaining: remaining(0, playing.podcast!.duration),
     }
   : undefined;
 const attrs = {
@@ -32,7 +35,7 @@ const attrs = {
   'data-audio-section': 'episodes',
   'data-series': t(locale, 'podcast.seriesName'),
   'data-in-english': locale === 'uk' ? t(locale, 'podcast.inEnglish') : undefined,
-  'data-episode': current?.slug,
+  'data-episode': playing?.slug,
   'data-of': t('en', 'ipod.of'), // iPod wording stays English on the Ukrainian iPod
   'data-speed-label': t(locale, 'podcast.speed'),
   'data-at': t(locale, 'podcast.at'),

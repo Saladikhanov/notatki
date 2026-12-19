@@ -58,6 +58,7 @@ const posts = defineCollection({
         audio: z.string().startsWith('https://'),
         duration: z.number().int().min(1), // seconds
         bytes: z.number().int().min(1), // file size
+        title: z.string().min(1).optional(), // series title when posts share one episode; per language
       })
       .optional(),
   }),

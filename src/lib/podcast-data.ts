@@ -5,7 +5,7 @@ import { site } from '../config/site.ts';
 import type { Locale } from '../i18n/locales.ts';
 import { otherLocale } from '../i18n/locales.ts';
 import { episodePath, routes } from '../i18n/routes.ts';
-import { devAudioSrc, episodesFor } from './podcast.ts';
+import { devAudioSrc, episodesFor, listedEpisodes } from './podcast.ts';
 import { getPosts } from './posts-data.ts';
 import type { Post } from './posts.ts';
 
@@ -31,13 +31,14 @@ export function playableSrc(url: string): string {
 // getStaticPaths for /podcast/[...slug]/ and /uk/podcast/[...slug]/. With no episode nothing is built (R15).
 // slug undefined is the index page. An episode also gets the paths of both languages for hreflang.
 export async function podcastStaticPaths(locale: Locale) {
-  const episodes = await getEpisodes(locale);
-  if (episodes.length === 0) return [];
+  const all = await getEpisodes(locale);
+  if (all.length === 0) return [];
+  const episodes = listedEpisodes(all); // the iPod lists a shared episode once
   const other = otherLocale(locale);
   const otherSlugs = new Set((await getEpisodes(other)).map((p) => p.slug));
   return [
     { params: { slug: undefined }, props: { episodes, current: undefined } },
-    ...episodes.map((post) => ({
+    ...all.map((post) => ({
       params: { slug: post.slug },
       props: {
         episodes,

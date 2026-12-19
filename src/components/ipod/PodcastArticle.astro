@@ -1,7 +1,7 @@
 ---
 import type { Locale } from '../../i18n/locales.ts';
 import { localizedPath, t } from '../../i18n/utils.ts';
-import { episodeMinutes } from '../../lib/podcast.ts';
+import { episodeMinutes, episodeTitle } from '../../lib/podcast.ts';
 import { playableSrc } from '../../lib/podcast-data.ts';
 import { episodePath } from '../../i18n/routes.ts';
 import type { Post } from '../../lib/posts.ts';
@@ -26,13 +26,13 @@ const inEnglish = locale === 'uk' ? ` · ${t(locale, 'podcast.inEnglish')}` : ''
       return (
         <article class="about__item" data-item={post.slug} data-audio={src} data-duration={ep.duration} data-author={post.authorName ?? ''} data-post={post.href} data-slug={post.slug}>
           <h3>
-            <a href={episodePath(post.slug, locale)}>{post.title}</a>
+            <a href={episodePath(post.slug, locale)}>{episodeTitle(post)}</a>
           </h3>
           <p class="about__meta">{length}{inEnglish}</p>
           <p>
             <a href={post.href}>{t(locale, 'podcast.readPost')}</a>
           </p>
-          <audio class="about__audio" controls preload="none" src={src} aria-label={post.title}></audio>
+          <audio class="about__audio" controls preload="none" src={src} aria-label={episodeTitle(post)}></audio>
         </article>
       );
     })

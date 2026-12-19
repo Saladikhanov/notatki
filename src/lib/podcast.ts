@@ -9,6 +9,7 @@ export interface Episode {
   audio: string; // https address on the audio host, ends in .m4a
   duration: number; // seconds, a whole number of 1 or more
   bytes: number; // file size, a whole number of 1 or more
+  title?: string | undefined; // optional episode title (a series); defaults to the post title. May differ per language.
 }
 
 // The part of a post file this module reads. The id looks like "my-post/index.en" (the extension is optional).
@@ -66,6 +67,9 @@ export function validateEpisodes(entries: EpisodeEntryLike[], audioHost: string)
     if (!a || !b) {
       throw new Error(`Posts: "${slug}" has podcast in one language file only: ${files}. Put the same podcast block in both files.`);
     }
+    if (Boolean(a.title) !== Boolean(b.title)) {
+      throw new Error(`Posts: "${slug}" has podcast.title in one language file only: ${files}. Add it to both files (the text may differ).`);
+    }
     for (const field of FIELDS) {
       if (a[field] !== b[field]) {
         throw new Error(`Posts: "${slug}" differs in podcast.${field}: ${files}. Use the same value in both files.`);
@@ -73,6 +77,9 @@ export function validateEpisodes(entries: EpisodeEntryLike[], audioHost: string)
     }
   }
 }
+
+// What the iPod and the episode page call an episode: the episode title when set, else the post title.
+export const episodeTitle = (post: Post): string => post.podcast?.title ?? post.title;
 
 // Whole minutes, rounded up: 22 min 4 s shows as 23 min.
 export function episodeMinutes(seconds: number): number {
@@ -92,6 +99,24 @@ export function episodesFor(posts: Post[], locale: Locale): Post[] {
   return posts
     .filter((p) => p.locale === locale && !p.draft && p.podcast !== undefined)
     .sort((a, b) => b.date.getTime() - a.date.getTime() || a.slug.localeCompare(b.slug));
+}
+
+// Posts may share one episode (a series with one audio overview: the same podcast block in each post).
+// The iPod lists a shared episode once, under its earliest post (ties by title, so "part 1" comes first).
+// Every post keeps its own episode page. Order of the input is kept.
+export function listedEpisodes(episodes: Post[]): Post[] {
+  const first = new Map<string, Post>();
+  for (const p of episodes) {
+    const key = p.podcast!.audio;
+    const kept = first.get(key);
+    if (!kept || p.date.getTime() < kept.date.getTime() || (p.date.getTime() === kept.date.getTime() && p.title.localeCompare(kept.title) < 0)) first.set(key, p);
+  }
+  return episodes.filter((p) => first.get(p.podcast!.audio) === p);
+}
+
+// The listed post that carries the audio of this post (the post itself when it is listed).
+export function listedFor(post: Post, listed: Post[]): Post {
+  return listed.find((p) => p.podcast!.audio === post.podcast!.audio) ?? post;
 }
 
 // Dev server only: an episode whose file is in the local podcast-audio/ folder plays from there (owner request,
