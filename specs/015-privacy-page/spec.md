@@ -83,7 +83,7 @@ The owner reads the draft in both languages, answers the open questions, and app
 - **FR-003**: When a Measurement ID is set, the consent banner MUST contain a link to the Privacy page of its language. The link MUST NOT save a choice or hide the banner.
 - **FR-004**: The page MUST state, in plain words, what Google Analytics measures on this site and that this happens only after the visitor clicks Accept. It MUST use only categories of data that the owner confirmed against Google's own documentation (see Open questions).
 - **FR-005**: The page MUST name Google as the party that processes the analytics data.
-- **FR-006**: The page MUST list every item the site keeps on the visitor's device and why: the analytics choice, the theme choice, the podcast resume position (each in local storage on the device, never sent by the site), and the Google Analytics cookies, which exist only after Accept. The list MUST match the code at build time (SC-004).
+- **FR-006**: The page MUST list every item the site keeps on the visitor's device and why: the analytics choice, the theme choice, and the podcast playback speed and resume position (each in local storage on the device, never sent by the site), and the Google Analytics cookies, which exist only after Accept. The list MUST match the code at build time (SC-004).
 - **FR-007**: The page MUST explain how to withdraw consent by naming the footer "Analytics choice" button, and MUST say that declining after accepting stops measuring and removes the Google Analytics cookies the site can reach.
 - **FR-008**: The page MUST give the owner's contact email, taken from the site config, as the way to ask questions about privacy. If the config has no email, the sentence is absent.
 - **FR-009**: The page MUST NOT contain a claim that depends on a fact the owner has not confirmed (retention period, where data is stored, legal basis, rights wording, controller identity). These are open questions and stay out of the text until answered.
@@ -101,7 +101,7 @@ The owner reads the draft in both languages, answers the open questions, and app
 | Analytics runs only after the visitor accepts | `src/components/Analytics.astro` (script is not fetched before Accept) |
 | The analytics choice is kept in local storage under one key and is never sent | `Analytics.astro` |
 | The theme choice is kept in local storage | `src/scripts/theme-init.js` |
-| The podcast position is kept in local storage and never leaves the device | feature 013 spec FR-012d |
+| The podcast speed and position are kept in local storage and never leave the device | feature 013 spec FR-012d; `src/scripts/ipod/podcast-rules.ts` (`notatki.podcast.v1`) |
 | Declining after accepting stops measuring and deletes the `_ga` cookies the site can reach | `Analytics.astro` (`stop`) |
 | The withdrawal control is the footer "Analytics choice" button | `SiteFooter.astro` |
 | Google processes the analytics data | owner decision 2026-12-19 (GA4 chosen) |
