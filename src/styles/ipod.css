@@ -887,14 +887,10 @@ podcast-player .ipod__np-info .ipod__item-title {
 }
 
 /* Podcast menu: the album art fills the preview height and is anchored at the left, so the name stays whole and the
-   waveform is cut on the right; no LCD pixel grid, which turns its thin lines into dots. */
+   waveform is cut on the right. It keeps the LCD pixel grid like the other menu covers. */
 podcast-player .ipod__cover:has(.ipod__cover-img) {
   padding: 0;
   background: transparent;
-}
-
-podcast-player .ipod__cover:has(.ipod__cover-img)::after {
-  display: none;
 }
 
 podcast-player .ipod__preview .ipod__cover-img {
