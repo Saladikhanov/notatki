@@ -28,7 +28,7 @@ The site is part of the proof: fast, accessible, carefully crafted, not a generi
 - Styling: plain CSS with custom properties. No UI framework. Tailwind only if asked.
 - Search: Pagefind. Comments: Giscus behind a "Show comments" button.
 - Extras: RSS, sitemap, view transitions, per-post OG images.
-- Analytics: none for now. Keep "0 trackers" honest. Fonts are self-hosted.
+- Analytics: GA4 only, behind a consent banner (owner decision 2026-12-19). It is off unless `PUBLIC_GA_MEASUREMENT_ID` is set (Vercel, production). Code: `src/components/Analytics.astro`, `src/config/analytics.ts`. While the ID is empty the site has 0 trackers; once set, never claim "0 trackers" in copy. Fonts are self-hosted.
 - Ask before adding dependencies beyond this list. Approved dev-only: `@types/node` (2026-12-07, types for scripts and tests). Approved 2026-12-09: `@shikijs/transformers` (code block line highlights, diffs, file-name tabs, feature 002; pinned to the Shiki version Astro uses), and for feature 005 `satori` and `@resvg/resvg-js` (build-time share cards).
 
 ## Visual direction
