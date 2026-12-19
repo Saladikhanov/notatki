@@ -9,6 +9,7 @@ import { t } from '../i18n/utils.ts';
 import WindowChrome from '../components/WindowChrome.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import Analytics from '../components/Analytics.astro';
 import SkipLink from '../components/SkipLink.astro';
 import '../styles/shell.css';
 
@@ -58,5 +59,6 @@ const feed = Astro.props.feed ?? { href: feedPath(locale), title: t(locale, 'sit
       </main>
       <SiteFooter locale={locale} pageKey={pageKey} paths={paths} switchFallback={switchFallback} showBio={pageKey !== 'home'} />
     </div>
+    <Analytics locale={locale} />
   </body>
 </html>

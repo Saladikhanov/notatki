@@ -28,7 +28,7 @@ Rationale: bilingual publishing was decided up front; retrofitting it costs more
 Unknown facts (LinkedIn, GitHub, email, domain, metrics, personal details) MUST NOT be invented;
 they become open questions in the spec. This covers every author: no author's fact, link, photo
 or quote is invented, and each author's profile shows only what that author provided. Footer quality claims MUST match measured results.
-The site MUST keep "0 trackers" true: no analytics without an approved amendment. Availability
+The site MUST keep "0 trackers" true until a Measurement ID is set: Google Analytics 4 is the one approved analytics tool (owner decision 2026-12-19). It loads only after a visitor accepts the consent banner, and the site then no longer claims "0 trackers". Availability
 copy MUST NOT say "Open to roles". Fonts are self-hosted. Original art only: no Apple logo,
 icons, wallpapers or Lucida Grande, and no borrowed covers.
 Rationale: a publication that many people write for loses all value the first time a claim about

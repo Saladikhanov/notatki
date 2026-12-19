@@ -14,6 +14,7 @@ import type { PageKey, PagePaths } from '../i18n/routes.ts';
 import { localizedPath, t } from '../i18n/utils.ts';
 import LangSwitch from './LangSwitch.astro';
 import ThemeToggle from './ThemeToggle.astro';
+import { parseMeasurementId } from '../config/analytics.ts';
 
 interface Props {
   locale: Locale;
@@ -27,6 +28,7 @@ const { locale, pageKey, showBio = true, paths, switchFallback } = Astro.props;
 const links = contactLinks();
 const labels = { linkedin: 'footer.linkedin', github: 'footer.github', email: 'footer.email' } as const;
 const score = site.quality.lighthouse;
+const analyticsOn = parseMeasurementId(import.meta.env.PUBLIC_GA_MEASUREMENT_ID) !== null;
 ---
 
 <footer class="footer">
@@ -65,6 +67,16 @@ const score = site.quality.lighthouse;
   <div class="prefs">
     <LangSwitch locale={locale} pageKey={pageKey} paths={paths} fallback={switchFallback} />
     <ThemeToggle locale={locale} />
+    {
+      analyticsOn && (
+        <span class="prefs__group" data-analytics-group hidden>
+          <span class="prefs__sep" aria-hidden="true">·</span>
+          <button type="button" class="prefs__link" data-analytics-choice>
+            {t(locale, 'analytics.choice')}
+          </button>
+        </span>
+      )
+    }
   </div>
   <p>
     {t(locale, 'footer.copyright')}
