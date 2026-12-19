@@ -4,6 +4,7 @@ import { transformerMetaHighlight, transformerNotationDiff, transformerNotationH
 import { darkTheme, lightTheme } from './src/config/shiki/themes.ts';
 import { codeBlock } from './src/config/shiki/transformers.ts';
 import { resolveSiteUrl } from './src/config/site-url.ts';
+import { devPodcastAudio } from './scripts/dev-podcast-audio.mjs';
 
 // Fonts are self-hosted: variable woff2 files in src/assets/fonts (OFL-1.1 licenses in ./licenses).
 // Weight range 400 to 700 only. Cyrillic is a separate file, loaded only when a page uses it.
@@ -79,4 +80,5 @@ export default defineConfig({
     },
   },
   integrations: [mdx()],
+  vite: { plugins: [devPodcastAudio()] },
 });

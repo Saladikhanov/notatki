@@ -35,6 +35,11 @@ export const site = {
     github: 'https://github.com/Saladikhanov' as string | null,
     email: 'saladikhanov@gmail.com' as string | null,
   },
+  // Podcast episodes (feature 013). The audio lives on Cloudflare R2 behind this host (owner decision 2026-12-18).
+  // The owner binds the bucket to the host in Cloudflare. src/lib/podcast.ts rejects any other audio address.
+  podcast: {
+    audioHost: 'https://media.notatki.dev',
+  },
   // The public repository, for the pull request steps of the contributor guide (confirmed by the owner 2026-12-10).
   // The guide shows the link only when it is set.
   repoUrl: 'https://github.com/Saladikhanov/notatki' as string | null,

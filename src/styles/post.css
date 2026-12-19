@@ -81,6 +81,33 @@
   background: var(--c-hover);
 }
 
+/* The Listen link under the byline (feature 013): flat, the same quiet look as the byline, 44px target, 3px focus ring from base.css. */
+.listen {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.listen a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--target-min);
+  margin-block: calc(-1 * var(--space-3));
+  color: var(--c-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+.listen a:hover {
+  background: var(--c-hover);
+}
+
+.listen svg {
+  fill: currentColor;
+  flex: none;
+}
+
 /* The author link in a post row's meta line: same look as the metadata, underlined, 44px target. */
 .meta a {
   display: inline-flex;

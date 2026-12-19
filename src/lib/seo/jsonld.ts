@@ -1,4 +1,5 @@
 // Structured data builders (feature 005). Pure: tests import this file without Astro.
+import { isoDuration } from '../podcast.ts';
 
 export type JsonLd = Record<string, unknown>;
 
@@ -130,5 +131,61 @@ export function blogPosting(input: BlogPostingInput): JsonLd {
     ...(input.sections && input.sections.length > 0
       ? { articleSection: input.sections.length === 1 ? input.sections[0] : [...input.sections] }
       : {}),
+  };
+}
+
+export interface PodcastSeriesInput {
+  name: string;
+  url: string; // the podcast page of this language
+  description: string;
+  image?: string | undefined; // absolute: the podcast album art
+}
+
+// The show (feature 013). The audio is English only, so inLanguage is "en" on every page.
+export function podcastSeries(input: PodcastSeriesInput): JsonLd {
+  return {
+    '@context': CONTEXT,
+    '@type': 'PodcastSeries',
+    name: input.name,
+    url: input.url,
+    description: input.description,
+    inLanguage: 'en',
+    ...(input.image ? { image: input.image } : {}),
+  };
+}
+
+export interface PodcastEpisodeInput {
+  name: string; // the post title in the page language
+  description: string; // the post summary in the page language
+  published: Date; // the post date
+  url: string; // canonical: the episode page
+  author: { name: string; url: string };
+  series: { name: string; url: string };
+  audio: { url: string; seconds: number; bytes: number };
+  basedOn: string; // the post address
+  image?: string | undefined; // absolute: the share image of the post
+}
+
+// One episode (feature 013): the audio file with its length and size, and the post it is based on.
+export function podcastEpisode(input: PodcastEpisodeInput): JsonLd {
+  return {
+    '@context': CONTEXT,
+    '@type': 'PodcastEpisode',
+    name: input.name,
+    description: input.description,
+    url: input.url,
+    datePublished: input.published.toISOString(),
+    inLanguage: 'en',
+    author: { '@type': 'Person', name: input.author.name, url: input.author.url },
+    partOfSeries: { '@type': 'PodcastSeries', name: input.series.name, url: input.series.url },
+    associatedMedia: {
+      '@type': 'AudioObject',
+      contentUrl: input.audio.url,
+      encodingFormat: 'audio/mp4',
+      duration: isoDuration(input.audio.seconds),
+      contentSize: String(input.audio.bytes),
+    },
+    isBasedOn: input.basedOn,
+    ...(input.image ? { image: input.image } : {}),
   };
 }

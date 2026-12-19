@@ -1,0 +1,58 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PodcastPage from '../../../components/pages/PodcastPage.astro';
+import { podcastCovers, podcastStaticPaths } from '../../../lib/podcast-data.ts';
+import { pageMeta, t } from '../../../i18n/utils.ts';
+import { podcastEpisode, podcastSeries } from '../../../lib/seo/jsonld.ts';
+import { episodePath, routes } from '../../../i18n/routes.ts';
+import { authorPath } from '../../../lib/authors.ts';
+import { previewFor } from '../../../lib/posts-data.ts';
+
+const locale = 'uk';
+
+export async function getStaticPaths() {
+  return podcastStaticPaths('uk');
+}
+
+const { episodes, current, paths } = Astro.props;
+const covers = await podcastCovers();
+const abs = (path: string) => new URL(path, Astro.site!).href;
+const meta = pageMeta('podcast', locale);
+const series = { name: t(locale, 'podcast.seriesName'), url: abs(routes.podcast[locale] as string) };
+let jsonLd = [podcastSeries({ ...series, description: meta.description, image: abs(covers.large) })];
+let image;
+const episodeDescription = current
+  ? t(locale, 'podcast.episodeDescription').replace('{title}', current.title).replace('{author}', current.authorName ?? '')
+  : meta.description;
+if (current) {
+  image = await previewFor(current, Astro.site!);
+  jsonLd = [
+    jsonLd[0]!,
+    podcastEpisode({
+      name: current.title,
+      description: episodeDescription,
+      published: current.date,
+      url: abs(episodePath(current.slug, locale)),
+      author: { name: current.authorName ?? '', url: abs(authorPath(current.author, locale)) },
+      series,
+      audio: { url: current.podcast!.audio, seconds: current.podcast!.duration, bytes: current.podcast!.bytes },
+      basedOn: abs(current.href),
+      image: image.url,
+    }),
+  ];
+}
+---
+
+<Base
+  wide
+  title={current ? `${current.title} | ${series.name}` : meta.title}
+  description={episodeDescription}
+  pageKey="podcast"
+  locale={locale}
+  paths={paths}
+  image={image}
+  audio={current ? current.podcast!.audio : undefined}
+  jsonLd={jsonLd}
+>
+  <PodcastPage locale={locale} episodes={episodes} coverUrl={covers.ipod} current={current} />
+</Base>

@@ -16,6 +16,7 @@ import H2 from './mdx/H2.astro';
 import H3 from './mdx/H3.astro';
 import Diagram from './mdx/Diagram.astro';
 import Byline from './Byline.astro';
+import ListenLink from './ListenLink.astro';
 import PostToc from './PostToc.astro';
 import PostNav from './PostNav.astro';
 import '../styles/post.css';
@@ -63,6 +64,7 @@ const topics = post.topics.map((id, i) => ({ id, label: post.topicLabels?.[i] ??
       <span>{t(locale, 'post.readingTime').replace('{n}', String(post.readingMinutes))}</span>
     </p>
     <Byline author={post.author} name={post.authorName} role={post.authorRole} locale={locale} />
+    {post.podcast && <ListenLink slug={post.slug} seconds={post.podcast.duration} locale={locale} />}
     {
       post.tags.length > 0 && (
         <ul class="tags">

@@ -15,6 +15,13 @@ gradient is exempt from the AA contrast rule. It measures 2.43:1 to 5.38:1. The 
 elements: the active pill, the primary button and the iPod selected row (added 2026-12-09 for the
 About page). Every other text and background pair MUST still pass AA. The exception covers no other
 element, and the labels MUST stay semibold at 16px or larger with the dark text shadow.
+Documented exception (owner decision, 2026-12-18, feature 013): recorded audio episodes of the post
+podcast have no transcript, so WCAG 1.2.1 (audio-only, prerecorded, level A) is not met for them.
+Reason: making and reviewing a transcript costs too much manual work for each episode of 10 to 20
+minutes. Mitigation: every episode page links to the post it discusses, which is the nearest text
+version, and every episode covers exactly one post. The exception covers the episode audio only.
+Every other page and element MUST still meet WCAG AA. Any new recorded audio needs its own
+decision. Revisit this exception if an automatic transcript with no manual step becomes available.
 Rationale: the site is part of the proof of craft; a slow or inaccessible site contradicts it.
 
 ### II. Bilingual from Day One
@@ -109,7 +116,7 @@ principles, MINOR for added principles or materially expanded guidance, PATCH fo
 Every plan MUST include a constitution check, and `/speckit-analyze` treats a violation as
 critical. Violations MUST be fixed or justified in the plan's complexity section.
 
-**Version**: 1.6.0 | **Ratified**: 2026-12-07 | **Last Amended**: 2026-12-18
+**Version**: 1.7.0 | **Ratified**: 2026-12-07 | **Last Amended**: 2026-12-18
 
 **Amendment 1.5.0 (2026-12-10, MINOR)**: Notatki became a multi-author publication (feature 011). Principle III
 no longer rests on recruiters; it covers every author's facts. Principle II adds the author profile to the
@@ -121,3 +128,7 @@ browses by subject (AI, Frontend), and a post can belong to several topics. The 
 `discipline` with `topics` (1 to 3 existing topics, the same in both languages; optional for `life` posts), and
 "Authors and disciplines are content" becomes "Authors and topics are content". No principle was removed or
 redefined.
+
+**Amendment 1.7.0 (2026-12-18, MINOR)**: Feature 013 (post podcast) adds a documented WCAG 1.2.1 exception to
+Principle I: the recorded episodes have no transcript (owner decision). The exception covers episode audio only,
+names its mitigation (a link to the post) and says when to revisit it. No principle was removed or redefined.

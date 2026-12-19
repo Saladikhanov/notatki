@@ -2,6 +2,8 @@ import type { Locale } from '../i18n/locales.ts';
 import { locales } from '../i18n/locales.ts';
 import { postPath } from '../i18n/routes.ts';
 import { isValidTag } from './tags.ts';
+import { validateEpisodes } from './podcast.ts';
+import type { Episode } from './podcast.ts';
 
 // Post rules. Pure functions: tests import this file without Astro.
 // Files live at src/content/posts/<slug>/index.<locale>.mdx (see specs/002-post-pipeline/data-model.md).
@@ -51,6 +53,7 @@ export interface PostEntryLike {
     // Replaced by topics (feature 012). Only read to reject a leftover field.
     discipline?: unknown;
     cover?: CoverImage | undefined;
+    podcast?: Episode | undefined;
   };
   body?: string | undefined;
 }
@@ -73,6 +76,7 @@ export interface Post {
   topicLabels?: string[] | undefined; // the labels in the post's language and order (posts-data.ts)
   topics: string[]; // topic ids, 1 to 3; a post tagged life may have none
   cover?: CoverImage | undefined;
+  podcast?: Episode | undefined; // an English audio overview (feature 013)
   section: PostSection;
   readingMinutes: number;
   href: string;
@@ -120,6 +124,7 @@ const MAX_TOPICS = 3;
 export interface PostRefs {
   authorIds: ReadonlySet<string>;
   topicIds: ReadonlySet<string>;
+  audioHost?: string; // the approved host of podcast audio (src/config/site.ts)
 }
 
 const list = (ids: ReadonlySet<string>) => ([...ids].sort().join(', ') || 'none');
@@ -161,6 +166,8 @@ export function validatePosts(entries: PostEntryLike[], refs: PostRefs): void {
       throw new Error(`Posts: image without alt text in ${entry.id}`);
     }
   }
+
+  validateEpisodes(entries, refs.audioHost ?? '');
 
   for (const [slug, group] of bySlug) {
     const present = locales.map((l) => group[l]).filter((e): e is PostEntryLike => Boolean(e));
@@ -229,6 +236,7 @@ export function publishedPosts(entries: PostEntryLike[], options: { includeDraft
         author: e.data.author,
         topics: e.data.topics ?? [],
         cover: e.data.cover,
+        podcast: e.data.podcast,
         section: tags.includes(LIFE_TAG) ? 'life' : 'posts',
         readingMinutes: readingMinutes(e.body ?? ''),
         href: postPath(slug, locale),

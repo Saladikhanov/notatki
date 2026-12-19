@@ -1,0 +1,60 @@
+---
+import IpodMarkup from './IpodMarkup.astro';
+import type { Locale } from '../../i18n/locales.ts';
+import { t } from '../../i18n/utils.ts';
+import { remaining } from '../../scripts/ipod/player.ts';
+import type { Post } from '../../lib/posts.ts';
+
+// The podcast iPod (feature 013): two rows, Episodes and About this podcast. One album art for every episode.
+interface Props {
+  locale: Locale;
+  episodes: Post[];
+  coverUrl: string;
+  current?: Post | undefined; // an episode page opens on Now Playing, paused
+}
+
+const { locale, episodes, coverUrl, current } = Astro.props;
+const rows = [
+  { id: 'episodes', title: t(locale, 'podcast.episodes'), letter: 'E', cover: 1 },
+  { id: 'about-podcast', title: t(locale, 'podcast.about'), letter: 'A', cover: 2 },
+];
+const index = current ? episodes.findIndex((p) => p.slug === current.slug) : -1;
+const nowPlaying = current
+  ? {
+      title: current.title,
+      artist: current.authorName ?? '',
+      of: t('en', 'ipod.of').replace('{n}', String(index + 1)).replace('{total}', String(episodes.length)),
+      remaining: remaining(0, current.podcast!.duration),
+    }
+  : undefined;
+const attrs = {
+  'data-article': '.podcast__article',
+  'data-audio-section': 'episodes',
+  'data-series': t(locale, 'podcast.seriesName'),
+  'data-in-english': locale === 'uk' ? t(locale, 'podcast.inEnglish') : undefined,
+  'data-episode': current?.slug,
+  'data-of': t('en', 'ipod.of'), // iPod wording stays English on the Ukrainian iPod
+  'data-speed-label': t(locale, 'podcast.speed'),
+  'data-at': t(locale, 'podcast.at'),
+};
+---
+
+<IpodMarkup
+  tag="podcast-player"
+  locale={locale}
+  rows={rows}
+  menuTitle={t(locale, 'podcast.title')}
+  hasAudio
+  audioRowId="episodes"
+  helpText={t(locale, 'podcast.help')}
+  label={t(locale, 'podcast.label')}
+  speedText={t(locale, 'podcast.speed').replace('{s}', '1')}
+  audioError={t(locale, 'podcast.unavailable')}
+  coverUrl={coverUrl}
+  attrs={attrs}
+  nowPlaying={nowPlaying}
+/>
+
+<script>
+  import '../../scripts/ipod/podcast-index.ts';
+</script>

@@ -6,6 +6,8 @@ import { getPosts, liveAuthors, liveTopics } from '../lib/posts-data.ts';
 import { topicPath } from '../lib/topics.ts';
 import { authorPath } from '../lib/authors.ts';
 import { buildSitemap } from '../lib/seo/sitemap.ts';
+import { episodePath } from '../i18n/routes.ts';
+import { episodesFor } from '../lib/podcast.ts';
 import { tagIndex, tagPath } from '../lib/tags.ts';
 import type { SitemapPage } from '../lib/seo/sitemap.ts';
 
@@ -14,7 +16,8 @@ export const GET: APIRoute = async ({ site }) => {
   const absolute = (path: string) => new URL(path, site).href;
   const pages: SitemapPage[] = [];
 
-  for (const key of pageKeys.filter((k) => k !== 'notFound')) {
+  // The podcast page exists only when an episode is published (feature 013), so it is listed with the episodes, not here.
+  for (const key of pageKeys.filter((k) => k !== 'notFound' && k !== 'podcast')) {
     const urls: Partial<Record<Locale, string>> = {};
     for (const locale of locales) {
       const path = routes[key][locale];
@@ -63,6 +66,20 @@ export const GET: APIRoute = async ({ site }) => {
       if (liveT[locale].some((d) => d.id === id)) urls[locale] = absolute(topicPath(id, locale));
     }
     pages.push({ urls });
+  }
+
+  // The podcast page and one page per episode, only in languages that have an episode (feature 013).
+  const eps = { en: episodesFor(posts, 'en'), uk: episodesFor(posts, 'uk') };
+  if (eps.en.length + eps.uk.length > 0) {
+    const index: Partial<Record<Locale, string>> = {};
+    for (const locale of locales) if (eps[locale].length) index[locale] = absolute(routes.podcast[locale] as string);
+    pages.push({ urls: index });
+    const epSlugs = new Set(locales.flatMap((l) => eps[l].map((p) => p.slug)));
+    for (const slug of [...epSlugs].sort()) {
+      const urls: Partial<Record<Locale, string>> = {};
+      for (const locale of locales) if (eps[locale].some((p) => p.slug === slug)) urls[locale] = absolute(episodePath(slug, locale));
+      pages.push({ urls });
+    }
   }
 
   return new Response(buildSitemap(pages), { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });

@@ -62,6 +62,20 @@ const { id } = Astro.props;
     )
   }
   {
+    id === 'episodes' && (
+      <path d="M18 46v8M30 34v32M42 22v56M54 36v28M66 28v44M78 40v20M88 47v6" />
+    )
+  }
+  {
+    id === 'about-podcast' && (
+      <>
+        <circle cx="50" cy="50" r="34" />
+        <path d="M50 46v20" />
+        <circle cx="50" cy="34" r="3.5" fill="currentColor" stroke="none" />
+      </>
+    )
+  }
+  {
     id === 'contact' && (
       <>
         <rect x="12" y="26" width="76" height="50" rx="8" />

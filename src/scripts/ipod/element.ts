@@ -5,18 +5,18 @@ import * as P from './player.ts';
 // <ipod-player>: reads the article, drives four screens (menu, list, reading, Now Playing), and highlights the chosen section.
 // All text comes from the article (the single copy). Contract: specs/007-about-ipod/contracts/dom-contract.md
 
-interface Item {
+export interface Item {
   title: string;
   meta: string;
   audio: string;
   links: Link[];
   node: Element;
 }
-interface Link {
+export interface Link {
   label: string;
   href: string;
 }
-interface Section {
+export interface Section {
   id: string;
   title: string;
   node: HTMLElement;
@@ -28,32 +28,32 @@ const TURN_START = 12; // degrees of turning before a touch counts as a drag, no
 const REDUCED = '(prefers-reduced-motion: reduce)';
 
 export class IpodPlayer extends HTMLElement {
-  private sections: Section[] = [];
-  private counts: number[] = [];
-  private state: M.State = M.initial();
-  private article: HTMLElement | null = null;
-  private liveTimer = 0;
-  private musicIndex = -1;
-  private leaf: M.LeafFn = () => 'reading';
-  private rest = 0;
-  private wheelRest = 0;
-  private lastAngle = 0;
-  private dragging = false;
-  private turned = false;
-  private travel = 0;
-  private pressedAt = 0;
-  private pressTimer = 0;
-  private player: P.Player = P.idle();
-  private audio: HTMLAudioElement | null = null;
-  private loaded = -1; // index of the track in this.audio
-  private failedTrack = false;
+  protected sections: Section[] = [];
+  protected counts: number[] = [];
+  protected state: M.State = M.initial();
+  protected article: HTMLElement | null = null;
+  protected liveTimer = 0;
+  protected musicIndex = -1;
+  protected leaf: M.LeafFn = () => 'reading';
+  protected rest = 0;
+  protected wheelRest = 0;
+  protected lastAngle = 0;
+  protected dragging = false;
+  protected turned = false;
+  protected travel = 0;
+  protected pressedAt = 0;
+  protected pressTimer = 0;
+  protected player: P.Player = P.idle();
+  protected audio: HTMLAudioElement | null = null;
+  protected loaded = -1; // index of the track in this.audio
+  protected failedTrack = false;
 
-  private $<T extends HTMLElement>(selector: string): T {
+  protected $<T extends HTMLElement>(selector: string): T {
     return this.querySelector(selector) as T;
   }
 
   connectedCallback(): void {
-    this.article = document.querySelector<HTMLElement>('.about__article');
+    this.article = document.querySelector<HTMLElement>(this.dataset.article ?? '.about__article');
     if (!this.article) return;
     this.sections = [...this.article.querySelectorAll<HTMLElement>('[data-section]')].map((node) => {
       const title = node.querySelector('h2')?.textContent ?? '';
@@ -74,7 +74,7 @@ export class IpodPlayer extends HTMLElement {
       if (sectionIndex === this.musicIndex) return 'playing';
       return section?.id === 'contact' && (section.items[itemIndex]?.links.length ?? 0) > 0 ? 'links' : 'reading';
     };
-    this.musicIndex = this.sections.findIndex((s) => s.id === 'music');
+    this.musicIndex = this.sections.findIndex((s) => s.id === (this.dataset.audioSection ?? 'music'));
     this.state = M.initial();
 
     const wheel = this.$<HTMLElement>('.ipod__wheel');
@@ -122,7 +122,7 @@ export class IpodPlayer extends HTMLElement {
   }
 
   // Wide: the article is on screen, so the iPod screen is hidden from assistive technology.
-  private mode(): void {
+  protected mode(): void {
     const wide = matchMedia(WIDE).matches;
     const screen = this.$<HTMLElement>('.ipod__screen');
     if (wide) screen.setAttribute('aria-hidden', 'true');
@@ -131,7 +131,7 @@ export class IpodPlayer extends HTMLElement {
   }
 
   // Selects the section named by the address hash. An unknown hash (such as #plain) is ignored.
-  private fromHash(render: boolean): void {
+  protected fromHash(render: boolean): void {
     const index = M.sectionFromHash(location.hash, this.sections.map((s) => s.id));
     if (index < 0 || index === this.state.sectionIndex) return;
     this.state = M.selectSection(index, this.counts);
@@ -139,13 +139,13 @@ export class IpodPlayer extends HTMLElement {
   }
 
   // The address always names the selected section. `replaceState` adds no history step.
-  private syncHash(): void {
+  protected syncHash(): void {
     const id = this.section().id;
     if (location.hash === `#${id}`) return;
     history.replaceState(history.state, '', `${location.pathname}${location.search}#${id}`);
   }
 
-  private apply(next: M.State): void {
+  protected apply(next: M.State): void {
     if (next === this.state) return;
     this.dismissTip();
     const opened = next.screen === 'playing' && this.state.screen !== 'playing';
@@ -155,13 +155,13 @@ export class IpodPlayer extends HTMLElement {
     // Select on a track opens Now Playing and plays it. Sound starts only here, after a press.
     if (opened) {
       this.failedTrack = false;
-      this.player = P.select(this.player, next.itemIndex, this.tracks().length);
+      this.player = this.openTrack(next.itemIndex);
       this.sync();
     }
     this.render(true);
   }
 
-  private move(by: number): void {
+  protected move(by: number): void {
     if (by === 0) return;
     if (this.state.screen === 'reading') {
       const text = this.$<HTMLElement>('[data-text]');
@@ -175,7 +175,7 @@ export class IpodPlayer extends HTMLElement {
   }
 
   // Tap or click a row: select it and open it, as the wheel and the centre button would.
-  private onRowTap(e: MouseEvent): void {
+  protected onRowTap(e: MouseEvent): void {
     // The arrow at the left of the header goes back one screen, like the Menu button.
     if ((e.target as Element).closest('.ipod__back') && this.state.screen !== 'menu') {
       this.apply(M.back(this.state));
@@ -198,14 +198,14 @@ export class IpodPlayer extends HTMLElement {
     this.apply(open === s ? stepped : open);
   }
 
-  private item(): Item {
+  protected item(): Item {
     // On the menu the stored item index can be stale (it belongs to the last open list).
     const items = this.section().items;
     return (items[this.state.itemIndex] ?? items[0]) as Item;
   }
 
   // Centre button or Enter. On the links screen it opens the selected link.
-  private open(): void {
+  protected open(): void {
     if (this.state.screen === 'links') {
       this.followLink();
       return;
@@ -213,14 +213,14 @@ export class IpodPlayer extends HTMLElement {
     this.apply(M.open(this.state, this.counts, this.leaf, this.item().links.length));
   }
 
-  private followLink(): void {
+  protected followLink(): void {
     const link = this.item().links[this.state.linkIndex];
     if (!link) return;
     if (link.href.startsWith('mailto:')) window.location.href = link.href;
     else window.open(link.href, '_blank', 'noopener');
   }
 
-  private collectLinks(node: Element): Link[] {
+  protected collectLinks(node: Element): Link[] {
     return [...node.querySelectorAll<HTMLAnchorElement>('a[href]')].map((a) => ({
       label: a.textContent?.trim() ?? a.href,
       href: a.href,
@@ -230,11 +230,11 @@ export class IpodPlayer extends HTMLElement {
   // Physical click: the pressed symbol presses in, the centre button sinks, Android vibrates.
   // A press shows for at least 90ms, so a quick tap is still seen.
   // The first-use line goes away after the first move.
-  private dismissTip(): void {
+  protected dismissTip(): void {
     this.querySelector('[data-tip]')?.remove();
   }
 
-  private press(button: Element | null): void {
+  protected press(button: Element | null): void {
     this.dismissTip();
     const action = (button as HTMLElement | null)?.dataset.action;
     const side = action === 'back' ? 'top' : action === 'next' ? 'right' : action === 'prev' ? 'left' : action === 'play' ? 'bottom' : action === 'open' ? 'centre' : '';
@@ -246,7 +246,7 @@ export class IpodPlayer extends HTMLElement {
     navigator.vibrate?.(8);
   }
 
-  private release(now = false): void {
+  protected release(now = false): void {
     window.clearTimeout(this.pressTimer);
     const wait = now ? 0 : Math.max(0, 90 - (performance.now() - this.pressedAt));
     this.pressTimer = window.setTimeout(() => delete this.$<HTMLElement>('.ipod__wheel').dataset.press, wait);
@@ -254,7 +254,7 @@ export class IpodPlayer extends HTMLElement {
 
   // Pointer drag around the wheel. A tap clicks the wedge under it; the drag starts (and captures
   // the pointer) only after the finger has turned a few degrees, so a tap is never taken as a turn.
-  private onDown(e: PointerEvent, wheel: HTMLElement): void {
+  protected onDown(e: PointerEvent, wheel: HTMLElement): void {
     if (wheel.getAttribute('aria-disabled') === 'true') return;
     this.dragging = true;
     this.turned = false;
@@ -263,7 +263,7 @@ export class IpodPlayer extends HTMLElement {
     this.lastAngle = this.angle(e, wheel);
     this.press((e.target as Element).closest('button'));
   }
-  private onMove(e: PointerEvent, wheel: HTMLElement): void {
+  protected onMove(e: PointerEvent, wheel: HTMLElement): void {
     if (!this.dragging) return;
     const now = this.angle(e, wheel);
     const delta = angleDelta(this.lastAngle, now);
@@ -287,19 +287,19 @@ export class IpodPlayer extends HTMLElement {
     this.rest = result.rest;
     this.move(result.steps);
   }
-  private onUp(e: PointerEvent, wheel: HTMLElement): void {
+  protected onUp(e: PointerEvent, wheel: HTMLElement): void {
     this.dragging = false;
     this.release();
     if (wheel.hasPointerCapture(e.pointerId)) wheel.releasePointerCapture(e.pointerId);
   }
-  private angle(e: PointerEvent, wheel: HTMLElement): number {
+  protected angle(e: PointerEvent, wheel: HTMLElement): number {
     const r = wheel.getBoundingClientRect();
     return angleOf(r.left + r.width / 2, r.top + r.height / 2, e.clientX, e.clientY);
   }
 
   // The mouse wheel turns the click wheel only while it has focus (after a click or Tab).
   // Otherwise the page scrolls as usual, so the iPod never traps the scroll.
-  private onWheel(e: WheelEvent): void {
+  protected onWheel(e: WheelEvent): void {
     const wheel = this.$<HTMLElement>('.ipod__wheel');
     if (!wheel.contains(document.activeElement)) return;
     e.preventDefault();
@@ -308,7 +308,7 @@ export class IpodPlayer extends HTMLElement {
     this.move(result.steps);
   }
 
-  private onKey(e: KeyboardEvent, wheel: HTMLElement): void {
+  protected onKey(e: KeyboardEvent, wheel: HTMLElement): void {
     if (e.key === 'Escape') {
       if (this.state.screen !== 'menu') {
         e.preventDefault();
@@ -325,17 +325,35 @@ export class IpodPlayer extends HTMLElement {
     } else if (e.key === 'Enter') {
       e.preventDefault();
       this.open();
+    } else if (e.key === ' ' && this.onSpace()) {
+      e.preventDefault();
     }
   }
 
   // ---------- Music ----------
   // Sound starts only after a press: the Audio object is created on the first Play or Select.
 
-  private tracks(): Item[] {
+  protected tracks(): Item[] {
     return this.musicIndex < 0 ? [] : (this.sections[this.musicIndex] as Section).items;
   }
 
-  private ensureAudio(): HTMLAudioElement {
+  // Hooks for a subclass (the podcast player). The defaults are the About behaviour.
+  // Select on a track: About starts it (P.select); the podcast opens it paused.
+  protected openTrack(index: number): P.Player {
+    return P.select(this.player, index, this.tracks().length);
+  }
+
+  // The length of the track on Now Playing, in seconds. About reads it from the audio file.
+  protected durationOf(): number {
+    return this.audio?.duration ?? Number.NaN;
+  }
+
+  // Space on the focused wheel. Return true when it was handled. About does nothing with it.
+  protected onSpace(): boolean {
+    return false;
+  }
+
+  protected ensureAudio(): HTMLAudioElement {
     if (this.audio) return this.audio;
     const audio = new Audio();
     audio.preload = 'none';
@@ -351,7 +369,7 @@ export class IpodPlayer extends HTMLElement {
   }
 
   // Brings the Audio object in line with the player state.
-  private sync(): void {
+  protected sync(): void {
     const { track, playing, elapsed } = this.player;
     if (track === null) return;
     const src = this.tracks()[track]?.audio;
@@ -376,7 +394,7 @@ export class IpodPlayer extends HTMLElement {
 
   // The system Now Playing widget otherwise shows the page title and favicon. The artwork is a
   // full-bleed square: the system applies its own rounded mask.
-  private publishMetadata(item: Item | undefined): void {
+  protected publishMetadata(item: Item | undefined): void {
     if (!item || !('mediaSession' in navigator)) return;
     navigator.mediaSession.metadata = new MediaMetadata({
       title: item.title,
@@ -390,7 +408,7 @@ export class IpodPlayer extends HTMLElement {
     });
   }
 
-  private fail(): void {
+  protected fail(): void {
     this.failedTrack = true;
     this.loaded = -1;
     this.player = P.failed(this.player);
@@ -401,13 +419,13 @@ export class IpodPlayer extends HTMLElement {
   }
 
   // The track ended: go on, or stop after the last one.
-  private advance(): void {
+  protected advance(): void {
     this.player = P.ended(this.player, this.tracks().length);
     this.followTrack(true);
   }
 
   // Play/Pause. With no track it starts track 1 and shows Now Playing.
-  private toggle(): void {
+  protected toggle(): void {
     const count = this.tracks().length;
     if (!count) return;
     const wasIdle = this.player.track === null;
@@ -423,7 +441,7 @@ export class IpodPlayer extends HTMLElement {
   }
 
   // Previous and Next: on a track they skip tracks; elsewhere they step the selection.
-  private skip(by: number): void {
+  protected skip(by: number): void {
     if (this.state.screen !== 'playing' || this.player.track === null) {
       this.move(by);
       return;
@@ -434,7 +452,7 @@ export class IpodPlayer extends HTMLElement {
   }
 
   // After the track changed: the screen follows it, the audio follows the state.
-  private followTrack(announce: boolean): void {
+  protected followTrack(announce: boolean): void {
     this.sync();
     const track = this.player.track;
     if (this.state.screen === 'playing' && track !== null && track !== this.state.itemIndex) {
@@ -445,9 +463,9 @@ export class IpodPlayer extends HTMLElement {
     }
   }
 
-  private paintTime(): void {
+  protected paintTime(): void {
     if (this.state.screen !== 'playing') return;
-    const duration = this.audio?.duration ?? Number.NaN;
+    const duration = this.durationOf();
     const elapsed = this.player.elapsed;
     this.$('[data-elapsed]').textContent = P.clock(elapsed);
     this.$('[data-remaining]').textContent = P.remaining(elapsed, duration);
@@ -456,7 +474,7 @@ export class IpodPlayer extends HTMLElement {
   }
 
   // Play button state, and the Now Playing details.
-  private paintPlayer(): void {
+  protected paintPlayer(): void {
     const button = this.querySelector<HTMLElement>('[data-action=play]');
     button?.setAttribute('aria-pressed', String(this.player.playing));
     if (this.state.screen !== 'playing') return;
@@ -472,11 +490,11 @@ export class IpodPlayer extends HTMLElement {
     this.paintTime();
   }
 
-  private section(): Section {
+  protected section(): Section {
     return this.sections[this.state.sectionIndex] as Section;
   }
 
-  private render(announce: boolean): void {
+  protected render(announce: boolean): void {
     const { screen, sectionIndex, itemIndex } = this.state;
     const section = this.section();
     const item = section.items[itemIndex] as Item;
@@ -532,13 +550,13 @@ export class IpodPlayer extends HTMLElement {
   }
 
   // A thin scroll indicator for rows that do not all fit. The iPod screen has a fixed height.
-  private bars = new Map<HTMLElement, HTMLElement>();
+  protected bars = new Map<HTMLElement, HTMLElement>();
 
-  private paintBars(): void {
+  protected paintBars(): void {
     this.querySelectorAll<HTMLElement>('[data-rows]').forEach((list) => this.paintBar(list));
   }
 
-  private paintBar(list: HTMLElement): void {
+  protected paintBar(list: HTMLElement): void {
     let bar = this.bars.get(list);
     if (!bar) {
       bar = document.createElement('i');
@@ -561,7 +579,7 @@ export class IpodPlayer extends HTMLElement {
     (bar.firstElementChild as HTMLElement).style.cssText = `height:${thumb}px;transform:translateY(${(list.scrollTop / max) * (height - thumb)}px)`;
   }
 
-  private host(href: string): string {
+  protected host(href: string): string {
     if (href.startsWith('mailto:')) return href.slice(7);
     try {
       return new URL(href).hostname.replace(/^www\./, '');
@@ -570,7 +588,7 @@ export class IpodPlayer extends HTMLElement {
     }
   }
 
-  private playing(item: Item): void {
+  protected playing(item: Item): void {
     this.$('[data-np-title]').textContent = item.title;
     this.$('[data-np-artist]').textContent = item.meta;
     const total = this.section().items.length;
@@ -587,7 +605,7 @@ export class IpodPlayer extends HTMLElement {
     this.$<HTMLElement>('[data-np-cover]').style.setProperty('--cover', `var(--ipod-cover-${(this.state.itemIndex % 5) + 1})`);
   }
 
-  private row(label: string, meta: string): HTMLElement {
+  protected row(label: string, meta: string): HTMLElement {
     const li = document.createElement('li');
     li.className = 'ipod__row';
     li.dataset.row = '';
@@ -605,7 +623,7 @@ export class IpodPlayer extends HTMLElement {
   }
 
   // Marks the selected row and keeps it visible without scrolling the page.
-  private mark(selector: string, index: number): void {
+  protected mark(selector: string, index: number): void {
     const list = this.$<HTMLElement>(selector);
     [...list.children].forEach((row, i) => {
       if (i === index) row.setAttribute('aria-current', 'true');
@@ -617,7 +635,7 @@ export class IpodPlayer extends HTMLElement {
     else if (row.offsetTop + row.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = row.offsetTop + row.offsetHeight - list.clientHeight;
   }
 
-  private reading(item: Item): void {
+  protected reading(item: Item): void {
     const text = this.$<HTMLElement>('[data-text]');
     const title = document.createElement('div');
     title.className = 'ipod__item-title';
@@ -645,7 +663,7 @@ export class IpodPlayer extends HTMLElement {
     this.progress();
   }
 
-  private progress(): void {
+  protected progress(): void {
     const text = this.$<HTMLElement>('[data-text]');
     const max = text.scrollHeight - text.clientHeight;
     const value = max > 0 ? text.scrollTop / max : 0;
@@ -654,7 +672,7 @@ export class IpodPlayer extends HTMLElement {
   }
 
   // Highlights the chosen section in the article and brings it into view (wide layout only).
-  private highlight(index: number): void {
+  protected highlight(index: number): void {
     const label = this.dataset.selectedLabel ?? '';
     this.sections.forEach((s, i) => {
       if (i === index) {
@@ -671,7 +689,7 @@ export class IpodPlayer extends HTMLElement {
   }
 
   // Announces the last change after 120ms, so a fast turn is read once.
-  private say(screen: string, item: string, n: number, total: number): void {
+  protected say(screen: string, item: string, n: number, total: number): void {
     window.clearTimeout(this.liveTimer);
     this.liveTimer = window.setTimeout(() => {
       // When the screen and the item have the same name, say it once.

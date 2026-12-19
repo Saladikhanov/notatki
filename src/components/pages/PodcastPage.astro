@@ -1,0 +1,30 @@
+---
+import type { Locale } from '../../i18n/locales.ts';
+import { t } from '../../i18n/utils.ts';
+import PodcastArticle from '../ipod/PodcastArticle.astro';
+import PodcastIpod from '../ipod/PodcastIpod.astro';
+import type { Post } from '../../lib/posts.ts';
+import '../../styles/ipod.css';
+
+// The podcast page and the episode pages (feature 013). One iPod holds every episode.
+interface Props {
+  locale: Locale;
+  episodes: Post[];
+  coverUrl: string;
+  current?: Post | undefined;
+}
+
+const { locale, episodes, coverUrl, current } = Astro.props;
+---
+
+<h1 class="visually-hidden">{current ? current.title : t(locale, 'podcast.title')}</h1>
+<div class="about podcast">
+  <PodcastIpod locale={locale} episodes={episodes} coverUrl={coverUrl} current={current} />
+  <div class="about__article podcast__article" id="plain">
+    <a class="about__back" href="#main">{t(locale, 'ipod.back')}</a>
+    <PodcastArticle locale={locale} episodes={episodes} />
+  </div>
+</div>
+<div class="podcast__more">
+  {current ? <p><a href={current.href}>{t(locale, 'podcast.readPost')}</a></p> : <p class="lead">{t(locale, 'podcast.lead')}</p>}
+</div>

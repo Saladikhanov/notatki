@@ -1,6 +1,7 @@
 import { getCollection, getEntry, render } from 'astro:content';
 import { getImage } from 'astro:assets';
 import { COVER_HEIGHT, COVER_WIDTH } from './posts.ts';
+import { site } from '../config/site.ts';
 import type { Locale } from '../i18n/locales.ts';
 import type { Post, PostEntryLike } from './posts.ts';
 import { neighbours, publishedPosts, validatePosts } from './posts.ts';
@@ -23,7 +24,7 @@ export function getPosts(): Promise<Post[]> {
 async function load(): Promise<Post[]> {
   const entries = (await getCollection('posts')) as unknown as PostEntryLike[];
   const { authorIds, topicIds, authorEntries, topicEntries } = await loadRefs();
-  validatePosts(entries, { authorIds, topicIds });
+  validatePosts(entries, { authorIds, topicIds, audioHost: site.podcast.audioHost });
   const published = publishedPosts(entries, { includeDrafts: import.meta.env.DEV });
   return attachTopics(attachAuthors(published, authorEntries), topicEntries);
 }

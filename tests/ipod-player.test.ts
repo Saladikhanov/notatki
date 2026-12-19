@@ -57,7 +57,12 @@ test('time format', () => {
   assert.equal(clock(192), '3:12');
   assert.equal(clock(Number.NaN), '0:00');
   assert.equal(clock(-4), '0:00');
+  // From one hour the clock shows hours (podcast episodes can be long).
+  assert.equal(clock(3599), '59:59');
+  assert.equal(clock(3600), '1:00:00');
+  assert.equal(clock(3735), '1:02:15');
   assert.equal(remaining(8, 60), '-0:52');
   assert.equal(remaining(0, Number.NaN), '-0:00');
   assert.equal(remaining(70, 60), '-0:00');
+  assert.equal(remaining(0, 3735), '-1:02:15');
 });

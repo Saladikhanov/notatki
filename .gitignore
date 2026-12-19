@@ -9,3 +9,10 @@ dist/
 *.log
 
 # Proof-of-concept music clips. Licence not cleared: never commit or deploy these.
+
+# Podcast episode audio (feature 013). The files live on Cloudflare R2 (media.notatki.dev), never in the repo.
+# Keep the originals and converted files in /podcast-audio/ on your own computer.
+/podcast-audio/
+src/content/posts/**/*.m4a
+src/content/posts/**/*.mp3
+src/content/posts/**/*.wav

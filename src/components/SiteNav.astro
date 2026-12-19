@@ -4,6 +4,7 @@ import type { PageKey } from '../i18n/routes.ts';
 import type { UiKey } from '../i18n/ui.ts';
 import { localizedPath, t } from '../i18n/utils.ts';
 import { listFor } from '../lib/posts.ts';
+import { episodesFor } from '../lib/podcast.ts';
 import { getPosts } from '../lib/posts-data.ts';
 
 interface Props {
@@ -14,10 +15,14 @@ interface Props {
 const { locale, pageKey } = Astro.props;
 // The Life tab shows only when the language has a published Life post (owner decision 2026-12-10: hide it for now).
 // The page /life/ stays built and keeps its address; the tab returns with the first Life post.
-const hasLife = listFor(await getPosts(), locale, 'life').length > 0;
+const allPosts = await getPosts();
+const hasLife = listFor(allPosts, locale, 'life').length > 0;
+// The Podcast tab shows only when the language has an episode (feature 013); the pages are built only then too.
+const hasPodcast = episodesFor(allPosts, locale).length > 0;
 const items: { key: PageKey; label: UiKey }[] = [
   { key: 'posts', label: 'nav.posts' },
   { key: 'guides', label: 'nav.guides' },
+  ...(hasPodcast ? [{ key: 'podcast' as const, label: 'nav.podcast' as const }] : []),
   ...(hasLife ? [{ key: 'life' as const, label: 'nav.life' as const }] : []),
   { key: 'authors', label: 'nav.authors' },
   { key: 'about', label: 'nav.about' },

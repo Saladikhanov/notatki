@@ -115,6 +115,25 @@ const en = {
   'code.copied': 'Copied',
   'code.manual': 'Press Ctrl+C to copy',
   'diagram.description': 'Text description',
+  // Podcast (feature 013). The audio is English only; podcast.inEnglish is shown on the Ukrainian pages.
+  'nav.podcast': 'Podcast',
+  'podcast.title': 'Podcast',
+  'podcast.description': 'Listen to audio overviews of Notatki posts, in English.',
+  'podcast.lead': 'Audio overviews of posts, in English.',
+  'podcast.episodes': 'Episodes',
+  'podcast.about': 'About this podcast',
+  'podcast.aboutText': 'Each episode is an audio overview of one post, in English. Select an episode, then press Play.',
+  'podcast.readPost': 'Read the post',
+  'podcast.episodeDescription': 'Audio overview, in English, of the post “{title}” by {author}.',
+  'podcast.listen': 'Listen · {n}\u00a0min',
+  'podcast.speed': 'Speed {s}×',
+  'podcast.unavailable': 'This episode is not available now.',
+  'podcast.inEnglish': 'in English',
+  'podcast.seriesName': 'Notatki podcast',
+  'podcast.length': '{n}\u00a0min',
+  'podcast.label': 'Podcast player',
+  'podcast.at': 'At {t}',
+  'podcast.help': 'Turn the wheel, or use the arrow keys, to move. Press Enter to open. Press Escape to go back. On Now Playing, turning the wheel skips 15 seconds back or 30 seconds forward, and Select changes the speed. Press Space to play or pause.',
 } as const;
 
 export type UiKey = keyof typeof en;
@@ -234,6 +253,24 @@ const uk: Record<UiKey, string> = {
   'code.copied': 'Скопійовано',
   'code.manual': 'Натисніть Ctrl+C, щоб скопіювати',
   'diagram.description': 'Текстовий опис',
+  'nav.podcast': 'Подкаст',
+  'podcast.title': 'Подкаст',
+  'podcast.description': 'Слухайте аудіоогляди дописів Notatki англійською.',
+  'podcast.lead': 'Аудіоогляди дописів англійською.',
+  'podcast.episodes': 'Епізоди',
+  'podcast.about': 'Про подкаст',
+  'podcast.aboutText': 'Кожен епізод — це аудіоогляд одного допису англійською мовою. Оберіть епізод і натисніть Play.',
+  'podcast.readPost': 'Читати допис',
+  'podcast.episodeDescription': 'Аудіоогляд англійською допису «{title}», автор {author}.',
+  'podcast.listen': 'Слухати · {n}\u00a0хв, англійською',
+  'podcast.speed': 'Speed {s}×', // iPod wording, like Now Playing and Menu
+  'podcast.unavailable': 'Цей епізод зараз недоступний.',
+  'podcast.inEnglish': 'англійською',
+  'podcast.seriesName': 'Подкаст Notatki',
+  'podcast.length': '{n}\u00a0хв',
+  'podcast.label': 'Програвач подкасту',
+  'podcast.at': 'Позиція {t}',
+  'podcast.help': 'Крутіть колесо або користуйтеся стрілками, щоб рухатися. Enter відкриває. Escape повертає назад. На екрані Now Playing колесо перемотує на 15 секунд назад або на 30 вперед, а кнопка «Вибрати» змінює швидкість. Пробіл запускає або ставить на паузу.',
 };
 
 export const ui: Record<Locale, Record<UiKey, string>> = { en, uk };

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { aboutPage, blogPosting, person, serializeJsonLd, website } from '../src/lib/seo/jsonld.ts';
+import { aboutPage, blogPosting, person, podcastEpisode, podcastSeries, serializeJsonLd, website } from '../src/lib/seo/jsonld.ts';
 
 test('website has name, url and language', () => {
   const data = website({ name: 'Notatki', url: 'https://notatki.dev/', inLanguage: 'en' });
@@ -129,4 +129,53 @@ test('aboutPage has the person as main entity, without a second @context', () =>
   assert.equal(entity['@id'], 'https://notatki.dev/authors/o/');
   assert.equal(entity.description, 'Founder.');
   assert.equal('@context' in entity, false);
+});
+
+test('podcastSeries names the show, its address, its language and its image', () => {
+  const data = podcastSeries({
+    name: 'Notatki podcast',
+    url: 'https://notatki.dev/podcast/',
+    description: 'Audio overviews of posts, in English.',
+    image: 'https://notatki.dev/_astro/podcast-cover.png',
+  });
+  assert.deepEqual(data, {
+    '@context': 'https://schema.org',
+    '@type': 'PodcastSeries',
+    name: 'Notatki podcast',
+    url: 'https://notatki.dev/podcast/',
+    description: 'Audio overviews of posts, in English.',
+    inLanguage: 'en',
+    image: 'https://notatki.dev/_astro/podcast-cover.png',
+  });
+  assert.equal('image' in podcastSeries({ name: 'n', url: 'u', description: 'd' }), false);
+});
+
+test('podcastEpisode carries the episode, the audio file and the post it is based on', () => {
+  const data = podcastEpisode({
+    name: 'A title',
+    description: 'A summary.',
+    published: new Date('2026-12-09T00:00:00Z'),
+    url: 'https://notatki.dev/podcast/a/',
+    author: { name: 'A Person', url: 'https://notatki.dev/authors/a-person/' },
+    series: { name: 'Notatki podcast', url: 'https://notatki.dev/podcast/' },
+    audio: { url: 'https://media.notatki.dev/a.m4a', seconds: 3735, bytes: 10997716 },
+    basedOn: 'https://notatki.dev/posts/a/',
+    image: 'https://notatki.dev/og/a.png',
+  });
+  assert.equal(data['@type'], 'PodcastEpisode');
+  assert.equal(data.name, 'A title');
+  assert.equal(data.url, 'https://notatki.dev/podcast/a/');
+  assert.equal(data.datePublished, '2026-12-09T00:00:00.000Z');
+  assert.equal(data.inLanguage, 'en');
+  assert.deepEqual(data.author, { '@type': 'Person', name: 'A Person', url: 'https://notatki.dev/authors/a-person/' });
+  assert.deepEqual(data.partOfSeries, { '@type': 'PodcastSeries', name: 'Notatki podcast', url: 'https://notatki.dev/podcast/' });
+  assert.deepEqual(data.associatedMedia, {
+    '@type': 'AudioObject',
+    contentUrl: 'https://media.notatki.dev/a.m4a',
+    encodingFormat: 'audio/mp4',
+    duration: 'PT1H2M15S',
+    contentSize: '10997716',
+  });
+  assert.equal(data.isBasedOn, 'https://notatki.dev/posts/a/');
+  assert.equal(data.image, 'https://notatki.dev/og/a.png');
 });
