@@ -290,7 +290,7 @@ main {
   }
 
   /* Phone navigation: one row. The pills share the full width in proportion to their text,
-     with the normal padding and text size. Four pills fit even in Ukrainian from 360px (336px needed of 344px). */
+     with a smaller text size. Five pills fit in Ukrainian from 320px. */
   .bar {
     padding-inline: var(--space-2);
   }
@@ -310,6 +310,9 @@ main {
   .nav__list .pill {
     display: flex;
     justify-content: center;
+    padding-inline: 2px;
+    /* Five pills (with Podcast) in one row, even in Ukrainian: the text scales with the screen (12.5px at 320px). */
+    font-size: clamp(0.78rem, 3.9vw, 1rem);
   }
 
   .footer {
