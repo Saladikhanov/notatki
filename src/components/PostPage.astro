@@ -3,7 +3,8 @@
   UI brief (US1): an article in an Aqua window, not a card. Header: H1, the summary as the lead,
   one metadata line in JetBrains Mono (date, "Updated" date when present, type, topic links, reading time),
   the topics as one item, joined by " · " (feature 012),
-  tags as links to their tag pages. Then the body at 17px / 1.6 in a 65ch column. No cover, no share bar,
+  tags as links to their tag pages. Then the body at 17px / 1.6 in a 65ch column. No cover, no share bar (a flat Share
+  button sits under the byline, feature 014),
   no reading progress. States: links only (rest, hover tint, 3px focus ring). The dark theme uses the same tokens.
 */
 import type { Locale } from '../i18n/locales.ts';
@@ -17,6 +18,7 @@ import H3 from './mdx/H3.astro';
 import Diagram from './mdx/Diagram.astro';
 import Byline from './Byline.astro';
 import ListenLink from './ListenLink.astro';
+import ShareButton from './ShareButton.astro';
 import PostToc from './PostToc.astro';
 import PostNav from './PostNav.astro';
 import '../styles/post.css';
@@ -64,7 +66,10 @@ const topics = post.topics.map((id, i) => ({ id, label: post.topicLabels?.[i] ??
       <span>{t(locale, 'post.readingTime').replace('{n}', String(post.readingMinutes))}</span>
     </p>
     <Byline author={post.author} name={post.authorName} role={post.authorRole} locale={locale} />
-    {post.podcast && <ListenLink slug={post.slug} seconds={post.podcast.duration} locale={locale} />}
+    <div class="actions">
+      {post.podcast && <ListenLink slug={post.slug} seconds={post.podcast.duration} locale={locale} />}
+      <ShareButton url={new URL(post.href, Astro.site).href} title={post.title} locale={locale} />
+    </div>
     {
       post.tags.length > 0 && (
         <ul class="tags">

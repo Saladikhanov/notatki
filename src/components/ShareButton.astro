@@ -1,0 +1,29 @@
+---
+import type { Locale } from '../i18n/locales.ts';
+import { t } from '../i18n/utils.ts';
+
+// "Share" under the byline of a post or a guide. Flat, like the Listen link. Without JavaScript it is not shown
+// (a button that does nothing would be a fake control). The script (src/scripts/share.ts) opens the system share
+// sheet where the browser has one, and otherwise copies the link and says so.
+interface Props {
+  url: string; // absolute, the canonical address of the page
+  title: string;
+  locale: Locale;
+}
+
+const { url, title, locale } = Astro.props;
+---
+
+<share-button class="share" data-url={url} data-title={title} data-copied={t(locale, 'share.copied')} data-manual={t(locale, 'share.manual')}>
+  <button type="button" class="share__button">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" />
+    </svg>
+    {t(locale, 'share.label')}
+  </button>
+  <span class="share__status" role="status"></span>
+</share-button>
+
+<script>
+  import '../scripts/share.ts';
+</script>

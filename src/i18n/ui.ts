@@ -115,6 +115,10 @@ const en = {
   'code.copied': 'Copied',
   'code.manual': 'Press Ctrl+C to copy',
   'diagram.description': 'Text description',
+  // Share button (feature 014)
+  'share.label': 'Share',
+  'share.copied': 'Link copied',
+  'share.manual': 'Copy this link',
   // Podcast (feature 013). The audio is English only; podcast.inEnglish is shown on the Ukrainian pages.
   'nav.podcast': 'Podcast',
   'podcast.title': 'Podcast',
@@ -253,6 +257,9 @@ const uk: Record<UiKey, string> = {
   'code.copied': 'Скопійовано',
   'code.manual': 'Натисніть Ctrl+C, щоб скопіювати',
   'diagram.description': 'Текстовий опис',
+  'share.label': 'Поділитися',
+  'share.copied': 'Посилання скопійовано',
+  'share.manual': 'Скопіюйте посилання',
   'nav.podcast': 'Подкаст',
   'podcast.title': 'Подкаст',
   'podcast.description': 'Слухайте аудіоогляди дописів Notatki англійською.',
