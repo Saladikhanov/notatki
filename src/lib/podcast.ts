@@ -94,6 +94,24 @@ export function episodesFor(posts: Post[], locale: Locale): Post[] {
     .sort((a, b) => b.date.getTime() - a.date.getTime() || a.slug.localeCompare(b.slug));
 }
 
+// Posts may share one episode (a series with one audio overview: the same podcast block in each post).
+// The iPod lists a shared episode once, under its earliest post (ties by title, so "part 1" comes first).
+// Every post keeps its own episode page. Order of the input is kept.
+export function listedEpisodes(episodes: Post[]): Post[] {
+  const first = new Map<string, Post>();
+  for (const p of episodes) {
+    const key = p.podcast!.audio;
+    const kept = first.get(key);
+    if (!kept || p.date.getTime() < kept.date.getTime() || (p.date.getTime() === kept.date.getTime() && p.title.localeCompare(kept.title) < 0)) first.set(key, p);
+  }
+  return episodes.filter((p) => first.get(p.podcast!.audio) === p);
+}
+
+// The listed post that carries the audio of this post (the post itself when it is listed).
+export function listedFor(post: Post, listed: Post[]): Post {
+  return listed.find((p) => p.podcast!.audio === post.podcast!.audio) ?? post;
+}
+
 // Dev server only: an episode whose file is in the local podcast-audio/ folder plays from there (owner request,
 // research R17). `exists` tells whether the file is there. Any other case keeps the audio host address.
 export const DEV_AUDIO_PREFIX = '/__podcast-audio/';
