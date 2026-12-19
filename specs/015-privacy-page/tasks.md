@@ -17,7 +17,7 @@ Built in one pass on 2026-12-19 at the owner's request. Each slice ended with `n
 ## Slice 3: Housekeeping
 - [x] T009 One-line note in `specs/013-post-podcast/spec.md` (FR-013)
 - [x] T010 FR-014: the contributor guide and About text have no tracker or analytics claim (searched 2026-12-19)
-- [ ] T011 Owner approves every sentence of the English text
-- [ ] T012 Native review of the Ukrainian text
-- [ ] T013 Owner confirms the link to Google's data processing terms (`https://business.safety.google/adsprocessorterms/`), taken from memory
-- [ ] T014 Owner confirms, from Google's documentation, any sentence about network address handling or data location (both left out)
+- [x] T011 Owner approved (2026-12-19) every sentence of the English text
+- [x] T012 Owner approved the Ukrainian text (2026-12-19)
+- [x] T013 Owner confirmed the link to Google's data processing terms (`https://business.safety.google/adsprocessorterms/`), taken from memory
+- [x] T014 Both sentences about network address handling and data location stay out (owner, 2026-12-19); add them only with Google's exact wording
