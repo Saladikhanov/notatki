@@ -34,8 +34,13 @@ const items: { key: PageKey; label: UiKey }[] = [
     {
       items.map((item) => (
         <li>
-          <a class="pill" href={localizedPath(item.key, locale)} aria-current={item.key === pageKey ? 'page' : undefined}>
-            {t(locale, item.label)}
+          <a class:list={['pill', item.key === 'podcast' && 'pill--podcast']} href={localizedPath(item.key, locale)} aria-current={item.key === pageKey ? 'page' : undefined}>
+            {item.key === 'podcast' && (
+              <svg class="pill__icon" viewBox="0 0 20 16" width="20" height="16" aria-hidden="true" focusable="false">
+                <path d="M2 6v4M5.5 3v10M9 1v14M12.5 4v8M16 5.5v5M19 7v2" />
+              </svg>
+            )}
+            <span class="pill__label">{t(locale, item.label)}</span>
           </a>
         </li>
       ))

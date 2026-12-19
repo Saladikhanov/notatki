@@ -145,6 +145,16 @@ body {
   text-decoration: none;
 }
 
+/* The Podcast pill (feature 013): the word on a wide screen, a drawn waveform on a phone, so five pills fit one row.
+   The word stays in the page for assistive technology (visually hidden), so the link keeps its name. */
+.pill__icon {
+  display: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
 button.pill {
   background: transparent;
   font-family: inherit;
@@ -290,7 +300,7 @@ main {
   }
 
   /* Phone navigation: one row. The pills share the full width in proportion to their text,
-     with a smaller text size. Five pills fit in Ukrainian from 320px. */
+     with the normal padding and text size. Four pills fit even in Ukrainian from 360px (336px needed of 344px). */
   .bar {
     padding-inline: var(--space-2);
   }
@@ -310,9 +320,34 @@ main {
   .nav__list .pill {
     display: flex;
     justify-content: center;
-    padding-inline: 2px;
-    /* Five pills (with Podcast) in one row, even in Ukrainian: the text scales with the screen (12.5px at 320px). */
-    font-size: clamp(0.78rem, 3.9vw, 1rem);
+  }
+
+  /* Below 412px five pills do not fit at the normal size (Ukrainian is the widest): tighter padding and
+     text that scales with the screen (13px at 320px). From 412px the pills look as before. */
+  @media (max-width: 411px) {
+    .nav__list .pill {
+      padding-inline: 2px;
+      font-size: clamp(0.8125rem, 3.9vw, 1rem);
+    }
+  }
+
+  .pill--podcast {
+    min-width: var(--target-min);
+    padding-inline: var(--space-2);
+  }
+
+  .pill--podcast .pill__icon {
+    display: block;
+  }
+
+  .pill--podcast .pill__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .footer {
