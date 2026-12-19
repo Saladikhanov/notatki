@@ -271,14 +271,11 @@ html.js .ipod {
   padding-block: 0.8cqw;
 }
 
-/* A long title wraps to two lines instead of being cut off. */
+/* A long title stays on one line and ends with an ellipsis, so the row keeps its height. */
 .ipod__list .ipod__label {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  white-space: normal;
-  overflow-wrap: anywhere;
+  flex: none;
+  white-space: nowrap;
+  overflow-wrap: normal;
 }
 
 .ipod__list .ipod__label,
