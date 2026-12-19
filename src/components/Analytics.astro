@@ -5,11 +5,11 @@
   - Default is no tracking: the Google script is not fetched until the visitor accepts. The choice lives in
     localStorage ("analytics": "granted" | "denied"). No choice means no tracking and a banner.
   - The footer button "Analytics choice" reopens the banner; Decline after Accept stops measuring and removes the _ga cookies.
-  - Banner: a region at the bottom, not a modal; Accept and Decline have equal weight; 44px targets; focus ring.
+  - Banner: a region at the bottom, not a modal; one short line, a Privacy link (saves nothing), Accept (blue primary) and Decline; 44px targets; focus ring.
 */
 import type { Locale } from '../i18n/locales.ts';
 import { parseMeasurementId } from '../config/analytics.ts';
-import { t } from '../i18n/utils.ts';
+import { localizedPath, t } from '../i18n/utils.ts';
 
 interface Props {
   locale: Locale;
@@ -22,11 +22,12 @@ const id = parseMeasurementId(import.meta.env.PUBLIC_GA_MEASUREMENT_ID);
 {
   id && (
     <analytics-consent data-id={id}>
-      <section class="consent" aria-labelledby="consent-title" hidden>
-        <h2 id="consent-title" class="consent__title">{t(locale, 'analytics.title')}</h2>
-        <p class="consent__text">{t(locale, 'analytics.text')}</p>
+      <section class="consent" aria-label={t(locale, 'analytics.label')} hidden>
+        <p class="consent__text">
+          {t(locale, 'analytics.text')} <a href={localizedPath('privacy', locale)}>{t(locale, 'analytics.more')}</a>
+        </p>
         <div class="consent__actions">
-          <button type="button" class="consent__btn" data-choice="granted">{t(locale, 'analytics.accept')}</button>
+          <button type="button" class="consent__btn consent__btn--primary" data-choice="granted">{t(locale, 'analytics.accept')}</button>
           <button type="button" class="consent__btn" data-choice="denied">{t(locale, 'analytics.decline')}</button>
         </div>
       </section>

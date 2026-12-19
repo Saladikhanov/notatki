@@ -46,6 +46,11 @@ const analyticsOn = parseMeasurementId(import.meta.env.PUBLIC_GA_MEASUREMENT_ID)
           {t(locale, 'footer.contribute')}
         </a>
       </li>
+      <li>
+        <a class="footer__link" href={localizedPath('privacy', locale)} aria-current={pageKey === 'privacy' ? 'page' : undefined}>
+          {t(locale, 'footer.privacy')}
+        </a>
+      </li>
     </ul>
   </nav>
   {

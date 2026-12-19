@@ -1,7 +1,7 @@
 import type { Locale } from './locales.ts';
 import { otherLocale } from './locales.ts';
 
-export const pageKeys = ['home', 'posts', 'guides', 'life', 'about', 'tags', 'authors', 'contribute', 'podcast', 'notFound'] as const;
+export const pageKeys = ['home', 'posts', 'guides', 'life', 'about', 'tags', 'authors', 'contribute', 'privacy', 'podcast', 'notFound'] as const;
 export type PageKey = (typeof pageKeys)[number];
 
 export type RouteTable = Record<PageKey, Partial<Record<Locale, string>>>;
@@ -16,6 +16,7 @@ export const routes: RouteTable = {
   tags: { en: '/tags/', uk: '/uk/tags/' },
   authors: { en: '/authors/', uk: '/uk/authors/' },
   contribute: { en: '/contribute/', uk: '/uk/contribute/' },
+  privacy: { en: '/privacy/', uk: '/uk/privacy/' },
   podcast: { en: '/podcast/', uk: '/uk/podcast/' },
   notFound: { en: '/404', uk: '/uk/404' },
 };
