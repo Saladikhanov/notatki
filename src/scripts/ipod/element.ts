@@ -631,8 +631,34 @@ export class IpodPlayer extends HTMLElement {
     });
     const row = list.children[index] as HTMLElement | undefined;
     if (!row) return;
+    this.slideTitle(row.querySelector<HTMLElement>('.ipod__label'));
     if (row.offsetTop < list.scrollTop) list.scrollTop = row.offsetTop;
     else if (row.offsetTop + row.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = row.offsetTop + row.offsetHeight - list.clientHeight;
+  }
+
+  private slide = 0;
+
+  // A title cut by the row slides once to show its end (like a real iPod). Not with reduced motion.
+  private slideTitle(label: HTMLElement | null): void {
+    cancelAnimationFrame(this.slide);
+    this.querySelectorAll<HTMLElement>('.ipod__label').forEach((el) => {
+      el.scrollLeft = 0;
+      el.style.textOverflow = '';
+    });
+    if (!label || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const far = label.scrollWidth - label.clientWidth;
+    if (far <= 0) return;
+    const start = performance.now() + 900;
+    const ms = Math.max(1200, (far / 40) * 1000);
+    const step = (now: number): void => {
+      if (now >= start) {
+        label.style.textOverflow = 'clip';
+        label.scrollLeft = far * Math.min(1, (now - start) / ms);
+        if (now - start >= ms) return;
+      }
+      this.slide = requestAnimationFrame(step);
+    };
+    this.slide = requestAnimationFrame(step);
   }
 
   protected reading(item: Item): void {
