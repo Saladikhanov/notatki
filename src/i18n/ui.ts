@@ -146,7 +146,7 @@ const uk: Record<UiKey, string> = {
   'nav.home': 'Головна',
   'nav.posts': 'Дописи',
   'nav.guides': 'Гайди',
-  'nav.about': 'Про проєкт',
+  'nav.about': 'Про нас',
   'nav.tags': 'Теги',
   'lang.label': 'Мова',
   'lang.missing': 'Цю сторінку ще не перекладено.',

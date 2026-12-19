@@ -49,7 +49,7 @@ const minutesOf = (iso: string): number => {
 
 const navTab = (html: string): { hasTab: boolean; current: boolean; afterGuides: boolean } => {
   const nav = /<ul class="nav__list">([\s\S]*?)<\/ul>/.exec(html)?.[1] ?? '';
-  const links = [...nav.matchAll(/<a class="pill" href="([^"]+)"([^>]*)>/g)].map((m) => ({ href: m[1] as string, attrs: m[2] as string }));
+  const links = [...nav.matchAll(/<a class="pill[^"]*" href="([^"]+)"([^>]*)>/g)].map((m) => ({ href: m[1] as string, attrs: m[2] as string }));
   const i = links.findIndex((l) => /\/podcast\/$/.test(l.href));
   const g = links.findIndex((l) => /\/guides\/$/.test(l.href));
   return { hasTab: i >= 0, current: i >= 0 && /aria-current="page"/.test(links[i]?.attrs ?? ''), afterGuides: i >= 0 && g >= 0 && i === g + 1 };
