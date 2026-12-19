@@ -6,6 +6,7 @@ import { pageMeta, t } from '../../../i18n/utils.ts';
 import { podcastEpisode, podcastSeries } from '../../../lib/seo/jsonld.ts';
 import { episodePath, routes } from '../../../i18n/routes.ts';
 import { authorPath } from '../../../lib/authors.ts';
+import { episodeTitle } from '../../../lib/podcast.ts';
 import { previewFor } from '../../../lib/posts-data.ts';
 
 const locale = 'uk';
@@ -29,7 +30,7 @@ if (current) {
   jsonLd = [
     jsonLd[0]!,
     podcastEpisode({
-      name: current.title,
+      name: episodeTitle(current),
       description: episodeDescription,
       published: current.date,
       url: abs(episodePath(current.slug, locale)),
@@ -45,7 +46,7 @@ if (current) {
 
 <Base
   wide
-  title={current ? `${current.title} | ${series.name}` : meta.title}
+  title={current ? `${episodeTitle(current)} | ${series.name}` : meta.title}
   description={episodeDescription}
   pageKey="podcast"
   locale={locale}

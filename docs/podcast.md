@@ -42,6 +42,8 @@ An episode is an English audio overview of one post. The audio file lives on Clo
      bytes: 10997716
    ```
    `duration` and `bytes` are whole numbers. Both files must have identical values.
+
+   **One episode for several posts** (a series): put the same block in every post of the series, with the same `audio`. The iPod lists the episode once, under the earliest post (ties by title). Each post keeps its own episode page. Add `title:` to name the episode (for example the series) instead of the title of one post. `title` is optional. Set it in both files of every post; the text may differ per language.
 9. Run `npm run verify`. The build fails when the block is incomplete, the two files differ, or the address is not an `.m4a` file on the audio host.
 
 ## One-time Cloudflare setup (done 2026-12-19)

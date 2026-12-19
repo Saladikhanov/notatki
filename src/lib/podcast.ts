@@ -9,6 +9,7 @@ export interface Episode {
   audio: string; // https address on the audio host, ends in .m4a
   duration: number; // seconds, a whole number of 1 or more
   bytes: number; // file size, a whole number of 1 or more
+  title?: string | undefined; // optional episode title (a series); defaults to the post title. May differ per language.
 }
 
 // The part of a post file this module reads. The id looks like "my-post/index.en" (the extension is optional).
@@ -66,6 +67,9 @@ export function validateEpisodes(entries: EpisodeEntryLike[], audioHost: string)
     if (!a || !b) {
       throw new Error(`Posts: "${slug}" has podcast in one language file only: ${files}. Put the same podcast block in both files.`);
     }
+    if (Boolean(a.title) !== Boolean(b.title)) {
+      throw new Error(`Posts: "${slug}" has podcast.title in one language file only: ${files}. Add it to both files (the text may differ).`);
+    }
     for (const field of FIELDS) {
       if (a[field] !== b[field]) {
         throw new Error(`Posts: "${slug}" differs in podcast.${field}: ${files}. Use the same value in both files.`);
@@ -73,6 +77,9 @@ export function validateEpisodes(entries: EpisodeEntryLike[], audioHost: string)
     }
   }
 }
+
+// What the iPod and the episode page call an episode: the episode title when set, else the post title.
+export const episodeTitle = (post: Post): string => post.podcast?.title ?? post.title;
 
 // Whole minutes, rounded up: 22 min 4 s shows as 23 min.
 export function episodeMinutes(seconds: number): number {

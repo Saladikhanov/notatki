@@ -4,7 +4,7 @@ import type { Locale } from '../../i18n/locales.ts';
 import { t } from '../../i18n/utils.ts';
 import { remaining } from '../../scripts/ipod/player.ts';
 import type { Post } from '../../lib/posts.ts';
-import { listedFor } from '../../lib/podcast.ts';
+import { episodeTitle, listedFor } from '../../lib/podcast.ts';
 
 // The podcast iPod (feature 013): two rows, Episodes and About this podcast. One album art for every episode.
 interface Props {
@@ -24,7 +24,7 @@ const playing = current ? listedFor(current, episodes) : undefined;
 const index = playing ? episodes.findIndex((p) => p.slug === playing.slug) : -1;
 const nowPlaying = playing
   ? {
-      title: playing.title,
+      title: episodeTitle(playing),
       artist: playing.authorName ?? '',
       of: t('en', 'ipod.of').replace('{n}', String(index + 1)).replace('{total}', String(episodes.length)),
       remaining: remaining(0, playing.podcast!.duration),

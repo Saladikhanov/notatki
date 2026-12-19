@@ -3,6 +3,7 @@ import type { Locale } from '../../i18n/locales.ts';
 import { t } from '../../i18n/utils.ts';
 import PodcastArticle from '../ipod/PodcastArticle.astro';
 import PodcastIpod from '../ipod/PodcastIpod.astro';
+import { episodeTitle } from '../../lib/podcast.ts';
 import type { Post } from '../../lib/posts.ts';
 import '../../styles/ipod.css';
 
@@ -17,7 +18,7 @@ interface Props {
 const { locale, episodes, coverUrl, current } = Astro.props;
 ---
 
-<h1 class="visually-hidden">{current ? current.title : t(locale, 'podcast.title')}</h1>
+<h1 class="visually-hidden">{current ? episodeTitle(current) : t(locale, 'podcast.title')}</h1>
 <div class="about podcast">
   <PodcastIpod locale={locale} episodes={episodes} coverUrl={coverUrl} current={current} />
   <div class="about__article podcast__article" id="plain">

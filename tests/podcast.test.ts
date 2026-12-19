@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { episodeMinutes, episodesFor, isoDuration, listedEpisodes, listedFor, validateEpisodes } from '../src/lib/podcast.ts';
+import { episodeMinutes, episodesFor, isoDuration, episodeTitle, listedEpisodes, listedFor, validateEpisodes } from '../src/lib/podcast.ts';
 import type { Episode } from '../src/lib/podcast.ts';
 import { publishedPosts, validatePosts } from '../src/lib/posts.ts';
 import type { PostEntryLike } from '../src/lib/posts.ts';
@@ -157,4 +157,19 @@ test('listedEpisodes lists a shared episode once, under the earliest post (ties 
   assert.deepEqual(listed.map((p) => p.slug).sort(), ['part-1', 'solo']);
   const part3 = all.find((p) => p.slug === 'part-3')!;
   assert.equal(listedFor(part3, listed).slug, 'part-1');
+});
+
+test('an episode title in one language file only fails; the text may differ per language', () => {
+  const t = { ...episode, title: 'Series' };
+  assert.throws(() => validateEpisodes(pair('s', t, episode), HOST), /podcast\.title in one language file only/);
+  assert.doesNotThrow(() => validateEpisodes(pair('s', t, { ...episode, title: 'Серія' }), HOST));
+});
+
+test('episodeTitle uses the episode title, else the post title', () => {
+  const [withTitle, plain] = [
+    publishedPosts(pair('a', { ...episode, title: 'Series' }, { ...episode, title: 'Series' }), { includeDrafts: false })[0]!,
+    publishedPosts(pair('b', episode, episode), { includeDrafts: false })[0]!,
+  ];
+  assert.equal(episodeTitle(withTitle), 'Series');
+  assert.equal(episodeTitle(plain), plain.title);
 });
