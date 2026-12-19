@@ -2,9 +2,9 @@
 // Pure: callers pass the relative paths of dist/ with "/" separators.
 
 export type Locale = 'en' | 'uk';
-export type PageType = 'home' | 'posts' | 'guides' | 'life' | 'tags' | 'about' | 'post' | 'tag' | 'authors' | 'author' | 'topic' | 'contribute';
+export type PageType = 'home' | 'posts' | 'guides' | 'life' | 'tags' | 'about' | 'post' | 'tag' | 'authors' | 'author' | 'topic' | 'contribute' | 'privacy';
 
-export const pageTypes: readonly PageType[] = ['home', 'posts', 'guides', 'life', 'tags', 'about', 'post', 'tag', 'authors', 'author', 'topic', 'contribute'];
+export const pageTypes: readonly PageType[] = ['home', 'posts', 'guides', 'life', 'tags', 'about', 'post', 'tag', 'authors', 'author', 'topic', 'contribute', 'privacy'];
 export const locales: readonly Locale[] = ['en', 'uk'];
 
 const listFolders: Record<Exclude<PageType, 'home' | 'post' | 'tag' | 'author' | 'topic'>, string> = {
@@ -15,6 +15,7 @@ const listFolders: Record<Exclude<PageType, 'home' | 'post' | 'tag' | 'author' |
   about: 'about',
   authors: 'authors',
   contribute: 'contribute',
+  privacy: 'privacy',
 };
 
 // Detail pages: a folder directly below a parent folder.

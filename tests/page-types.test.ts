@@ -11,6 +11,7 @@ const noPosts = [
   'guides/index.html',
   'life/index.html',
   'posts/index.html',
+  'privacy/index.html',
   'tags/index.html',
   'uk/404/index.html',
   'uk/index.html',
@@ -20,6 +21,7 @@ const noPosts = [
   'uk/guides/index.html',
   'uk/life/index.html',
   'uk/posts/index.html',
+  'uk/privacy/index.html',
   'uk/tags/index.html',
   'rss.xml',
 ];
@@ -31,7 +33,7 @@ test('with no detail pages, only the detail types are missing in both languages 
     'en:post', 'en:tag', 'en:author', 'en:topic',
     'uk:post', 'uk:tag', 'uk:author', 'uk:topic',
   ]);
-  assert.equal(entries.length, 24);
+  assert.equal(entries.length, 26);
 });
 
 test('a post page is found in each language and the list page is not mistaken for it', () => {
@@ -53,8 +55,8 @@ test('the tags page itself is not a tag page', () => {
 
 test('auditUrls lists present types once and leaves out both 404 pages', () => {
   const urls = auditUrls(noPosts);
-  assert.equal(urls.length, 16);
-  assert.equal(auditUrls([...noPosts, 'tags/a/index.html', 'uk/tags/a/index.html']).length, 18);
+  assert.equal(urls.length, 18);
+  assert.equal(auditUrls([...noPosts, 'tags/a/index.html', 'uk/tags/a/index.html']).length, 20);
   assert.ok(urls.includes('/') && urls.includes('/uk/about/'));
   assert.ok(!urls.some((u) => u.includes('404')));
 });

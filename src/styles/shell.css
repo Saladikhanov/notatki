@@ -236,11 +236,6 @@ button.pill {
   display: none;
 }
 
-.consent__title {
-  margin: 0 0 var(--space-1);
-  font-size: 1rem;
-}
-
 .consent__text {
   margin: 0 0 var(--space-3);
 }
@@ -265,6 +260,23 @@ button.pill {
 
 .consent__btn:hover {
   background: var(--c-hover);
+}
+
+.consent__text a {
+  color: var(--c-link);
+}
+
+/* Accept is the primary button: the same glossy blue as .button (gloss is budgeted for the primary button). */
+.consent__btn--primary,
+.consent__btn--primary:hover {
+  border-color: var(--jelly-edge);
+  background: var(--gradient-jelly);
+  color: #fff;
+  text-shadow: 0 -1px var(--jelly-text-shadow);
+}
+
+.consent__btn--primary:hover {
+  filter: brightness(1.12);
 }
 
 .consent__btn:focus-visible {

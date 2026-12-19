@@ -237,6 +237,7 @@ The owner generates an overview in NotebookLM. They upload the audio to the file
 - NotebookLM gives an audio file that the owner converts to a compressed format before the upload. The plan picks the format and the bit rate.
 - The audio host is `https://media.notatki.dev` (owner decision, 2026-12-18).
 - Loading audio from the audio host does not break the "0 trackers" claim, because the host sets no cookies and has no analytics on those files. The plan verifies this.
+- Note (2026-12-19, feature 015): "0 trackers" in this spec describes the podcast feature as written before GA4. Analytics now exists and runs only after a visitor accepts the consent banner; the site makes no "0 trackers" claim while a Measurement ID is set.
 - Google's terms let the owner publish NotebookLM audio overviews. The owner is responsible for this check.
 - The approved iPod screens, wheel and player rules from features 007 and 008 are reused. This feature makes no new screen type.
 - One episode per post. Series (for example the BFF series) get one episode per part.

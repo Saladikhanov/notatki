@@ -403,6 +403,28 @@ for (const file of pages) {
   }
 }
 
+// Privacy page (feature 015): both languages exist; while analytics is on no page claims "0 trackers";
+// while it is off the privacy page does not mention the banner or the footer button.
+{
+  const text = (file: string) =>
+    readFileSync(file, 'utf8').replace(/<(script|style)\b[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ');
+  const analyticsOn = pages.some((f) => readFileSync(f, 'utf8').includes('<analytics-consent'));
+  for (const path of [join(dist, 'privacy', 'index.html'), join(dist, 'uk', 'privacy', 'index.html')]) {
+    if (!existsSync(path)) {
+      fail(relative(dist, path), 'the privacy page is missing');
+      continue;
+    }
+    if (!analyticsOn && /Analytics choice|Вибір щодо аналітики/.test(text(path))) {
+      fail(relative(dist, path), 'analytics is off but the privacy page names the Analytics choice button');
+    }
+  }
+  if (analyticsOn) {
+    for (const file of pages) {
+      if (/\b0 trackers\b|\bno trackers\b|без трекер/i.test(text(file))) fail(rel(file), 'claims "0 trackers" while analytics is on');
+    }
+  }
+}
+
 // Release builds only: the contributor guide must not still carry the licence placeholder.
 if (process.env.RELEASE_BUILD === '1') {
   for (const file of pages.filter((f) => /(^|\/)contribute\/index\.html$/.test(rel(f)))) {

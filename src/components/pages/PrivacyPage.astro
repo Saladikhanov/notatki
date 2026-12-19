@@ -1,0 +1,68 @@
+---
+/*
+  UI brief (feature 015): the privacy statement as an ordinary article in the post stylesheet: H1, lead line, then the
+  65ch column. No table of contents (the page is short), no script. Order: who runs the site, the contact line, what the
+  site keeps on the device (from src/config/storage-items.ts), then the analytics section, which renders only when a GA4
+  Measurement ID is set; without one a single sentence says analytics is not active (spec FR-010).
+*/
+import { getEntry, render } from 'astro:content';
+import type { Locale } from '../../i18n/locales.ts';
+import { parseMeasurementId } from '../../config/analytics.ts';
+import { site } from '../../config/site.ts';
+import { storageItems } from '../../config/storage-items.ts';
+import { t } from '../../i18n/utils.ts';
+import type { UiKey } from '../../i18n/ui.ts';
+import '../../styles/post.css';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const analyticsOn = parseMeasurementId(import.meta.env.PUBLIC_GA_MEASUREMENT_ID) !== null;
+
+const load = async (id: string) => {
+  const entry = await getEntry('docs', `${id}.${locale}`);
+  if (!entry) throw new Error(`Docs: src/content/docs/${id}.${locale}.md is missing. The privacy page needs en and uk.`);
+  return entry;
+};
+const main = await load('privacy');
+const analytics = await load('privacy-analytics');
+const { Content: Main } = await render(main);
+const { Content: Analytics } = await render(analytics);
+const items = storageItems.filter((item) => item.when === 'always' || analyticsOn);
+const email = site.links.email;
+const [contactBefore, contactAfter] = t(locale, 'privacy.contact').split('{email}');
+---
+
+<article class="post">
+  <header class="post__head">
+    <h1>{main.data.title}</h1>
+    <p class="lead">{main.data.description}</p>
+  </header>
+  <div class="prose post__body">
+    <Main />
+    {
+      email && (
+        <p>
+          {contactBefore}
+          <a href={`mailto:${email}`}>{email}</a>
+          {contactAfter}
+        </p>
+      )
+    }
+    <h2>{t(locale, 'privacy.storage.title')}</h2>
+    <p>{t(locale, 'privacy.storage.intro')}</p>
+    <ul>
+      {
+        items.map((item) => (
+          <li>
+            <strong>{t(locale, `privacy.item.${item.id}.name` as UiKey)}.</strong>{' '}
+            {t(locale, `privacy.item.${item.id}.purpose` as UiKey)}
+          </li>
+        ))
+      }
+    </ul>
+    {analyticsOn ? <Analytics /> : <p>{t(locale, 'privacy.analyticsOff')}</p>}
+  </div>
+</article>
