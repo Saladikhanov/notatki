@@ -81,6 +81,58 @@
   background: var(--c-hover);
 }
 
+/* The row under the byline: the Listen link (when there is an episode) and the Share button. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-6);
+  margin: 0 0 var(--space-2);
+}
+
+.actions .listen {
+  margin: 0;
+}
+
+/* The Share button (feature 014): flat, the same quiet look as the Listen link, 44px target. It shows only when
+   JavaScript runs (html.js), because without it the button could do nothing. */
+.share {
+  display: none;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+html.js .share {
+  display: inline-flex;
+}
+
+.share__button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--target-min);
+  margin-block: calc(-1 * var(--space-3));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--c-text);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.share__button:hover {
+  background: var(--c-hover);
+}
+
+.share__status {
+  color: var(--c-muted);
+}
+
 /* The Listen link under the byline (feature 013): flat, the same quiet look as the byline, 44px target, 3px focus ring from base.css. */
 .listen {
   margin: 0 0 var(--space-2);
